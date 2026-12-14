@@ -91,7 +91,7 @@ def verify_packages():
             folder / "BacktestControls.mqh").read_bytes()
         assert (folder / Path(src_name).with_suffix(".ex5").name).is_file()
         raw_log = (folder / "compile.log").read_bytes()
-        log = raw_log.decode("utf-16") if raw_log.startswith((b"\\xff\\xfe", b"\\xfe\\xff")) else raw_log.decode("utf-8-sig")
+        log = raw_log.decode("utf-16") if raw_log.startswith((b"\xff\xfe", b"\xfe\xff")) else raw_log.decode("utf-8-sig")
         assert "Result: 0 errors, 0 warnings" in log, sid
         ini = (folder / "tester.ini").read_text(encoding="utf-8-sig")
         preset = (folder / "comparison.set").read_text(encoding="utf-8-sig")

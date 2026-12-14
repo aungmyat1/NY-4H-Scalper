@@ -24,7 +24,11 @@ def read_sql(path):
     """Resolve the original author's seed paths against this checkout."""
     text=Path(path).read_text(encoding="utf-8-sig")
     original_root="E:" + chr(92) + "4NY Sclap"
-    return text.replace(original_root,str(ROOT.parent).replace("'", "''"))
+    local_root=str(ROOT.parent).replace("'", "''")
+    # Replace the original Windows separator as well as its root. Otherwise
+    # Linux CI tries to open a single filename containing backslashes.
+    return (text.replace(original_root+chr(92),local_root+__import__("os").sep)
+                .replace(original_root,local_root))
 
 def build(db_path=DB_PATH, seeds=None):
     db_path=Path(db_path)

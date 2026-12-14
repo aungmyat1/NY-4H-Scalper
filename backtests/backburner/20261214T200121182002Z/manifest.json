@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_DIAGNOSTIC_ONLY",
+  "lifecycle_status": "DRAFT",
+  "backtest_executed": false,
+  "compile": "Result: 0 errors, 0 warnings, 708 ms elapsed, cpu='X64 Regular'",
+  "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\BackBurner_Short\\20261214T200121182002Z\\TCG_BackBurner_BTC_M5_Research.ex5",
+  "expert": "ExternalStrategies\\ProjectDatabase\\BackBurner_Short\\20261214T200121182002Z\\TCG_BackBurner_BTC_M5_Research.ex5",
+  "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\BackBurner_NY_20261211_20261214T200121182002Z.set",
+  "historical_period": "2026.12.11 to 2026.12.12 broker time",
+  "broker_entry_window": "2026.12.11 15:00:00 to 23:00:00 exclusive",
+  "ny_window_assumption": "08:00-16:00 NY assuming broker UTC+2 and NY UTC-5",
+  "observed_symbol_specification": null,
+  "research_admitted": false,
+  "limitations": [
+    "Independent project adaptation; no performance validation",
+    "Broker calculation readiness, historical specifications and costs unresolved",
+    "H1 context reconstruction starts at tester start; no replay of prior context",
+    "No news-event exclusion; no short entries"
+  ],
+  "source_version": "1.01",
+  "diagnostics": "Tester H1 prerequisite flags and lifecycle/guard summary"
+}

@@ -1,5 +1,17 @@
 # BackBurner diagnostic preparation - 2026-12-15
 
+## v1.01 diagnostic fix and verified cause
+Latest rerun: `backtests/BACKBURNER_RUN_LATEST.txt`. Fresh compile has zero errors
+and warnings. Tester H1 flags and lifecycle counters now explain exclusions.
+M5 bars are consumed only after history and indicator reads succeed, allowing
+transient data waits to retry within the bar. No entry thresholds were changed.
+The same session evaluated 288 M5 bars and 24 H1 checks, with zero data waits,
+zero qualifying contexts, zero armed setups and zero requests. Every evaluated
+H1 failed breakout, EMA20>EMA50 and rising-EMA conditions. Thus zero trades on
+this rerun is explained by the long-only strategy filters, not a submission error.
+The retry fix did not affect this session because no data wait occurred.
+Earlier execution/preparation notes below are retained as historical context.
+
 ## Execution update
 The prepared one-day test has now completed. See `backtests/BACKBURNER_RUN_LATEST.txt`
 for its report, journals and RESULTS.md. Confirmed 1:500, 651328 ticks, 288 bars,

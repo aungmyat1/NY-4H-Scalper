@@ -74,13 +74,13 @@ ShutdownTerminal=0
                   observed_symbol_specification=None, research_admitted=False,
                   limitations=["Independent project adaptation; no performance validation",
                                "Broker calculation readiness, historical specifications and costs unresolved",
-                               "Source skips many setup/guard failures silently; zero trades requires separate diagnosis",
+                               "Tester H1 flags and lifecycle counters explain context/setup/guard exclusions",
                                "H1 context reconstruction starts at tester start; no replay of prior context",
                                "No news-event exclusion; no short entries"])
     (folder / "manifest.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     (folder / "README.md").write_text(f"""# BackBurner short diagnostic preparation
 
-Fresh compilation: zero errors, zero warnings. No test launched. Database status remains DRAFT; no research run admitted. This is an independent project interpretation of the BackBurner concept, not an official trader EA. Strategy source and numeric rules are unchanged.
+Fresh compilation: zero errors, zero warnings. No test launched. Database status remains DRAFT; no research run admitted. This is an independent project interpretation of the BackBurner concept, not an official trader EA. The source version is captured in the package; entry thresholds and numeric rules are unchanged by preparation.
 
 ## Run in the existing MT5 terminal
 1. Refresh Navigator, open Strategy Tester (Ctrl+R), select `{expert}`.
@@ -101,7 +101,7 @@ The INI is for a fresh config launch only; do not assume /config reconfigures an
 ## Diagnostic checks
 At least 250 H1 and 250 M5 history bars and initialized indicators are required. The terminal may download these before testing. Tester history warmup does not replay EA state: an H1 impulse completed before the first test tick is not generally reconstructed. On this selected profile the test begins at midnight, 15 hours before the entry window, exceeding the six-hour context lifetime; context eligible at session open can therefore develop during the test. A prior context can still affect first-episode state, so do not assume full equivalence to a continuously running EA.
 
-Strict H1 impulse + RSI recovery rules can produce zero entries on one day. Do not relax rules merely to force a trade. This source logs requests but many no-context/no-confirmation/guard exits are silent; zero trades alone cannot distinguish filters from unavailable data. Broker profit/margin probe failures from the prior diagnostics remain unresolved. Raw observations have not been replaced. No trust in historical costs, profitability or live readiness follows from compilation.
+Strict H1 impulse + RSI recovery rules can produce zero entries on one day. Do not relax rules merely to force a trade. The current source logs tester H1 condition flags, lifecycle transitions, guard exclusions and a BB_SUMMARY. Inspect those counts before attributing zero trades to entry filters or unavailable data. Broker profit/margin probe failures from the prior diagnostics remain unresolved. Raw observations have not been replaced. No trust in historical costs, profitability or live readiness follows from compilation.
 
 Source, include, EX5, compile log, input SET, INI, manifest and SHA256SUMS.txt are saved together. The original comparison packages remain intact.
 """, encoding="utf-8")

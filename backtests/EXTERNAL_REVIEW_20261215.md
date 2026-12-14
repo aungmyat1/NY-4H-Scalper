@@ -13,6 +13,12 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [BackBurner v1.01 diagnostic fix and rerun](backburner/20261214T200121182002Z/runs/20261214T200148678749Z/RESULTS.md):
+  added H1/lifecycle diagnostics and deferred M5 bar consumption until data reads
+  succeed. Entry thresholds unchanged. 24 H1 checks produced zero contexts:
+  breakout, EMA alignment and rising EMA all failed. Zero data waits and requests;
+  zero trades, USD100 unchanged. This explains the rerun's no-entry result.
+
 - [BackBurner completed diagnostic](backburner/20261214T195643312955Z/runs/20261214T195812880706Z/RESULTS.md):
   zero trades on the same session, USD100 unchanged; 651328 ticks / 288 bars.
   No order request logged. Exact skipped-condition cause is unproven because the

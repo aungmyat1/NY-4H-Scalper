@@ -1,0 +1,31 @@
+{
+  "status": "ZERO_TRADES_CAUSE_VERIFIED_IN_RERUN",
+  "version": "1.01",
+  "historical_period": "2026.12.11 to 2026.12.12",
+  "counters": {
+    "bars": 288,
+    "data_waits": 0,
+    "h1_checks": 24,
+    "contexts": 0,
+    "arms": 0,
+    "confirmations": 0,
+    "expired_setups": 0,
+    "window_blocks": 0,
+    "position_blocks": 0,
+    "spread_blocks": 0,
+    "requests": 0
+  },
+  "h1_failures_all_24": [
+    "breakout",
+    "ema_stack",
+    "ema_rising"
+  ],
+  "settings_unchanged": true,
+  "net_profit_usd": 0,
+  "final_balance_usd": 100,
+  "trades": 0,
+  "ticks": 651328,
+  "bars": 288,
+  "history_quality": "100% real ticks",
+  "research_admitted": false
+}

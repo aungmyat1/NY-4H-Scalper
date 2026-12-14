@@ -44,9 +44,21 @@ def build(db_path=DB_PATH, seeds=None):
         # Schema first, then clear seed-owned tables, then re-seed: a rebuild
         # reproduces the seeds exactly and cannot retain rows that a seed no
         # longer defines. Research ledger and audit history are preserved.
-        sql="\n".join(read_sql(p) for p in schema)
-        sql+="\nDELETE FROM "+";\nDELETE FROM ".join(SEED_OWNED_TABLES)+";\n"
-        sql+="DELETE FROM strategy_audit_log WHERE action='SEED';\n"
+        schema_sql="\n".join(read_sql(p) for p in schema)
+        seed_sql="\n".join(read_sql(p) for p in seeds)
+        # Resolve seeded IDs using the same SQL in an isolated in-memory DB.
+        # Refresh only those IDs; unseeded/manual strategy records survive.
+        with closing(sqlite3.connect(":memory:")) as seed_probe:
+            seed_probe.execute("PRAGMA foreign_keys=ON")
+            seed_probe.executescript(schema_sql+"\n"+seed_sql)
+            seed_ids=[row[0] for row in seed_probe.execute("SELECT id FROM strategies")]
+        if not seed_ids:
+            raise ValueError("No strategy seeds resolved; refusing an unscoped rebuild")
+        scope=",".join("'"+sid.replace("'","''")+"'" for sid in seed_ids)
+        sql=schema_sql
+        for table in SEED_OWNED_TABLES:
+            sql+=f"\nDELETE FROM {table} WHERE strategy_id IN ({scope});"
+        sql+=f"\nDELETE FROM strategy_audit_log WHERE action='SEED' AND strategy_id IN ({scope});\n"
         # Re-establish the UNKNOWN default for any strategy whose seed does not
         # define opportunity controls, so every strategy keeps exactly one row.
         sql+="INSERT OR IGNORE INTO strategy_opportunity_controls(strategy_id) SELECT id FROM strategies;\n"

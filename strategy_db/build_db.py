@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from contextlib import closing
 from pathlib import Path
 import sqlite3
+import os
 from research import file_record, snapshot
 
 ROOT=Path(__file__).resolve().parent
@@ -27,7 +28,7 @@ def read_sql(path):
     local_root=str(ROOT.parent).replace("'", "''")
     # Replace the original Windows separator as well as its root. Otherwise
     # Linux CI tries to open a single filename containing backslashes.
-    return (text.replace(original_root+chr(92),local_root+__import__("os").sep)
+    return (text.replace(original_root+chr(92),local_root+os.sep)
                 .replace(original_root,local_root))
 
 def build(db_path=DB_PATH, seeds=None):

@@ -1,0 +1,58 @@
+CS	0	02:28:18.353	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	02:28:18.353	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+CS	0	02:28:18.354	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	02:28:18.355	Startup	cloud network mode is off
+CS	0	02:28:18.355	Startup	initialization finished
+CS	0	02:28:18.604	127.0.0.1	login (build 6410)
+CS	0	02:28:18.623	Network	38288 bytes of account info loaded
+CS	0	02:28:18.623	Network	1478 bytes of tester parameters loaded
+CS	0	02:28:18.623	Network	9412 bytes of input parameters loaded
+CS	0	02:28:18.629	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	02:28:18.629	Tester	expert file added: Experts\ExternalStrategies\ProjectDatabase\BackBurner_Short\20261214T195643312955Z\TCG_BackBurner_BTC_M5_Research.ex5. 38574 bytes loaded
+CS	0	02:28:18.633	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	02:28:18.633	Tester	successfully initialized
+CS	0	02:28:18.633	Network	47 Kb of total initialization data received
+CS	0	02:28:18.633	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	02:28:18.649	Symbols	BTCUSD: symbol to be synchronized
+CS	0	02:28:18.650	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	02:28:18.655	History	BTCUSD: load 27 bytes of history data to synchronize in 0:00:00.002
+CS	0	02:28:18.655	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	02:28:18.655	Ticks	BTCUSD: ticks synchronization started
+CS	0	02:28:19.664	Ticks	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:01.000
+CS	0	02:28:19.664	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	02:28:19.736	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	02:28:19.736	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	02:28:19.794	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	02:28:19.794	Tester	BTCUSD,M5: testing of Experts\ExternalStrategies\ProjectDatabase\BackBurner_Short\20261214T195643312955Z\TCG_BackBurner_BTC_M5_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	02:28:19.794	Tester	  === Strategy Tester experiment controls ====
+CS	0	02:28:19.794	Tester	  InpBTEnable=true
+CS	0	02:28:19.794	Tester	  InpBTFixedLots=0.1
+CS	0	02:28:19.794	Tester	  InpBTWindowStart=1797001200
+CS	0	02:28:19.794	Tester	  InpBTWindowEnd=1797030000
+CS	0	02:28:19.794	Tester	  InpBTCloseAtEnd=true
+CS	0	02:28:19.794	Tester	  InpBTMaxEntries=0
+CS	0	02:28:19.794	Tester	  InpAllowLive=false
+CS	0	02:28:19.794	Tester	  InpRiskPercent=0.25
+CS	0	02:28:19.794	Tester	  InpBreakoutLookback=20
+CS	0	02:28:19.794	Tester	  InpImpulseATR=1.5
+CS	0	02:28:19.794	Tester	  InpContextHours=6
+CS	0	02:28:19.794	Tester	  InpConfirmBars=3
+CS	0	02:28:19.794	Tester	  InpOversold=30.0
+CS	0	02:28:19.794	Tester	  InpStopBufferATR=0.1
+CS	0	02:28:19.794	Tester	  InpTargetR=1.5
+CS	0	02:28:19.794	Tester	  InpMaxSpreadStopPct=15.0
+CS	0	02:28:19.794	Tester	  InpMagicNumber=2026121404
+CS	0	02:28:19.856	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	02:28:19.856	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	02:28:19.873	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	02:28:20.076	Tester	final balance 100.00 USD
+CS	0	02:28:20.080	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.040. Test passed in 0:00:00.436 (including ticks preprocessing 0:00:00.016).
+CS	0	02:28:20.080	Tester	BTCUSD,M5: total time from login to stop testing 0:00:01.476 (including 0:00:01.040 for history data synchronization)
+CS	0	02:28:20.080	Tester	240 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	02:28:20.080	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	02:28:20.080	Tester	test Experts\ExternalStrategies\ProjectDatabase\BackBurner_Short\20261214T195643312955Z\TCG_BackBurner_BTC_M5_Research.ex5 on B thread finished
+CS	0	02:28:20.097	127.0.0.1	tester forced to close
+CS	0	02:28:20.097	127.0.0.1	prepare for shutdown
+CS	0	02:28:20.097	127.0.0.1	stop immediately
+CS	0	02:28:20.097	127.0.0.1	shutdown finished
+CS	0	02:28:20.364	Server	MetaTester 5 stopped

@@ -1,0 +1,11 @@
+{
+  "package": "E:\\4NY Sclap\\backtests\\backburner\\20261214T195643312955Z",
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\20261214T193020Z",
+  "pid": 33956,
+  "report": "BackBurner_run_20261214T195812880706Z",
+  "offsets": {
+    "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\20261214T193020Z\\Tester\\logs\\20261215.log": 99736,
+    "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\20261214T193020Z\\Tester\\Agent-127.0.0.1-3000\\logs\\20261215.log": 85914
+  },
+  "visual": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETED_ZERO_TRADES_DIAGNOSTIC",
+  "date_local": "2026-12-15",
+  "timezone": "Asia/Rangoon",
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "historical_period": "2026.12.11 to 2026.12.12",
+  "deposit_usd": 100,
+  "leverage": "1:500",
+  "net_profit_usd": 0.0,
+  "final_balance_usd": 100,
+  "trades": 0,
+  "max_equity_drawdown": "0.00 (0.00%)",
+  "history_quality": "100% real ticks",
+  "ticks": 651328,
+  "bars": 288,
+  "reason_no_trade": "Not established: no request logged; context/setup/guard skips are silent",
+  "research_admitted": false
+}

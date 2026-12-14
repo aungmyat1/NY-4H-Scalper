@@ -13,6 +13,11 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [BackBurner completed diagnostic](backburner/20261214T195643312955Z/runs/20261214T195812880706Z/RESULTS.md):
+  zero trades on the same session, USD100 unchanged; 651328 ticks / 288 bars.
+  No order request logged. Exact skipped-condition cause is unproven because the
+  source does not trace all context/setup/guard exits. DRAFT status retained.
+
 - [Pivot session execution variant and rerun](pivot-session/20261214T194947849901Z/RESULTS.md):
   user subsequently requested Pivot to execute in the same NY session. Native
   market mode with the original 15% spread cap filled one short, net -USD13.49.

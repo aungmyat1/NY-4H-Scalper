@@ -1,0 +1,19 @@
+{
+  "status": "EXECUTION_VERIFIED_DIAGNOSTIC_VARIANT",
+  "input_changes": {
+    "InpExecutionMode": [
+      "1",
+      "0"
+    ]
+  },
+  "net_profit_usd": -13.49,
+  "final_balance_usd": 86.51,
+  "trades": 1,
+  "max_equity_drawdown": "13.49 (13.49%)",
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "history_quality": "100% real ticks",
+  "execution_mode": "market",
+  "spread_limit_pct": 15
+}

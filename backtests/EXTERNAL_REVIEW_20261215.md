@@ -13,6 +13,13 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [Pivot session execution variant and rerun](pivot-session/20261214T194947849901Z/RESULTS.md):
+  user subsequently requested Pivot to execute in the same NY session. Native
+  market mode with the original 15% spread cap filled one short, net -USD13.49.
+  This is separate from the original three-strategy comparison. The preliminary
+  30% limit-mode experiment accepted then immediately cancelled its pending order;
+  both attempts are retained in `pivot-session/`. Signal rules/source unchanged.
+
 - [Three-strategy comparison](comparisons/20261214T193549684251Z/COMPARISON.md)
 - [Error review](ERROR_REVIEW_20261215.md)
 - [NY4H run notes](short/20261214T151417049070Z/runs/20261214T193020Z/RESULTS.md)

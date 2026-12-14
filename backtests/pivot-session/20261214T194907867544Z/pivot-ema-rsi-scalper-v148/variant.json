@@ -1,0 +1,8 @@
+{
+  "status": "DIAGNOSTIC_VARIANT",
+  "baseline_spread_limit_pct": 15,
+  "variant_spread_limit_pct": 30.0,
+  "reason": "User requested Pivot to trade the NY session; baseline rejected 25.3% spread/SL",
+  "selection": "Changed after inspecting this session; not an independent performance test",
+  "signal_rules_changed": false
+}

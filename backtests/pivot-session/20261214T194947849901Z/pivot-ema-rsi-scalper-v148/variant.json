@@ -1,0 +1,9 @@
+{
+  "status": "DIAGNOSTIC_VARIANT",
+  "baseline_spread_limit_pct": 15,
+  "variant_spread_limit_pct": 15,
+  "execution_mode": "market",
+  "reason": "User requested Pivot to trade the NY session; inspect spread/SL and immediate limit-cancellation behavior",
+  "selection": "Changed after inspecting this session; not an independent performance test",
+  "signal_rules_changed": false
+}

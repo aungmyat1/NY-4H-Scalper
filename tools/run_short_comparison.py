@@ -1,5 +1,6 @@
 """Run the other two EAs against the completed NY4H diagnostic environment."""
 from pathlib import Path
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -13,16 +14,28 @@ from prepare_backtests import compile_ea
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pivot-spread-limit", type=float,
+                        help="Run Pivot only with this explicit spread/SL percentage variant")
+    parser.add_argument("--pivot-market", action="store_true",
+                        help="Run Pivot only using its native market-entry mode")
+    args = parser.parse_args()
+    if args.pivot_spread_limit is not None and not 0 < args.pivot_spread_limit <= 100:
+        parser.error("Pivot spread limit must be greater than zero and at most 100")
     previous = Path((ROOT / "backtests/SHORT_RUN_LATEST.txt").read_text().strip())
     runtime = Path(json.loads((previous / "execution.json").read_text())["runtime"])
     editor = Path("C:/Program Files/VT Markets (Pty) MT5 Terminal/MetaEditor64.exe")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    out = ROOT / "backtests/comparisons" / stamp
+    variant = args.pivot_spread_limit is not None or args.pivot_market
+    out = ROOT / ("backtests/pivot-session" if variant else "backtests/comparisons") / stamp
     out.mkdir(parents=True)
-    (ROOT / "backtests/COMPARISON_LATEST.txt").write_text(str(out))
+    pointer = "PIVOT_SESSION_LATEST.txt" if variant else "COMPARISON_LATEST.txt"
+    (ROOT / "backtests" / pointer).write_text(str(out))
     (out / "baseline.json").write_text(json.dumps({"ny4h_result": str(previous), "runtime": str(runtime)}, indent=2))
-    for sid, name in [("pivot-ema-rsi-scalper-v148", "PivotEmaRsiScalper_v148"),
-                      ("btc-scalp-bias-v300", "BTCUSD_Scalp_Bias_EA")]:
+    candidates = [("pivot-ema-rsi-scalper-v148", "PivotEmaRsiScalper_v148")]
+    if not variant:
+        candidates.append(("btc-scalp-bias-v300", "BTCUSD_Scalp_Bias_EA"))
+    for sid, name in candidates:
         package = ROOT / "review/package" / sid
         folder = out / sid
         folder.mkdir()
@@ -40,8 +53,26 @@ def main():
             raise RuntimeError(detail)
         shutil.copy2(stage / (name + ".ex5"), folder / (name + ".ex5"))
         preset = f"ThreeWay_{sid}_{stamp}.set"
-        shutil.copy2(package / "comparison.set", runtime / "MQL5/Profiles/Tester" / preset)
-        shutil.copy2(package / "comparison.set", folder / "inputs.set")
+        preset_text = (package / "comparison.set").read_text(encoding="utf-8")
+        if variant:
+            if args.pivot_spread_limit is not None:
+                original = "InpMaxSpreadToSL=15.0"
+                if preset_text.count(original) != 1:
+                    raise RuntimeError("Unexpected baseline spread limit")
+                preset_text = preset_text.replace(original, f"InpMaxSpreadToSL={args.pivot_spread_limit:g}")
+            if args.pivot_market:
+                if preset_text.count("InpExecutionMode=1") != 1:
+                    raise RuntimeError("Unexpected baseline execution mode")
+                preset_text = preset_text.replace("InpExecutionMode=1", "InpExecutionMode=0")
+            (folder / "variant.json").write_text(json.dumps({
+                "status": "DIAGNOSTIC_VARIANT", "baseline_spread_limit_pct": 15,
+                "variant_spread_limit_pct": args.pivot_spread_limit if args.pivot_spread_limit is not None else 15,
+                "execution_mode": "market" if args.pivot_market else "limit",
+                "reason": "User requested Pivot to trade the NY session; inspect spread/SL and immediate limit-cancellation behavior",
+                "selection": "Changed after inspecting this session; not an independent performance test",
+                "signal_rules_changed": False}, indent=2))
+        (runtime / "MQL5/Profiles/Tester" / preset).write_text(preset_text, encoding="utf-8")
+        (folder / "inputs.set").write_text(preset_text, encoding="utf-8")
         config = (package / "tester.ini").read_text()
         values = {"Expert": str(relative / (name + ".ex5")).replace("/", "\\"),
                   "ExpertParameters": preset, "Leverage": "1:500", "Visual": "0",

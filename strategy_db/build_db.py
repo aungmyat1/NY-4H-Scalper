@@ -5,6 +5,7 @@ from contextlib import closing
 from pathlib import Path
 import sqlite3
 import os
+import re
 from research import file_record, snapshot
 
 ROOT=Path(__file__).resolve().parent
@@ -26,10 +27,13 @@ def read_sql(path):
     text=Path(path).read_text(encoding="utf-8-sig")
     original_root="E:" + chr(92) + "4NY Sclap"
     local_root=str(ROOT.parent).replace("'", "''")
-    # Replace the original Windows separator as well as its root. Otherwise
-    # Linux CI tries to open a single filename containing backslashes.
-    return (text.replace(original_root+chr(92),local_root+os.sep)
-                .replace(original_root,local_root))
+    text=text.replace(original_root,local_root)
+    # On POSIX convert every separator in seed path literals, not just the
+    # separator immediately after the original Windows project root.
+    if os.sep=="/":
+        text=re.sub(re.escape(local_root)+r"\\[^'\r\n]*",
+                    lambda match: match.group(0).replace(chr(92),os.sep),text)
+    return text
 
 def build(db_path=DB_PATH, seeds=None):
     db_path=Path(db_path)

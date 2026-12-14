@@ -1,0 +1,66 @@
+[
+  {
+    "strategy_id": "btc-scalp-bias-v300",
+    "version_id": "btc-scalp-bias-v300@0ca78e3754d32264ec62a1eef93db455df5df02548270f4ac59f60635388a0eb",
+    "status": "PREPARED_FOR_DIAGNOSTIC",
+    "compiled": true,
+    "source": "E:\\4NY Sclap\\ea\\BTCUSD_Scalp_Bias_EA.mq5",
+    "ini": "E:\\4NY Sclap\\backtests\\prepared\\20261214T121035070797Z\\btc-scalp-bias-v300\\tester.ini",
+    "blockers": [
+      "Neutral HTF bias permits both directions; daily loss gate is not latched; inspect broker retcodes and partial-close behavior."
+    ],
+    "compile_detail": "Result: 0 errors, 0 warnings, 2252 ms elapsed, cpu='X64 Regular'",
+    "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\btc-scalp-bias-v300\\6f0cf40a1c4dcad8\\20261214T121035070797Z\\BTCUSD_Scalp_Bias_EA.ex5",
+    "installed_inputs": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\ProjectDB_btc-scalp-bias-v300_6f0cf40a1c4d_20261214T121035070797Z.set",
+    "ea_sha256": "6b977bd623bde5371494e2410a64ee8546e63d6469b61afa305788ada9c131f6",
+    "experiment_id": "btc-scalp-bias-v300-diagnostic-20261214T121035070797Z"
+  },
+  {
+    "strategy_id": "ny-4h-range-5m-reentry",
+    "version_id": "ny-4h-range-5m-reentry@4eccdffb9b8f4ad2dac83bf4a40c8ea712feaf9c243434093a774c0877062678",
+    "status": "PREPARED_FOR_DIAGNOSTIC",
+    "compiled": true,
+    "source": "E:\\4NY Sclap\\ea\\NY_4H_Range_5M_Reentry_EA.mq5",
+    "ini": "E:\\4NY Sclap\\backtests\\prepared\\20261214T121035070797Z\\ny-4h-range-5m-reentry\\tester.ini",
+    "blockers": [
+      "Trustworthy performance not validated: incomplete-range and order-confirmation issues remain. Tester window overrides original cutoff; signal rules unchanged."
+    ],
+    "compile_detail": "Result: 0 errors, 0 warnings, 2034 ms elapsed, cpu='X64 Regular'",
+    "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\ny-4h-range-5m-reentry\\d8e8e45daefc6e75\\20261214T121035070797Z\\NY_4H_Range_5M_Reentry_EA.ex5",
+    "installed_inputs": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\ProjectDB_ny-4h-range-5m-reentry_d8e8e45daefc_20261214T121035070797Z.set",
+    "ea_sha256": "c267343e17f52ecb814cfcf21714153bd6b2c9b9ea9ce72c6e873e7b0f913940",
+    "experiment_id": "ny-4h-range-5m-reentry-diagnostic-20261214T121035070797Z"
+  },
+  {
+    "strategy_id": "pivot-ema-rsi-scalper-v148",
+    "version_id": "pivot-ema-rsi-scalper-v148@74b6952b45c36d4b96b813c7a1f238540ab01f697d3dc817cb644bc9ad9dfb94",
+    "status": "PREPARED_FOR_DIAGNOSTIC",
+    "compiled": true,
+    "source": "E:\\4NY Sclap\\ea\\PivotEmaRsiScalper_v148.mq5",
+    "ini": "E:\\4NY Sclap\\backtests\\prepared\\20261214T121035070797Z\\pivot-ema-rsi-scalper-v148\\tester.ini",
+    "blockers": [
+      "Default 500-point BE buffer retained. Verify pending/partial/filling behavior in tester; no independent daily-loss halt."
+    ],
+    "compile_detail": "Result: 0 errors, 0 warnings, 2694 ms elapsed, cpu='X64 Regular'",
+    "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\pivot-ema-rsi-scalper-v148\\f5459b5e1aa8e497\\20261214T121035070797Z\\PivotEmaRsiScalper_v148.ex5",
+    "installed_inputs": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\ProjectDB_pivot-ema-rsi-scalper-v148_f5459b5e1aa8_20261214T121035070797Z.set",
+    "ea_sha256": "63baebdbe9f899e4464a99a40356202cdb46501cc7728ee4856c970b7b7d6cd3",
+    "experiment_id": "pivot-ema-rsi-scalper-v148-diagnostic-20261214T121035070797Z"
+  },
+  {
+    "strategy_id": "tcg-backburner-btc-m5-research",
+    "version_id": "tcg-backburner-btc-m5-research@5dd9b49aab0f2ec2a27108e63d74e06fa392705f464f362295504e32f8b7ac22",
+    "status": "PREPARED_FOR_DIAGNOSTIC",
+    "compiled": true,
+    "source": "E:\\4NY Sclap\\ea\\TCG_BackBurner_BTC_M5_Research.mq5",
+    "ini": "E:\\4NY Sclap\\backtests\\prepared\\20261214T121035070797Z\\tcg-backburner-btc-m5-research\\tester.ini",
+    "blockers": [
+      "Independent BackBurner-inspired research adaptation, not official trader EA; numeric filters/exits proposed and no news filter implemented. Runtime/edge unvalidated."
+    ],
+    "compile_detail": "Result: 0 errors, 0 warnings, 1666 ms elapsed, cpu='X64 Regular'",
+    "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\tcg-backburner-btc-m5-research\\5a5fbe8aa0d3b528\\20261214T121035070797Z\\TCG_BackBurner_BTC_M5_Research.ex5",
+    "installed_inputs": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\ProjectDB_tcg-backburner-btc-m5-research_5a5fbe8aa0d3_20261214T121035070797Z.set",
+    "ea_sha256": "a9288d03c3cf53cbb54d1d931e4c093af137e13fa51466aeee82b8344717650f",
+    "experiment_id": "tcg-backburner-btc-m5-research-diagnostic-20261214T121035070797Z"
+  }
+]

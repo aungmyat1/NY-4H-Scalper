@@ -1,0 +1,61 @@
+{
+  "run_id": "ny-4h-range-5m-reentry-20261214T121035070797Z",
+  "experiment_id": "ny-4h-range-5m-reentry-diagnostic-20261214T121035070797Z",
+  "version_id": "ny-4h-range-5m-reentry@4eccdffb9b8f4ad2dac83bf4a40c8ea712feaf9c243434093a774c0877062678",
+  "run_type": "BACKTEST",
+  "split_role": "DIAGNOSTIC",
+  "manifest": {
+    "terminal_build": "6410",
+    "broker": "VT Markets",
+    "server": "VTMarkets-Demo",
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "tick_model": "Every tick based on real ticks",
+    "account_currency": "USD",
+    "account_mode": "hedging",
+    "timezone_schedule": "Selected winter day: broker UTC+2, NY UTC-5; no DST transition in this run.",
+    "data_source": "VTMarkets-Demo terminal history (real ticks)",
+    "data_coverage": "2026.hcc and 202612.tkc present in the terminal history folder; M5 bars returned for the requested window.",
+    "period_from": "2026-12-11T00:00:00+02:00",
+    "period_to": "2026-12-12T00:00:00+02:00",
+    "deposit": 100,
+    "leverage": 500,
+    "symbol_spec": {
+      "digits": 2,
+      "point": 0.01,
+      "tick_size": 0.0,
+      "tick_value": 0.0,
+      "trade_contract_size": 1.0,
+      "volume_min": 0.01,
+      "volume_max": 100,
+      "volume_step": 0.01,
+      "trade_stops_level": 0,
+      "filling_mode": 2,
+      "swap_long": -20,
+      "swap_short": 0
+    },
+    "cost_model": {
+      "spread": "historical spread from real ticks",
+      "commission": "not separately verified; broker account commission applies",
+      "swap": "symbol swap_long -20 / swap_short 0 as reported by the terminal",
+      "slippage": "none configured in tester",
+      "fill_policy": "symbol filling_mode 2; EA requests use the terminal default"
+    },
+    "data_split": {
+      "training": "none",
+      "validation": "none",
+      "holdout": "none",
+      "selection_policy": "Single selected diagnostic session; no selection based on observed profitability."
+    },
+    "risk_limits": {
+      "per_trade": "fixed0.1lot; percentage varies with stop",
+      "max_positions": "EA-specific",
+      "max_daily_loss": "not imposed by comparison adapter",
+      "disable_conditions": "entry cutoff23:00 server, common session-end close"
+    },
+    "ea_source": "E:\\4NY Sclap\\ea\\NY_4H_Range_5M_Reentry_EA.mq5",
+    "ea_binary": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\ExternalStrategies\\ProjectDatabase\\ny-4h-range-5m-reentry\\d8e8e45daefc6e75\\20261214T121035070797Z\\NY_4H_Range_5M_Reentry_EA.ex5",
+    "inputs_file": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\ProjectDB_ny-4h-range-5m-reentry_d8e8e45daefc_20261214T121035070797Z.set",
+    "fixed_lots": 0.1
+  }
+}

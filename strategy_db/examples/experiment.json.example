@@ -1,0 +1,12 @@
+{
+  "experiment_id": "<unique-experiment>",
+  "version_id": "<snapshot-id>",
+  "hypothesis": "<testable hypothesis>",
+  "change_reason": "<baseline or reason for change>",
+  "acceptance": {
+    "net_expectancy_r": "<predeclared threshold>",
+    "max_drawdown_pct": "<limit>",
+    "minimum_trades": "<required evidence>",
+    "failure_conditions": "<reject conditions>"
+  }
+}

@@ -1,0 +1,60 @@
+-- Copy to seed_<strategy>.sql after defining its parent strategies row.
+-- For each phase, replace placeholders. Keep UNKNOWN when unspecified.
+-- DEFINED means a documented rule, not proof of correctness or profitability.
+-- NOT_APPLICABLE requires an explanation in specification.
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'trigger_preparation', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'session_eligibility', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'opportunity_window', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'armed_setup', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'entry_confirmation', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'execution', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+
+INSERT INTO strategy_lifecycle VALUES
+('<strategy-id>', 'trade_management', 'UNKNOWN',
+ '<rule, opening condition, expiry/invalidation as applicable>',
+ '<EA implementation or not implemented>', '<source reference>')
+ON CONFLICT(strategy_id,phase) DO UPDATE SET
+ status=excluded.status, specification=excluded.specification,
+ implementation=excluded.implementation, source_ref=excluded.source_ref;
+

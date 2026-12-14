@@ -1,0 +1,2 @@
+# Preserve exact artifact/source bytes for SHA256 evidence across platforms.
+* -text

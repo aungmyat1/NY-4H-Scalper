@@ -1,0 +1,24 @@
+﻿# Generated local state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.backup-*.db
+*.before-*.db
+strategy_db/strategies.db
+strategy_db/strategies.db-*
+backtests/prepared/
+backtests/LATEST.txt
+backtests/last-preparation.json
+
+# Credentials and workstation configuration
+.env
+.env.*
+!.env.example
+.mcp.json
+.codex/
+.vscode/
+*.key
+*.pem
+
+# Retained deliberately: review/database SQLite snapshot and the latest
+# review/package compilation evidence. These are static review artifacts.

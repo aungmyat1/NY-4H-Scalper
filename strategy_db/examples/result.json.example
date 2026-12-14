@@ -1,0 +1,24 @@
+{
+  "run_id": "<unique-run>",
+  "outcome": "COMPLETED",
+  "trade_count": null,
+  "net_profit": null,
+  "currency": "<currency>",
+  "expectancy_r": null,
+  "max_drawdown_pct": null,
+  "commission": null,
+  "swap_net": null,
+  "rejection_count": null,
+  "metrics": {
+    "MAE_MFE": "<add quantified metrics if available>"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "<unique-report-id>",
+      "kind": "REPORT",
+      "path": "<actual report path>"
+    }
+  ],
+  "evidence_artifact_id": "<unique-report-id>",
+  "notes": "<cost treatment, missing measures, anomalies>"
+}

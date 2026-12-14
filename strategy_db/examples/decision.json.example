@@ -1,0 +1,9 @@
+{
+  "version_id": "<snapshot-id>",
+  "stage": "BACKTEST",
+  "verdict": "BLOCKED",
+  "reviewer": "<reviewer>",
+  "rationale": "<criteria and evidence>",
+  "evidence_path": "<evidence file>",
+  "run_id": null
+}

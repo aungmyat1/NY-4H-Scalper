@@ -1,0 +1,53 @@
+{
+  "run_id": "<unique-run>",
+  "experiment_id": "<unique-experiment>",
+  "version_id": "<snapshot-id>",
+  "run_type": "BACKTEST",
+  "split_role": "DIAGNOSTIC",
+  "manifest": {
+    "terminal_build": "<actual MT5 build>",
+    "broker": "<broker>",
+    "server": "<server>",
+    "symbol": "<exact symbol>",
+    "timeframe": "M5",
+    "tick_model": "<actual model>",
+    "account_currency": "<currency>",
+    "account_mode": "<hedging or netting>",
+    "timezone_schedule": "<historical broker UTC/DST schedule>",
+    "data_source": "<provider and dataset identity>",
+    "data_coverage": "<coverage and missing data>",
+    "period_from": "<ISO timestamp with UTC offset>",
+    "period_to": "<ISO timestamp with UTC offset>",
+    "deposit": null,
+    "leverage": null,
+    "symbol_spec": {
+      "tick_size": null,
+      "point": null,
+      "volume_min": null,
+      "volume_max": null,
+      "volume_step": null
+    },
+    "cost_model": {
+      "spread": "<model>",
+      "commission": "<model>",
+      "swap": "<model>",
+      "slippage": "<model>",
+      "fill_policy": "<policy>"
+    },
+    "data_split": {
+      "training": "<dates or none>",
+      "validation": "<dates or none>",
+      "holdout": "<reserved dates>",
+      "selection_policy": "<how selection avoids holdout reuse>"
+    },
+    "risk_limits": {
+      "per_trade": "<limit>",
+      "max_positions": "<limit>",
+      "max_daily_loss": "<limit or explicitly absent>",
+      "disable_conditions": "<conditions>"
+    },
+    "ea_source": "<absolute source path>",
+    "ea_binary": "<absolute compiled EX5 path>",
+    "inputs_file": "<absolute SET path>"
+  }
+}

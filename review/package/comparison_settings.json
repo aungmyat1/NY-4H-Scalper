@@ -1,0 +1,65 @@
+{
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "deposit": 100,
+  "currency": "USD",
+  "leverage": 500,
+  "fixed_lots": 0.1,
+  "ny_session": "2026-12-11 08:00-16:00 America/New_York",
+  "broker_start": "2026.12.11 15:00:00",
+  "broker_end": "2026.12.11 23:00:00",
+  "period_from": "2026-12-11T00:00:00+02:00",
+  "period_to": "2026-12-12T00:00:00+02:00",
+  "max_entries": 0,
+  "close_at_end": true,
+  "broker": "VT Markets",
+  "server": "VTMarkets-Demo",
+  "tick_model": "Every tick based on real ticks",
+  "timezone_schedule": "Selected winter day: broker UTC+2, NY UTC-5; no DST transition in this run.",
+  "timezone_source": "https://www.vtmarkets.com/en-asia/notification/v2026102701/",
+  "symbol_spec_observed": {
+    "digits": 2,
+    "point": 0.01,
+    "tick_size": 0.0,
+    "tick_value": 0.0,
+    "trade_contract_size": 1.0,
+    "volume_min": 0.01,
+    "volume_max": 100,
+    "volume_step": 0.01,
+    "trade_stops_level": 0,
+    "filling_mode": 2,
+    "swap_long": -20,
+    "swap_short": 0
+  },
+  "terminal_observed": {
+    "build": 6410,
+    "account_mode": "hedging",
+    "account_currency": "USD",
+    "account_balance": 10000,
+    "server": "VTMarkets-Demo",
+    "server_utc_offset_hours": 2,
+    "experts_trade_allowed": true
+  },
+  "data_coverage_observed": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "earliest_bar": "2024-02-20",
+    "session_covered": true,
+    "evidence": "2026.hcc and 202612.tkc present in the terminal history folder; M5 bars returned for the requested window."
+  },
+  "cost_model_observed": {
+    "spread": "historical spread from real ticks",
+    "commission": "not separately verified; broker account commission applies",
+    "swap": "symbol swap_long -20 / swap_short 0 as reported by the terminal",
+    "slippage": "none configured in tester",
+    "fill_policy": "symbol filling_mode 2; EA requests use the terminal default"
+  },
+  "zero_tick_metric_note": "VTMarkets BTCUSD reports SYMBOL_TRADE_TICK_SIZE and SYMBOL_TRADE_TICK_VALUE as 0.0. Verified empirically: 0.1 lot over a 100-point move is -10.00 USD, so 1 point = 1.00 USD per lot and contract size is 1.0. The EAs fall back to point and contract-size-derived tick value instead of disabling entries.",
+  "comparison_notes": [
+    "One shared opportunity/session window, all valid trades within each EA's own limits, not first trade only.",
+    "Requested leverage is a tester setting; instrument-specific margin rules still apply.",
+    "Fixed lots replaces percentage sizing only in tester; unequal stop distances mean unequal monetary risk.",
+    "Current observed spread is not assumed to be historical spread.",
+    "Active candidates: NY4H, Pivot EMA RSI and BTC Scalp Bias. FXA is PARKED, not ported to BTC."
+  ]
+}

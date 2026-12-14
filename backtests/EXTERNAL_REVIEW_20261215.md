@@ -1,0 +1,60 @@
+# External agent handoff: completed MT5 diagnostics
+
+Read this first for the new runtime evidence. The repository's earlier review/
+export and original handoff describe a pre-execution baseline and remain historical.
+
+## Requested independent review
+
+Inspect the saved evidence and code. Verify report/journal metrics, source parity,
+SHA-256 manifests, actual presets, entry-window assumptions, fills and risk sizing.
+Identify defects and distinguish measured behavior from untested interpretations.
+Review only: do not place trades, restart MT5 or launch new tests without a new
+user instruction. Do not infer profitability from this single session.
+
+## Start here
+
+- [Three-strategy comparison](comparisons/20261214T193549684251Z/COMPARISON.md)
+- [Error review](ERROR_REVIEW_20261215.md)
+- [NY4H run notes](short/20261214T151417049070Z/runs/20261214T193020Z/RESULTS.md)
+- [Machine-readable comparison](comparisons/20261214T193549684251Z/comparison.json)
+
+## Run inventory
+
+| Strategy | Evidence directory | Net P/L | Trades | Max equity DD |
+|---|---|---:|---:|---:|
+| NY4H | short/20261214T151417049070Z/runs/20261214T193020Z | +26.60 | 1 | 31.43% |
+| Pivot EMA RSI | comparisons/20261214T193549684251Z/pivot-ema-rsi-scalper-v148 | 0.00 | 0 | 0.00% |
+| BTC Scalp Bias | comparisons/20261214T193549684251Z/btc-scalp-bias-v300 | -19.02 | 1 | 28.05% |
+
+Each evidence directory contains a native MT5 HTML report, input SET, effective
+INI, tester/agent journals and SHA256SUMS.txt. The source, include and compiled
+binary for NY4H are in its parent preparation directory; the other two store them
+in their evidence directories. NY4H's journal includes the excluded first attempt;
+the later 1:500, 651328-tick run is the reported result. No TCG/FXA run is claimed.
+
+Shared conditions: BTCUSD M5, 2026.12.11-2026.12.12 broker date boundaries,
+USD100, confirmed 1:500, fixed 0.1 lot, entry window 15:00-23:00 broker,
+intended 08:00-16:00 NY, common session-end close. Tester build 6410;
+651328 ticks / 288 bars each; native reports show 100% real ticks. Nonvisual.
+The NY4H baseline was run first; the two other EAs were then freshly compiled
+and run serially in the same isolated portable terminal with synchronized history.
+
+## Issues to resolve
+
+1. Fixed lots did not equalize stop risk. NY4H had about USD60.29 initial stop
+   exposure; BTC Bias about USD18.56. Percentage risk inputs were bypassed.
+2. Pivot's logged spread rejection explains its observed rejected setup, but
+   silent filters and all position-management branches remain unvalidated.
+3. Broker probe output is inconclusive: tick size 0.01, tick value zero,
+   zero calculated P/L and margin error 4758. Read the error review before
+   attributing this to the broker; readiness/timing was not established.
+4. NY4H opportunity/session specification and historical timezone assumptions
+   remain provisional. Research admission has not occurred.
+5. All reported commissions/swaps were zero; independently assess cost realism.
+
+Tools: tools/prepare_short_backtest.py, tools/run_short_comparison.py,
+ea/BrokerSpecProbe.mq5. Runtime paths and timestamps are provenance, not portable
+launch instructions. Host-generated UTC folder names differ from the user-facing
+execution date 2026-12-15 Asia/Rangoon. Private terminal account caches, broker
+passwords, downloaded tick databases and portable terminal executables are not
+included in this evidence upload.

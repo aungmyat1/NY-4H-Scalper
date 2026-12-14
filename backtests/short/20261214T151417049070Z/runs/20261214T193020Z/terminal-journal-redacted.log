@@ -1,0 +1,72 @@
+EQ	0	02:00:39.240	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\MQL5 folder
+EE	0	02:00:39.241	Terminal	453 files updated
+NL	2	02:00:39.420	Terminal	cannot load config "E:\4NY Sclap\backtests\short\20261214T151417049070Z\runs\20261214T193020Z\tester.ini"" at start
+CR	0	02:00:40.002	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+FP	0	02:00:40.002	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+LS	0	02:00:40.002	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z
+HG	3	02:00:40.027	MCP	bind error on [IP]:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+HR	3	02:00:40.027	Compiler	Please update your MetaEditor to the latest version
+RD	0	02:00:41.927	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+OS	0	02:00:55.530	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\tester.ini"
+DP	0	02:00:55.559	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+FQ	0	02:00:55.559	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+KQ	0	02:00:55.559	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z
+ND	0	02:00:55.559	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\tester.ini
+JG	3	02:00:55.560	MCP	bind error on [IP]:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+JR	3	02:00:55.560	Compiler	Please update your MetaEditor to the latest version
+PD	0	02:00:57.669	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+PM	0	02:00:58.097	Network	'[account]': authorized on VTMarkets-Demo through AS05 (ping: 251.53 ms, build 6063)
+QN	0	02:00:58.097	Network	'[account]': previous successful authorization performed from [IP] on 2026.12.14 21:30:42
+EM	0	02:00:58.816	Network	'[account]': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+DR	0	02:00:58.816	Network	'[account]': trading has been enabled, demo account - hedging mode
+NF	0	02:00:58.816	Network	'[account]': balance management has been disabled - demo account
+FG	0	02:00:59.140	Tester	automatic testing started
+IQ	1	02:00:59.440	Network	'[account]': connection to VTMarkets-Demo lost
+RI	0	02:01:00.400	Network	'[account]': authorized on VTMarkets-Demo through AS05 (ping: 251.53 ms, build 6063)
+CR	0	02:01:00.400	Network	'[account]': previous successful authorization performed from [IP] on 2026.12.14 21:30:57
+HP	0	02:01:00.796	Network	'[account]': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+QN	0	02:01:00.796	Network	'[account]': trading has been enabled, demo account - hedging mode
+GR	0	02:01:00.796	Network	'[account]': balance management has been disabled - demo account
+ND	0	02:01:01.662	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+II	0	02:01:01.764	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:02.610
+LM	0	02:01:14.208	Tester	last test passed with result "successfully finished" in 0:00:00.109
+KS	0	02:01:15.876	Terminal	exit with code 0
+CM	0	02:01:15.901	Network	'[account]': disconnected from VTMarkets-Demo
+PN	0	02:01:17.156	Terminal	stopped with 0
+HM	0	02:01:17.166	Terminal	shutdown with 0
+LE	0	02:01:44.974	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\tester.ini"
+IK	0	02:01:44.997	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+GO	0	02:01:44.997	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+RJ	0	02:01:44.997	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z
+OQ	0	02:01:44.997	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\tester.ini
+HQ	3	02:01:44.998	MCP	bind error on [IP]:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+HO	3	02:01:44.998	Compiler	Please update your MetaEditor to the latest version
+NI	0	02:01:46.633	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+FK	0	02:01:47.043	Network	'[account]': authorized on VTMarkets-Demo through AS05 (ping: 251.53 ms, build 6063)
+JE	0	02:01:47.043	Network	'[account]': previous successful authorization performed from [IP] on 2026.12.14 21:31:00
+MG	0	02:01:47.440	Network	'[account]': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+LH	0	02:01:47.440	Network	'[account]': trading has been enabled, demo account - hedging mode
+FM	0	02:01:47.440	Network	'[account]': balance management has been disabled - demo account
+LJ	0	02:01:47.696	Tester	automatic testing started
+NN	0	02:01:51.634	Tester	last test passed with result "successfully finished" in 0:00:00.468
+DP	0	02:01:53.109	Terminal	exit with code 0
+CM	0	02:01:53.114	Network	'[account]': disconnected from VTMarkets-Demo
+DN	0	02:01:53.455	Terminal	stopped with 0
+LM	0	02:01:53.568	Terminal	shutdown with 0
+OK	0	02:02:23.981	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\probe.ini"
+RJ	0	02:02:24.007	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+FO	0	02:02:24.008	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+LK	0	02:02:24.008	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z
+DP	0	02:02:24.008	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\probe.ini
+FQ	3	02:02:24.009	MCP	bind error on [IP]:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+FO	3	02:02:24.009	Compiler	Please update your MetaEditor to the latest version
+PH	0	02:02:25.099	Scripts	script NY4H_BrokerSpecProbe (BTCUSD,M5) loaded successfully
+PD	0	02:02:25.113	Scripts	script NY4H_BrokerSpecProbe (BTCUSD,M5) closes terminal with code 1
+QM	0	02:02:25.113	Scripts	script NY4H_BrokerSpecProbe (BTCUSD,M5) removed
+II	0	02:02:25.832	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+GK	0	02:02:26.415	Network	'[account]': authorized on VTMarkets-Demo through AS05 (ping: 251.53 ms, build 6063)
+MD	0	02:02:26.415	Network	'[account]': previous successful authorization performed from [IP] on 2026.12.14 21:31:46
+CJ	0	02:02:26.537	Terminal	exit with code 1
+QD	0	02:02:26.542	Network	'[account]': disconnected from VTMarkets-Demo
+LQ	0	02:02:26.577	Terminal	stopped with 0
+PD	0	02:02:26.689	Terminal	shutdown with 1

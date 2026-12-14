@@ -1,5 +1,11 @@
 # Handoff to next reviewer
 
+## Runtime evidence update - 2026-12-15
+The three requested one-session MT5 diagnostics have now been executed.
+Start at [the new external review handoff](backtests/EXTERNAL_REVIEW_20261215.md)
+for reports, journals, actual settings, hashes and the error review.
+The pre-execution status below is retained as historical baseline evidence.
+
 Project: E:\4NY Sclap
 Checked: 2026-12-14
 

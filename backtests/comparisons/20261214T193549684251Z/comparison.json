@@ -1,0 +1,48 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "historical_day": "2026-12-11",
+  "entry_window_ny": "08:00-16:00",
+  "deposit_usd": 100,
+  "fixed_lots": 0.1,
+  "strategies": [
+    {
+      "strategy_id": "ny4h",
+      "name": "NY4H Reentry",
+      "report": "E:\\4NY Sclap\\backtests\\short\\20261214T151417049070Z\\runs\\20261214T193020Z\\NY4H_short_report.htm",
+      "net_profit_usd": 26.6,
+      "trades": 1,
+      "equity_drawdown": "56.06 (31.43%)",
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "ticks": 651328,
+      "bars": 288,
+      "final_balance_usd": 126.6
+    },
+    {
+      "strategy_id": "pivot-ema-rsi-scalper-v148",
+      "name": "Pivot EMA RSI v1.48",
+      "report": "E:\\4NY Sclap\\backtests\\comparisons\\20261214T193549684251Z\\pivot-ema-rsi-scalper-v148\\ThreeWay_pivot-ema-rsi-scalper-v148_20261214T193549684251Z.htm",
+      "net_profit_usd": 0.0,
+      "trades": 0,
+      "equity_drawdown": "0.00 (0.00%)",
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "ticks": 651328,
+      "bars": 288,
+      "final_balance_usd": 100.0
+    },
+    {
+      "strategy_id": "btc-scalp-bias-v300",
+      "name": "BTC Scalp Bias v3.00",
+      "report": "E:\\4NY Sclap\\backtests\\comparisons\\20261214T193549684251Z\\btc-scalp-bias-v300\\ThreeWay_btc-scalp-bias-v300_20261214T193549684251Z.htm",
+      "net_profit_usd": -19.02,
+      "trades": 1,
+      "equity_drawdown": "31.57 (28.05%)",
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "ticks": 651328,
+      "bars": 288,
+      "final_balance_usd": 80.98
+    }
+  ]
+}

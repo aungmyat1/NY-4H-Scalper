@@ -1,0 +1,12 @@
+# NY4H short diagnostic
+
+Fresh compilation: EA and read-only probe each 0 errors, 0 warnings.
+No test executed. No trading rules changed. No research run admitted.
+
+1. In MT5 Navigator refresh Scripts. Run ProjectDatabase/20261214T151417049070Z/BrokerSpecProbe on a BTCUSD chart. It only logs specifications and OrderCalcProfit/OrderCalcMargin calculations; it submits no orders. Save Experts lines here as broker-probe.txt. Failed calculations leave the unit issue unresolved. A point is a platform unit; 100 points at point 0.01 is a price move of 1.00, not 100.00. Never replace observed zero tick size with point as if broker verified it.
+2. Ctrl+R: select `ExternalStrategies\ProjectDatabase\NY4H_Short\20261214T151417049070Z\NY_4H_Range_5M_Reentry_EA.ex5`, BTCUSD, M5, custom dates **2026.12.11 to 2026.12.12**, Every tick based on real ticks, visual mode, USD 100, requested leverage 1:500. Load `C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Profiles\Tester\NY4H_Short_20261214T151417049070Z.set`. Refresh Navigator if needed. Do not attach this EA to a chart.
+3. Verify manual NY shift -7. This assumes historical broker UTC+2 and NY UTC-5. Reference range is 07:00-11:00 broker = 00:00-04:00 NY, requiring 48 M5 bars. Entry window is 15:00-23:00 broker = 08:00-16:00 NY; this is a provisional comparison variant. Simulated volume is fixed 0.1, max 3 entries per NY day, max 1 open position, 2R target. Fixed lots overrides percentage sizing. Margin rejection on USD100 is a valid observation; do not silently increase deposit or substitute lots.
+4. Start the diagnostic after recording the broker checks. Inspect range lines, range-lock message, actual lot size, retcodes, historical tick coverage and close at first tick at/after 23:00 broker. A range not locked or zero trades is a finding, not proof of failure or success. Stop for wrong time alignment or unexplained units/fills.
+5. Save tester HTML report, actual input SET and full tester/agent journal in this folder. Record actual tester build, account mode, commissions, spread and available real ticks. Keep this separate from performance results until blockers are resolved. One session cannot establish profitability.
+
+The INI is prepared for a separate config launch, but has not been applied to the running terminal. Use the manual steps above for the existing instance. Source/EX5 hashes are in SHA256SUMS.txt. Prior packages, raw observations and database are preserved.

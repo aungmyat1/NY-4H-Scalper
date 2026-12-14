@@ -1,0 +1,82 @@
+CS	0	02:06:10.037	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	02:06:10.038	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+CS	0	02:06:10.039	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	02:06:10.042	Startup	cloud network mode is off
+CS	0	02:06:10.042	Startup	initialization finished
+CS	0	02:06:10.145	127.0.0.1	login (build 6410)
+CS	0	02:06:10.164	Network	38288 bytes of account info loaded
+CS	0	02:06:10.164	Network	1478 bytes of tester parameters loaded
+CS	0	02:06:10.164	Network	15044 bytes of input parameters loaded
+CS	0	02:06:10.167	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	02:06:10.168	Tester	expert file added: Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5. 48860 bytes loaded
+CS	0	02:06:10.170	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	02:06:10.170	Tester	successfully initialized
+CS	0	02:06:10.170	Network	58 Kb of total initialization data received
+CS	0	02:06:10.170	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	02:06:10.183	Symbols	BTCUSD: symbol to be synchronized
+CS	0	02:06:10.184	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	02:06:10.188	History	BTCUSD: load 27 bytes of history data to synchronize in 0:00:00.001
+CS	0	02:06:10.188	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	02:06:10.188	Ticks	BTCUSD: ticks synchronization started
+CS	0	02:06:11.191	Ticks	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:01.000
+CS	0	02:06:11.191	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	02:06:11.291	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	02:06:11.291	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	02:06:11.379	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	02:06:11.379	Tester	BTCUSD,M5: testing of Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	02:06:11.379	Tester	  === Strategy Tester experiment controls ====
+CS	0	02:06:11.379	Tester	  InpBTEnable=true
+CS	0	02:06:11.379	Tester	  InpBTFixedLots=0.1
+CS	0	02:06:11.379	Tester	  InpBTWindowStart=1797001200
+CS	0	02:06:11.379	Tester	  InpBTWindowEnd=1797030000
+CS	0	02:06:11.379	Tester	  InpBTCloseAtEnd=true
+CS	0	02:06:11.379	Tester	  InpBTMaxEntries=0
+CS	0	02:06:11.379	Tester	  === 1. Higher-Timeframe Directional Bias ====
+CS	0	02:06:11.379	Tester	  InpUseHtfBias=true
+CS	0	02:06:11.379	Tester	  InpBiasTF=16385
+CS	0	02:06:11.379	Tester	  InpBiasEmaPeriod=50
+CS	0	02:06:11.379	Tester	  InpBiasAppliedPrice=1
+CS	0	02:06:11.379	Tester	  === 2. Risk & Scalp Guardrails ====
+CS	0	02:06:11.379	Tester	  InpRiskPercent=0.5
+CS	0	02:06:11.379	Tester	  InpMagicNumber=20261205
+CS	0	02:06:11.379	Tester	  InpMaxSpreadPoints=3500
+CS	0	02:06:11.379	Tester	  InpMaxPositions=1
+CS	0	02:06:11.379	Tester	  InpDailyLossLimit=2.0
+CS	0	02:06:11.379	Tester	  InpBlockWeekends=true
+CS	0	02:06:11.379	Tester	  === 3. Liquidity Sweep & Trigger ====
+CS	0	02:06:11.379	Tester	  InpLiquidityBars=20
+CS	0	02:06:11.379	Tester	  InpATRPeriod=14
+CS	0	02:06:11.379	Tester	  InpSL_ATR_Mult=1.0
+CS	0	02:06:11.379	Tester	  InpMinSLPoints=500.0
+CS	0	02:06:11.379	Tester	  === 4. Scalp Exits & Order Management ====
+CS	0	02:06:11.379	Tester	  InpPartialRR=1.0
+CS	0	02:06:11.379	Tester	  InpPartialPct=0.50
+CS	0	02:06:11.379	Tester	  InpBEBufferATR=0.15
+CS	0	02:06:11.379	Tester	  InpFinalRR=2.5
+CS	0	02:06:11.491	History	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+CS	0	02:06:11.491	History	BTCUSD,Daily: history begins from 2025.01.01 00:00
+CS	0	02:06:11.578	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	02:06:11.578	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	02:06:11.578	BTCUSD_Scalp_Bias_EA (BTCUSD,M5)	2026.12.11 00:00:00   BTCUSD Scalp Bias EA v3.00 Initialized. Symbol: BTCUSD, Magic: 20261205, Risk: 0.50%
+CS	0	02:06:11.610	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	02:06:11.971	Trade	2026.12.11 19:15:00   market sell 0.1 BTCUSD sl: 47021.77 tp: 46372.10 (46836.15 / 46853.13)
+CS	0	02:06:11.971	Trades	2026.12.11 19:15:00   deal #2 sell 0.1 BTCUSD at 46836.15 done (based on order #2)
+CS	0	02:06:11.971	Trade	2026.12.11 19:15:00   deal performed [#2 sell 0.1 BTCUSD at 46836.15]
+CS	0	02:06:11.971	Trade	2026.12.11 19:15:00   order performed sell 0.1 at 46836.15 [#2 sell 0.1 BTCUSD at 46836.15]
+CS	0	02:06:11.971	BTCUSD_Scalp_Bias_EA (BTCUSD,M5)	2026.12.11 19:15:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 47021.77 tp: 46372.10 [done at 46836.15]
+CS	0	02:06:11.971	BTCUSD_Scalp_Bias_EA (BTCUSD,M5)	2026.12.11 19:15:00   BTC sweep SHORT request: ok=1 retcode=10009 deal=2 volume=0.100
+CS	0	02:06:12.005	Trade	2026.12.11 19:50:28   stop loss triggered #2 sell 0.1 BTCUSD 46836.15 sl: 47021.77 tp: 46372.10 [#3 buy 0.1 BTCUSD at 47021.77]
+CS	0	02:06:12.005	Trades	2026.12.11 19:50:28   deal #3 buy 0.1 BTCUSD at 47026.41 done (based on order #3)
+CS	0	02:06:12.005	Trade	2026.12.11 19:50:28   deal performed [#3 buy 0.1 BTCUSD at 47026.41]
+CS	0	02:06:12.005	Trade	2026.12.11 19:50:28   order performed buy 0.1 at 47026.41 [#3 buy 0.1 BTCUSD at 47021.77]
+CS	0	02:06:12.034	Tester	final balance 80.98 USD
+CS	0	02:06:12.039	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.029. Test passed in 0:00:00.865 (including ticks preprocessing 0:00:00.031).
+CS	0	02:06:12.039	Tester	BTCUSD,M5: total time from login to stop testing 0:00:01.894 (including 0:00:01.029 for history data synchronization)
+CS	0	02:06:12.039	Tester	252 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	02:06:12.039	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	02:06:12.040	Tester	test Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5 on thread finished
+CS	0	02:06:12.080	127.0.0.1	tester forced to close
+CS	0	02:06:12.080	127.0.0.1	prepare for shutdown
+CS	0	02:06:12.080	127.0.0.1	stop immediately
+CS	0	02:06:12.080	127.0.0.1	shutdown finished
+CS	0	02:06:12.348	Server	MetaTester 5 stopped

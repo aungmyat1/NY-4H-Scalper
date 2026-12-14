@@ -1,0 +1,13 @@
+{
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\20261214T193020Z",
+  "output": "E:\\4NY Sclap\\backtests\\short\\20261214T151417049070Z\\runs\\20261214T193020Z",
+  "pid": 25980,
+  "package": "E:\\4NY Sclap\\backtests\\short\\20261214T151417049070Z",
+  "visual": false,
+  "shutdown_own_instance": true,
+  "locked_cache_skipped": [
+    "2026.hcc"
+  ],
+  "config_retry": "Space-free config path after MT5 command-line parsing failure",
+  "attempt2": "History downloaded by first attempt; leverage ratio corrected to 1:500; report relative to portable terminal"
+}

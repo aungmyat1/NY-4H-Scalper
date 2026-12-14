@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_DIAGNOSTIC_ONLY",
+  "backtest_executed": false,
+  "expert": "ExternalStrategies\\ProjectDatabase\\NY4H_Short\\20261214T151417049070Z\\NY_4H_Range_5M_Reentry_EA.ex5",
+  "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\NY4H_Short_20261214T151417049070Z.set",
+  "probe": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Scripts\\ProjectDatabase\\20261214T151417049070Z\\BrokerSpecProbe.mq5",
+  "compile": "Result: 0 errors, 0 warnings, 2483 ms elapsed, cpu='X64 Regular'",
+  "probe_compile": "Result: 0 errors, 0 warnings, 2547 ms elapsed, cpu='X64 Regular'",
+  "raw_tick_size": 0.0,
+  "effective_tick_size": null,
+  "blockers": [
+    "Raw tick size zero; broker calculations not yet captured",
+    "Opportunity/session rules provisional; not performance admission",
+    "Real tick coverage, costs and historical UTC+2 alignment require runtime verification"
+  ]
+}

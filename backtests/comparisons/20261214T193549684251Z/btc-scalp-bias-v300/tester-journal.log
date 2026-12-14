@@ -1,0 +1,94 @@
+HP	0	02:06:06.770	Tester	Local network farm switched off
+HI	0	02:06:06.770	Tester	Cloud servers switched off
+GO	0	02:06:08.759	Tester	"ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5" X64
+JS	0	02:06:09.275	Tester	BTCUSD: history check started
+PH	0	02:06:09.607	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+NO	0	02:06:09.611	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+IS	0	02:06:09.611	Tester	BTCUSD: preliminary downloading of history ticks completed
+FJ	0	02:06:09.611	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+NI	0	02:06:09.613	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+IQ	0	02:06:09.613	Tester	BTCUSD: preliminary downloading of history ticks completed
+JL	0	02:06:09.613	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+QE	0	02:06:09.619	Core 01	agent process started on 127.0.0.1:3000
+RR	0	02:06:09.619	Core 01	connecting to 127.0.0.1:3000
+JE	0	02:06:10.134	Core 01	connected
+RE	0	02:06:10.148	Core 01	authorized (agent build 6410)
+PO	0	02:06:10.163	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+IS	0	02:06:10.172	Core 01	common synchronization completed
+NE	0	02:06:11.191	Core 01	BTCUSD: ticks synchronized already [43 bytes]
+JN	0	02:06:12.040	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DD	0	02:06:12.040	Core 01	cloud network mode is off
+OP	0	02:06:12.040	Core 01	initialization finished
+RI	0	02:06:12.040	Core 01	login (build 6410)
+PF	0	02:06:12.040	Core 01	38288 bytes of account info loaded
+IQ	0	02:06:12.040	Core 01	1478 bytes of tester parameters loaded
+FF	0	02:06:12.040	Core 01	15044 bytes of input parameters loaded
+DS	0	02:06:12.040	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+MK	0	02:06:12.040	Core 01	expert file added: Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5. 48860 bytes loaded
+IQ	0	02:06:12.040	Core 01	initial deposit 100.00 USD, leverage 1:500
+HK	0	02:06:12.040	Core 01	successfully initialized
+KR	0	02:06:12.040	Core 01	58 Kb of total initialization data received
+FF	0	02:06:12.040	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+RL	0	02:06:12.040	Core 01	BTCUSD: symbol to be synchronized
+DH	0	02:06:12.040	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+FE	0	02:06:12.040	Core 01	BTCUSD: load 27 bytes of history data to synchronize in 0:00:00.001
+JR	0	02:06:12.040	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+GN	0	02:06:12.040	Core 01	BTCUSD: ticks synchronization started
+MI	0	02:06:12.040	Core 01	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:01.000
+KL	0	02:06:12.040	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+QQ	0	02:06:12.040	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+QR	0	02:06:12.040	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+FI	0	02:06:12.040	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+KL	0	02:06:12.040	Core 01	BTCUSD,M5: testing of Experts\ExternalStrategies\ProjectDatabase\ThreeWay\20261214T193549684251Z\btc-scalp-bias-v300\BTCUSD_Scalp_Bias_EA.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+GR	0	02:06:12.040	Core 01	  === Strategy Tester experiment controls ====
+LH	0	02:06:12.040	Core 01	  InpBTEnable=true
+JP	0	02:06:12.040	Core 01	  InpBTFixedLots=0.1
+PI	0	02:06:12.040	Core 01	  InpBTWindowStart=1797001200
+CF	0	02:06:12.040	Core 01	  InpBTWindowEnd=1797030000
+CR	0	02:06:12.040	Core 01	  InpBTCloseAtEnd=true
+KH	0	02:06:12.040	Core 01	  InpBTMaxEntries=0
+NP	0	02:06:12.040	Core 01	  === 1. Higher-Timeframe Directional Bias ====
+EI	0	02:06:12.040	Core 01	  InpUseHtfBias=true
+IM	0	02:06:12.040	Core 01	  InpBiasTF=16385
+QL	0	02:06:12.040	Core 01	  InpBiasEmaPeriod=50
+KK	0	02:06:12.040	Core 01	  InpBiasAppliedPrice=1
+HP	0	02:06:12.040	Core 01	  === 2. Risk & Scalp Guardrails ====
+FG	0	02:06:12.040	Core 01	  InpRiskPercent=0.5
+ER	0	02:06:12.040	Core 01	  InpMagicNumber=20261205
+IK	0	02:06:12.040	Core 01	  InpMaxSpreadPoints=3500
+FK	0	02:06:12.040	Core 01	  InpMaxPositions=1
+DS	0	02:06:12.040	Core 01	  InpDailyLossLimit=2.0
+JJ	0	02:06:12.040	Core 01	  InpBlockWeekends=true
+QN	0	02:06:12.040	Core 01	  === 3. Liquidity Sweep & Trigger ====
+GJ	0	02:06:12.040	Core 01	  InpLiquidityBars=20
+LP	0	02:06:12.040	Core 01	  InpATRPeriod=14
+JM	0	02:06:12.040	Core 01	  InpSL_ATR_Mult=1.0
+DF	0	02:06:12.040	Core 01	  InpMinSLPoints=500.0
+GN	0	02:06:12.040	Core 01	  === 4. Scalp Exits & Order Management ====
+CJ	0	02:06:12.040	Core 01	  InpPartialRR=1.0
+RO	0	02:06:12.040	Core 01	  InpPartialPct=0.50
+MN	0	02:06:12.040	Core 01	  InpBEBufferATR=0.15
+JE	0	02:06:12.040	Core 01	  InpFinalRR=2.5
+FQ	0	02:06:12.040	Core 01	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+FN	0	02:06:12.040	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+EG	0	02:06:12.040	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+PP	0	02:06:12.040	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+KH	0	02:06:12.040	Core 01	2026.12.11 00:00:00   BTCUSD Scalp Bias EA v3.00 Initialized. Symbol: BTCUSD, Magic: 20261205, Risk: 0.50%
+PJ	0	02:06:12.040	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+MM	0	02:06:12.040	Core 01	2026.12.11 19:15:00   market sell 0.1 BTCUSD sl: 47021.77 tp: 46372.10 (46836.15 / 46853.13)
+KR	0	02:06:12.040	Core 01	2026.12.11 19:15:00   deal #2 sell 0.1 BTCUSD at 46836.15 done (based on order #2)
+ON	0	02:06:12.040	Core 01	2026.12.11 19:15:00   deal performed [#2 sell 0.1 BTCUSD at 46836.15]
+LF	0	02:06:12.040	Core 01	2026.12.11 19:15:00   order performed sell 0.1 at 46836.15 [#2 sell 0.1 BTCUSD at 46836.15]
+IE	0	02:06:12.040	Core 01	2026.12.11 19:15:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 47021.77 tp: 46372.10 [done at 46836.15]
+HK	0	02:06:12.040	Core 01	2026.12.11 19:15:00   BTC sweep SHORT request: ok=1 retcode=10009 deal=2 volume=0.100
+FH	0	02:06:12.040	Core 01	2026.12.11 19:50:28   stop loss triggered #2 sell 0.1 BTCUSD 46836.15 sl: 47021.77 tp: 46372.10 [#3 buy 0.1 BTCUSD at 47021.77]
+KH	0	02:06:12.040	Core 01	2026.12.11 19:50:28   deal #3 buy 0.1 BTCUSD at 47026.41 done (based on order #3)
+NE	0	02:06:12.040	Core 01	2026.12.11 19:50:28   deal performed [#3 buy 0.1 BTCUSD at 47026.41]
+FK	0	02:06:12.040	Core 01	2026.12.11 19:50:28   order performed buy 0.1 at 47026.41 [#3 buy 0.1 BTCUSD at 47021.77]
+PR	0	02:06:12.040	Core 01	final balance 80.98 USD
+JI	0	02:06:12.040	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.029. Test passed in 0:00:00.865 (including ticks preprocessing 0:00:00.031).
+LL	0	02:06:12.040	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:01.894 (including 0:00:01.029 for history data synchronization)
+IM	0	02:06:12.040	Core 01	252 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+NQ	0	02:06:12.040	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+NO	0	02:06:12.081	Tester	automatic testing finished
+FF	0	02:06:12.081	Core 01	connection closed

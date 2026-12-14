@@ -1,0 +1,25 @@
+; Tester-only BTCUSD comparison; original strategy defaults except documented overrides.
+InpUseHtfBias=true
+InpBiasTF=16385
+InpBiasEmaPeriod=50
+InpBiasAppliedPrice=1
+InpRiskPercent=0.5
+InpMagicNumber=20261205
+InpMaxSpreadPoints=3500
+InpMaxPositions=1
+InpDailyLossLimit=2.0
+InpBlockWeekends=true
+InpLiquidityBars=20
+InpATRPeriod=14
+InpSL_ATR_Mult=1.0
+InpMinSLPoints=500.0
+InpPartialRR=1.0
+InpPartialPct=0.50
+InpBEBufferATR=0.15
+InpFinalRR=2.5
+InpBTEnable=true
+InpBTFixedLots=0.1
+InpBTWindowStart=2026.12.11 15:00:00
+InpBTWindowEnd=2026.12.11 23:00:00
+InpBTCloseAtEnd=true
+InpBTMaxEntries=0

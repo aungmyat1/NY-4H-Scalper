@@ -4,7 +4,7 @@ Project: E:\4NY Sclap
 Checked: 2026-12-14
 
 ## Repository status
-Prepared for private GitHub review at https://github.com/aungmyat1/4NY-Sclap.
+Prepared for private GitHub review at https://github.com/aungmyat1/NY-4H-Scalper.
 Verify the repository URL and commit provided with the handoff.
 Source, tests and schemas are at project root. A historical database snapshot
 and latest compilation evidence are exported under review/.

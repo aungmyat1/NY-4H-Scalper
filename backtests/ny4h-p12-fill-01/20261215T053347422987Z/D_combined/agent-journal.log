@@ -1,0 +1,238 @@
+CS	0	12:11:55.168	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	12:11:55.170	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 49 / 234 Gb disk, UAC, GMT+6
+CS	0	12:11:55.171	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	12:11:55.180	Startup	cloud network mode is off
+CS	0	12:11:55.180	Startup	initialization finished
+CS	0	12:11:55.253	127.0.0.1	login (build 6410)
+CS	0	12:11:55.277	Network	38288 bytes of account info loaded
+CS	0	12:11:55.277	Network	1478 bytes of tester parameters loaded
+CS	0	12:11:55.277	Network	21700 bytes of input parameters loaded
+CS	0	12:11:55.285	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	12:11:55.287	Tester	expert file added: Experts\F01\NY4H_P12_ExecutionTelemetry.ex5. 78358 bytes loaded
+CS	0	12:11:55.301	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	12:11:55.304	Tester	successfully initialized
+CS	0	12:11:55.304	Network	87 Kb of total initialization data received
+CS	0	12:11:55.306	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	12:11:55.333	Symbols	BTCUSD: symbol to be synchronized
+CS	0	12:11:55.335	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	12:11:57.129	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.777
+CS	0	12:11:57.129	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	12:11:57.129	Ticks	BTCUSD: ticks synchronization started
+CS	0	12:12:13.849	Ticks	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:00:16.719
+CS	0	12:12:13.849	Ticks	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+CS	0	12:12:13.983	History	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CS	0	12:12:13.983	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	12:12:14.052	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	12:12:14.053	Tester	BTCUSD,M5: testing of Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	12:12:14.053	Tester	  === Strategy Tester experiment controls ====
+CS	0	12:12:14.053	Tester	  InpBTEnable=true
+CS	0	12:12:14.053	Tester	  InpBTFixedLots=0.01
+CS	0	12:12:14.053	Tester	  InpBTWindowStart=1796036400
+CS	0	12:12:14.053	Tester	  InpBTWindowEnd=1797030000
+CS	0	12:12:14.053	Tester	  InpBTCloseAtEnd=true
+CS	0	12:12:14.053	Tester	  InpBTMaxEntries=0
+CS	0	12:12:14.053	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	12:12:14.053	Tester	  InpBTEquityLossHaltPct=2
+CS	0	12:12:14.053	Tester	  InpBTDayNYShiftHours=-7
+CS	0	12:12:14.053	Tester	  InpBTNYEntryStartHour=4
+CS	0	12:12:14.053	Tester	  InpBTNYEntryEndHour=16
+CS	0	12:12:14.053	Tester	  === Execution & Safety ====
+CS	0	12:12:14.053	Tester	  InpDryRun=false
+CS	0	12:12:14.053	Tester	  InpMagicNumber=114498502
+CS	0	12:12:14.053	Tester	  InpRiskPercent=0.25
+CS	0	12:12:14.053	Tester	  InpFallbackFixedLots=0.01
+CS	0	12:12:14.053	Tester	  InpMaxSpreadToSLPct=15.0
+CS	0	12:12:14.053	Tester	  InpMaxOpenPositions=1
+CS	0	12:12:14.053	Tester	  InpMaxTradesPerDay=3
+CS	0	12:12:14.053	Tester	  InpDrawRangeLines=true
+CS	0	12:12:14.053	Tester	  === New York Timezone Alignment ====
+CS	0	12:12:14.053	Tester	  InpNYTimeMode=1
+CS	0	12:12:14.053	Tester	  InpBrokerGMTOffsetWinter=2
+CS	0	12:12:14.053	Tester	  InpManualNYShiftHours=-7
+CS	0	12:12:14.053	Tester	  === 4H Range & 5M Re-Entry Rules ====
+CS	0	12:12:14.053	Tester	  InpRewardToRisk=2
+CS	0	12:12:14.053	Tester	  InpSLBufferPoints=10.0
+CS	0	12:12:14.053	Tester	  InpMinRangePoints=20.0
+CS	0	12:12:14.053	Tester	  InpUseWideBreakoutCap=false
+CS	0	12:12:14.053	Tester	  InpMaxBreakoutATRMult=2.5
+CS	0	12:12:14.053	Tester	  InpSwingLookbackBars=12
+CS	0	12:12:14.053	Tester	  InpStopTradingNYHour=16
+CS	0	12:12:14.053	Tester	  === Isolated priorities 1 and 2 ====
+CS	0	12:12:14.053	Tester	  InpP12RegimeGate=true
+CS	0	12:12:14.053	Tester	  InpP12BufferedStop=true
+CS	0	12:12:14.053	Tester	  InpP12ATRBuffer=0.3
+CS	0	12:12:14.053	Tester	  InpP12RangeSlopeMax=0.1
+CS	0	12:12:14.053	Tester	  InpP12RangeATRExpansionMax=1.1
+CS	0	12:12:14.053	Tester	  InpP12RiskSizing=true
+CS	0	12:12:14.053	Tester	  InpExperimentId=EXP-NY4H-P12-FILL-01
+CS	0	12:12:14.053	Tester	  InpArmLabel=D_combined
+CS	0	12:12:14.185	History	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CS	0	12:12:14.185	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	12:12:14.188	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:00:00   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined TELEMETRY_READY
+CS	0	12:12:15.271	Ticks	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+CS	0	12:12:15.420	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:00:00   BT_NY_DAY_RESET start_server=2026.11.29 07:00:00 initial_equity=10000.00000000
+CS	0	12:12:15.420	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:05:00   Locked NY 4H Range [20261129]: High=59639.14000 | Low=58419.70000 | Height=121944.0 pts | Bars=48
+CS	0	12:12:15.463	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 07:00:00   BT_NY_DAY_RESET start_server=2026.11.30 07:00:00 initial_equity=10000.00000000
+CS	0	12:12:15.479	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:05:00   Locked NY 4H Range [20261130]: High=60628.54000 | Low=59376.39000 | Height=125215.0 pts | Bars=48
+CS	0	12:12:15.482	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:20:00   P12_REGIME_PASS dir=1 H1close=59549.20 EMA=59818.02 slope_ATR=-0.0119 ATR_ratio=0.9608
+CS	0	12:12:15.482	Trade	2026.11.30 11:20:00   market buy 0.11 BTCUSD sl: 59208.69 tp: 59877.99 (59414.67 / 59431.79)
+CS	0	12:12:15.482	Trades	2026.11.30 11:20:00   deal #2 buy 0.11 BTCUSD at 59431.79 done (based on order #2)
+CS	0	12:12:15.482	Trade	2026.11.30 11:20:00   deal performed [#2 buy 0.11 BTCUSD at 59431.79]
+CS	0	12:12:15.482	Trade	2026.11.30 11:20:00   order performed buy 0.11 at 59431.79 [#2 buy 0.11 BTCUSD at 59431.79]
+CS	0	12:12:15.482	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:20:00   CTrade::OrderSend: market buy 0.11 BTCUSD sl: 59208.69 tp: 59877.99 [done at 59431.79]
+CS	0	12:12:15.483	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:20:00   Order executed: BUY | Entry=59431.79000 | SL=59208.69000 | TP=59877.99000 | Lots=0.11 | retcode=10009 deal=2
+CS	0	12:12:15.532	Trade	2026.11.30 14:06:33   stop loss triggered #2 buy 0.11 BTCUSD 59431.79 sl: 59208.69 tp: 59877.99 [#3 sell 0.11 BTCUSD at 59208.69]
+CS	0	12:12:15.532	Trades	2026.11.30 14:06:33   deal #3 sell 0.11 BTCUSD at 59207.33 done (based on order #3)
+CS	0	12:12:15.532	Trade	2026.11.30 14:06:33   deal performed [#3 sell 0.11 BTCUSD at 59207.33]
+CS	0	12:12:15.532	Trade	2026.11.30 14:06:33   order performed sell 0.11 at 59207.33 [#3 sell 0.11 BTCUSD at 59208.69]
+CS	0	12:12:15.533	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 14:06:33   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=2 reason=STOP_LOSS net=-24.69000000 MAE_R=-1.00610 MFE_R=1.57754
+CS	0	12:12:15.536	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 14:30:00   P12_REGIME_PASS dir=1 H1close=59374.88 EMA=59775.49 slope_ATR=-0.0792 ATR_ratio=0.9381
+CS	0	12:12:15.536	Trade	2026.11.30 14:30:00   market buy 0.05 BTCUSD sl: 58944.77 tp: 60424.97 (59421.07 / 59438.17)
+CS	0	12:12:15.536	Trades	2026.11.30 14:30:00   deal #4 buy 0.05 BTCUSD at 59438.17 done (based on order #4)
+CS	0	12:12:15.536	Trade	2026.11.30 14:30:00   deal performed [#4 buy 0.05 BTCUSD at 59438.17]
+CS	0	12:12:15.536	Trade	2026.11.30 14:30:00   order performed buy 0.05 at 59438.17 [#4 buy 0.05 BTCUSD at 59438.17]
+CS	0	12:12:15.536	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 14:30:00   CTrade::OrderSend: market buy 0.05 BTCUSD sl: 58944.77 tp: 60424.97 [done at 59438.17]
+CS	0	12:12:15.536	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 14:30:00   Order executed: BUY | Entry=59438.17000 | SL=58944.77000 | TP=60424.97000 | Lots=0.05 | retcode=10009 deal=4
+CS	0	12:12:15.569	Trade	2026.11.30 16:08:44   stop loss triggered #4 buy 0.05 BTCUSD 59438.17 sl: 58944.77 tp: 60424.97 [#5 sell 0.05 BTCUSD at 58944.77]
+CS	0	12:12:15.569	Trades	2026.11.30 16:08:44   deal #5 sell 0.05 BTCUSD at 58944.29 done (based on order #5)
+CS	0	12:12:15.569	Trade	2026.11.30 16:08:44   deal performed [#5 sell 0.05 BTCUSD at 58944.29]
+CS	0	12:12:15.569	Trade	2026.11.30 16:08:44   order performed sell 0.05 at 58944.29 [#5 sell 0.05 BTCUSD at 58944.77]
+CS	0	12:12:15.569	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:08:44   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=4 reason=STOP_LOSS net=-24.70000000 MAE_R=-1.00097 MFE_R=0.97116
+CS	0	12:12:15.576	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:45:00   P12_REGIME_PASS dir=1 H1close=59162.41 EMA=59744.87 slope_ATR=-0.0890 ATR_ratio=0.9140
+CS	0	12:12:15.576	Trade	2026.11.30 16:45:00   market buy 0.03 BTCUSD sl: 58702.51 tp: 60887.83 (59413.86 / 59430.95)
+CS	0	12:12:15.576	Trades	2026.11.30 16:45:00   deal #6 buy 0.03 BTCUSD at 59430.95 done (based on order #6)
+CS	0	12:12:15.576	Trade	2026.11.30 16:45:00   deal performed [#6 buy 0.03 BTCUSD at 59430.95]
+CS	0	12:12:15.576	Trade	2026.11.30 16:45:00   order performed buy 0.03 at 59430.95 [#6 buy 0.03 BTCUSD at 59430.95]
+CS	0	12:12:15.576	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:45:00   CTrade::OrderSend: market buy 0.03 BTCUSD sl: 58702.51 tp: 60887.83 [done at 59430.95]
+CS	0	12:12:15.576	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:45:00   Order executed: BUY | Entry=59430.95000 | SL=58702.51000 | TP=60887.83000 | Lots=0.03 | retcode=10009 deal=6
+CS	0	12:12:15.583	Trade	2026.11.30 16:54:00   stop loss triggered #6 buy 0.03 BTCUSD 59430.95 sl: 58702.51 tp: 60887.83 [#7 sell 0.03 BTCUSD at 58702.51]
+CS	0	12:12:15.583	Trades	2026.11.30 16:54:00   deal #7 sell 0.03 BTCUSD at 58700.59 done (based on order #7)
+CS	0	12:12:15.583	Trade	2026.11.30 16:54:00   deal performed [#7 sell 0.03 BTCUSD at 58700.59]
+CS	0	12:12:15.583	Trade	2026.11.30 16:54:00   order performed sell 0.03 at 58700.59 [#7 sell 0.03 BTCUSD at 58702.51]
+CS	0	12:12:15.583	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:54:00   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=6 reason=STOP_LOSS net=-21.91000000 MAE_R=-1.00264 MFE_R=0.13029
+CS	0	12:12:15.742	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 07:00:00   BT_NY_DAY_RESET start_server=2026.12.01 07:00:00 initial_equity=9928.70000000
+CS	0	12:12:15.767	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 11:05:00   Locked NY 4H Range [20261201]: High=61000.12000 | Low=60232.58000 | Height=76754.0 pts | Bars=48
+CS	0	12:12:15.768	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 11:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=60893.22
+CS	0	12:12:15.774	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 12:00:00   P12_BLOCK H1 regime dir=-1 closed_H1=60947.86
+CS	0	12:12:15.798	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 15:20:00   P12_BLOCK H1 regime dir=-1 closed_H1=61204.59
+CS	0	12:12:15.815	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 17:05:00   P12_BLOCK H1 regime dir=-1 closed_H1=61080.52
+CS	0	12:12:15.827	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 18:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=61024.49
+CS	0	12:12:15.941	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 07:00:00   BT_NY_DAY_RESET start_server=2026.12.02 07:00:00 initial_equity=9928.70000000
+CS	0	12:12:15.968	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 11:05:00   Locked NY 4H Range [20261202]: High=60738.18000 | Low=59670.08000 | Height=106810.0 pts | Bars=48
+CS	0	12:12:15.980	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 13:05:00   P12_REGIME_PASS dir=1 H1close=59631.20 EMA=60043.88 slope_ATR=-0.0718 ATR_ratio=1.0459
+CS	0	12:12:15.980	Trade	2026.12.02 13:05:00   market buy 0.08 BTCUSD sl: 59534.38 tp: 60437.92 (59818.57 / 59835.56)
+CS	0	12:12:15.980	Trades	2026.12.02 13:05:00   deal #8 buy 0.08 BTCUSD at 59835.56 done (based on order #8)
+CS	0	12:12:15.980	Trade	2026.12.02 13:05:00   deal performed [#8 buy 0.08 BTCUSD at 59835.56]
+CS	0	12:12:15.980	Trade	2026.12.02 13:05:00   order performed buy 0.08 at 59835.56 [#8 buy 0.08 BTCUSD at 59835.56]
+CS	0	12:12:15.981	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 13:05:00   CTrade::OrderSend: market buy 0.08 BTCUSD sl: 59534.38 tp: 60437.92 [done at 59835.56]
+CS	0	12:12:15.981	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 13:05:00   Order executed: BUY | Entry=59835.56000 | SL=59534.38000 | TP=60437.92000 | Lots=0.08 | retcode=10009 deal=8
+CS	0	12:12:16.054	Trade	2026.12.02 16:07:59   stop loss triggered #8 buy 0.08 BTCUSD 59835.56 sl: 59534.38 tp: 60437.92 [#9 sell 0.08 BTCUSD at 59534.38]
+CS	0	12:12:16.054	Trades	2026.12.02 16:07:59   deal #9 sell 0.08 BTCUSD at 59533.64 done (based on order #9)
+CS	0	12:12:16.054	Trade	2026.12.02 16:07:59   deal performed [#9 sell 0.08 BTCUSD at 59533.64]
+CS	0	12:12:16.054	Trade	2026.12.02 16:07:59   order performed sell 0.08 at 59533.64 [#9 sell 0.08 BTCUSD at 59534.38]
+CS	0	12:12:16.055	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 16:07:59   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=8 reason=STOP_LOSS net=-24.15000000 MAE_R=-1.00246 MFE_R=1.03559
+CS	0	12:12:16.065	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 16:55:00   P12_REGIME_PASS dir=1 H1close=59837.30 EMA=60033.79 slope_ATR=-0.0254 ATR_ratio=0.9078
+CS	0	12:12:16.065	Trade	2026.12.02 16:55:00   market buy 0.03 BTCUSD sl: 59163.74 tp: 61052.21 (59776.28 / 59793.23)
+CS	0	12:12:16.065	Trades	2026.12.02 16:55:00   deal #10 buy 0.03 BTCUSD at 59793.23 done (based on order #10)
+CS	0	12:12:16.065	Trade	2026.12.02 16:55:00   deal performed [#10 buy 0.03 BTCUSD at 59793.23]
+CS	0	12:12:16.065	Trade	2026.12.02 16:55:00   order performed buy 0.03 at 59793.23 [#10 buy 0.03 BTCUSD at 59793.23]
+CS	0	12:12:16.065	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 16:55:00   CTrade::OrderSend: market buy 0.03 BTCUSD sl: 59163.74 tp: 61052.21 [done at 59793.23]
+CS	0	12:12:16.065	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 16:55:00   Order executed: BUY | Entry=59793.23000 | SL=59163.74000 | TP=61052.21000 | Lots=0.03 | retcode=10009 deal=10
+CS	0	12:12:16.192	Trade	2026.12.02 23:00:00   market sell 0.03 BTCUSD, close #10 (59645.91 / 59663.02)
+CS	0	12:12:16.192	Trades	2026.12.02 23:00:00   deal #11 sell 0.03 BTCUSD at 59645.91 done (based on order #11)
+CS	0	12:12:16.192	Trade	2026.12.02 23:00:00   deal performed [#11 sell 0.03 BTCUSD at 59645.91]
+CS	0	12:12:16.192	Trade	2026.12.02 23:00:00   order performed sell 0.03 at 59645.91 [#11 sell 0.03 BTCUSD at 59645.91]
+CS	0	12:12:16.192	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 23:00:00   CTrade::OrderSend: market sell 0.03 position #10 BTCUSD [done at 59645.91]
+CS	0	12:12:16.193	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 23:00:00   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=10 reason=NY_SESSION_CUTOFF net=-4.42000000 MAE_R=-0.91706 MFE_R=0.62962
+CS	0	12:12:16.503	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 07:00:00   BT_NY_DAY_RESET start_server=2026.12.03 07:00:00 initial_equity=9900.13000000
+CS	0	12:12:16.555	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 11:05:00   Locked NY 4H Range [20261203]: High=58767.90000 | Low=55855.65000 | Height=291225.0 pts | Bars=48
+CS	0	12:12:16.557	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 11:10:00   P12_BLOCK H1 regime dir=1 closed_H1=55898.33
+CS	0	12:12:16.925	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.04 07:00:00   BT_NY_DAY_RESET start_server=2026.12.04 07:00:00 initial_equity=9900.13000000
+CS	0	12:12:16.979	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.04 11:05:00   Locked NY 4H Range [20261204]: High=52673.77000 | Low=50104.89000 | Height=256888.0 pts | Bars=48
+CS	0	12:12:17.637	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 07:00:00   BT_NY_DAY_RESET start_server=2026.12.05 07:00:00 initial_equity=9900.13000000
+CS	0	12:12:17.694	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 11:05:00   Locked NY 4H Range [20261205]: High=45410.59000 | Low=44191.35000 | Height=121924.0 pts | Bars=48
+CS	0	12:12:17.718	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 12:40:00   P12_BLOCK H1 regime dir=1 closed_H1=44343.84
+CS	0	12:12:17.735	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 13:35:00   P12_BLOCK H1 regime dir=1 closed_H1=44109.72
+CS	0	12:12:17.844	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 19:25:00   P12_BLOCK H1 regime dir=1 closed_H1=43350.29
+CS	0	12:12:18.035	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.06 07:00:00   BT_NY_DAY_RESET start_server=2026.12.06 07:00:00 initial_equity=9900.13000000
+CS	0	12:12:18.087	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.06 11:05:00   Locked NY 4H Range [20261206]: High=44227.28000 | Low=43411.23000 | Height=81605.0 pts | Bars=48
+CS	0	12:12:18.383	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 07:00:00   BT_NY_DAY_RESET start_server=2026.12.07 07:00:00 initial_equity=9900.13000000
+CS	0	12:12:18.434	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 11:05:00   Locked NY 4H Range [20261207]: High=48654.25000 | Low=47379.26000 | Height=127499.0 pts | Bars=48
+CS	0	12:12:18.460	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 14:20:00   P12_REGIME_PASS dir=1 H1close=47590.54 EMA=46643.60 slope_ATR=0.2032 ATR_ratio=1.0259
+CS	0	12:12:18.461	Trade	2026.12.07 14:20:00   market buy 0.11 BTCUSD sl: 47191.67 tp: 47837.81 (47389.98 / 47407.05)
+CS	0	12:12:18.461	Trades	2026.12.07 14:20:00   deal #12 buy 0.11 BTCUSD at 47407.05 done (based on order #12)
+CS	0	12:12:18.461	Trade	2026.12.07 14:20:00   deal performed [#12 buy 0.11 BTCUSD at 47407.05]
+CS	0	12:12:18.461	Trade	2026.12.07 14:20:00   order performed buy 0.11 at 47407.05 [#12 buy 0.11 BTCUSD at 47407.05]
+CS	0	12:12:18.461	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 14:20:00   CTrade::OrderSend: market buy 0.11 BTCUSD sl: 47191.67 tp: 47837.81 [done at 47407.05]
+CS	0	12:12:18.461	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 14:20:00   Order executed: BUY | Entry=47407.05000 | SL=47191.67000 | TP=47837.81000 | Lots=0.11 | retcode=10009 deal=12
+CS	0	12:12:18.465	Trade	2026.12.07 14:27:22   stop loss triggered #12 buy 0.11 BTCUSD 47407.05 sl: 47191.67 tp: 47837.81 [#13 sell 0.11 BTCUSD at 47191.67]
+CS	0	12:12:18.465	Trades	2026.12.07 14:27:22   deal #13 sell 0.11 BTCUSD at 47190.52 done (based on order #13)
+CS	0	12:12:18.465	Trade	2026.12.07 14:27:22   deal performed [#13 sell 0.11 BTCUSD at 47190.52]
+CS	0	12:12:18.465	Trade	2026.12.07 14:27:22   order performed sell 0.11 at 47190.52 [#13 sell 0.11 BTCUSD at 47191.67]
+CS	0	12:12:18.465	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 14:27:22   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=12 reason=STOP_LOSS net=-23.82000000 MAE_R=-1.00534 MFE_R=0.05339
+CS	0	12:12:18.509	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 17:35:00   P12_REGIME_PASS dir=1 H1close=46523.81 EMA=46645.98 slope_ATR=0.0035 ATR_ratio=0.9769
+CS	0	12:12:18.509	Trade	2026.12.07 17:35:00   market buy 0.01 BTCUSD sl: 45918.72 tp: 50462.76 (47416.39 / 47433.40)
+CS	0	12:12:18.509	Trades	2026.12.07 17:35:00   deal #14 buy 0.01 BTCUSD at 47433.40 done (based on order #14)
+CS	0	12:12:18.509	Trade	2026.12.07 17:35:00   deal performed [#14 buy 0.01 BTCUSD at 47433.40]
+CS	0	12:12:18.509	Trade	2026.12.07 17:35:00   order performed buy 0.01 at 47433.40 [#14 buy 0.01 BTCUSD at 47433.40]
+CS	0	12:12:18.509	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 17:35:00   CTrade::OrderSend: market buy 0.01 BTCUSD sl: 45918.72 tp: 50462.76 [done at 47433.40]
+CS	0	12:12:18.509	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 17:35:00   Order executed: BUY | Entry=47433.40000 | SL=45918.72000 | TP=50462.76000 | Lots=0.01 | retcode=10009 deal=14
+CS	0	12:12:18.724	Trade	2026.12.07 23:00:00   market sell 0.01 BTCUSD, close #14 (47668.48 / 47685.57)
+CS	0	12:12:18.725	Trades	2026.12.07 23:00:00   deal #15 sell 0.01 BTCUSD at 47668.48 done (based on order #15)
+CS	0	12:12:18.725	Trade	2026.12.07 23:00:00   deal performed [#15 sell 0.01 BTCUSD at 47668.48]
+CS	0	12:12:18.725	Trade	2026.12.07 23:00:00   order performed sell 0.01 at 47668.48 [#15 sell 0.01 BTCUSD at 47668.48]
+CS	0	12:12:18.725	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 23:00:00   CTrade::OrderSend: market sell 0.01 position #14 BTCUSD [done at 47668.48]
+CS	0	12:12:18.725	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 23:00:00   BT_HALT first fully closed net winner: position=14 net=2.35000000; new entries blocked.
+CS	0	12:12:18.725	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 23:00:00   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=14 reason=NY_SESSION_CUTOFF net=2.35000000 MAE_R=-0.19118 MFE_R=0.54864
+CS	0	12:12:18.832	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 07:00:00   BT_NY_DAY_RESET start_server=2026.12.08 07:00:00 initial_equity=9878.66000000
+CS	0	12:12:18.863	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 11:05:00   Locked NY 4H Range [20261208]: High=47972.38000 | Low=47190.14000 | Height=78224.0 pts | Bars=48
+CS	0	12:12:18.898	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 14:25:00   P12_BLOCK H1 regime dir=-1 closed_H1=47866.24
+CS	0	12:12:18.965	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 20:05:00   P12_BLOCK H1 regime dir=1 closed_H1=46916.15
+CS	0	12:12:19.096	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 07:00:00   BT_NY_DAY_RESET start_server=2026.12.09 07:00:00 initial_equity=9878.66000000
+CS	0	12:12:19.139	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 11:05:00   Locked NY 4H Range [20261209]: High=48568.05000 | Low=47433.26000 | Height=113479.0 pts | Bars=48
+CS	0	12:12:19.160	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:00:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+CS	0	12:12:19.165	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+CS	0	12:12:19.170	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:45:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+CS	0	12:12:19.408	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 07:00:00   BT_NY_DAY_RESET start_server=2026.12.10 07:00:00 initial_equity=9878.66000000
+CS	0	12:12:19.450	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 11:05:00   Locked NY 4H Range [20261210]: High=48879.13000 | Low=47513.70000 | Height=136543.0 pts | Bars=48
+CS	0	12:12:19.518	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 17:40:00   P12_REGIME_PASS dir=1 H1close=47874.35 EMA=48471.45 slope_ATR=-0.0912 ATR_ratio=1.0537
+CS	0	12:12:19.518	Trade	2026.12.10 17:40:00   market buy 0.05 BTCUSD sl: 47168.84 tp: 48575.06 (47620.52 / 47637.58)
+CS	0	12:12:19.518	Trades	2026.12.10 17:40:00   deal #16 buy 0.05 BTCUSD at 47637.58 done (based on order #16)
+CS	0	12:12:19.518	Trade	2026.12.10 17:40:00   deal performed [#16 buy 0.05 BTCUSD at 47637.58]
+CS	0	12:12:19.518	Trade	2026.12.10 17:40:00   order performed buy 0.05 at 47637.58 [#16 buy 0.05 BTCUSD at 47637.58]
+CS	0	12:12:19.518	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 17:40:00   CTrade::OrderSend: market buy 0.05 BTCUSD sl: 47168.84 tp: 48575.06 [done at 47637.58]
+CS	0	12:12:19.518	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 17:40:00   Order executed: BUY | Entry=47637.58000 | SL=47168.84000 | TP=48575.06000 | Lots=0.05 | retcode=10009 deal=16
+CS	0	12:12:19.700	Trade	2026.12.10 23:00:00   market sell 0.05 BTCUSD, close #16 (47329.55 / 47346.55)
+CS	0	12:12:19.700	Trades	2026.12.10 23:00:00   deal #17 sell 0.05 BTCUSD at 47329.55 done (based on order #17)
+CS	0	12:12:19.700	Trade	2026.12.10 23:00:00   deal performed [#17 sell 0.05 BTCUSD at 47329.55]
+CS	0	12:12:19.700	Trade	2026.12.10 23:00:00   order performed sell 0.05 at 47329.55 [#17 sell 0.05 BTCUSD at 47329.55]
+CS	0	12:12:19.701	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 23:00:00   CTrade::OrderSend: market sell 0.05 position #16 BTCUSD [done at 47329.55]
+CS	0	12:12:19.701	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 23:00:00   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=16 reason=NY_SESSION_CUTOFF net=-15.40000000 MAE_R=-0.98863 MFE_R=0.28434
+CS	0	12:12:19.807	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 07:00:00   BT_NY_DAY_RESET start_server=2026.12.11 07:00:00 initial_equity=9863.26000000
+CS	0	12:12:19.839	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 11:05:00   Locked NY 4H Range [20261211]: High=46948.08000 | Low=46198.28000 | Height=74980.0 pts | Bars=48
+CS	0	12:12:19.859	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 13:25:00   P12_REGIME_PASS dir=-1 H1close=46834.18 EMA=47634.18 slope_ATR=-0.2307 ATR_ratio=1.0622
+CS	0	12:12:19.859	Trade	2026.12.11 13:25:00   market sell 0.09 BTCUSD sl: 47175.16 tp: 46354.75 (46901.69 / 46918.71)
+CS	0	12:12:19.859	Trades	2026.12.11 13:25:00   deal #18 sell 0.09 BTCUSD at 46901.69 done (based on order #18)
+CS	0	12:12:19.859	Trade	2026.12.11 13:25:00   deal performed [#18 sell 0.09 BTCUSD at 46901.69]
+CS	0	12:12:19.859	Trade	2026.12.11 13:25:00   order performed sell 0.09 at 46901.69 [#18 sell 0.09 BTCUSD at 46901.69]
+CS	0	12:12:19.859	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 13:25:00   CTrade::OrderSend: market sell 0.09 BTCUSD sl: 47175.16 tp: 46354.75 [done at 46901.69]
+CS	0	12:12:19.859	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 13:25:00   Order executed: SELL | Entry=46901.69000 | SL=47175.16000 | TP=46354.75000 | Lots=0.09 | retcode=10009 deal=18
+CS	0	12:12:19.952	Trade	2026.12.11 16:35:05   take profit triggered #18 sell 0.09 BTCUSD 46901.69 sl: 47175.16 tp: 46354.75 [#19 buy 0.09 BTCUSD at 46354.75]
+CS	0	12:12:19.952	Trades	2026.12.11 16:35:05   deal #19 buy 0.09 BTCUSD at 46342.93 done (based on order #19)
+CS	0	12:12:19.952	Trade	2026.12.11 16:35:05   deal performed [#19 buy 0.09 BTCUSD at 46342.93]
+CS	0	12:12:19.952	Trade	2026.12.11 16:35:05   order performed buy 0.09 at 46342.93 [#19 buy 0.09 BTCUSD at 46354.75]
+CS	0	12:12:19.952	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 16:35:05   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined CLOSED position=18 reason=TAKE_PROFIT_2R net=50.29000000 MAE_R=-0.48316 MFE_R=2.04322
+CS	0	12:12:19.952	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 16:35:05   BT_HALT first fully closed net winner: position=18 net=50.29000000; new entries blocked.
+CS	0	12:12:20.049	Tester	final balance 9913.55 USD
+CS	0	12:12:20.049	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 23:59:58   EXP_ID=EXP-NY4H-P12-FILL-01 ARM=D_combined FT_SUMMARY raw_setups=45 native_blocks=18 entry_attempts=27 regime_blocks=14 spread_blocks=0 risk_blocks=0 margin_blocks=0 order_rejects=0 confirmed_fills=9 closed_positions=9 unclosed=0 ticks_observed=8242129
+CS	0	12:12:20.050	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 23:59:58   P12_SUMMARY regime_blocks=14 risk_blocks=0
+CS	0	12:12:20.065	Tester	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:00:18.550. Test passed in 0:00:06.262 (including ticks preprocessing 0:00:01.078).
+CS	0	12:12:20.065	Tester	BTCUSD,M5: total time from login to stop testing 0:00:24.812 (including 0:00:18.550 for history data synchronization)
+CS	0	12:12:20.065	Tester	460 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+CS	0	12:12:20.065	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\F01_20261215T053347422987Z_013\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	12:12:20.067	Tester	test Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 on BTCUSD,M5 thread finished
+CS	0	12:12:20.169	127.0.0.1	tester forced to close
+CS	0	12:12:20.169	127.0.0.1	prepare for shutdown
+CS	0	12:12:20.169	127.0.0.1	stop immediately
+CS	0	12:12:20.169	127.0.0.1	shutdown finished
+CS	0	12:12:20.373	Server	MetaTester 5 stopped

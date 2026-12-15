@@ -1,0 +1,85 @@
+{
+  "experiment_id": "EXP-NY4H-P12-DIAG-02",
+  "charts": [
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-holding.png",
+      "sha256": "83de7214a816ba732eb3b7135a0b16b89fdee8eb07510c641b4d6e57943dc59f"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-hst.png",
+      "sha256": "c8241f0049ad180b473d627ebd88adda8512c75f22f6886c55ffcbf7e33695c2"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-mfemae.png",
+      "sha256": "2de1fb32e77e68852ff81084d4613c731d0b46114ede3abc2c920acc8a78823d"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z.png",
+      "sha256": "03bbbaff622c528c87b43a2b74704d502b6f117925f133f78090be529a01d032"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-holding.png",
+      "sha256": "83de7214a816ba732eb3b7135a0b16b89fdee8eb07510c641b4d6e57943dc59f"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-hst.png",
+      "sha256": "c8241f0049ad180b473d627ebd88adda8512c75f22f6886c55ffcbf7e33695c2"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-mfemae.png",
+      "sha256": "2de1fb32e77e68852ff81084d4613c731d0b46114ede3abc2c920acc8a78823d"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z.png",
+      "sha256": "03bbbaff622c528c87b43a2b74704d502b6f117925f133f78090be529a01d032"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-holding.png",
+      "sha256": "83de7214a816ba732eb3b7135a0b16b89fdee8eb07510c641b4d6e57943dc59f"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-hst.png",
+      "sha256": "c8241f0049ad180b473d627ebd88adda8512c75f22f6886c55ffcbf7e33695c2"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-mfemae.png",
+      "sha256": "2de1fb32e77e68852ff81084d4613c731d0b46114ede3abc2c920acc8a78823d"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z.png",
+      "sha256": "03bbbaff622c528c87b43a2b74704d502b6f117925f133f78090be529a01d032"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-holding.png",
+      "sha256": "83de7214a816ba732eb3b7135a0b16b89fdee8eb07510c641b4d6e57943dc59f"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-hst.png",
+      "sha256": "c8241f0049ad180b473d627ebd88adda8512c75f22f6886c55ffcbf7e33695c2"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-mfemae.png",
+      "sha256": "2de1fb32e77e68852ff81084d4613c731d0b46114ede3abc2c920acc8a78823d"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-DIAG-02",
+      "file": "D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z.png",
+      "sha256": "03bbbaff622c528c87b43a2b74704d502b6f117925f133f78090be529a01d032"
+    }
+  ]
+}

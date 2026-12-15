@@ -1,0 +1,1 @@
+experiment_id,arm,signal_id,position_id,direction,entry_server,entry_ny,requested_price,entry_price,initial_sl,initial_tp,volume,entry_spread_price,entry_slippage_price,initial_risk_price,initial_risk_cash,exit_server,exit_ny,exit_price,exit_reason,net_profit,net_r,mae_r,mfe_r,filling_mode

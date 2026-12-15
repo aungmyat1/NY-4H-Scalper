@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP-NY4H-P12-DIAG-02",
+  "status": "FROZEN_BEFORE_RUN",
+  "period_from": "2026.11.30",
+  "period_to_exclusive": "2026.12.12",
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT",
+  "initial_balance": 100,
+  "risk_pct": 0.25,
+  "min_lot_policy": "REJECT oversized minimum volume; no clamp or fixed-lot override",
+  "leverage": "1:500",
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "tick_model": "Every tick based on real ticks",
+  "required_report_quality": "100% real ticks",
+  "ny_shift_from_server_hours": -7,
+  "ny_reference": "00:00-04:00",
+  "ny_entry": "04:00-16:00 exclusive",
+  "target_r": 2,
+  "ny_cutoff": "16:00 daily",
+  "native_max_fills_per_ny_day": 3,
+  "first_net_winner_halt": "Per NY calendar day; enabled",
+  "equity_entry_halt": "2% of NY-day initial equity; latched until next NY day; no forced intratrade close",
+  "daily_envelope_note": "Multi-day harness closes each day at16:00 and resets existing session entry halts each NY day; this is explicit harness behavior, not a P1/P2 signal or stop change",
+  "control_stop": "Frozen P12 control10-point wick buffer; no ATR/spread buffer; wide-breakout substitute disabled",
+  "buffer": "0.3*closed M5 ATR + current spread",
+  "p1": "Unchanged frozen P12RegimeAllowed helper",
+  "deferred": [
+    "P3 fast reclaim/structure shift",
+    "P4 partial/breakeven/trailing"
+  ],
+  "baseline_package": "backtests\\ny4h-p12\\20261215T050623888171Z",
+  "baseline_run": "backtests\\ny4h-p12\\20261215T050623888171Z\\runs\\20261215T051000372952Z",
+  "timezone_source": "https://www.vtmarkets.com/en-asia/notification/v2026102701/",
+  "arms": [
+    {
+      "arm": "A_control",
+      "p1": false,
+      "p2": false
+    },
+    {
+      "arm": "B_regime",
+      "p1": true,
+      "p2": false
+    },
+    {
+      "arm": "C_buffer",
+      "p1": false,
+      "p2": true
+    },
+    {
+      "arm": "D_combined",
+      "p1": true,
+      "p2": true
+    }
+  ],
+  "metrics": [
+    "gate funnel",
+    "actual filling mode/specs",
+    "entry slippage/spread",
+    "stop/TP/cutoff counts",
+    "MAE/MFE price R",
+    "long/short net PnL and win rate",
+    "net PnL/PF/expectancy/drawdown/longest losing streak"
+  ],
+  "no_profit_claim": true,
+  "risk_budget_basis": "0.25% of current equity; initial budgets0.25/25 are not immutable dollar caps",
+  "initial_risk_budget": 0.25,
+  "weekdays_inclusive": 10,
+  "weekend_dates_included": [
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "weekend_policy": "Unchanged baseline: no new weekend exclusion",
+  "source_manifest": "ea\\experiments\\fill01\\SOURCE_CHANGE_MAP.json",
+  "cutoff_gap_policy": "First available tick at or after the position entry NY-date16:00 cutoff, including next date if a gap spans midnight",
+  "telemetry_sampling": "Signal events and every actual tick for excursions; lifecycle at first tick per observed M5 bar; explicit 12-date summary, no tick observations distinguished from 0 signals",
+  "risk_equity_basis": "ACCOUNT_EQUITY mark-to-market at evaluation, not closed balance only"
+}

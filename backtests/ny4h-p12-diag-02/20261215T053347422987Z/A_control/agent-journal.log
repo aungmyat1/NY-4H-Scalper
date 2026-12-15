@@ -1,0 +1,157 @@
+CS	0	12:04:22.304	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	12:04:22.305	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 52 / 234 Gb disk, UAC, GMT+6
+CS	0	12:04:22.306	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	12:04:22.309	Startup	cloud network mode is off
+CS	0	12:04:22.309	Startup	initialization finished
+CS	0	12:04:22.634	127.0.0.1	login (build 6410)
+CS	0	12:04:22.651	Network	38288 bytes of account info loaded
+CS	0	12:04:22.651	Network	1478 bytes of tester parameters loaded
+CS	0	12:04:22.651	Network	21700 bytes of input parameters loaded
+CS	0	12:04:22.655	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	12:04:22.656	Tester	expert file added: Experts\F01\NY4H_P12_ExecutionTelemetry.ex5. 78358 bytes loaded
+CS	0	12:04:22.659	Tester	1068 Mb available, 12 blocks set for ticks generating
+CS	0	12:04:22.659	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	12:04:22.659	Tester	successfully initialized
+CS	0	12:04:22.659	Network	87 Kb of total initialization data received
+CS	0	12:04:22.660	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	12:04:22.672	Symbols	BTCUSD: symbol to be synchronized
+CS	0	12:04:22.673	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	12:04:23.731	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.054
+CS	0	12:04:23.731	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	12:04:23.731	Ticks	BTCUSD: ticks synchronization started
+CS	0	12:04:29.517	Ticks	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:00:05.782
+CS	0	12:04:29.517	Ticks	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+CS	0	12:04:29.665	History	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CS	0	12:04:29.665	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	12:04:29.739	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	12:04:29.739	Tester	BTCUSD,M5: testing of Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	12:04:29.739	Tester	  === Strategy Tester experiment controls ====
+CS	0	12:04:29.739	Tester	  InpBTEnable=true
+CS	0	12:04:29.739	Tester	  InpBTFixedLots=0.01
+CS	0	12:04:29.739	Tester	  InpBTWindowStart=1796036400
+CS	0	12:04:29.739	Tester	  InpBTWindowEnd=1797030000
+CS	0	12:04:29.739	Tester	  InpBTCloseAtEnd=true
+CS	0	12:04:29.739	Tester	  InpBTMaxEntries=0
+CS	0	12:04:29.739	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	12:04:29.739	Tester	  InpBTEquityLossHaltPct=2
+CS	0	12:04:29.739	Tester	  InpBTDayNYShiftHours=-7
+CS	0	12:04:29.739	Tester	  InpBTNYEntryStartHour=4
+CS	0	12:04:29.739	Tester	  InpBTNYEntryEndHour=16
+CS	0	12:04:29.739	Tester	  === Execution & Safety ====
+CS	0	12:04:29.739	Tester	  InpDryRun=false
+CS	0	12:04:29.739	Tester	  InpMagicNumber=114498502
+CS	0	12:04:29.739	Tester	  InpRiskPercent=0.25
+CS	0	12:04:29.739	Tester	  InpFallbackFixedLots=0.01
+CS	0	12:04:29.739	Tester	  InpMaxSpreadToSLPct=15.0
+CS	0	12:04:29.739	Tester	  InpMaxOpenPositions=1
+CS	0	12:04:29.739	Tester	  InpMaxTradesPerDay=3
+CS	0	12:04:29.739	Tester	  InpDrawRangeLines=true
+CS	0	12:04:29.739	Tester	  === New York Timezone Alignment ====
+CS	0	12:04:29.739	Tester	  InpNYTimeMode=1
+CS	0	12:04:29.739	Tester	  InpBrokerGMTOffsetWinter=2
+CS	0	12:04:29.739	Tester	  InpManualNYShiftHours=-7
+CS	0	12:04:29.739	Tester	  === 4H Range & 5M Re-Entry Rules ====
+CS	0	12:04:29.739	Tester	  InpRewardToRisk=2
+CS	0	12:04:29.739	Tester	  InpSLBufferPoints=10.0
+CS	0	12:04:29.739	Tester	  InpMinRangePoints=20.0
+CS	0	12:04:29.739	Tester	  InpUseWideBreakoutCap=false
+CS	0	12:04:29.739	Tester	  InpMaxBreakoutATRMult=2.5
+CS	0	12:04:29.739	Tester	  InpSwingLookbackBars=12
+CS	0	12:04:29.739	Tester	  InpStopTradingNYHour=16
+CS	0	12:04:29.739	Tester	  === Isolated priorities 1 and 2 ====
+CS	0	12:04:29.739	Tester	  InpP12RegimeGate=false
+CS	0	12:04:29.739	Tester	  InpP12BufferedStop=false
+CS	0	12:04:29.739	Tester	  InpP12ATRBuffer=0.3
+CS	0	12:04:29.739	Tester	  InpP12RangeSlopeMax=0.1
+CS	0	12:04:29.739	Tester	  InpP12RangeATRExpansionMax=1.1
+CS	0	12:04:29.739	Tester	  InpP12RiskSizing=true
+CS	0	12:04:29.739	Tester	  InpExperimentId=EXP-NY4H-P12-DIAG-02
+CS	0	12:04:29.739	Tester	  InpArmLabel=A_control
+CS	0	12:04:29.874	History	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CS	0	12:04:29.874	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	12:04:29.880	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:00:00   EXP_ID=EXP-NY4H-P12-DIAG-02 ARM=A_control TELEMETRY_READY
+CS	0	12:04:31.145	Ticks	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+CS	0	12:04:31.330	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:00:00   BT_NY_DAY_RESET start_server=2026.11.29 07:00:00 initial_equity=100.00000000
+CS	0	12:04:31.335	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 00:05:00   Locked NY 4H Range [20261129]: High=59639.14000 | Low=58419.70000 | Height=121944.0 pts | Bars=48
+CS	0	12:04:31.382	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 07:00:00   BT_NY_DAY_RESET start_server=2026.11.30 07:00:00 initial_equity=100.00000000
+CS	0	12:04:31.402	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:05:00   Locked NY 4H Range [20261130]: High=60628.54000 | Low=59376.39000 | Height=125215.0 pts | Bars=48
+CS	0	12:04:31.405	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 11:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.73000000 budget=0.25000000
+CS	0	12:04:31.410	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 12:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.72000000 budget=0.25000000
+CS	0	12:04:31.428	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 14:30:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.40000000 budget=0.25000000
+CS	0	12:04:31.446	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.11.30 16:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=6.52000000 budget=0.25000000
+CS	0	12:04:31.646	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 07:00:00   BT_NY_DAY_RESET start_server=2026.12.01 07:00:00 initial_equity=100.00000000
+CS	0	12:04:31.674	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 11:05:00   Locked NY 4H Range [20261201]: High=61000.12000 | Low=60232.58000 | Height=76754.0 pts | Bars=48
+CS	0	12:04:31.675	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 11:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.59000000 budget=0.25000000
+CS	0	12:04:31.682	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 12:00:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.37000000 budget=0.25000000
+CS	0	12:04:31.703	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 15:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=5.03000000 budget=0.25000000
+CS	0	12:04:31.722	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 17:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.34000000 budget=0.25000000
+CS	0	12:04:31.737	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.01 18:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.55000000 budget=0.25000000
+CS	0	12:04:31.866	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 07:00:00   BT_NY_DAY_RESET start_server=2026.12.02 07:00:00 initial_equity=100.00000000
+CS	0	12:04:31.891	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 11:05:00   Locked NY 4H Range [20261202]: High=60738.18000 | Low=59670.08000 | Height=106810.0 pts | Bars=48
+CS	0	12:04:31.904	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 13:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.61000000 budget=0.25000000
+CS	0	12:04:31.939	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 16:55:00   P12_BLOCK minimum risk/calculation: minimum_loss=5.60000000 budget=0.25000000
+CS	0	12:04:31.955	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 18:00:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.98000000 budget=0.25000000
+CS	0	12:04:31.956	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 18:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.99000000 budget=0.25000000
+CS	0	12:04:31.961	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 18:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.75000000 budget=0.25000000
+CS	0	12:04:31.978	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 21:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.84000000 budget=0.25000000
+CS	0	12:04:31.988	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.02 22:50:00   Skipped BUY: spread 35.8% of SL exceeds 15.0% limit.
+CS	0	12:04:32.324	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 07:00:00   BT_NY_DAY_RESET start_server=2026.12.03 07:00:00 initial_equity=100.00000000
+CS	0	12:04:32.391	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 11:05:00   Locked NY 4H Range [20261203]: High=58767.90000 | Low=55855.65000 | Height=291225.0 pts | Bars=48
+CS	0	12:04:32.393	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.03 11:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.13000000 budget=0.25000000
+CS	0	12:04:32.905	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.04 07:00:00   BT_NY_DAY_RESET start_server=2026.12.04 07:00:00 initial_equity=100.00000000
+CS	0	12:04:32.978	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.04 11:05:00   Locked NY 4H Range [20261204]: High=52673.77000 | Low=50104.89000 | Height=256888.0 pts | Bars=48
+CS	0	12:04:33.721	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 07:00:00   BT_NY_DAY_RESET start_server=2026.12.05 07:00:00 initial_equity=100.00000000
+CS	0	12:04:33.775	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 11:05:00   Locked NY 4H Range [20261205]: High=45410.59000 | Low=44191.35000 | Height=121924.0 pts | Bars=48
+CS	0	12:04:33.795	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 12:40:00   P12_BLOCK minimum risk/calculation: minimum_loss=28.20000000 budget=0.25000000
+CS	0	12:04:33.813	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 13:35:00   P12_BLOCK minimum risk/calculation: minimum_loss=13.25000000 budget=0.25000000
+CS	0	12:04:33.921	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.05 19:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=38.15000000 budget=0.25000000
+CS	0	12:04:34.081	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.06 07:00:00   BT_NY_DAY_RESET start_server=2026.12.06 07:00:00 initial_equity=100.00000000
+CS	0	12:04:34.121	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.06 11:05:00   Locked NY 4H Range [20261206]: High=44227.28000 | Low=43411.23000 | Height=81605.0 pts | Bars=48
+CS	0	12:04:34.385	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 07:00:00   BT_NY_DAY_RESET start_server=2026.12.07 07:00:00 initial_equity=100.00000000
+CS	0	12:04:34.432	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 11:05:00   Locked NY 4H Range [20261207]: High=48654.25000 | Low=47379.26000 | Height=127499.0 pts | Bars=48
+CS	0	12:04:34.458	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 14:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.44000000 budget=0.25000000
+CS	0	12:04:34.498	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 17:35:00   P12_BLOCK minimum risk/calculation: minimum_loss=13.76000000 budget=0.25000000
+CS	0	12:04:34.516	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 18:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.13000000 budget=0.25000000
+CS	0	12:04:34.522	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 19:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.08000000 budget=0.25000000
+CS	0	12:04:34.529	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 19:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.08000000 budget=0.25000000
+CS	0	12:04:34.532	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.07 20:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.63000000 budget=0.25000000
+CS	0	12:04:34.668	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 07:00:00   BT_NY_DAY_RESET start_server=2026.12.08 07:00:00 initial_equity=100.00000000
+CS	0	12:04:34.700	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 11:05:00   Locked NY 4H Range [20261208]: High=47972.38000 | Low=47190.14000 | Height=78224.0 pts | Bars=48
+CS	0	12:04:34.733	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 14:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.76000000 budget=0.25000000
+CS	0	12:04:34.799	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.08 20:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=10.26000000 budget=0.25000000
+CS	0	12:04:34.932	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 07:00:00   BT_NY_DAY_RESET start_server=2026.12.09 07:00:00 initial_equity=100.00000000
+CS	0	12:04:34.974	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 11:05:00   Locked NY 4H Range [20261209]: High=48568.05000 | Low=47433.26000 | Height=113479.0 pts | Bars=48
+CS	0	12:04:34.999	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:00:00   P12_BLOCK minimum risk/calculation: minimum_loss=6.60000000 budget=0.25000000
+CS	0	12:04:35.002	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.65000000 budget=0.25000000
+CS	0	12:04:35.006	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.09 13:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.19000000 budget=0.25000000
+CS	0	12:04:35.260	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 07:00:00   BT_NY_DAY_RESET start_server=2026.12.10 07:00:00 initial_equity=100.00000000
+CS	0	12:04:35.302	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 11:05:00   Locked NY 4H Range [20261210]: High=48879.13000 | Low=47513.70000 | Height=136543.0 pts | Bars=48
+CS	0	12:04:35.365	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 17:40:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.54000000 budget=0.25000000
+CS	0	12:04:35.372	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 18:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.30000000 budget=0.25000000
+CS	0	12:04:35.374	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 18:30:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.51000000 budget=0.25000000
+CS	0	12:04:35.393	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 20:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.48000000 budget=0.25000000
+CS	0	12:04:35.395	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 20:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.89000000 budget=0.25000000
+CS	0	12:04:35.412	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 21:50:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.41000000 budget=0.25000000
+CS	0	12:04:35.415	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 22:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.35000000 budget=0.25000000
+CS	0	12:04:35.417	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.10 22:20:00   Skipped BUY: spread 16.6% of SL exceeds 15.0% limit.
+CS	0	12:04:35.541	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 07:00:00   BT_NY_DAY_RESET start_server=2026.12.11 07:00:00 initial_equity=100.00000000
+CS	0	12:04:35.574	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 11:05:00   Locked NY 4H Range [20261211]: High=46948.08000 | Low=46198.28000 | Height=74980.0 pts | Bars=48
+CS	0	12:04:35.595	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 13:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.19000000 budget=0.25000000
+CS	0	12:04:35.601	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 14:15:00   Skipped SELL: spread 15.1% of SL exceeds 15.0% limit.
+CS	0	12:04:35.637	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 17:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=6.03000000 budget=0.25000000
+CS	0	12:04:35.639	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 17:35:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.09000000 budget=0.25000000
+CS	0	12:04:35.662	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 19:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.23000000 budget=0.25000000
+CS	0	12:04:35.670	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 20:05:00   Skipped SELL: spread 16.7% of SL exceeds 15.0% limit.
+CS	0	12:04:35.711	Tester	final balance 100.00 USD
+CS	0	12:04:35.711	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 23:59:58   EXP_ID=EXP-NY4H-P12-DIAG-02 ARM=A_control FT_SUMMARY raw_setups=45 native_blocks=0 entry_attempts=45 regime_blocks=0 spread_blocks=4 risk_blocks=41 margin_blocks=0 order_rejects=0 confirmed_fills=0 closed_positions=0 unclosed=0 ticks_observed=8242129
+CS	0	12:04:35.713	NY4H_P12_ExecutionTelemetry (BTCUSD,M5)	2026.12.11 23:59:58   P12_SUMMARY regime_blocks=0 risk_blocks=41
+CS	0	12:04:35.727	Tester	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:00:06.864. Test passed in 0:00:06.229 (including ticks preprocessing 0:00:01.250).
+CS	0	12:04:35.727	Tester	BTCUSD,M5: total time from login to stop testing 0:00:13.093 (including 0:00:06.864 for history data synchronization)
+CS	0	12:04:35.727	Tester	446 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+CS	0	12:04:35.727	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\F01_20261215T053347422987Z_020\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	12:04:35.728	Tester	test Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 on BTCUSD,M5 thread finished
+CS	0	12:04:35.805	127.0.0.1	tester forced to close
+CS	0	12:04:35.805	127.0.0.1	prepare for shutdown
+CS	0	12:04:35.805	127.0.0.1	stop immediately
+CS	0	12:04:35.805	127.0.0.1	shutdown finished
+CS	0	12:04:36.077	Server	MetaTester 5 stopped

@@ -1,0 +1,8 @@
+{
+  "strategy": "pivot-ema-rsi-scalper-v148",
+  "equity_entry_halt_pct": 2,
+  "stop_after_first_net_win": true,
+  "supplemental_check": false,
+  "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\FirstWin\\20261215T033847940333Z\\pivot\\PivotEmaRsiScalper_v148.ex5",
+  "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033847940333Z.set"
+}

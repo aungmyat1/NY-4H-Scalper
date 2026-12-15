@@ -1,0 +1,8 @@
+{
+  "strategy": "ny-4h-range-5m-reentry",
+  "equity_entry_halt_pct": 0,
+  "stop_after_first_net_win": true,
+  "supplemental_check": true,
+  "installed_expert": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\FirstWin\\20261215T033847940333Z\\gatecheck\\NY_4H_Range_5M_Reentry_EA.ex5",
+  "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z.set"
+}

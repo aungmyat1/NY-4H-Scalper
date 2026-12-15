@@ -1,0 +1,25 @@
+{
+  "strategy": "tcg-backburner-btc-m5-research",
+  "supplemental_check": false,
+  "equity_entry_halt_pct": 2,
+  "trades": 0,
+  "net_profit_usd": 0.0,
+  "final_balance_usd": 100.0,
+  "max_equity_drawdown": "0.00 (0.00%)",
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "reported_history_quality": "100% real ticks",
+  "halt_messages": [],
+  "report": "tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z.htm",
+  "input_changes": {
+    "InpBTStopAfterFirstNetWin": [
+      null,
+      "true"
+    ],
+    "InpBTEquityLossHaltPct": [
+      null,
+      "2"
+    ]
+  }
+}

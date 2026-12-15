@@ -13,6 +13,13 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [Four-strategy first-net-winner profiles](first-net-win/20261215T033538191188Z/RESULTS.md):
+  user selected valid entries with a first fully closed net winner entry halt.
+  New tester-only controls also latch a 2% initial-equity loss entry halt; existing
+  positions retain native management. This is not a maximum-loss guarantee and
+  does not guarantee a winning trade. Pivot uses the prior market-entry variant.
+  Baseline packages and earlier comparisons remain preserved.
+
 - [BackBurner v1.01 diagnostic fix and rerun](backburner/20261214T200121182002Z/runs/20261214T200148678749Z/RESULTS.md):
   added H1/lifecycle diagnostics and deferred M5 bar consumption until data reads
   succeed. Entry thresholds unchanged. 24 H1 checks produced zero contexts:

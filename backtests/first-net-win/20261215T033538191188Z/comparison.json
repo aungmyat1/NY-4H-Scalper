@@ -1,0 +1,143 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "historical_day": "2026-12-11",
+  "results": [
+    {
+      "strategy": "btc-scalp-bias-v300",
+      "supplemental_check": false,
+      "equity_entry_halt_pct": 2,
+      "trades": 1,
+      "net_profit_usd": -19.02,
+      "final_balance_usd": 80.98,
+      "max_equity_drawdown": "31.57 (28.05%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "reported_history_quality": "100% real ticks",
+      "halt_messages": [
+        "equity loss threshold: initial=100.00 equity=97.83 limit=2.00%; existing position management continues."
+      ],
+      "report": "btc-scalp-bias-v300/FirstNetWin_btc-scalp-bias-v300_20261215T033847940333Z.htm",
+      "input_changes": {
+        "InpBTStopAfterFirstNetWin": [
+          null,
+          "true"
+        ],
+        "InpBTEquityLossHaltPct": [
+          null,
+          "2"
+        ]
+      }
+    },
+    {
+      "strategy": "ny-4h-range-5m-reentry",
+      "supplemental_check": false,
+      "equity_entry_halt_pct": 2,
+      "trades": 1,
+      "net_profit_usd": 26.6,
+      "final_balance_usd": 126.6,
+      "max_equity_drawdown": "56.06 (31.43%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "reported_history_quality": "100% real ticks",
+      "halt_messages": [
+        "equity loss threshold: initial=100.00 equity=97.78 limit=2.00%; existing position management continues."
+      ],
+      "report": "ny-4h-range-5m-reentry/FirstNetWin_ny-4h-range-5m-reentry_20261215T033538191188Z.htm",
+      "input_changes": {
+        "InpBTStopAfterFirstNetWin": [
+          null,
+          "true"
+        ],
+        "InpBTEquityLossHaltPct": [
+          null,
+          "2"
+        ]
+      }
+    },
+    {
+      "strategy": "ny-4h-range-5m-reentry",
+      "supplemental_check": true,
+      "equity_entry_halt_pct": 0,
+      "trades": 1,
+      "net_profit_usd": 26.6,
+      "final_balance_usd": 126.6,
+      "max_equity_drawdown": "56.06 (31.43%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "reported_history_quality": "100% real ticks",
+      "halt_messages": [
+        "first fully closed net winner: position=2 net=26.60000000; new entries blocked."
+      ],
+      "report": "ny-4h-range-5m-reentry-winner-gate-check/FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z.htm",
+      "input_changes": {
+        "InpBTStopAfterFirstNetWin": [
+          null,
+          "true"
+        ],
+        "InpBTEquityLossHaltPct": [
+          null,
+          "0"
+        ]
+      }
+    },
+    {
+      "strategy": "pivot-ema-rsi-scalper-v148",
+      "supplemental_check": false,
+      "equity_entry_halt_pct": 2,
+      "trades": 1,
+      "net_profit_usd": -13.49,
+      "final_balance_usd": 86.51,
+      "max_equity_drawdown": "13.49 (13.49%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "reported_history_quality": "100% real ticks",
+      "halt_messages": [
+        "equity loss threshold: initial=100.00 equity=97.67 limit=2.00%; existing position management continues."
+      ],
+      "report": "pivot-ema-rsi-scalper-v148/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033847940333Z.htm",
+      "input_changes": {
+        "InpExecutionMode": [
+          "1",
+          "0"
+        ],
+        "InpBTStopAfterFirstNetWin": [
+          null,
+          "true"
+        ],
+        "InpBTEquityLossHaltPct": [
+          null,
+          "2"
+        ]
+      }
+    },
+    {
+      "strategy": "tcg-backburner-btc-m5-research",
+      "supplemental_check": false,
+      "equity_entry_halt_pct": 2,
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "final_balance_usd": 100.0,
+      "max_equity_drawdown": "0.00 (0.00%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "reported_history_quality": "100% real ticks",
+      "halt_messages": [],
+      "report": "tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z.htm",
+      "input_changes": {
+        "InpBTStopAfterFirstNetWin": [
+          null,
+          "true"
+        ],
+        "InpBTEquityLossHaltPct": [
+          null,
+          "2"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+ML	0	10:07:47.246	Tester	Cloud servers switched off
+CP	0	10:07:51.186	Tester	Local network farm switched off
+MH	0	10:07:51.186	Tester	"ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5" X64
+QL	0	10:07:52.128	Tester	BTCUSD: history check started
+JE	0	10:07:52.229	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+HS	0	10:07:52.280	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+CN	0	10:07:52.280	Tester	BTCUSD: preliminary downloading of history ticks completed
+LF	0	10:07:52.280	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+FM	0	10:07:52.280	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+QL	0	10:07:52.280	Tester	BTCUSD: preliminary downloading of history ticks completed
+NH	0	10:07:52.280	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+KP	0	10:07:52.460	Core 01	agent process started on 127.0.0.1:3000
+HG	0	10:07:52.460	Core 01	connecting to 127.0.0.1:3000
+FR	0	10:07:53.481	Core 01	connected
+OH	0	10:07:53.519	Core 01	authorized (agent build 6410)
+LM	0	10:07:53.528	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+OF	0	10:07:53.568	Core 01	common synchronization completed
+JL	2	10:07:53.569	Tester	invalid ex5-file request Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5
+GK	0	10:07:53.570	Core 01	MetaTester 5 started on 127.0.0.1:3000
+EQ	0	10:07:53.570	Core 01	cloud network mode is off
+FF	0	10:07:53.570	Core 01	initialization finished
+OR	0	10:07:53.570	Core 01	login (build 6410)
+QI	0	10:07:53.570	Core 01	38288 bytes of account info loaded
+HL	0	10:07:53.570	Core 01	1478 bytes of tester parameters loaded
+JI	0	10:07:53.570	Core 01	39108 bytes of input parameters loaded
+EL	0	10:07:53.570	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+RK	0	10:07:53.570	Core 01	expert file added: Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5. 92942 bytes loaded
+RM	0	10:07:53.570	Core 01	initial deposit 100.00 USD, leverage 1:500
+OH	0	10:07:53.570	Core 01	successfully initialized
+RM	0	10:07:53.570	Core 01	102 Kb of total initialization data received
+KJ	0	10:07:53.570	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+PO	2	10:07:53.570	Core 01	program file Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5 read error
+MH	2	10:07:53.570	Core 01	loading of PivotEmaRsiScalper_v148 (BTCUSD,M5) failed
+KL	2	10:07:53.570	Core 01	cannot load expert
+LI	0	10:07:53.688	Tester	automatic testing finished
+FQ	2	10:07:53.689	Core 01	disconnected
+OL	0	10:07:53.690	Core 01	connection closed
+LF	0	10:07:53.736	Tester	automatic testing finished

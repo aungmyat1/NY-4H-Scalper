@@ -1,0 +1,144 @@
+IL	0	10:09:01.606	Tester	Cloud servers switched off
+IP	0	10:09:06.306	Tester	Local network farm switched off
+EI	0	10:09:06.306	Tester	"FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5" X64
+GG	0	10:09:14.773	Tester	BTCUSD: history check started
+RL	0	10:09:14.883	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+FK	0	10:09:14.925	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+QG	0	10:09:14.925	Tester	BTCUSD: preliminary downloading of history ticks completed
+NN	0	10:09:14.925	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+DE	0	10:09:14.925	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+OE	0	10:09:14.925	Tester	BTCUSD: preliminary downloading of history ticks completed
+PP	0	10:09:14.925	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+RI	0	10:09:16.841	Core 01	agent process started on 127.0.0.1:3000
+QN	0	10:09:16.841	Core 01	connecting to 127.0.0.1:3000
+JI	0	10:09:18.398	Core 01	connected
+HQ	0	10:09:18.434	Core 01	authorized (agent build 6410)
+IG	0	10:09:18.445	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+DQ	0	10:09:18.461	Core 01	common synchronization completed
+JI	0	10:09:18.825	Core 01	BTCUSD: history for 2025 year synchronized
+KP	0	10:09:18.979	Core 01	BTCUSD: history for 2026 year synchronized
+DG	0	10:09:18.979	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+GQ	0	10:09:18.979	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.500
+OH	0	10:09:19.073	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+IR	0	10:09:20.783	Core 01	MetaTester 5 started on 127.0.0.1:3000
+KH	0	10:09:20.783	Core 01	cloud network mode is off
+PL	0	10:09:20.783	Core 01	initialization finished
+IE	0	10:09:20.783	Core 01	login (build 6410)
+OR	0	10:09:20.783	Core 01	38288 bytes of account info loaded
+RF	0	10:09:20.783	Core 01	1478 bytes of tester parameters loaded
+HR	0	10:09:20.783	Core 01	39108 bytes of input parameters loaded
+KG	0	10:09:20.783	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+LL	0	10:09:20.783	Core 01	expert file added: Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5. 94128 bytes loaded
+NS	0	10:09:20.783	Core 01	initial deposit 100.00 USD, leverage 1:500
+KJ	0	10:09:20.783	Core 01	successfully initialized
+MS	0	10:09:20.783	Core 01	103 Kb of total initialization data received
+OD	0	10:09:20.783	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+CM	0	10:09:20.783	Core 01	BTCUSD: symbol to be synchronized
+MJ	0	10:09:20.783	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+JI	0	10:09:20.783	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.577
+GQ	0	10:09:20.783	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+RH	0	10:09:20.783	Core 01	BTCUSD: ticks synchronization started
+DS	0	10:09:20.783	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.109
+HS	0	10:09:20.783	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+FG	0	10:09:20.783	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+FP	0	10:09:20.783	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+QH	0	10:09:20.783	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+NS	0	10:09:20.783	Core 01	BTCUSD,M5: testing of Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+PE	0	10:09:20.783	Core 01	  === Strategy Tester experiment controls ====
+KQ	0	10:09:20.783	Core 01	  InpBTEnable=true
+QI	0	10:09:20.783	Core 01	  InpBTFixedLots=0.1
+GP	0	10:09:20.783	Core 01	  InpBTWindowStart=1797001200
+LI	0	10:09:20.783	Core 01	  InpBTWindowEnd=1797030000
+LK	0	10:09:20.783	Core 01	  InpBTCloseAtEnd=true
+LQ	0	10:09:20.783	Core 01	  InpBTMaxEntries=0
+QG	0	10:09:20.783	Core 01	  InpBTStopAfterFirstNetWin=true
+NQ	0	10:09:20.783	Core 01	  InpBTEquityLossHaltPct=2
+OH	0	10:09:20.783	Core 01	  === Strategy & Confluence (Video Rules) ====
+ES	0	10:09:20.783	Core 01	  InpTimeframe=5
+MH	0	10:09:20.783	Core 01	  InpAutoEntry=true
+JD	0	10:09:20.783	Core 01	  InpTrendTf=16385
+FN	0	10:09:20.783	Core 01	  InpTrendEmaLen=50
+EG	0	10:09:20.783	Core 01	  InpTrendUse3Ema=false
+QP	0	10:09:20.783	Core 01	  InpRequire1HTrend=true
+EP	0	10:09:20.783	Core 01	  InpRequirePivot=true
+QF	0	10:09:20.783	Core 01	  InpRequireEmaAlign=true
+JQ	0	10:09:20.783	Core 01	  InpRequireRsiRange=true
+CG	0	10:09:20.783	Core 01	  InpRsiMinLong=30.0
+ML	0	10:09:20.783	Core 01	  InpRsiMaxLong=70.0
+KL	0	10:09:20.783	Core 01	  InpRsiMinShort=30.0
+CG	0	10:09:20.783	Core 01	  InpRsiMaxShort=70.0
+MN	0	10:09:20.783	Core 01	  InpRequireRsiDiv=false
+NI	0	10:09:20.783	Core 01	  InpEmaFast=21
+QH	0	10:09:20.783	Core 01	  InpEmaMid=55
+GP	0	10:09:20.783	Core 01	  InpEmaSlow=100
+NI	0	10:09:20.783	Core 01	  InpRsiPeriod=14
+CF	0	10:09:20.783	Core 01	  InpSwingLookback=14
+CS	0	10:09:20.783	Core 01	  InpMinSwingBars=3
+RH	0	10:09:20.783	Core 01	  InpMinSwingAtrMult=0.5
+FN	0	10:09:20.783	Core 01	  InpPivotTolPoints=150.0
+CM	0	10:09:20.783	Core 01	  InpPivotTolAtrMult=0.5
+MK	0	10:09:20.783	Core 01	  InpSlBufferPoints=30.0
+RL	0	10:09:20.783	Core 01	  InpMinRR=1.5
+LE	0	10:09:20.783	Core 01	  InpMinWickToBodyRatio=2.0
+MQ	0	10:09:20.783	Core 01	  === Execution & Limit Orders ====
+QJ	0	10:09:20.783	Core 01	  InpExecutionMode=0
+IF	0	10:09:20.783	Core 01	  InpCancelLimitAtRR=1.0
+KN	0	10:09:20.783	Core 01	  InpLimitRetracePct=0.50
+EK	0	10:09:20.783	Core 01	  === Risk & Capital Protection ====
+QM	0	10:09:20.783	Core 01	  InpRiskPct=0.50
+CJ	0	10:09:20.783	Core 01	  InpMaxSpreadToSL=15.0
+RP	0	10:09:20.783	Core 01	  InpCheckMargin=true
+QN	0	10:09:20.783	Core 01	  InpMagicAuto=20261206
+CE	0	10:09:20.783	Core 01	  InpMagicManual=20261207
+CP	0	10:09:20.783	Core 01	  InpManageManualTrades=false
+QD	0	10:09:20.783	Core 01	  InpSlippagePoints=10
+NL	0	10:09:20.783	Core 01	  === Trade Management & Scaling (Rule 4: Close half at 1:1) ====
+JH	0	10:09:20.783	Core 01	  InpPartialTriggerRR=1.0
+GQ	0	10:09:20.783	Core 01	  InpPartialClosePct=50.0
+EK	0	10:09:20.783	Core 01	  InpEnsureNetProfit=true
+EO	0	10:09:20.783	Core 01	  InpBeBufferPoints=500.0
+ON	0	10:09:20.783	Core 01	  InpAtrPeriod=14
+OJ	0	10:09:20.783	Core 01	  InpTrailAtrMult=2.0
+HQ	0	10:09:20.783	Core 01	  InpTrailStepPoints=30.0
+LJ	0	10:09:20.783	Core 01	  InpMaxTpRR=3.5
+RH	0	10:09:20.783	Core 01	  InpUsePartial=true
+NS	0	10:09:20.783	Core 01	  InpUseBreakeven=true
+ME	0	10:09:20.783	Core 01	  InpUseTrail=true
+LS	0	10:09:20.783	Core 01	  InpBeTriggerRR=1.0
+JL	0	10:09:20.783	Core 01	  InpBeBufferAtrMult=0.0
+PH	0	10:09:20.783	Core 01	  InpMinSlAtrMult=0.0
+DN	0	10:09:20.783	Core 01	  InpManageMode=0
+OE	0	10:09:20.783	Core 01	  === Directional Filters (Phase 2 optimization) ====
+IL	0	10:09:20.783	Core 01	  InpTradeLongs=true
+QI	0	10:09:20.783	Core 01	  InpTradeShorts=true
+GJ	0	10:09:20.783	Core 01	  === Execution Hardening (v1.44 audit fixes) ====
+IK	0	10:09:20.783	Core 01	  InpRetryFailedSignals=false
+RI	0	10:09:20.783	Core 01	  InpMaxSignalTries=3
+QQ	0	10:09:20.783	Core 01	  InpSignalRetryDelayMs=2000
+OI	0	10:09:20.783	Core 01	  InpTrailStartRR=1.0
+OP	0	10:09:20.783	Core 01	  InpMaxSpreadPointsCost=0.0
+PF	0	10:09:20.783	Core 01	  InpGateManualTrades=true
+OM	0	10:09:20.783	Core 01	  InpMinDailyRangeAtrMult=0.60
+GK	0	10:09:20.783	Core 01	  InpLogDailyGate=false
+LG	0	10:09:20.783	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+MP	0	10:09:20.783	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+GJ	0	10:09:20.783	Core 01	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+GI	0	10:09:20.783	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+MM	0	10:09:20.783	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+EF	0	10:09:20.783	Core 01	2026.12.11 17:30:00   market sell 0.1 BTCUSD sl: 46331.38 tp: 44928.10 (46196.67 / 46213.74)
+CG	0	10:09:20.783	Core 01	2026.12.11 17:30:00   deal #2 sell 0.1 BTCUSD at 46196.67 done (based on order #2)
+GE	0	10:09:20.783	Core 01	2026.12.11 17:30:00   deal performed [#2 sell 0.1 BTCUSD at 46196.67]
+NL	0	10:09:20.783	Core 01	2026.12.11 17:30:00   order performed sell 0.1 at 46196.67 [#2 sell 0.1 BTCUSD at 46196.67]
+DP	0	10:09:20.783	Core 01	2026.12.11 17:30:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 46331.38 tp: 44928.10 [done at 46196.67]
+PR	0	10:09:20.783	Core 01	2026.12.11 17:30:01   BT_HALT equity loss threshold: initial=100.00 equity=97.67 limit=2.00%; existing position management continues.
+CG	0	10:09:20.783	Core 01	2026.12.11 17:32:05   stop loss triggered #2 sell 0.1 BTCUSD 46196.67 sl: 46331.38 tp: 44928.10 [#3 buy 0.1 BTCUSD at 46331.38]
+FI	0	10:09:20.783	Core 01	2026.12.11 17:32:05   deal #3 buy 0.1 BTCUSD at 46331.62 done (based on order #3)
+OD	0	10:09:20.783	Core 01	2026.12.11 17:32:05   deal performed [#3 buy 0.1 BTCUSD at 46331.62]
+OJ	0	10:09:20.783	Core 01	2026.12.11 17:32:05   order performed buy 0.1 at 46331.62 [#3 buy 0.1 BTCUSD at 46331.38]
+PS	0	10:09:20.783	Core 01	final balance 86.51 USD
+MJ	0	10:09:20.783	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.704. Test passed in 0:00:01.648 (including ticks preprocessing 0:00:00.032).
+DM	0	10:09:20.783	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:02.352 (including 0:00:00.704 for history data synchronization)
+EL	0	10:09:20.783	Core 01	262 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+GN	0	10:09:20.783	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\FW_20261215T033847940333Z_pivot\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+RJ	0	10:09:21.591	Tester	automatic testing finished
+OE	0	10:09:21.592	Core 01	connection closed

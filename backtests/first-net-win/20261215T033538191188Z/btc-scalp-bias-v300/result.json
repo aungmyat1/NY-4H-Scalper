@@ -1,0 +1,27 @@
+{
+  "strategy": "btc-scalp-bias-v300",
+  "supplemental_check": false,
+  "equity_entry_halt_pct": 2,
+  "trades": 1,
+  "net_profit_usd": -19.02,
+  "final_balance_usd": 80.98,
+  "max_equity_drawdown": "31.57 (28.05%)",
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "reported_history_quality": "100% real ticks",
+  "halt_messages": [
+    "equity loss threshold: initial=100.00 equity=97.83 limit=2.00%; existing position management continues."
+  ],
+  "report": "btc-scalp-bias-v300/FirstNetWin_btc-scalp-bias-v300_20261215T033847940333Z.htm",
+  "input_changes": {
+    "InpBTStopAfterFirstNetWin": [
+      null,
+      "true"
+    ],
+    "InpBTEquityLossHaltPct": [
+      null,
+      "2"
+    ]
+  }
+}

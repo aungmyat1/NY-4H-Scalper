@@ -1,0 +1,21 @@
+; Tester-only BTCUSD comparison; original strategy defaults except documented overrides.
+InpAllowLive=false
+InpRiskPercent=0.25
+InpBreakoutLookback=20
+InpImpulseATR=1.5
+InpContextHours=6
+InpConfirmBars=3
+InpOversold=30.0
+InpStopBufferATR=0.1
+InpTargetR=1.5
+InpMaxSpreadStopPct=15.0
+InpMagicNumber=2026121404
+InpBTEnable=true
+InpBTFixedLots=0.1
+InpBTWindowStart=2026.12.11 15:00:00
+InpBTWindowEnd=2026.12.11 23:00:00
+InpBTCloseAtEnd=true
+InpBTMaxEntries=0
+
+InpBTStopAfterFirstNetWin=true
+InpBTEquityLossHaltPct=2

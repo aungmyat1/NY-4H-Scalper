@@ -1,0 +1,82 @@
+CS	0	10:05:49.537	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:05:49.537	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 61 / 234 Gb disk, UAC, GMT+6
+CS	0	10:05:49.538	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:05:49.539	Startup	cloud network mode is off
+CS	0	10:05:49.539	Startup	initialization finished
+CS	0	10:05:49.709	127.0.0.1	login (build 6410)
+CS	0	10:05:49.730	Network	38288 bytes of account info loaded
+CS	0	10:05:49.730	Network	1478 bytes of tester parameters loaded
+CS	0	10:05:49.731	Network	15556 bytes of input parameters loaded
+CS	0	10:05:49.735	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:05:49.735	Tester	expert file added: Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033538191188Z\ny-4h-range-5m-reentry\NY_4H_Range_5M_Reentry_EA.ex5. 48936 bytes loaded
+CS	0	10:05:49.736	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:05:49.736	Tester	successfully initialized
+CS	0	10:05:49.736	Network	58 Kb of total initialization data received
+CS	0	10:05:49.736	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:05:49.747	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:05:49.748	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:05:49.782	History	BTCUSD: load 27 bytes of history data to synchronize in 0:00:00.000
+CS	0	10:05:49.782	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:05:49.783	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:06:42.268	Ticks	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:52.500
+CS	0	10:06:42.268	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:06:42.356	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:06:42.356	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:06:42.432	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:06:42.432	Tester	BTCUSD,M5: testing of Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033538191188Z\ny-4h-range-5m-reentry\NY_4H_Range_5M_Reentry_EA.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:06:42.432	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:06:42.432	Tester	  InpBTEnable=true
+CS	0	10:06:42.432	Tester	  InpBTFixedLots=0.1
+CS	0	10:06:42.432	Tester	  InpBTWindowStart=1797001200
+CS	0	10:06:42.432	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:06:42.432	Tester	  InpBTCloseAtEnd=true
+CS	0	10:06:42.432	Tester	  InpBTMaxEntries=0
+CS	0	10:06:42.432	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:06:42.432	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:06:42.432	Tester	  === Execution & Safety ====
+CS	0	10:06:42.432	Tester	  InpDryRun=false
+CS	0	10:06:42.432	Tester	  InpMagicNumber=114498502
+CS	0	10:06:42.432	Tester	  InpRiskPercent=0.25
+CS	0	10:06:42.432	Tester	  InpFallbackFixedLots=0.01
+CS	0	10:06:42.432	Tester	  InpMaxSpreadToSLPct=15.0
+CS	0	10:06:42.432	Tester	  InpMaxOpenPositions=1
+CS	0	10:06:42.432	Tester	  InpMaxTradesPerDay=3
+CS	0	10:06:42.432	Tester	  InpDrawRangeLines=true
+CS	0	10:06:42.432	Tester	  === New York Timezone Alignment ====
+CS	0	10:06:42.432	Tester	  InpNYTimeMode=1
+CS	0	10:06:42.432	Tester	  InpBrokerGMTOffsetWinter=2
+CS	0	10:06:42.432	Tester	  InpManualNYShiftHours=-7
+CS	0	10:06:42.432	Tester	  === 4H Range & 5M Re-Entry Rules ====
+CS	0	10:06:42.432	Tester	  InpRewardToRisk=2.0
+CS	0	10:06:42.432	Tester	  InpSLBufferPoints=10.0
+CS	0	10:06:42.432	Tester	  InpMinRangePoints=20.0
+CS	0	10:06:42.432	Tester	  InpUseWideBreakoutCap=true
+CS	0	10:06:42.432	Tester	  InpMaxBreakoutATRMult=2.5
+CS	0	10:06:42.432	Tester	  InpSwingLookbackBars=12
+CS	0	10:06:42.432	Tester	  InpStopTradingNYHour=22
+CS	0	10:06:42.469	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:06:42.695	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 00:05:00   Locked NY 4H Range [20261210]: High=48879.13000 | Low=47513.70000 | Height=136543.0 pts | Bars=48
+CS	0	10:06:42.735	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 11:05:00   Locked NY 4H Range [20261211]: High=46948.08000 | Low=46198.28000 | Height=74980.0 pts | Bars=48
+CS	0	10:06:42.752	Trade	2026.12.11 17:25:00   market buy 0.1 BTCUSD sl: 45644.41 tp: 47453.17 (46230.22 / 46247.33)
+CS	0	10:06:42.752	Trades	2026.12.11 17:25:00   deal #2 buy 0.1 BTCUSD at 46247.33 done (based on order #2)
+CS	0	10:06:42.752	Trade	2026.12.11 17:25:00   deal performed [#2 buy 0.1 BTCUSD at 46247.33]
+CS	0	10:06:42.752	Trade	2026.12.11 17:25:00   order performed buy 0.1 at 46247.33 [#2 buy 0.1 BTCUSD at 46247.33]
+CS	0	10:06:42.752	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 17:25:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 45644.41 tp: 47453.17 [done at 46247.33]
+CS	0	10:06:42.752	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 17:25:00   Order executed: BUY | Entry=46247.33000 | SL=45644.41000 | TP=47453.17000 | Lots=0.10 | retcode=10009 deal=2
+CS	0	10:06:42.752	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 17:25:00   BT_HALT equity loss threshold: initial=100.00 equity=97.78 limit=2.00%; existing position management continues.
+CS	0	10:06:42.804	Trade	2026.12.11 23:00:00   market sell 0.1 BTCUSD, close #2 (46513.33 / 46530.39)
+CS	0	10:06:42.804	Trades	2026.12.11 23:00:00   deal #3 sell 0.1 BTCUSD at 46513.33 done (based on order #3)
+CS	0	10:06:42.804	Trade	2026.12.11 23:00:00   deal performed [#3 sell 0.1 BTCUSD at 46513.33]
+CS	0	10:06:42.804	Trade	2026.12.11 23:00:00   order performed sell 0.1 at 46513.33 [#3 sell 0.1 BTCUSD at 46513.33]
+CS	0	10:06:42.805	NY_4H_Range_5M_Reentry_EA (BTCUSD,M5)	2026.12.11 23:00:00   CTrade::OrderSend: market sell 0.10 position #2 BTCUSD [done at 46513.33]
+CS	0	10:06:42.809	Tester	final balance 126.60 USD
+CS	0	10:06:42.813	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:52.533. Test passed in 0:00:00.590 (including ticks preprocessing 0:00:00.016).
+CS	0	10:06:42.813	Tester	BTCUSD,M5: total time from login to stop testing 0:00:53.123 (including 0:00:52.533 for history data synchronization)
+CS	0	10:06:42.813	Tester	251 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+CS	0	10:06:42.813	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\20261214T193020Z\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:06:42.814	Tester	test Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033538191188Z\ny-4h-range-5m-reentry\NY_4H_Range_5M_Reentr thread finished
+CS	0	10:06:42.856	127.0.0.1	tester forced to close
+CS	0	10:06:42.856	127.0.0.1	prepare for shutdown
+CS	0	10:06:42.856	127.0.0.1	stop immediately
+CS	0	10:06:42.856	127.0.0.1	shutdown finished
+CS	0	10:06:42.984	Server	MetaTester 5 stopped

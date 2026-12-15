@@ -1,0 +1,103 @@
+CL	0	10:10:17.955	Tester	Cloud servers switched off
+CP	0	10:10:21.916	Tester	Local network farm switched off
+KJ	0	10:10:21.916	Tester	"FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5" X64
+CG	0	10:10:27.304	Tester	BTCUSD: history check started
+PL	0	10:10:27.405	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+OJ	0	10:10:27.436	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+DG	0	10:10:27.436	Tester	BTCUSD: preliminary downloading of history ticks completed
+GQ	0	10:10:27.436	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+PD	0	10:10:27.442	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+CE	0	10:10:27.442	Tester	BTCUSD: preliminary downloading of history ticks completed
+DS	0	10:10:27.442	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+CI	0	10:10:27.617	Core 01	agent process started on 127.0.0.1:3000
+DN	0	10:10:27.617	Core 01	connecting to 127.0.0.1:3000
+EI	0	10:10:29.140	Core 01	connected
+HQ	0	10:10:29.199	Core 01	authorized (agent build 6410)
+OD	0	10:10:29.203	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+PP	0	10:10:29.225	Core 01	common synchronization completed
+EH	0	10:10:29.808	Core 01	BTCUSD: history for 2025 year synchronized
+MS	0	10:10:30.034	Core 01	BTCUSD: history for 2026 year synchronized
+FD	0	10:10:30.034	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+ON	0	10:10:30.035	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.781
+PK	0	10:10:30.262	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+CE	0	10:10:33.374	Core 01	MetaTester 5 started on 127.0.0.1:3000
+QO	0	10:10:33.374	Core 01	cloud network mode is off
+NM	0	10:10:33.374	Core 01	initialization finished
+CD	0	10:10:33.374	Core 01	login (build 6410)
+MS	0	10:10:33.374	Core 01	38288 bytes of account info loaded
+LG	0	10:10:33.374	Core 01	1478 bytes of tester parameters loaded
+CS	0	10:10:33.374	Core 01	10436 bytes of input parameters loaded
+QF	0	10:10:33.374	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+QN	0	10:10:33.374	Core 01	expert file added: Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5. 44902 bytes loaded
+NN	0	10:10:33.374	Core 01	1070 Mb available, 12 blocks set for ticks generating
+FO	0	10:10:33.374	Core 01	initial deposit 100.00 USD, leverage 1:500
+KF	0	10:10:33.374	Core 01	successfully initialized
+LL	0	10:10:33.374	Core 01	54 Kb of total initialization data received
+EH	0	10:10:33.374	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+QR	0	10:10:33.374	Core 01	BTCUSD: symbol to be synchronized
+GF	0	10:10:33.374	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+GL	0	10:10:33.374	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.998
+ML	0	10:10:33.374	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+DD	0	10:10:33.374	Core 01	BTCUSD: ticks synchronization started
+FO	0	10:10:33.374	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.062
+NF	0	10:10:33.374	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+PK	0	10:10:33.374	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+PD	0	10:10:33.374	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+CO	0	10:10:33.374	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+LM	0	10:10:33.374	Core 01	BTCUSD,M5: testing of Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+NI	0	10:10:33.374	Core 01	  === Strategy Tester experiment controls ====
+QM	0	10:10:33.374	Core 01	  InpBTEnable=true
+KM	0	10:10:33.374	Core 01	  InpBTFixedLots=0.1
+ED	0	10:10:33.374	Core 01	  InpBTWindowStart=1797001200
+RM	0	10:10:33.374	Core 01	  InpBTWindowEnd=1797030000
+RG	0	10:10:33.374	Core 01	  InpBTCloseAtEnd=true
+RM	0	10:10:33.374	Core 01	  InpBTMaxEntries=0
+KS	0	10:10:33.374	Core 01	  InpBTStopAfterFirstNetWin=true
+PE	0	10:10:33.374	Core 01	  InpBTEquityLossHaltPct=2
+RR	0	10:10:33.374	Core 01	  InpAllowLive=false
+OK	0	10:10:33.374	Core 01	  InpRiskPercent=0.25
+GN	0	10:10:33.374	Core 01	  InpBreakoutLookback=20
+HE	0	10:10:33.374	Core 01	  InpImpulseATR=1.5
+RK	0	10:10:33.374	Core 01	  InpContextHours=6
+GN	0	10:10:33.374	Core 01	  InpConfirmBars=3
+OE	0	10:10:33.374	Core 01	  InpOversold=30.0
+RF	0	10:10:33.374	Core 01	  InpStopBufferATR=0.1
+EO	0	10:10:33.374	Core 01	  InpTargetR=1.5
+FE	0	10:10:33.374	Core 01	  InpMaxSpreadStopPct=15.0
+DR	0	10:10:33.374	Core 01	  InpMagicNumber=2026121404
+LI	0	10:10:33.374	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+IJ	0	10:10:33.374	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+RS	0	10:10:33.374	Core 01	2026.12.11 00:00:00   BB_INIT v1.01: unchanged entry thresholds; tester diagnostics enabled; retry unavailable data within the same M5 bar.
+KI	0	10:10:33.374	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+FR	0	10:10:33.374	Core 01	2026.12.11 00:00:00   BB_H1 closed=2026.12.10 23:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.667 close=47352.83 prior_high=49853.56
+HJ	0	10:10:33.374	Core 01	2026.12.11 01:00:00   BB_H1 closed=2026.12.11 00:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.059 close=46966.61 prior_high=49231.07
+HR	0	10:10:33.374	Core 01	2026.12.11 02:00:00   BB_H1 closed=2026.12.11 01:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.145 close=46910.42 prior_high=49190.21
+LJ	0	10:10:33.374	Core 01	2026.12.11 03:00:00   BB_H1 closed=2026.12.11 02:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.242 close=47347.59 prior_high=49039.61
+ER	0	10:10:33.374	Core 01	2026.12.11 04:00:00   BB_H1 closed=2026.12.11 03:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.832 close=47247.07 prior_high=48879.13
+NJ	0	10:10:33.374	Core 01	2026.12.11 05:00:00   BB_H1 closed=2026.12.11 04:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.944 close=46747.39 prior_high=48879.13
+DR	0	10:10:33.374	Core 01	2026.12.11 06:00:00   BB_H1 closed=2026.12.11 05:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.882 close=46641.81 prior_high=48872.59
+LI	0	10:10:33.374	Core 01	2026.12.11 07:00:00   BB_H1 closed=2026.12.11 06:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.861 close=46683.55 prior_high=48806.99
+EQ	0	10:10:33.374	Core 01	2026.12.11 08:00:00   BB_H1 closed=2026.12.11 07:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.590 close=46605.38 prior_high=48806.99
+FI	0	10:10:33.374	Core 01	2026.12.11 09:00:00   BB_H1 closed=2026.12.11 08:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.101 close=46839.87 prior_high=48806.99
+OQ	0	10:10:33.374	Core 01	2026.12.11 10:00:00   BB_H1 closed=2026.12.11 09:00 breakout=0 bullish=0 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=1.573 close=46294.07 prior_high=48806.99
+II	0	10:10:33.374	Core 01	2026.12.11 11:00:00   BB_H1 closed=2026.12.11 10:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.271 close=46506.12 prior_high=48806.99
+MQ	0	10:10:33.374	Core 01	2026.12.11 12:00:00   BB_H1 closed=2026.12.11 11:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.005 close=46857.52 prior_high=48806.99
+II	0	10:10:33.374	Core 01	2026.12.11 13:00:00   BB_H1 closed=2026.12.11 12:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.802 close=46834.18 prior_high=48694.18
+MQ	0	10:10:33.374	Core 01	2026.12.11 14:00:00   BB_H1 closed=2026.12.11 13:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.689 close=46938.42 prior_high=48035.46
+QH	0	10:10:33.374	Core 01	2026.12.11 15:00:00   BB_H1 closed=2026.12.11 14:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.661 close=46747.65 prior_high=47746.60
+GP	0	10:10:33.374	Core 01	2026.12.11 16:00:00   BB_H1 closed=2026.12.11 15:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.718 close=46580.76 prior_high=47740.97
+FH	0	10:10:33.374	Core 01	2026.12.11 17:00:00   BB_H1 closed=2026.12.11 16:00 breakout=0 bullish=0 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=2.097 close=45717.65 prior_high=47716.88
+LP	0	10:10:33.374	Core 01	2026.12.11 18:00:00   BB_H1 closed=2026.12.11 17:00 breakout=0 bullish=1 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=2.436 close=46701.83 prior_high=47655.31
+HH	0	10:10:33.374	Core 01	2026.12.11 19:00:00   BB_H1 closed=2026.12.11 18:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.941 close=46734.69 prior_high=47655.31
+QP	0	10:10:33.374	Core 01	2026.12.11 20:00:00   BB_H1 closed=2026.12.11 19:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.698 close=46978.51 prior_high=47549.19
+HH	0	10:10:33.374	Core 01	2026.12.11 21:00:00   BB_H1 closed=2026.12.11 20:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.597 close=46803.24 prior_high=47459.48
+CP	0	10:10:33.374	Core 01	2026.12.11 22:00:00   BB_H1 closed=2026.12.11 21:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.591 close=46642.69 prior_high=47442.25
+NO	0	10:10:33.374	Core 01	2026.12.11 23:00:00   BB_H1 closed=2026.12.11 22:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.429 close=46518.24 prior_high=47442.25
+IH	0	10:10:33.374	Core 01	final balance 100.00 USD
+EL	0	10:10:33.374	Core 01	2026.12.11 23:59:58   BB_SUMMARY bars=288 data_waits=0 h1_checks=24 contexts=0 arms=0 confirmations=0 expired_setups=0 window_blocks=0 position_blocks=0 spread_blocks=0 requests=0
+CL	0	10:10:33.374	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.090. Test passed in 0:00:03.087 (including ticks preprocessing 0:00:00.047).
+LO	0	10:10:33.374	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:04.177 (including 0:00:01.090 for history data synchronization)
+HJ	0	10:10:33.374	Core 01	243 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+GO	0	10:10:33.374	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\FW_20261215T033847940333Z_bb\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+JH	0	10:10:35.084	Tester	automatic testing finished
+LR	0	10:10:35.093	Core 01	connection closed

@@ -7,6 +7,12 @@ input datetime InpBTWindowStart  = 0; // Broker-server historical time
 input datetime InpBTWindowEnd    = 0; // Exclusive entry cutoff; broker-server time
 input bool     InpBTCloseAtEnd   = true;
 input int      InpBTMaxEntries   = 0; // 0=all valid entries; 1=first entry only
+input bool     InpBTStopAfterFirstNetWin = false; // Fully closed position, including attributed costs
+input double   InpBTEquityLossHaltPct = 0.0; // Entry halt from initial tester equity; 0=disabled
+
+double g_btInitialEquity=0.0;
+bool g_btEntryHalted=false;
+int g_btLastHistoryCount=-1;
 
 bool BTEnabled()
 {
@@ -16,16 +22,85 @@ bool BTValidConfiguration()
 {
    if(!BTEnabled()) return true;
    if(InpBTWindowStart<=0 || InpBTWindowEnd<=InpBTWindowStart ||
-      InpBTFixedLots<=0 || InpBTMaxEntries<0)
+      InpBTFixedLots<=0 || InpBTMaxEntries<0 ||
+      InpBTEquityLossHaltPct<0 || InpBTEquityLossHaltPct>=100)
    {
       Print("Invalid tester profile: supply ordered broker-time window and positive fixed lots.");
       return false;
    }
+   g_btInitialEquity=AccountInfoDouble(ACCOUNT_EQUITY);
+   g_btEntryHalted=false;
+   g_btLastHistoryCount=-1;
+   if(InpBTEquityLossHaltPct>0 && g_btInitialEquity<=0) return false;
    return true;
+}
+
+// History is evaluated by complete position lifecycle, not by profitable partial
+// exits. Entry/exit commission, swap and fee are included when linked to its ID.
+void BTUpdateEntryHalt(ulong magic)
+{
+   if(!BTEnabled() || g_btEntryHalted) return;
+   if(InpBTEquityLossHaltPct>0 && g_btInitialEquity>0 &&
+      AccountInfoDouble(ACCOUNT_EQUITY)<=g_btInitialEquity*(1.0-InpBTEquityLossHaltPct/100.0))
+   {
+      g_btEntryHalted=true;
+      PrintFormat("BT_HALT equity loss threshold: initial=%.2f equity=%.2f limit=%.2f%%; existing position management continues.",
+                  g_btInitialEquity,AccountInfoDouble(ACCOUNT_EQUITY),InpBTEquityLossHaltPct);
+      return;
+   }
+   if(!InpBTStopAfterFirstNetWin || TimeCurrent()<InpBTWindowStart) return;
+   if(!HistorySelect(InpBTWindowStart,TimeCurrent())) return;
+   int count=HistoryDealsTotal();
+   if(count==g_btLastHistoryCount) return;
+   g_btLastHistoryCount=count;
+   ulong ids[];
+   for(int i=0;i<count;i++)
+   {
+      ulong ticket=HistoryDealGetTicket(i);
+      if(ticket==0 || HistoryDealGetString(ticket,DEAL_SYMBOL)!=_Symbol ||
+         (ulong)HistoryDealGetInteger(ticket,DEAL_MAGIC)!=magic) continue;
+      long entry=HistoryDealGetInteger(ticket,DEAL_ENTRY);
+      if(entry!=DEAL_ENTRY_IN && entry!=DEAL_ENTRY_INOUT) continue;
+      ulong id=(ulong)HistoryDealGetInteger(ticket,DEAL_POSITION_ID);
+      if(id==0) continue;
+      bool known=false;
+      for(int k=0;k<ArraySize(ids);k++) if(ids[k]==id) known=true;
+      if(!known) { int n=ArraySize(ids); ArrayResize(ids,n+1); ids[n]=id; }
+   }
+   for(int k=0;k<ArraySize(ids);k++)
+   {
+      bool stillOpen=false;
+      for(int j=PositionsTotal()-1;j>=0;j--)
+      {
+         if(PositionGetTicket(j)>0 && (ulong)PositionGetInteger(POSITION_IDENTIFIER)==ids[k])
+            stillOpen=true;
+      }
+      if(stillOpen) continue;
+      double net=0;
+      bool hasExit=false;
+      for(int i=0;i<count;i++)
+      {
+         ulong ticket=HistoryDealGetTicket(i);
+         if(ticket==0 || (ulong)HistoryDealGetInteger(ticket,DEAL_POSITION_ID)!=ids[k] ||
+            HistoryDealGetString(ticket,DEAL_SYMBOL)!=_Symbol) continue;
+         long entry=HistoryDealGetInteger(ticket,DEAL_ENTRY);
+         if(entry==DEAL_ENTRY_OUT || entry==DEAL_ENTRY_OUT_BY || entry==DEAL_ENTRY_INOUT) hasExit=true;
+         net+=HistoryDealGetDouble(ticket,DEAL_PROFIT)+HistoryDealGetDouble(ticket,DEAL_COMMISSION)+
+              HistoryDealGetDouble(ticket,DEAL_SWAP)+HistoryDealGetDouble(ticket,DEAL_FEE);
+      }
+      if(hasExit && net>0.00000001)
+      {
+         g_btEntryHalted=true;
+         PrintFormat("BT_HALT first fully closed net winner: position=%I64u net=%.8f; new entries blocked.",ids[k],net);
+         return;
+      }
+   }
 }
 bool BTCanEnter(ulong magic)
 {
    if(!BTEnabled()) return true;
+   BTUpdateEntryHalt(magic);
+   if(g_btEntryHalted) return false;
    datetime now=TimeCurrent();
    if(now<InpBTWindowStart || now>=InpBTWindowEnd) return false;
    if(InpBTMaxEntries>0)
@@ -115,7 +190,10 @@ void BTCancelBlockedPending(CTrade &btTrade,ulong magic)
 
 void BTCloseAtWindowEnd(CTrade &btTrade,ulong magic)
 {
-   if(!BTEnabled() || !InpBTCloseAtEnd || TimeCurrent()<InpBTWindowEnd) return;
+   if(!BTEnabled()) return;
+   BTUpdateEntryHalt(magic);
+   if(g_btEntryHalted) BTCancelBlockedPending(btTrade,magic);
+   if(!InpBTCloseAtEnd || TimeCurrent()<InpBTWindowEnd) return;
    for(int i=PositionsTotal()-1;i>=0;i--)
    {
       ulong ticket=PositionGetTicket(i);
@@ -126,4 +204,6 @@ void BTCloseAtWindowEnd(CTrade &btTrade,ulong magic)
          PrintFormat("Tester session-end close failed: %I64u retcode %u",
                      ticket,btTrade.ResultRetcode());
    }
+   BTUpdateEntryHalt(magic);
+   if(g_btEntryHalted) BTCancelBlockedPending(btTrade,magic);
 }

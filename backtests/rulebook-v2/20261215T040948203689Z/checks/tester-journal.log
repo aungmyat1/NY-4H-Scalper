@@ -1,0 +1,55 @@
+EL	0	10:39:59.956	Tester	Cloud servers switched off
+JP	0	10:40:04.496	Tester	Local network farm switched off
+GI	0	10:40:04.496	Tester	"U2\20261215T040948203689Z\checks\RulebookChecks.ex5" X64
+NE	0	10:40:05.397	Tester	BTCUSD: history check started
+NJ	0	10:40:05.574	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+FH	0	10:40:05.593	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+IQ	0	10:40:05.593	Tester	BTCUSD: preliminary downloading of history ticks completed
+FL	0	10:40:05.593	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+DJ	0	10:40:05.593	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+GG	0	10:40:05.593	Tester	BTCUSD: preliminary downloading of history ticks completed
+PQ	0	10:40:05.593	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+RK	0	10:40:05.688	Core 01	agent process started on 127.0.0.1:3000
+IL	0	10:40:05.688	Core 01	connecting to 127.0.0.1:3000
+KK	0	10:40:06.726	Core 01	connected
+IS	0	10:40:06.776	Core 01	authorized (agent build 6410)
+ME	0	10:40:06.787	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\U2\20261215T040948203689Z\checks\RulebookChecks.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+DD	0	10:40:06.801	Core 01	common synchronization completed
+FM	0	10:40:07.198	Core 01	BTCUSD: history for 2025 year synchronized
+CD	0	10:40:07.307	Core 01	BTCUSD: history for 2026 year synchronized
+LP	0	10:40:07.307	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+CR	0	10:40:07.307	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.485
+HG	0	10:40:07.362	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+EN	0	10:40:07.923	Core 01	MetaTester 5 started on 127.0.0.1:3000
+OK	0	10:40:07.923	Core 01	cloud network mode is off
+LP	0	10:40:07.923	Core 01	initialization finished
+EH	0	10:40:07.923	Core 01	login (build 6410)
+KF	0	10:40:07.923	Core 01	38288 bytes of account info loaded
+NR	0	10:40:07.923	Core 01	1478 bytes of tester parameters loaded
+OF	0	10:40:07.923	Core 01	196 bytes of input parameters loaded
+CS	0	10:40:07.923	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+LS	0	10:40:07.923	Core 01	expert file added: Experts\U2\20261215T040948203689Z\checks\RulebookChecks.ex5. 8760 bytes loaded
+PN	0	10:40:07.923	Core 01	initial deposit 100.00 USD, leverage 1:500
+QD	0	10:40:07.923	Core 01	successfully initialized
+KK	0	10:40:07.923	Core 01	17 Kb of total initialization data received
+OI	0	10:40:07.923	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+KS	0	10:40:07.923	Core 01	BTCUSD: symbol to be synchronized
+MG	0	10:40:07.923	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+OS	0	10:40:07.923	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.530
+OK	0	10:40:07.923	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+RE	0	10:40:07.923	Core 01	BTCUSD: ticks synchronization started
+KN	0	10:40:07.923	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.032
+HE	0	10:40:07.923	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+FH	0	10:40:07.923	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+FK	0	10:40:07.923	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+QN	0	10:40:07.923	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+LJ	0	10:40:07.923	Core 01	BTCUSD,M5: testing of Experts\U2\20261215T040948203689Z\checks\RulebookChecks.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started
+CL	0	10:40:07.923	Core 01	2026.12.11 00:00:00   RULEBOOK_CHECKS checks=29 failures=0
+OE	0	10:40:07.923	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+MP	0	10:40:07.923	Core 01	final balance 100.00 USD
+CJ	0	10:40:07.923	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.590. Test passed in 0:00:00.560 (including ticks preprocessing 0:00:00.031).
+JM	0	10:40:07.923	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:01.150 (including 0:00:00.590 for history data synchronization)
+PL	0	10:40:07.923	Core 01	234 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+RO	0	10:40:07.923	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\U2_20261215T040948203689Z_checks\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+RJ	0	10:40:07.954	Tester	automatic testing finished
+JE	0	10:40:07.954	Core 01	connection closed

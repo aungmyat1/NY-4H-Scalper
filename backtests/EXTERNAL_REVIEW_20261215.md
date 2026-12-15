@@ -13,6 +13,14 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [V2 four-EA rulebook upgrades](rulebook-v2/20261215T040948203689Z/RESULTS.md):
+  user selected NY08:00-12:00, entries after noon. Versioned tester-only variants
+  implement structural stops, directional filters, explicit exits and0.25% risk.
+  All compile cleanly;29 shared-rule checks pass. Four primary USD100 tests place
+  no trades; NY minimum-lot risk exceeds budget. A clearly separate0.01-lot NY
+  execution-only supplement nets+USD2.53 but breaches the primary risk budget.
+  Old source/results and the terminal database copy remain unchanged.
+
 - [Four-strategy first-net-winner profiles](first-net-win/20261215T033538191188Z/RESULTS.md):
   user selected valid entries with a first fully closed net winner entry halt.
   New tester-only controls also latch a 2% initial-equity loss entry halt; existing

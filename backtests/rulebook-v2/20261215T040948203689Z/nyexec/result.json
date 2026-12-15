@@ -1,0 +1,16 @@
+{
+  "strategy": "nyexec",
+  "diagnostic_fixed_lots": true,
+  "compile": "Result: 0 errors, 0 warnings, 2365 ms elapsed, cpu='X64 Regular'",
+  "trades": 1,
+  "net_profit_usd": 2.53,
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "max_equity_drawdown": "3.37 (3.35%)",
+  "history_quality": "100% real ticks",
+  "report": "nyexec/U2_nyexec_20261215T041254095251Z.htm",
+  "lifecycle_summaries": [
+    "bars=288 data_waits=0 signals=1 filled_requests=1 entry_blocks=0"
+  ]
+}

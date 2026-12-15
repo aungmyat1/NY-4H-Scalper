@@ -1,0 +1,78 @@
+CS	0	10:41:37.867	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:41:37.887	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 57 / 234 Gb disk, UAC, GMT+6
+CS	0	10:41:37.903	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:41:37.913	Startup	cloud network mode is off
+CS	0	10:41:37.913	Startup	initialization finished
+CS	0	10:41:38.066	127.0.0.1	login (build 6410)
+CS	0	10:41:38.094	Network	38288 bytes of account info loaded
+CS	0	10:41:38.094	Network	1478 bytes of tester parameters loaded
+CS	0	10:41:38.094	Network	18628 bytes of input parameters loaded
+CS	0	10:41:38.099	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:41:38.100	Tester	expert file added: Experts\U2\20261215T040948203689Z\bias\BTCBias_Rulebook_V2.ex5. 55770 bytes loaded
+CS	0	10:41:38.110	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:41:38.110	Tester	successfully initialized
+CS	0	10:41:38.110	Network	65 Kb of total initialization data received
+CS	0	10:41:38.111	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:41:38.141	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:41:38.142	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:41:39.222	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.054
+CS	0	10:41:39.222	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:41:39.222	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:41:39.294	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.078
+CS	0	10:41:39.294	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:41:39.663	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:41:39.663	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:41:39.806	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:41:39.807	Tester	BTCUSD,M5: testing of Experts\U2\20261215T040948203689Z\bias\BTCBias_Rulebook_V2.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:41:39.807	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:41:39.807	Tester	  InpBTEnable=true
+CS	0	10:41:39.807	Tester	  InpBTFixedLots=0.1
+CS	0	10:41:39.807	Tester	  InpBTWindowStart=1797001200
+CS	0	10:41:39.807	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:41:39.807	Tester	  InpBTCloseAtEnd=true
+CS	0	10:41:39.807	Tester	  InpBTMaxEntries=0
+CS	0	10:41:39.807	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:41:39.807	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:41:39.807	Tester	  InpRiskPct=0.25
+CS	0	10:41:39.807	Tester	  InpDiagnosticFixedLots=false
+CS	0	10:41:39.807	Tester	  InpNYShiftHours=-7
+CS	0	10:41:39.807	Tester	  InpNYRangeStart=8
+CS	0	10:41:39.807	Tester	  InpNYRangeEnd=12
+CS	0	10:41:39.807	Tester	  InpNYEntryEnd=16
+CS	0	10:41:39.807	Tester	  InpNYTargetMode=0
+CS	0	10:41:39.807	Tester	  InpConfirmBars=3
+CS	0	10:41:39.807	Tester	  InpMinRewardRisk=1.5
+CS	0	10:41:39.807	Tester	  InpTargetR=2.0
+CS	0	10:41:39.807	Tester	  InpStopATRBuffer=0.1
+CS	0	10:41:39.807	Tester	  InpSpreadBufferMult=1.5
+CS	0	10:41:39.807	Tester	  InpMaxSpreadStopPct=15.0
+CS	0	10:41:39.807	Tester	  InpStructuralBars=5
+CS	0	10:41:39.807	Tester	  InpRejectionWickBody=1.0
+CS	0	10:41:39.807	Tester	  InpLiquidityBars=20
+CS	0	10:41:39.807	Tester	  InpStallMinutes=30
+CS	0	10:41:39.807	Tester	  InpStallMinR=0.5
+CS	0	10:41:39.807	Tester	  InpMaxHoldMinutes=60
+CS	0	10:41:39.807	Tester	  InpContextHours=3
+CS	0	10:41:39.807	Tester	  InpImpulseATR=1.5
+CS	0	10:41:39.807	Tester	  InpStrongImpulseATR=2.0
+CS	0	10:41:39.807	Tester	  InpImpulseBreakoutBars=3
+CS	0	10:41:39.807	Tester	  InpOversold=30.0
+CS	0	10:41:39.807	Tester	  InpStrongOversold=40.0
+CS	0	10:41:39.807	Tester	  InpSlippagePoints=20
+CS	0	10:41:39.807	Tester	  InpMagicBase=2026121510
+CS	0	10:41:40.037	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	10:41:40.037	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	10:41:40.037	BTCBias_Rulebook_V2 (BTCUSD,M5)	2026.12.11 00:00:00   UPGRADE strategy=2 INIT NY_range=08-12 entry_end=16 risk_pct=0.250 fixed_diagnostic=0
+CS	0	10:41:40.109	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:41:40.882	Tester	final balance 100.00 USD
+CS	0	10:41:40.882	BTCBias_Rulebook_V2 (BTCUSD,M5)	2026.12.11 23:59:58   UPGRADE strategy=2 SUMMARY bars=288 data_waits=0 signals=0 filled_requests=0 entry_blocks=0
+CS	0	10:41:40.937	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.173. Test passed in 0:00:01.697 (including ticks preprocessing 0:00:00.046).
+CS	0	10:41:40.937	Tester	BTCUSD,M5: total time from login to stop testing 0:00:02.870 (including 0:00:01.173 for history data synchronization)
+CS	0	10:41:40.937	Tester	247 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	10:41:40.937	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\U2_20261215T040948203689Z_bias\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:41:40.941	Tester	test Experts\U2\20261215T040948203689Z\bias\BTCBias_Rulebook_V2.ex5 on BTCUSD,M5 thread finished
+CS	0	10:41:41.219	127.0.0.1	tester forced to close
+CS	0	10:41:41.219	127.0.0.1	prepare for shutdown
+CS	0	10:41:41.219	127.0.0.1	stop immediately
+CS	0	10:41:41.219	127.0.0.1	shutdown finished
+CS	0	10:41:41.461	Server	MetaTester 5 stopped

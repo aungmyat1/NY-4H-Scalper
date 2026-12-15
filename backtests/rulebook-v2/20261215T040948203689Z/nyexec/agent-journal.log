@@ -1,0 +1,94 @@
+CS	0	10:43:13.785	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:43:13.785	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 56 / 234 Gb disk, UAC, GMT+6
+CS	0	10:43:13.786	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:43:13.788	Startup	cloud network mode is off
+CS	0	10:43:13.788	Startup	initialization finished
+CS	0	10:43:14.241	127.0.0.1	login (build 6410)
+CS	0	10:43:14.247	Network	38288 bytes of account info loaded
+CS	0	10:43:14.247	Network	1478 bytes of tester parameters loaded
+CS	0	10:43:14.247	Network	18628 bytes of input parameters loaded
+CS	0	10:43:14.250	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:43:14.250	Tester	expert file added: Experts\U2\20261215T041254095251Z\nyexec\NY4H_Rulebook_V2.ex5. 53900 bytes loaded
+CS	0	10:43:14.255	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:43:14.255	Tester	successfully initialized
+CS	0	10:43:14.255	Network	63 Kb of total initialization data received
+CS	0	10:43:14.256	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:43:14.267	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:43:14.268	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:43:14.817	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.541
+CS	0	10:43:14.817	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:43:14.818	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:43:14.867	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.047
+CS	0	10:43:14.867	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:43:15.000	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:43:15.000	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:43:15.072	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:43:15.073	Tester	BTCUSD,M5: testing of Experts\U2\20261215T041254095251Z\nyexec\NY4H_Rulebook_V2.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:43:15.073	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:43:15.073	Tester	  InpBTEnable=true
+CS	0	10:43:15.073	Tester	  InpBTFixedLots=0.01
+CS	0	10:43:15.073	Tester	  InpBTWindowStart=1797001200
+CS	0	10:43:15.073	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:43:15.073	Tester	  InpBTCloseAtEnd=true
+CS	0	10:43:15.073	Tester	  InpBTMaxEntries=0
+CS	0	10:43:15.073	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:43:15.073	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:43:15.073	Tester	  InpRiskPct=0.25
+CS	0	10:43:15.073	Tester	  InpDiagnosticFixedLots=true
+CS	0	10:43:15.073	Tester	  InpNYShiftHours=-7
+CS	0	10:43:15.073	Tester	  InpNYRangeStart=8
+CS	0	10:43:15.073	Tester	  InpNYRangeEnd=12
+CS	0	10:43:15.073	Tester	  InpNYEntryEnd=16
+CS	0	10:43:15.073	Tester	  InpNYTargetMode=0
+CS	0	10:43:15.073	Tester	  InpConfirmBars=3
+CS	0	10:43:15.073	Tester	  InpMinRewardRisk=1.5
+CS	0	10:43:15.073	Tester	  InpTargetR=2.0
+CS	0	10:43:15.073	Tester	  InpStopATRBuffer=0.1
+CS	0	10:43:15.073	Tester	  InpSpreadBufferMult=1.5
+CS	0	10:43:15.073	Tester	  InpMaxSpreadStopPct=15.0
+CS	0	10:43:15.073	Tester	  InpStructuralBars=5
+CS	0	10:43:15.073	Tester	  InpRejectionWickBody=1.0
+CS	0	10:43:15.073	Tester	  InpLiquidityBars=20
+CS	0	10:43:15.073	Tester	  InpStallMinutes=30
+CS	0	10:43:15.073	Tester	  InpStallMinR=0.5
+CS	0	10:43:15.073	Tester	  InpMaxHoldMinutes=60
+CS	0	10:43:15.073	Tester	  InpContextHours=3
+CS	0	10:43:15.073	Tester	  InpImpulseATR=1.5
+CS	0	10:43:15.073	Tester	  InpStrongImpulseATR=2.0
+CS	0	10:43:15.073	Tester	  InpImpulseBreakoutBars=3
+CS	0	10:43:15.073	Tester	  InpOversold=30.0
+CS	0	10:43:15.073	Tester	  InpStrongOversold=40.0
+CS	0	10:43:15.073	Tester	  InpSlippagePoints=20
+CS	0	10:43:15.073	Tester	  InpMagicBase=2026121510
+CS	0	10:43:15.173	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	10:43:15.173	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	10:43:15.174	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 00:00:00   UPGRADE strategy=0 INIT NY_range=08-12 entry_end=16 risk_pct=0.250 fixed_diagnostic=1
+CS	0	10:43:15.210	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:43:15.441	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 00:00:00   UPGRADE strategy=0 RANGE_LOCK NY=08-12 bars=48 high=48806.99 low=47174.17
+CS	0	10:43:15.574	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:00:00   UPGRADE strategy=0 RANGE_LOCK NY=08-12 bars=48 high=46990.58 low=45644.51
+CS	0	10:43:15.575	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:10:00   UPGRADE strategy=0 NY_SWEEP dir=-1 reclaimed=0 structure=46811.15
+CS	0	10:43:15.576	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:15:00   UPGRADE strategy=0 NY_RECLAIM awaiting minor structure break
+CS	0	10:43:15.576	Trade	2026.12.11 19:20:00   market sell 0.01 BTCUSD sl: 47084.89 tp: 46317.55 (46783.25 / 46800.37)
+CS	0	10:43:15.576	Trades	2026.12.11 19:20:00   deal #2 sell 0.01 BTCUSD at 46783.25 done (based on order #2)
+CS	0	10:43:15.576	Trade	2026.12.11 19:20:00   deal performed [#2 sell 0.01 BTCUSD at 46783.25]
+CS	0	10:43:15.576	Trade	2026.12.11 19:20:00   order performed sell 0.01 at 46783.25 [#2 sell 0.01 BTCUSD at 46783.25]
+CS	0	10:43:15.576	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:20:00   CTrade::OrderSend: market sell 0.01 BTCUSD sl: 47084.89 tp: 46317.55 [done at 46783.25]
+CS	0	10:43:15.576	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:20:00   UPGRADE strategy=0 REQUEST tag=U_NY4H_V2 dir=-1 entry=46783.25 sl=47084.89 tp=46317.55 volume=0.01000000 filled=1 retcode=10009
+CS	0	10:43:15.583	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:50:06   BT_HALT equity loss threshold: initial=100.00 equity=97.98 limit=2.00%; existing position management continues.
+CS	0	10:43:15.629	Trade	2026.12.11 23:00:00   market buy 0.01 BTCUSD, close #2 (46513.33 / 46530.39)
+CS	0	10:43:15.629	Trades	2026.12.11 23:00:00   deal #3 buy 0.01 BTCUSD at 46530.39 done (based on order #3)
+CS	0	10:43:15.629	Trade	2026.12.11 23:00:00   deal performed [#3 buy 0.01 BTCUSD at 46530.39]
+CS	0	10:43:15.629	Trade	2026.12.11 23:00:00   order performed buy 0.01 at 46530.39 [#3 buy 0.01 BTCUSD at 46530.39]
+CS	0	10:43:15.629	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 23:00:00   CTrade::OrderSend: market buy 0.01 position #2 BTCUSD [done at 46530.39]
+CS	0	10:43:15.634	Tester	final balance 102.53 USD
+CS	0	10:43:15.635	NY4H_Rulebook_V2 (BTCUSD,M5)	2026.12.11 23:59:58   UPGRADE strategy=0 SUMMARY bars=288 data_waits=0 signals=1 filled_requests=1 entry_blocks=0
+CS	0	10:43:15.640	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.605. Test passed in 0:00:00.794 (including ticks preprocessing 0:00:00.031).
+CS	0	10:43:15.640	Tester	BTCUSD,M5: total time from login to stop testing 0:00:01.399 (including 0:00:00.605 for history data synchronization)
+CS	0	10:43:15.640	Tester	262 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	10:43:15.640	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\U2_20261215T041254095251Z_nyexec\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:43:15.640	Tester	test Experts\U2\20261215T041254095251Z\nyexec\NY4H_Rulebook_V2.ex5 on BTCUSD,M5 thread finished
+CS	0	10:43:15.700	127.0.0.1	tester forced to close
+CS	0	10:43:15.700	127.0.0.1	prepare for shutdown
+CS	0	10:43:15.700	127.0.0.1	stop immediately
+CS	0	10:43:15.700	127.0.0.1	shutdown finished
+CS	0	10:43:16.017	Server	MetaTester 5 stopped

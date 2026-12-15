@@ -1,0 +1,103 @@
+CS	0	10:42:11.016	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:42:11.016	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 56 / 234 Gb disk, UAC, GMT+6
+CS	0	10:42:11.020	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:42:11.023	Startup	cloud network mode is off
+CS	0	10:42:11.023	Startup	initialization finished
+CS	0	10:42:11.239	127.0.0.1	login (build 6410)
+CS	0	10:42:11.247	Network	38288 bytes of account info loaded
+CS	0	10:42:11.247	Network	1478 bytes of tester parameters loaded
+CS	0	10:42:11.247	Network	18628 bytes of input parameters loaded
+CS	0	10:42:11.250	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:42:11.250	Tester	expert file added: Experts\U2\20261215T040948203689Z\bb\BackBurner_Rulebook_V2.ex5. 61936 bytes loaded
+CS	0	10:42:11.253	Tester	946 Mb available, 11 blocks set for ticks generating
+CS	0	10:42:11.253	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:42:11.253	Tester	successfully initialized
+CS	0	10:42:11.253	Network	71 Kb of total initialization data received
+CS	0	10:42:11.253	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:42:11.262	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:42:11.262	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:42:11.889	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.622
+CS	0	10:42:11.889	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:42:11.889	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:42:11.918	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.031
+CS	0	10:42:11.918	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:42:12.144	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:42:12.144	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:42:12.295	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:42:12.295	Tester	BTCUSD,M5: testing of Experts\U2\20261215T040948203689Z\bb\BackBurner_Rulebook_V2.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:42:12.295	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:42:12.295	Tester	  InpBTEnable=true
+CS	0	10:42:12.295	Tester	  InpBTFixedLots=0.1
+CS	0	10:42:12.295	Tester	  InpBTWindowStart=1797001200
+CS	0	10:42:12.295	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:42:12.295	Tester	  InpBTCloseAtEnd=true
+CS	0	10:42:12.295	Tester	  InpBTMaxEntries=0
+CS	0	10:42:12.295	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:42:12.295	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:42:12.295	Tester	  InpRiskPct=0.25
+CS	0	10:42:12.295	Tester	  InpDiagnosticFixedLots=false
+CS	0	10:42:12.295	Tester	  InpNYShiftHours=-7
+CS	0	10:42:12.295	Tester	  InpNYRangeStart=8
+CS	0	10:42:12.295	Tester	  InpNYRangeEnd=12
+CS	0	10:42:12.295	Tester	  InpNYEntryEnd=16
+CS	0	10:42:12.295	Tester	  InpNYTargetMode=0
+CS	0	10:42:12.295	Tester	  InpConfirmBars=3
+CS	0	10:42:12.295	Tester	  InpMinRewardRisk=1.5
+CS	0	10:42:12.295	Tester	  InpTargetR=2.0
+CS	0	10:42:12.295	Tester	  InpStopATRBuffer=0.1
+CS	0	10:42:12.295	Tester	  InpSpreadBufferMult=1.5
+CS	0	10:42:12.295	Tester	  InpMaxSpreadStopPct=15.0
+CS	0	10:42:12.295	Tester	  InpStructuralBars=5
+CS	0	10:42:12.295	Tester	  InpRejectionWickBody=1.0
+CS	0	10:42:12.295	Tester	  InpLiquidityBars=20
+CS	0	10:42:12.295	Tester	  InpStallMinutes=30
+CS	0	10:42:12.296	Tester	  InpStallMinR=0.5
+CS	0	10:42:12.296	Tester	  InpMaxHoldMinutes=60
+CS	0	10:42:12.296	Tester	  InpContextHours=3
+CS	0	10:42:12.296	Tester	  InpImpulseATR=1.5
+CS	0	10:42:12.296	Tester	  InpStrongImpulseATR=2.0
+CS	0	10:42:12.296	Tester	  InpImpulseBreakoutBars=3
+CS	0	10:42:12.296	Tester	  InpOversold=30.0
+CS	0	10:42:12.296	Tester	  InpStrongOversold=40.0
+CS	0	10:42:12.296	Tester	  InpSlippagePoints=20
+CS	0	10:42:12.296	Tester	  InpMagicBase=2026121510
+CS	0	10:42:12.440	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	10:42:12.440	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	10:42:12.440	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 00:00:00   UPGRADE strategy=3 INIT NY_range=08-12 entry_end=16 risk_pct=0.250 fixed_diagnostic=0
+CS	0	10:42:12.487	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:42:12.798	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 00:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.667 breakout=0 stack=0 rising=0
+CS	0	10:42:12.807	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 01:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.059 breakout=0 stack=0 rising=0
+CS	0	10:42:12.818	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 02:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.145 breakout=0 stack=0 rising=0
+CS	0	10:42:12.832	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 03:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.242 breakout=0 stack=0 rising=0
+CS	0	10:42:12.841	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 04:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.832 breakout=0 stack=0 rising=0
+CS	0	10:42:12.853	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 05:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.944 breakout=0 stack=0 rising=0
+CS	0	10:42:12.861	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 06:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.882 breakout=0 stack=0 rising=0
+CS	0	10:42:12.869	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 07:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.861 breakout=0 stack=0 rising=0
+CS	0	10:42:12.875	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 08:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.590 breakout=0 stack=0 rising=0
+CS	0	10:42:12.880	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 09:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.101 breakout=0 stack=0 rising=0
+CS	0	10:42:12.885	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 10:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.573 breakout=0 stack=0 rising=0
+CS	0	10:42:12.892	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 11:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.271 breakout=0 stack=0 rising=0
+CS	0	10:42:12.897	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 12:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=1.005 breakout=0 stack=0 rising=0
+CS	0	10:42:12.905	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 13:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.802 breakout=0 stack=0 rising=0
+CS	0	10:42:12.910	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 14:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.689 breakout=0 stack=0 rising=0
+CS	0	10:42:12.918	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 15:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.661 breakout=0 stack=0 rising=0
+CS	0	10:42:12.926	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 16:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.718 breakout=0 stack=0 rising=0
+CS	0	10:42:12.937	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 17:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=2.097 breakout=0 stack=0 rising=0
+CS	0	10:42:12.953	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 18:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=2.436 breakout=0 stack=0 rising=0
+CS	0	10:42:12.968	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 19:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.941 breakout=0 stack=0 rising=0
+CS	0	10:42:12.982	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 20:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.698 breakout=0 stack=0 rising=0
+CS	0	10:42:12.993	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 21:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.597 breakout=0 stack=0 rising=0
+CS	0	10:42:13.002	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 22:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.591 breakout=0 stack=0 rising=0
+CS	0	10:42:13.010	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 23:00:00   UPGRADE strategy=3 BB_H1 impulse=0 range_atr=0.429 breakout=0 stack=0 rising=0
+CS	0	10:42:13.019	Tester	final balance 100.00 USD
+CS	0	10:42:13.019	BackBurner_Rulebook_V2 (BTCUSD,M5)	2026.12.11 23:59:58   UPGRADE strategy=3 SUMMARY bars=288 data_waits=0 signals=0 filled_requests=0 entry_blocks=0
+CS	0	10:42:13.025	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.666. Test passed in 0:00:01.120 (including ticks preprocessing 0:00:00.031).
+CS	0	10:42:13.025	Tester	BTCUSD,M5: total time from login to stop testing 0:00:01.786 (including 0:00:00.666 for history data synchronization)
+CS	0	10:42:13.025	Tester	248 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	10:42:13.025	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\U2_20261215T040948203689Z_bb\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:42:13.025	Tester	test Experts\U2\20261215T040948203689Z\bb\BackBurner_Rulebook_V2.ex5 on BTCUSD,M5 thread finished
+CS	0	10:42:13.072	127.0.0.1	tester forced to close
+CS	0	10:42:13.072	127.0.0.1	prepare for shutdown
+CS	0	10:42:13.072	127.0.0.1	stop immediately
+CS	0	10:42:13.072	127.0.0.1	shutdown finished
+CS	0	10:42:13.382	Server	MetaTester 5 stopped

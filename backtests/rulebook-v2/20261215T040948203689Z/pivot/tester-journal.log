@@ -1,0 +1,176 @@
+OL	0	10:40:53.415	Tester	Cloud servers switched off
+LP	0	10:40:57.399	Tester	Local network farm switched off
+QG	0	10:40:57.399	Tester	"U2\20261215T040948203689Z\pivot\Pivot_Rulebook_V2.ex5" X64
+PE	0	10:40:57.888	Tester	BTCUSD: history check started
+FJ	0	10:40:58.103	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+IH	0	10:40:58.125	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+NQ	0	10:40:58.125	Tester	BTCUSD: preliminary downloading of history ticks completed
+QO	0	10:40:58.125	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+IJ	0	10:40:58.136	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+NG	0	10:40:58.136	Tester	BTCUSD: preliminary downloading of history ticks completed
+MQ	0	10:40:58.136	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+FK	0	10:40:58.394	Core 01	agent process started on 127.0.0.1:3000
+EL	0	10:40:58.394	Core 01	connecting to 127.0.0.1:3000
+PK	0	10:41:00.445	Core 01	connected
+KS	0	10:41:00.470	Core 01	authorized (agent build 6410)
+MK	0	10:41:00.474	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\U2\20261215T040948203689Z\pivot\Pivot_Rulebook_V2.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+MD	0	10:41:00.490	Core 01	common synchronization completed
+GL	0	10:41:00.922	Core 01	BTCUSD: history for 2025 year synchronized
+NG	0	10:41:01.088	Core 01	BTCUSD: history for 2026 year synchronized
+EP	0	10:41:01.088	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+LR	0	10:41:01.089	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.578
+OG	0	10:41:01.375	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+OQ	0	10:41:02.813	Core 01	MetaTester 5 started on 127.0.0.1:3000
+EK	0	10:41:02.813	Core 01	cloud network mode is off
+JQ	0	10:41:02.813	Core 01	initialization finished
+OH	0	10:41:02.813	Core 01	login (build 6410)
+IG	0	10:41:02.813	Core 01	38288 bytes of account info loaded
+HS	0	10:41:02.813	Core 01	1478 bytes of tester parameters loaded
+LG	0	10:41:02.813	Core 01	18628 bytes of input parameters loaded
+ER	0	10:41:02.813	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+IO	0	10:41:02.813	Core 01	expert file added: Experts\U2\20261215T040948203689Z\pivot\Pivot_Rulebook_V2.ex5. 56560 bytes loaded
+LO	0	10:41:02.813	Core 01	initial deposit 100.00 USD, leverage 1:500
+ME	0	10:41:02.813	Core 01	successfully initialized
+LL	0	10:41:02.813	Core 01	65 Kb of total initialization data received
+OH	0	10:41:02.813	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+CR	0	10:41:02.813	Core 01	BTCUSD: symbol to be synchronized
+QF	0	10:41:02.813	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+NL	0	10:41:02.813	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.854
+KL	0	10:41:02.813	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+ND	0	10:41:02.813	Core 01	BTCUSD: ticks synchronization started
+GO	0	10:41:02.813	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.094
+DF	0	10:41:02.813	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+JK	0	10:41:02.813	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+FD	0	10:41:02.813	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+MO	0	10:41:02.813	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+GP	0	10:41:02.813	Core 01	BTCUSD,M5: testing of Experts\U2\20261215T040948203689Z\pivot\Pivot_Rulebook_V2.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+DO	0	10:41:02.813	Core 01	  === Strategy Tester experiment controls ====
+OK	0	10:41:02.813	Core 01	  InpBTEnable=true
+EO	0	10:41:02.813	Core 01	  InpBTFixedLots=0.1
+KJ	0	10:41:02.813	Core 01	  InpBTWindowStart=1797001200
+DS	0	10:41:02.813	Core 01	  InpBTWindowEnd=1797030000
+HE	0	10:41:02.813	Core 01	  InpBTCloseAtEnd=true
+PK	0	10:41:02.813	Core 01	  InpBTMaxEntries=0
+IQ	0	10:41:02.813	Core 01	  InpBTStopAfterFirstNetWin=true
+FG	0	10:41:02.813	Core 01	  InpBTEquityLossHaltPct=2
+QR	0	10:41:02.813	Core 01	  InpRiskPct=0.25
+DE	0	10:41:02.813	Core 01	  InpDiagnosticFixedLots=false
+FO	0	10:41:02.813	Core 01	  InpNYShiftHours=-7
+PS	0	10:41:02.813	Core 01	  InpNYRangeStart=8
+NJ	0	10:41:02.813	Core 01	  InpNYRangeEnd=12
+CL	0	10:41:02.813	Core 01	  InpNYEntryEnd=16
+ER	0	10:41:02.813	Core 01	  InpNYTargetMode=0
+EG	0	10:41:02.813	Core 01	  InpConfirmBars=3
+LR	0	10:41:02.813	Core 01	  InpMinRewardRisk=1.5
+QK	0	10:41:02.813	Core 01	  InpTargetR=2.0
+LF	0	10:41:02.813	Core 01	  InpStopATRBuffer=0.1
+IR	0	10:41:02.813	Core 01	  InpSpreadBufferMult=1.5
+NJ	0	10:41:02.813	Core 01	  InpMaxSpreadStopPct=15.0
+PN	0	10:41:02.813	Core 01	  InpStructuralBars=5
+NH	0	10:41:02.813	Core 01	  InpRejectionWickBody=1.0
+LG	0	10:41:02.813	Core 01	  InpLiquidityBars=20
+RR	0	10:41:02.813	Core 01	  InpStallMinutes=30
+EJ	0	10:41:02.813	Core 01	  InpStallMinR=0.5
+FM	0	10:41:02.813	Core 01	  InpMaxHoldMinutes=60
+KR	0	10:41:02.813	Core 01	  InpContextHours=3
+JH	0	10:41:02.813	Core 01	  InpImpulseATR=1.5
+CM	0	10:41:02.813	Core 01	  InpStrongImpulseATR=2.0
+EK	0	10:41:02.813	Core 01	  InpImpulseBreakoutBars=3
+EL	0	10:41:02.813	Core 01	  InpOversold=30.0
+EQ	0	10:41:02.813	Core 01	  InpStrongOversold=40.0
+DK	0	10:41:02.813	Core 01	  InpSlippagePoints=20
+LR	0	10:41:02.813	Core 01	  InpMagicBase=2026121510
+NK	0	10:41:02.813	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+KK	0	10:41:02.813	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+FM	0	10:41:02.813	Core 01	2026.12.11 00:00:00   UPGRADE strategy=1 INIT NY_range=08-12 entry_end=16 risk_pct=0.250 fixed_diagnostic=0
+IN	0	10:41:02.813	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+EF	0	10:41:02.813	Core 01	2026.12.11 15:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+FD	0	10:41:02.813	Core 01	2026.12.11 15:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+NJ	0	10:41:02.813	Core 01	2026.12.11 15:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+MH	0	10:41:02.813	Core 01	2026.12.11 15:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+CO	0	10:41:02.813	Core 01	2026.12.11 15:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+DM	0	10:41:02.813	Core 01	2026.12.11 15:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GQ	0	10:41:02.813	Core 01	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+EQ	0	10:41:02.813	Core 01	BTCUSD,Daily: 1 bar from 2026.12.11 00:00 added
+QG	0	10:41:02.813	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+QR	0	10:41:02.813	Core 01	2026.12.11 16:30:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+RP	0	10:41:02.813	Core 01	2026.12.11 16:35:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+DO	0	10:41:02.813	Core 01	2026.12.11 16:40:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+CM	0	10:41:02.813	Core 01	2026.12.11 16:45:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+KK	0	10:41:02.813	Core 01	2026.12.11 16:50:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+LI	0	10:41:02.813	Core 01	2026.12.11 16:55:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+GD	0	10:41:02.813	Core 01	2026.12.11 17:00:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+HR	0	10:41:02.813	Core 01	2026.12.11 17:05:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+PP	0	10:41:02.813	Core 01	2026.12.11 17:10:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+ON	0	10:41:02.813	Core 01	2026.12.11 17:15:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+IM	0	10:41:02.813	Core 01	2026.12.11 17:20:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+JK	0	10:41:02.813	Core 01	2026.12.11 17:25:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+RI	0	10:41:02.813	Core 01	2026.12.11 17:30:00   UPGRADE strategy=1 PIVOT_BLOCK NY open exclusion 09:30-10:35
+KK	0	10:41:02.813	Core 01	2026.12.11 17:35:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IN	0	10:41:02.813	Core 01	2026.12.11 17:40:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JL	0	10:41:02.813	Core 01	2026.12.11 17:45:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RR	0	10:41:02.813	Core 01	2026.12.11 17:50:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+QP	0	10:41:02.813	Core 01	2026.12.11 17:55:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+PG	0	10:41:02.813	Core 01	2026.12.11 18:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+OE	0	10:41:02.813	Core 01	2026.12.11 18:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GK	0	10:41:02.813	Core 01	2026.12.11 18:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+HI	0	10:41:02.813	Core 01	2026.12.11 18:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RL	0	10:41:02.813	Core 01	2026.12.11 18:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+QR	0	10:41:02.813	Core 01	2026.12.11 18:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IP	0	10:41:02.813	Core 01	2026.12.11 18:30:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JF	0	10:41:02.813	Core 01	2026.12.11 18:35:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+LE	0	10:41:02.813	Core 01	2026.12.11 18:40:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+KK	0	10:41:02.813	Core 01	2026.12.11 18:45:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+CI	0	10:41:02.813	Core 01	2026.12.11 18:50:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+DO	0	10:41:02.813	Core 01	2026.12.11 18:55:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+OR	0	10:41:02.813	Core 01	2026.12.11 19:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+PP	0	10:41:02.813	Core 01	2026.12.11 19:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+HF	0	10:41:02.813	Core 01	2026.12.11 19:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GD	0	10:41:02.813	Core 01	2026.12.11 19:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+QK	0	10:41:02.813	Core 01	2026.12.11 19:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RI	0	10:41:02.813	Core 01	2026.12.11 19:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JO	0	10:41:02.813	Core 01	2026.12.11 19:30:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IM	0	10:41:02.813	Core 01	2026.12.11 19:35:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+LP	0	10:41:02.813	Core 01	2026.12.11 19:40:01   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+LF	0	10:41:02.813	Core 01	2026.12.11 19:45:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+DD	0	10:41:02.813	Core 01	2026.12.11 19:50:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+CJ	0	10:41:02.813	Core 01	2026.12.11 19:55:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+II	0	10:41:02.813	Core 01	2026.12.11 20:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JO	0	10:41:02.813	Core 01	2026.12.11 20:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RM	0	10:41:02.813	Core 01	2026.12.11 20:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+QS	0	10:41:02.813	Core 01	2026.12.11 20:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GF	0	10:41:02.813	Core 01	2026.12.11 20:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+HD	0	10:41:02.813	Core 01	2026.12.11 20:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+PJ	0	10:41:02.813	Core 01	2026.12.11 20:30:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+OH	0	10:41:02.813	Core 01	2026.12.11 20:35:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+EO	0	10:41:02.813	Core 01	2026.12.11 20:40:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+FM	0	10:41:02.813	Core 01	2026.12.11 20:45:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+NS	0	10:41:02.813	Core 01	2026.12.11 20:50:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+MQ	0	10:41:02.813	Core 01	2026.12.11 20:55:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JD	0	10:41:02.813	Core 01	2026.12.11 21:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IJ	0	10:41:02.813	Core 01	2026.12.11 21:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+QH	0	10:41:02.813	Core 01	2026.12.11 21:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RN	0	10:41:02.813	Core 01	2026.12.11 21:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+HM	0	10:41:02.813	Core 01	2026.12.11 21:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GS	0	10:41:02.813	Core 01	2026.12.11 21:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+OQ	0	10:41:02.813	Core 01	2026.12.11 21:30:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+PG	0	10:41:02.813	Core 01	2026.12.11 21:35:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+DJ	0	10:41:02.813	Core 01	2026.12.11 21:40:02   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+EH	0	10:41:02.813	Core 01	2026.12.11 21:45:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+MN	0	10:41:02.813	Core 01	2026.12.11 21:50:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+NL	0	10:41:02.813	Core 01	2026.12.11 21:55:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+GS	0	10:41:02.813	Core 01	2026.12.11 22:00:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+HQ	0	10:41:02.813	Core 01	2026.12.11 22:05:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+PG	0	10:41:02.813	Core 01	2026.12.11 22:10:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+OE	0	10:41:02.813	Core 01	2026.12.11 22:15:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IH	0	10:41:02.813	Core 01	2026.12.11 22:20:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+JN	0	10:41:02.813	Core 01	2026.12.11 22:25:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+RL	0	10:41:02.813	Core 01	2026.12.11 22:30:00   UPGRADE strategy=1 PIVOT_BLOCK directional EMA/RSI alignment
+IL	0	10:41:02.813	Core 01	final balance 100.00 USD
+EH	0	10:41:02.813	Core 01	2026.12.11 23:59:58   UPGRADE strategy=1 SUMMARY bars=288 data_waits=0 signals=0 filled_requests=0 entry_blocks=0
+PG	0	10:41:02.813	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.982. Test passed in 0:00:01.362 (including ticks preprocessing 0:00:00.047).
+MR	0	10:41:02.813	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:02.344 (including 0:00:00.982 for history data synchronization)
+GO	0	10:41:02.813	Core 01	282 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+KR	0	10:41:02.813	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\U2_20261215T040948203689Z_pivot\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+NO	0	10:41:02.903	Tester	automatic testing finished
+DF	0	10:41:02.905	Core 01	connection closed

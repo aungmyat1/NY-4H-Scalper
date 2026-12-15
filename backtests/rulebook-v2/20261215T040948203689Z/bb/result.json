@@ -1,0 +1,16 @@
+{
+  "strategy": "bb",
+  "compile": "Result: 0 errors, 0 warnings, 2426 ms elapsed, cpu='X64 Regular'",
+  "trades": 0,
+  "net_profit_usd": 0.0,
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "max_equity_drawdown": "0.00 (0.00%)",
+  "history_quality": "100% real ticks",
+  "report": "bb/U2_bb_20261215T040948203689Z.htm",
+  "diagnostic_fixed_lots": false,
+  "lifecycle_summaries": [
+    "bars=288 data_waits=0 signals=0 filled_requests=0 entry_blocks=0"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "strategy": "checks",
+  "compile": "Result: 0 errors, 0 warnings, 1268 ms elapsed, cpu='X64 Regular'",
+  "trades": 0,
+  "net_profit_usd": 0.0,
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "max_equity_drawdown": "0.00 (0.00%)",
+  "history_quality": "100% real ticks",
+  "report": "checks/U2_checks_20261215T040948203689Z.htm",
+  "diagnostic_fixed_lots": false,
+  "lifecycle_summaries": []
+}

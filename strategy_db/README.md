@@ -1,5 +1,14 @@
 # Strategy database (`E:\4NY Sclap\strategy_db`)
 
+## Standardized rulebook profiles - 2026-12-15
+Four supplied normalized profiles are now stored in `trading_strategies`, mapped
+to existing strategy IDs. Query `strategy_rulebook_four_columns` for Entry Window,
+Trigger, Confirmation and Trade Management. The core registry remains five rows.
+Read [STANDARDIZED_PROFILES.md](STANDARDIZED_PROFILES.md) before using them:
+the imported requirements differ from V2 code and are marked proposed, not implemented.
+Input: `standardized_strategies.json`; structured export:
+`exports/standardized_four_columns.json`. No EA parameters changed on import.
+
 SQLite store for strategy definitions, deterministic rules, parameters, setups,
 evidence status, hash-bound artifacts and future trade attribution.
 

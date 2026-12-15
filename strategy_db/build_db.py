@@ -37,7 +37,7 @@ def build(db_path=DB_PATH, seeds=None):
     conn=sqlite3.connect(db_path)
     try:
         conn.execute("PRAGMA foreign_keys=ON")
-        schema=[ROOT/"schema.sql", ROOT/"research_schema.sql"]
+        schema=[ROOT/"schema.sql", ROOT/"research_schema.sql", ROOT/"standardized_schema.sql"]
         seeds=list(sorted(ROOT.glob("seed_*.sql")) if seeds is None else seeds)
         # executescript normally commits pending work. One explicit transaction
         # around all scripts ensures migrations and seeds roll back together.

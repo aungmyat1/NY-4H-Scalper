@@ -13,6 +13,13 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [Standardized database profiles](../strategy_db/STANDARDIZED_PROFILES.md):
+  four supplied normalized rulebooks imported additively into workspace/demo-copy
+  databases, with four-column JSON view/export and stable mappings. Existing five
+  strategies and research history preserved. Profiles are proposed requirements;
+  V2 implementation differences remain explicit. Reviewer snapshot/report:
+  `review/standardized-20261215/`.27 database tests pass; no EA/preset changes.
+
 - [V2 four-EA rulebook upgrades](rulebook-v2/20261215T040948203689Z/RESULTS.md):
   user selected NY08:00-12:00, entries after noon. Versioned tester-only variants
   implement structural stops, directional filters, explicit exits and0.25% risk.

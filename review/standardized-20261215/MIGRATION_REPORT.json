@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Asia/Rangoon",
+  "scope": "Additive declarative profiles only; no EA or preset changes",
+  "tests": "27/27 unittest cases passed before applying migration",
+  "databases": [
+    {
+      "database": "E:\\4NY Sclap\\strategy_db\\strategies.db",
+      "backup": "E:\\4NY Sclap\\strategy_db\\strategies.before-standardized-20261215T042414119852Z.db",
+      "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+      "profiles_changed": 4,
+      "registered_strategies": 5,
+      "profiles": 4,
+      "normalized_sha256": "00eceab25972eb5b644dcd40d5a49ce403baad14d34df89075fdc774220865c1",
+      "legacy_tables_preserved": 21,
+      "legacy_rows_preserved": 378,
+      "prior_audit_rows_preserved": 24,
+      "audit_rows_added": 4,
+      "idempotent_repeat_changes": 0,
+      "label": "workspace"
+    },
+    {
+      "database": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\StrategyDatabase\\strategies.db",
+      "backup": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\StrategyDatabase\\strategies.before-standardized-20261215T042414590935Z.db",
+      "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+      "profiles_changed": 4,
+      "registered_strategies": 5,
+      "profiles": 4,
+      "normalized_sha256": "00eceab25972eb5b644dcd40d5a49ce403baad14d34df89075fdc774220865c1",
+      "legacy_tables_preserved": 21,
+      "legacy_rows_preserved": 378,
+      "prior_audit_rows_preserved": 24,
+      "audit_rows_added": 4,
+      "idempotent_repeat_changes": 0,
+      "label": "demo_1144985_copy"
+    }
+  ],
+  "dst_examples": {
+    "winter_noon_ny": "2026-12-11 23:30 MMT",
+    "summer_noon_ny": "2026-06-11 22:30 MMT"
+  },
+  "registered_strategies": 5,
+  "normalized_profiles": 4,
+  "attachment_sha256": "afa19fa2df16e567189f493386bb4938f8a7e356ce2eac56ffd23c872ae2f74f",
+  "supplied_json_values_preserved": true,
+  "view_refinement": [
+    {
+      "label": "workspace",
+      "backup": "E:\\4NY Sclap\\strategy_db\\strategies.before-standardized-20261215T042645854901Z.db",
+      "profiles_changed": 0,
+      "change": "Four-column Exit object explicitly exposes BTC time-stop and BackBurner setup expiry"
+    },
+    {
+      "label": "demo_1144985_copy",
+      "backup": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\StrategyDatabase\\strategies.before-standardized-20261215T042646585338Z.db",
+      "profiles_changed": 0,
+      "change": "Four-column Exit object explicitly exposes BTC time-stop and BackBurner setup expiry"
+    }
+  ]
+}

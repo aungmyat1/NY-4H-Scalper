@@ -1,0 +1,222 @@
+[
+  {
+    "strategy_id": "backburner_rsi_pullback",
+    "strategy_name": "BackBurner",
+    "registered_strategy_id": "tcg-backburner-btc-m5-research",
+    "implementation_status": "PROPOSED_REQUIRES_ALIGNMENT",
+    "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "00:00-23:59 (event-driven within 3h of H1 impulse)",
+      "window_mmt_winter": "00:00-23:59 (event-driven within 3h of H1 impulse)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Long only after a strong bullish H1 breakout impulse",
+      "blocked_est": "More than 3 hours after H1 impulse",
+      "blocked_mmt_winter": "More than 3 hours after H1 impulse",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": 3.0,
+      "clock_windows": [
+        {
+          "start_minute": 0,
+          "end_minute_exclusive": 1440,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "First M5 RSI dip <30 (or <35-40 on strong H1 impulse at breakout/EMA retest)",
+    "confirmation": "Bullish M5 candle closes with RSI recovering to >=30 (or >=40)",
+    "trade_management": {
+      "SL": "Below M5 pullback/sweep low plus spread buffer",
+      "TP": "Scale out on initial momentum bounce or resistance zone",
+      "Exit": {
+        "session_cutoff_est": null,
+        "session_cutoff_mmt_winter": null,
+        "time_stop_rule": null,
+        "setup_expiry_hours": 3.0
+      },
+      "Trailing_or_scale": "Trail stop under higher M5 lows; expire setup if impulse fades",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    },
+    "differences_from_v2": [
+      "Supplied max risk cap is0.5%; V2 diagnostics used0.25% planned stop risk. No EA sizing/preset change occurs on import",
+      "This is a declarative proposed profile, not an executable or backtest-validated implementation",
+      "Requested24/7 event eligibility with no session cutoff; V2 still gates entries08:00-16:00 NY and exits at16:00/60-minute hold",
+      "Requested high-volume strong impulse; V2 defines strength by H1 ATR range and does not verify high volume",
+      "V2 selects RSI40 for strong contexts,0.25 M5 ATR key-level proximity, half at1R and a2R runner; incoming text leaves alternatives open"
+    ],
+    "unresolved": [
+      "Define high-volume threshold and choose35 versus40 strong-impulse RSI threshold",
+      "Define bounce/resistance scale-out event and exact fading/expiry rules",
+      "Clarify freeze_stop_after_entry=true versus higher-low trailing: preserve the supplied flag without interpreting it as a ban on tightening"
+    ]
+  },
+  {
+    "strategy_id": "btc_bias_20bar_sweep",
+    "strategy_name": "BTC Bias",
+    "registered_strategy_id": "btc-scalp-bias-v300",
+    "implementation_status": "PROPOSED_REQUIRES_ALIGNMENT",
+    "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "03:00-16:00 (plus active Asian trend)",
+      "window_mmt_winter": "14:30-03:30 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Follow clear directional H1 trend only; block neutral/range-bound H1",
+      "blocked_est": "Neutral H1 regime windows",
+      "blocked_mmt_winter": "Neutral H1 regime windows",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 180,
+          "end_minute_exclusive": 960,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "Sweep of preceding 20-bar high (H1 downtrend) or 20-bar low (H1 uptrend)",
+    "confirmation": "Reclaim close back inside 20-bar level with directional body and follow-through",
+    "trade_management": {
+      "SL": "Frozen beyond sweep wick extreme plus spread buffer",
+      "TP": "Prior opposing swing/liquidity pool or 2R target",
+      "Exit": {
+        "session_cutoff_est": "16:00",
+        "session_cutoff_mmt_winter": "03:30 (+1d)",
+        "time_stop_rule": "Time-stop if price stalls without momentum expansion",
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Time-stop if price stalls without momentum expansion",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    },
+    "differences_from_v2": [
+      "Supplied max risk cap is0.5%; V2 diagnostics used0.25% planned stop risk. No EA sizing/preset change occurs on import",
+      "This is a declarative proposed profile, not an executable or backtest-validated implementation",
+      "Requested03:00-16:00 plus active Asian trend; V2 uses08:00-16:00 only",
+      "V2 selects fixed2R with30-minute stall check and60-minute maximum hold; requested opposing-liquidity alternative is not selected"
+    ],
+    "unresolved": [
+      "Active Asian trend hours/regime algorithm are unspecified; do not invent an extra clock window",
+      "Select structural target versus2R and exact stall condition"
+    ]
+  },
+  {
+    "strategy_id": "ny4h_fakeout",
+    "strategy_name": "NY4H",
+    "registered_strategy_id": "ny-4h-range-5m-reentry",
+    "implementation_status": "PROPOSED_REQUIRES_ALIGNMENT",
+    "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "12:00-15:30",
+      "window_mmt_winter": "23:30-03:00 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Trade reversals only after the 08:00-12:00 EST 4H range closes",
+      "blocked_est": "08:00-12:00",
+      "blocked_mmt_winter": "19:30-23:30",
+      "allow_neutral_htf": 1,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 720,
+          "end_minute_exclusive": 930,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "M5 candle breaks and closes outside the completed 4H range high/low",
+    "confirmation": "Later M5 candle closes back inside range and shifts internal M5 structure",
+    "trade_management": {
+      "SL": "Beyond sweep wick/range extreme plus spread and volatility buffer",
+      "TP": "Range midpoint (50%) or opposite range edge; close at 16:00 EST cutoff",
+      "Exit": {
+        "session_cutoff_est": "16:00",
+        "session_cutoff_mmt_winter": "03:30 (+1d)",
+        "time_stop_rule": null,
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Optional partial lock at range midpoint; hard flat at 16:00 EST",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    },
+    "differences_from_v2": [
+      "Supplied max risk cap is0.5%; V2 diagnostics used0.25% planned stop risk. No EA sizing/preset change occurs on import",
+      "This is a declarative proposed profile, not an executable or backtest-validated implementation",
+      "Requested last entry 15:30 NY; V2 permits entries until16:00",
+      "Requested outside close trigger; V2 accepts wick-only sweeps before reclaim/structure confirmation",
+      "Optional midpoint partial not implemented in V2; primary V2 midpoint/alternative opposite target exists"
+    ],
+    "unresolved": [
+      "Select midpoint versus opposite-edge target and whether partial lock is enabled",
+      "Freeze exact structure-shift, confirmation expiry and buffer definitions"
+    ]
+  },
+  {
+    "strategy_id": "pivot_market_variant",
+    "strategy_name": "Pivot Market Variant",
+    "registered_strategy_id": "pivot-ema-rsi-scalper-v148",
+    "implementation_status": "PROPOSED_REQUIRES_ALIGNMENT",
+    "source_sha256": "29bcc5c058a19705ae9e4b64201f8c9b82b00af0b06138e4ba80931e86b54946",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "07:00-09:30, 10:35-14:00",
+      "window_mmt_winter": "18:30-21:00, 22:05-01:30 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Follow H1 trend with EMA and RSI alignment (>50 long, <50 short)",
+      "blocked_est": "09:30-10:35",
+      "blocked_mmt_winter": "21:00-22:05",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 420,
+          "end_minute_exclusive": 570,
+          "timezone": "America/New_York"
+        },
+        {
+          "start_minute": 635,
+          "end_minute_exclusive": 840,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "Price pulls back to touch or sweep a Daily/Weekly Pivot level",
+    "confirmation": "M5 rejection candle (pin bar or engulfing) closes in H1 trend direction",
+    "trade_management": {
+      "SL": "Beyond relevant H1/Pivot swing level (wider than raw M5 wick) plus buffer",
+      "TP": "1.5R to 2R+ or next opposing Pivot level",
+      "Exit": {
+        "session_cutoff_est": "14:00",
+        "session_cutoff_mmt_winter": "01:30 (+1d)",
+        "time_stop_rule": null,
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Optional 50% partial close at 1R with stop moved to breakeven",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    },
+    "differences_from_v2": [
+      "Supplied max risk cap is0.5%; V2 diagnostics used0.25% planned stop risk. No EA sizing/preset change occurs on import",
+      "This is a declarative proposed profile, not an executable or backtest-validated implementation",
+      "Requested07:00-09:30 and10:35-14:00 NY; V2 uses08:00-16:00 with the same open exclusion",
+      "Requested14:00 cutoff; V2 uses60-minute hold/16:00 cutoff",
+      "Requested Daily/Weekly pivots; V2 uses prior broker-D1 pivots only",
+      "Requested H1/Pivot swing stop; V2 uses pivot plus previous5 M5 extremes",
+      "V2 additionally requires directional M5 EMA/RSI; its wick rejection does not implement an engulfing-only alternative",
+      "Optional1R partial/breakeven is not implemented in Pivot V2"
+    ],
+    "unresolved": [
+      "Select daily versus weekly pivot construction and exact H1 swing lookback",
+      "Select pin-bar versus engulfing definition, target and optional partial/breakeven policy"
+    ]
+  }
+]

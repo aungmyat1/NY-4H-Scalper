@@ -3,6 +3,17 @@
 Applied 2026-12-15 from the user-supplied normalized schema/JSON. This is an
 additive catalogue import, not an EA/preset implementation or a performance claim.
 
+## Current NY4H correction
+The owner subsequently restored `ny4h_fakeout` to the first NY00:00-04:00
+reference candle, eligibility04:00-16:00, an M5 outside close followed by a
+subsequent inside close, sweep-tip stop plus buffer, and fixed2R/session cutoff.
+It no longer requests the noon range, midpoint target or extra structure shift.
+Only this profile was updated in the workspace and demo database copies. The
+other three profiles, including their provenance timestamps/hashes, were preserved.
+See `review/ny4h-first4h-20261215/` for the current self-contained record/snapshot.
+The Uncensored Trader attribution is user-supplied; the original media was not
+independently inspected. The16:00 cutoff/risk caps remain project conventions.
+
 ## Storage and identity
 
 - `trading_strategies`: supplied flat fields, with risk_gates flattened into
@@ -34,8 +45,11 @@ Every profile is marked `PROPOSED_REQUIRES_ALIGNMENT`. This does not mean the
 existing V2 EA now executes that profile. Exact differences are queryable in
 differences_json and the export. Examples:
 
-- NY4H: requested entry12:00-15:30 and an M5 close outside before reclaim;
-  V2 uses12:00-16:00 and accepts wick-only sweeps before structure confirmation.
+- NY4H: current profile requests reference00:00-04:00, entry04:00-16:00 and
+  fixed2R. V2 still uses reference08:00-12:00, post-noon eligibility and range
+  midpoint/opposite targets. V2 also accepts wick-only sweeps and requires an
+  extra structure shift within3 bars, unlike the current profile's subsequent
+  inside-close confirmation. No V2 EA/preset changed in this database correction.
 - Pivot: requested07:00-09:30/10:35-14:00,14:00 cutoff, daily/weekly pivots and
   H1/Pivot swing stops; V2 has different general hours, D1 pivots and5-M5-bar
   structure. Optional partial/breakeven and engulfing-only entry remain unselected.
@@ -94,6 +108,8 @@ WHERE start_minute <= :ny_minute
 
 ```powershell
 python strategy_db/import_standardized_profiles.py
+# For a targeted NY-only update, preserving other profiles' provenance:
+python strategy_db/import_standardized_profiles.py --strategy-id ny4h_fakeout
 python -m unittest discover -s strategy_db -p 'test_*.py' -v
 ```
 
@@ -114,4 +130,8 @@ Before-migration DB backups exist beside each database. No EA, report, preset,
 account setting or terminal state was modified. See
 `review/standardized-20261215/MIGRATION_REPORT.json` for measured preservation
 counts, backups and hashes, and `strategies.snapshot.db` for a reviewer snapshot.
-All27 Python database tests passed, including9 new profile tests.
+The initial import passed27 tests; the current NY-only correction passes29,
+including11 profile tests. The added tests check the restored first4H/2R fields
+and that a targeted update preserves other profile rows, windows and provenance.
+The original import snapshot in `review/standardized-20261215/` remains historical;
+its source-file manifest corresponds to commit39a7999, before this NY correction.

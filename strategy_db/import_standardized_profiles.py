@@ -11,15 +11,17 @@ import sqlite3
 
 ROOT = Path(__file__).resolve().parent
 MAP = {
- "ny4h_fakeout": ("ny-4h-range-5m-reentry", [(720,930)]),
+ "ny4h_fakeout": ("ny-4h-range-5m-reentry", [(240,960)]),
  "pivot_market_variant": ("pivot-ema-rsi-scalper-v148", [(420,570),(635,840)]),
  "btc_bias_20bar_sweep": ("btc-scalp-bias-v300", [(180,960)]),
  "backburner_rsi_pullback": ("tcg-backburner-btc-m5-research", [(0,1440)]),
 }
 DIFFERENCES = {
- "ny4h_fakeout": ["Requested last entry 15:30 NY; V2 permits entries until16:00",
-   "Requested outside close trigger; V2 accepts wick-only sweeps before reclaim/structure confirmation",
-   "Optional midpoint partial not implemented in V2; primary V2 midpoint/alternative opposite target exists"],
+ "ny4h_fakeout": ["Current owner profile restores NY00:00-04:00 reference and04:00-16:00 eligibility; V2 still uses08:00-12:00 reference and post-noon entries",
+   "Requested outside close then subsequent inside close; V2 accepts wick-only sweeps and additionally requires a minor structure break within3 bars",
+   "Requested fixed2R target; V2 NY target remains range midpoint or opposite boundary",
+   "Original pre-V2 NY4H already used00:00-04:00 and a2R target. Its historical target was not reached before the configured16:00 cutoff",
+   "Optional1R partial is stored as an unselected option, not enabled by this database update"],
  "pivot_market_variant": ["Requested07:00-09:30 and10:35-14:00 NY; V2 uses08:00-16:00 with the same open exclusion",
    "Requested14:00 cutoff; V2 uses60-minute hold/16:00 cutoff",
    "Requested Daily/Weekly pivots; V2 uses prior broker-D1 pivots only",
@@ -33,8 +35,9 @@ DIFFERENCES = {
    "V2 selects RSI40 for strong contexts,0.25 M5 ATR key-level proximity, half at1R and a2R runner; incoming text leaves alternatives open"],
 }
 UNRESOLVED = {
- "ny4h_fakeout": ["Select midpoint versus opposite-edge target and whether partial lock is enabled",
-   "Freeze exact structure-shift, confirmation expiry and buffer definitions"],
+ "ny4h_fakeout": ["Uncensored Trader screenshot/video attribution is user-supplied; original media was not independently inspected",
+   "16:00 cutoff and risk/spread caps are retained project conventions, not independently verified screenshot rules",
+   "Select whether optional1R partial is enabled, and freeze exact buffer and setup expiry definitions"],
  "pivot_market_variant": ["Select daily versus weekly pivot construction and exact H1 swing lookback",
    "Select pin-bar versus engulfing definition, target and optional partial/breakeven policy"],
  "btc_bias_20bar_sweep": ["Active Asian trend hours/regime algorithm are unspecified; do not invent an extra clock window",
@@ -90,21 +93,27 @@ def validate(rows):
     return rows
 
 
-def apply_profiles(conn,rows,source_sha):
+def apply_profiles(conn,rows,source_sha,profile_ids=None):
     validate(rows)
     if len(source_sha)!=64 or any(c not in "0123456789abcdef" for c in source_sha):
         raise ValueError("Invalid source hash")
+    selected=set(MAP) if profile_ids is None else set(profile_ids)
+    if not selected or not selected.issubset(MAP):
+        raise ValueError("Unknown/empty profile selection")
     registered={r[0] for r in conn.execute("SELECT id FROM strategies")}
-    if any(parent not in registered for parent,_ in MAP.values()):
+    if any(MAP[sid][0] not in registered for sid in selected):
         raise ValueError("Mapped parent strategy missing; build core registry first")
     changed=0
     columns=TEXT_KEYS+RISK_KEYS
     for row in rows:
         sid=row["strategy_id"]
+        if sid not in selected:
+            continue
         values=tuple(row[k] for k in TEXT_KEYS)+tuple(int(row["risk_gates"][k]) if isinstance(row["risk_gates"][k],bool) else row["risk_gates"][k] for k in RISK_KEYS)
         common=["Supplied max risk cap is0.5%; V2 diagnostics used0.25% planned stop risk. No EA sizing/preset change occurs on import",
                 "This is a declarative proposed profile, not an executable or backtest-validated implementation"]
-        meta=(sid,MAP[sid][0],"user-standardized-20261215","PROPOSED_REQUIRES_ALIGNMENT","America/New_York","Asia/Rangoon",
+        version="user-ny4h-first4h-20261215" if sid=="ny4h_fakeout" else "user-standardized-20261215"
+        meta=(sid,MAP[sid][0],version,"PROPOSED_REQUIRES_ALIGNMENT","America/New_York","Asia/Rangoon",
               "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",source_sha,
               json.dumps(common+DIFFERENCES[sid],ensure_ascii=False),json.dumps(UNRESOLVED[sid],ensure_ascii=False))
         old=conn.execute("SELECT "+",".join(columns)+" FROM trading_strategies WHERE strategy_id=?",(sid,)).fetchone()
@@ -131,7 +140,7 @@ def apply_profiles(conn,rows,source_sha):
     return changed
 
 
-def import_database(db_path,json_path):
+def import_database(db_path,json_path,profile_ids=None):
     db_path=Path(db_path)
     raw=Path(json_path).read_bytes()
     rows=validate(json.loads(raw.decode("utf-8-sig")))
@@ -146,7 +155,7 @@ def import_database(db_path,json_path):
     try:
         conn.execute("PRAGMA foreign_keys=ON")
         conn.executescript("BEGIN IMMEDIATE;\n"+(ROOT/"standardized_schema.sql").read_text(encoding="utf-8"))
-        changed=apply_profiles(conn,rows,source_sha)
+        changed=apply_profiles(conn,rows,source_sha,profile_ids)
         if conn.execute("PRAGMA integrity_check").fetchone()[0]!="ok" or conn.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("Database integrity check failed")
         conn.commit()
@@ -181,8 +190,10 @@ if __name__=="__main__":
     parser.add_argument("--db",type=Path,default=ROOT/"strategies.db")
     parser.add_argument("--json",type=Path,default=ROOT/"standardized_strategies.json")
     parser.add_argument("--export",type=Path,default=ROOT/"exports/standardized_four_columns.json")
+    parser.add_argument("--strategy-id",action="append",choices=sorted(MAP),
+                        help="Update only these profile IDs; preserve all other records/provenance")
     args=parser.parse_args()
-    result=import_database(args.db,args.json)
+    result=import_database(args.db,args.json,args.strategy_id)
     result["exported_profiles"]=export_four_columns(args.db,args.export)
     result["export"]=str(args.export)
     print(json.dumps(result,indent=2))

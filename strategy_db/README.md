@@ -8,6 +8,9 @@ Read [STANDARDIZED_PROFILES.md](STANDARDIZED_PROFILES.md) before using them:
 the imported requirements differ from V2 code and are marked proposed, not implemented.
 Input: `standardized_strategies.json`; structured export:
 `exports/standardized_four_columns.json`. No EA parameters changed on import.
+NY4H's latest profile correction is00:00-04:00 NY reference,04:00-16:00 entry,
+outside-close then inside-close confirmation, sweep-tip SL and fixed2R target.
+The V2 EA remains a separately tested noon-range variant until explicitly aligned.
 
 SQLite store for strategy definitions, deterministic rules, parameters, setups,
 evidence status, hash-bound artifacts and future trade attribution.

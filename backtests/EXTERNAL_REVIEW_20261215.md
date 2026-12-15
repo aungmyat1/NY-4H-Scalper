@@ -13,6 +13,12 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [Current NY4H first4H database correction](../review/ny4h-first4h-20261215/README.md):
+  owner restored00:00-04:00 NY reference,04:00-16:00 eligibility, outside-close /
+  subsequent inside-close confirmation, sweep-tip SL and fixed2R/session cutoff.
+  Only the NY profile changed in both DBs; other profiles/history preserved.
+ 29 database tests pass. This does not change the V2 noon-range EA or old results.
+
 - [Standardized database profiles](../strategy_db/STANDARDIZED_PROFILES.md):
   four supplied normalized rulebooks imported additively into workspace/demo-copy
   databases, with four-column JSON view/export and stable mappings. Existing five

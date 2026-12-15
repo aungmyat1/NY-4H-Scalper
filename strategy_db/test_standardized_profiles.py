@@ -57,10 +57,30 @@ class StandardizedProfilesTests(unittest.TestCase):
         row=self.conn.execute("SELECT entry_window,trigger,confirmation,trade_management FROM strategy_rulebook_four_columns WHERE strategy_id='ny4h_fakeout'").fetchone()
         window=json.loads(row[0]);management=json.loads(row[3])
         self.assertEqual(window["htf_regime_gate"],self.rows[0]["htf_context_gate"])
-        self.assertEqual(window["clock_windows"][0]["start_minute"],720)
-        self.assertEqual(window["clock_windows"][0]["end_minute_exclusive"],930)
+        self.assertEqual(window["clock_windows"][0]["start_minute"],240)
+        self.assertEqual(window["clock_windows"][0]["end_minute_exclusive"],960)
         self.assertEqual(management["max_risk_pct"],0.5)
         self.assertTrue(all(k in management for k in ["SL","TP","Exit"]))
+
+    def test_targeted_ny_update_leaves_other_profiles_and_provenance_untouched(self):
+        self.apply()
+        tables=['trading_strategies','trading_strategy_profile_meta','trading_strategy_entry_windows']
+        before={t:self.conn.execute("SELECT * FROM "+t+" WHERE strategy_id!='ny4h_fakeout' ORDER BY rowid").fetchall() for t in tables}
+        rows=copy.deepcopy(self.rows)
+        rows[0]['stop_loss_rule']+=' (fixture update)'
+        with self.conn:
+            changed=profiles.apply_profiles(self.conn,rows,'c'*64,['ny4h_fakeout'])
+        self.assertEqual(changed,1)
+        for t in tables:
+            self.assertEqual(before[t],self.conn.execute("SELECT * FROM "+t+" WHERE strategy_id!='ny4h_fakeout' ORDER BY rowid").fetchall())
+        self.assertEqual(profiles.apply_profiles(self.conn,rows,'c'*64,['ny4h_fakeout']),0)
+
+    def test_ny_first_four_hours_and_fixed_2r_are_explicit(self):
+        self.apply()
+        r=self.conn.execute("SELECT htf_context_gate,entry_window_est,blocked_window_est,trigger_rule,confirmation_rule,take_profit_rule FROM trading_strategies WHERE strategy_id='ny4h_fakeout'").fetchone()
+        self.assertIn('00:00-04:00',r[0]);self.assertEqual(r[1],'04:00-16:00');self.assertEqual(r[2],'00:00-04:00')
+        self.assertIn('closes outside',r[3]);self.assertIn('closes back inside',r[4]);self.assertIn('2x SL (2R)',r[5])
+        self.assertNotIn('structure',r[4]);self.assertNotIn('midpoint',r[5])
 
     def test_pivot_split_windows_and_full_day_backburner(self):
         self.apply()

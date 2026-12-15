@@ -1,0 +1,338 @@
+[
+  {
+    "type": "index",
+    "name": "ix_evidence_strategy",
+    "tbl_name": "strategy_evidence",
+    "sql": "CREATE INDEX ix_evidence_strategy ON strategy_evidence(strategy_id, status)"
+  },
+  {
+    "type": "index",
+    "name": "ix_rules_strategy",
+    "tbl_name": "strategy_rules",
+    "sql": "CREATE INDEX ix_rules_strategy    ON strategy_rules(strategy_id, step_no)"
+  },
+  {
+    "type": "index",
+    "name": "ix_setups_strategy",
+    "tbl_name": "strategy_setups",
+    "sql": "CREATE INDEX ix_setups_strategy   ON strategy_setups(strategy_id)"
+  },
+  {
+    "type": "index",
+    "name": "ix_trades_strategy",
+    "tbl_name": "strategy_trades",
+    "sql": "CREATE INDEX ix_trades_strategy   ON strategy_trades(strategy_id, closed_at)"
+  },
+  {
+    "type": "table",
+    "name": "lifecycle_phase_types",
+    "tbl_name": "lifecycle_phase_types",
+    "sql": "CREATE TABLE lifecycle_phase_types (\n    phase TEXT PRIMARY KEY,\n    ordinal INTEGER NOT NULL UNIQUE\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_artifacts",
+    "tbl_name": "research_artifacts",
+    "sql": "CREATE TABLE research_artifacts (\n    artifact_id TEXT PRIMARY KEY,\n    run_id TEXT NOT NULL REFERENCES research_runs(run_id),\n    kind TEXT NOT NULL CHECK(kind IN ('REPORT','JOURNAL','TRADES','OTHER')),\n    path TEXT NOT NULL,\n    sha256 TEXT NOT NULL CHECK(length(sha256)=64),\n    bytes INTEGER NOT NULL CHECK(bytes>=0),\n    UNIQUE(run_id,kind,path)\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_decisions",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TABLE research_decisions (\n    decision_id INTEGER PRIMARY KEY,\n    version_id TEXT NOT NULL REFERENCES research_versions(version_id),\n    stage TEXT NOT NULL CHECK(stage IN ('COMPILE','RULES','BACKTEST','FORWARD')),\n    verdict TEXT NOT NULL CHECK(verdict IN ('PASS','FAIL','BLOCKED')),\n    reviewer TEXT NOT NULL CHECK(length(trim(reviewer))>0),\n    rationale TEXT NOT NULL CHECK(length(trim(rationale))>0),\n    evidence_path TEXT NOT NULL,\n    evidence_sha256 TEXT NOT NULL CHECK(length(evidence_sha256)=64),\n    run_id TEXT REFERENCES research_runs(run_id),\n    created_at TEXT NOT NULL DEFAULT (datetime('now')),\n    CHECK(verdict<>'PASS' OR stage NOT IN ('BACKTEST','FORWARD') OR run_id IS NOT NULL)\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_experiments",
+    "tbl_name": "research_experiments",
+    "sql": "CREATE TABLE research_experiments (\n    experiment_id TEXT PRIMARY KEY,\n    version_id TEXT NOT NULL REFERENCES research_versions(version_id),\n    hypothesis TEXT NOT NULL CHECK(length(trim(hypothesis))>0),\n    change_reason TEXT NOT NULL CHECK(length(trim(change_reason))>0),\n    acceptance_json TEXT NOT NULL CHECK(json_valid(acceptance_json) AND json_type(acceptance_json)='object'),\n    created_at TEXT NOT NULL DEFAULT (datetime('now')),\n    UNIQUE(experiment_id,version_id)\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_results",
+    "tbl_name": "research_results",
+    "sql": "CREATE TABLE research_results (\n    run_id TEXT PRIMARY KEY REFERENCES research_runs(run_id),\n    outcome TEXT NOT NULL CHECK(outcome IN ('COMPLETED','FAILED','CANCELLED')),\n    trade_count INTEGER NOT NULL CHECK(trade_count>=0),\n    net_profit REAL,\n    currency TEXT,\n    expectancy_r REAL,\n    max_drawdown_pct REAL CHECK(max_drawdown_pct BETWEEN 0 AND 100),\n    commission REAL CHECK(commission>=0),\n    swap_net REAL,\n    rejection_count INTEGER CHECK(rejection_count>=0),\n    metrics_json TEXT NOT NULL CHECK(json_valid(metrics_json) AND json_type(metrics_json)='object'),\n    evidence_artifact_id TEXT NOT NULL REFERENCES research_artifacts(artifact_id),\n    notes TEXT NOT NULL,\n    created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_runs",
+    "tbl_name": "research_runs",
+    "sql": "CREATE TABLE research_runs (\n    run_id TEXT PRIMARY KEY,\n    experiment_id TEXT NOT NULL,\n    version_id TEXT NOT NULL,\n    run_type TEXT NOT NULL CHECK(run_type IN ('BACKTEST','FORWARD_DEMO','LIVE_RECONCILIATION','DRY_RUN')),\n    split_role TEXT NOT NULL CHECK(split_role IN ('TRAIN','VALIDATION','HOLDOUT','FORWARD','DIAGNOSTIC')),\n    manifest_json TEXT NOT NULL CHECK(json_valid(manifest_json) AND json_type(manifest_json)='object'),\n    manifest_sha256 TEXT NOT NULL CHECK(length(manifest_sha256)=64),\n    created_at TEXT NOT NULL DEFAULT (datetime('now')),\n    FOREIGN KEY(experiment_id,version_id) REFERENCES research_experiments(experiment_id,version_id)\n)"
+  },
+  {
+    "type": "table",
+    "name": "research_versions",
+    "tbl_name": "research_versions",
+    "sql": "CREATE TABLE research_versions (\n    version_id TEXT PRIMARY KEY,\n    strategy_id TEXT NOT NULL REFERENCES strategies(id) ON DELETE RESTRICT,\n    label TEXT NOT NULL CHECK(length(trim(label))>0),\n    snapshot_json TEXT NOT NULL CHECK(json_valid(snapshot_json)),\n    snapshot_sha256 TEXT NOT NULL CHECK(length(snapshot_sha256)=64),\n    created_at TEXT NOT NULL DEFAULT (datetime('now')),\n    UNIQUE(strategy_id,snapshot_sha256)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategies",
+    "tbl_name": "strategies",
+    "sql": "CREATE TABLE strategies (\n    id              TEXT PRIMARY KEY,          -- stable slug, never reused\n    code            TEXT NOT NULL UNIQUE,      -- short machine code\n    name            TEXT NOT NULL,\n    version         TEXT NOT NULL,\n    status          TEXT NOT NULL CHECK (status IN\n                        ('DRAFT','CANDIDATE','TEST','VERIFIED','PARKED','RETIRED')),\n    source          TEXT NOT NULL,             -- where the rules came from\n    source_ref      TEXT,                      -- citation / locator inside source\n    hypothesis      TEXT,\n    markets         TEXT,                      -- comma-separated symbol scope\n    timeframes      TEXT,                      -- comma-separated TF stack\n    states          TEXT,                      -- market states the card may run in\n    edge_claim      TEXT NOT NULL DEFAULT 'NONE'\n                        CHECK (edge_claim IN ('NONE','UNVERIFIED','PARTIAL','VERIFIED')),\n    created_at      TEXT NOT NULL DEFAULT (datetime('now')),\n    updated_at      TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_artifacts",
+    "tbl_name": "strategy_artifacts",
+    "sql": "CREATE TABLE strategy_artifacts (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    kind          TEXT NOT NULL,               -- ea_source | spec | source_capture | report\n    path          TEXT NOT NULL,\n    sha256        TEXT NOT NULL,\n    bytes         INTEGER,\n    UNIQUE (strategy_id, path)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_audit_log",
+    "tbl_name": "strategy_audit_log",
+    "sql": "CREATE TABLE strategy_audit_log (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    at            TEXT NOT NULL DEFAULT (datetime('now')),\n    actor         TEXT NOT NULL,\n    action        TEXT NOT NULL,\n    strategy_id   TEXT,\n    detail        TEXT\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_changelog",
+    "tbl_name": "strategy_changelog",
+    "sql": "CREATE TABLE strategy_changelog (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    version       TEXT NOT NULL,\n    change        TEXT NOT NULL,\n    changed_at    TEXT NOT NULL DEFAULT (datetime('now')),\n    UNIQUE (strategy_id, version)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_evidence",
+    "tbl_name": "strategy_evidence",
+    "sql": "CREATE TABLE strategy_evidence (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    claim         TEXT NOT NULL,\n    status        TEXT NOT NULL CHECK (status IN\n                      ('UNVERIFIED','PARTIAL','VERIFIED','REFUTED','NOT_APPLICABLE')),\n    evidence_type TEXT,                        -- backtest | forward | source_video | none\n    source        TEXT,\n    notes         TEXT\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_fit_checks",
+    "tbl_name": "strategy_fit_checks",
+    "sql": "CREATE TABLE strategy_fit_checks (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    item_no       INTEGER NOT NULL,\n    question      TEXT NOT NULL,\n    answer        TEXT NOT NULL CHECK (answer IN ('YES','NO','PARTLY','UNKNOWN')),\n    note          TEXT,\n    UNIQUE (strategy_id, item_no)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_lifecycle",
+    "tbl_name": "strategy_lifecycle",
+    "sql": "CREATE TABLE strategy_lifecycle (\n    strategy_id TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    phase TEXT NOT NULL REFERENCES lifecycle_phase_types(phase),\n    status TEXT NOT NULL CHECK(status IN ('DEFINED','UNKNOWN','NOT_APPLICABLE')),\n    specification TEXT NOT NULL CHECK(length(trim(specification)) > 0),\n    implementation TEXT NOT NULL CHECK(length(trim(implementation)) > 0),\n    source_ref TEXT NOT NULL CHECK(length(trim(source_ref)) > 0),\n    PRIMARY KEY(strategy_id, phase)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_links",
+    "tbl_name": "strategy_links",
+    "sql": "CREATE TABLE strategy_links (\n    id                INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id       TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    related_id        TEXT NOT NULL,\n    relation          TEXT NOT NULL,           -- overlaps | supersedes | derived_from | registry_ref\n    related_source    TEXT,\n    related_sha256    TEXT,\n    notes             TEXT,\n    UNIQUE (strategy_id, related_id, relation)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_opportunity_controls",
+    "tbl_name": "strategy_opportunity_controls",
+    "sql": "CREATE TABLE strategy_opportunity_controls (\n    strategy_id TEXT PRIMARY KEY REFERENCES strategies(id) ON DELETE CASCADE,\n    status TEXT NOT NULL DEFAULT 'UNKNOWN' CHECK(status IN ('DEFINED','UNKNOWN','NOT_APPLICABLE')),\n    admission_condition TEXT,\n    opening_event TEXT,\n    expiry_rule TEXT,\n    invalidation_rule TEXT,\n    consumption_rule TEXT,\n    rearm_rule TEXT,\n    source_ref TEXT,\n    CHECK(status<>'DEFINED' OR (\n      length(trim(coalesce(admission_condition,'')))>0 AND\n      length(trim(coalesce(opening_event,'')))>0 AND\n      length(trim(coalesce(expiry_rule,'')))>0 AND\n      length(trim(coalesce(invalidation_rule,'')))>0 AND\n      length(trim(coalesce(consumption_rule,'')))>0 AND\n      length(trim(coalesce(rearm_rule,'')))>0 AND\n      length(trim(coalesce(source_ref,'')))>0)),\n    CHECK(status<>'NOT_APPLICABLE' OR length(trim(coalesce(source_ref,'')))>0)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_parameters",
+    "tbl_name": "strategy_parameters",
+    "sql": "CREATE TABLE strategy_parameters (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    param_key     TEXT NOT NULL,\n    param_value   TEXT,\n    unit          TEXT,\n    is_frozen     INTEGER NOT NULL DEFAULT 0 CHECK (is_frozen IN (0,1)),\n    notes         TEXT,\n    UNIQUE (strategy_id, param_key)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_rules",
+    "tbl_name": "strategy_rules",
+    "sql": "CREATE TABLE strategy_rules (\n    id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id         TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    step_no             INTEGER NOT NULL,\n    rule_key            TEXT NOT NULL,\n    rule_text           TEXT NOT NULL,\n    timeframe           TEXT,\n    timezone            TEXT,\n    closed_bar_required INTEGER NOT NULL DEFAULT 0 CHECK (closed_bar_required IN (0,1)),\n    is_mandatory        INTEGER NOT NULL DEFAULT 1 CHECK (is_mandatory IN (0,1)),\n    notes               TEXT,\n    UNIQUE (strategy_id, step_no, rule_key)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_sessions",
+    "tbl_name": "strategy_sessions",
+    "sql": "CREATE TABLE strategy_sessions (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    window_key    TEXT NOT NULL,\n    start_local   TEXT NOT NULL,\n    end_local     TEXT NOT NULL,\n    timezone      TEXT NOT NULL,\n    notes         TEXT,\n    UNIQUE (strategy_id, window_key)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_setups",
+    "tbl_name": "strategy_setups",
+    "sql": "CREATE TABLE strategy_setups (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    setup_code    TEXT NOT NULL,\n    direction     TEXT NOT NULL CHECK (direction IN ('LONG','SHORT')),\n    condition     TEXT NOT NULL,\n    entry_type    TEXT,\n    stop_rule     TEXT,\n    target_rule   TEXT,\n    management    TEXT,\n    invalidation  TEXT,\n    UNIQUE (strategy_id, setup_code, direction)\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_trades",
+    "tbl_name": "strategy_trades",
+    "sql": "CREATE TABLE strategy_trades (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    ticket        TEXT,\n    symbol        TEXT,\n    direction     TEXT CHECK (direction IN ('LONG','SHORT')),\n    opened_at     TEXT,\n    closed_at     TEXT,\n    entry_price   REAL,\n    stop_price    REAL,\n    target_price  REAL,\n    exit_price    REAL,\n    volume        REAL,\n    r_multiple    REAL,\n    outcome       TEXT,                        -- TP | SL | BE | TIME_STOP | MANUAL\n    notes         TEXT\n)"
+  },
+  {
+    "type": "table",
+    "name": "strategy_validation_runs",
+    "tbl_name": "strategy_validation_runs",
+    "sql": "CREATE TABLE strategy_validation_runs (\n    id            INTEGER PRIMARY KEY AUTOINCREMENT,\n    strategy_id   TEXT NOT NULL REFERENCES strategies(id) ON DELETE CASCADE,\n    run_id        TEXT NOT NULL UNIQUE,\n    run_type      TEXT,                        -- backtest | forward_demo | dry_run\n    symbol        TEXT,\n    period_from   TEXT,\n    period_to     TEXT,\n    data_admission TEXT,                       -- D0 gate state at run time\n    result_json   TEXT,\n    created_at    TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "trading_strategies",
+    "tbl_name": "trading_strategies",
+    "sql": "CREATE TABLE trading_strategies (\n strategy_id TEXT PRIMARY KEY,\n strategy_name TEXT NOT NULL,\n timeframe_base TEXT NOT NULL,\n htf_context_gate TEXT NOT NULL,\n entry_window_est TEXT NOT NULL,\n entry_window_mmt TEXT NOT NULL,\n blocked_window_est TEXT,\n blocked_window_mmt TEXT,\n session_cutoff_est TEXT,\n session_cutoff_mmt TEXT,\n trigger_rule TEXT NOT NULL,\n confirmation_rule TEXT NOT NULL,\n stop_loss_rule TEXT NOT NULL,\n take_profit_rule TEXT NOT NULL,\n trailing_or_scale_rule TEXT,\n allow_neutral_htf INTEGER NOT NULL DEFAULT 0 CHECK(allow_neutral_htf IN(0,1)),\n max_risk_pct REAL NOT NULL CHECK(max_risk_pct>0 AND max_risk_pct<=100),\n max_spread_to_sl_pct REAL NOT NULL CHECK(max_spread_to_sl_pct>0 AND max_spread_to_sl_pct<=100),\n max_impulse_age_hrs REAL CHECK(max_impulse_age_hrs IS NULL OR max_impulse_age_hrs>0),\n freeze_stop_after_entry INTEGER NOT NULL DEFAULT 1 CHECK(freeze_stop_after_entry IN(0,1))\n)"
+  },
+  {
+    "type": "table",
+    "name": "trading_strategy_entry_windows",
+    "tbl_name": "trading_strategy_entry_windows",
+    "sql": "CREATE TABLE trading_strategy_entry_windows (\n strategy_id TEXT NOT NULL REFERENCES trading_strategies(strategy_id) ON DELETE CASCADE,\n window_no INTEGER NOT NULL CHECK(window_no>=1),\n start_minute INTEGER NOT NULL CHECK(start_minute>=0 AND start_minute<1440),\n end_minute INTEGER NOT NULL CHECK(end_minute>start_minute AND end_minute<=1440),\n timezone TEXT NOT NULL DEFAULT 'America/New_York',\n PRIMARY KEY(strategy_id,window_no)\n)"
+  },
+  {
+    "type": "table",
+    "name": "trading_strategy_profile_meta",
+    "tbl_name": "trading_strategy_profile_meta",
+    "sql": "CREATE TABLE trading_strategy_profile_meta (\n strategy_id TEXT PRIMARY KEY REFERENCES trading_strategies(strategy_id) ON DELETE CASCADE,\n registered_strategy_id TEXT NOT NULL REFERENCES strategies(id) ON DELETE RESTRICT,\n profile_version TEXT NOT NULL,\n implementation_status TEXT NOT NULL CHECK(implementation_status IN('PROPOSED_REQUIRES_ALIGNMENT')),\n timezone_basis TEXT NOT NULL DEFAULT 'America/New_York',\n mmt_timezone TEXT NOT NULL DEFAULT 'Asia/Rangoon',\n display_basis TEXT NOT NULL DEFAULT 'EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones',\n source_sha256 TEXT NOT NULL CHECK(length(source_sha256)=64),\n differences_json TEXT NOT NULL CHECK(json_valid(differences_json) AND json_type(differences_json)='array'),\n unresolved_json TEXT NOT NULL CHECK(json_valid(unresolved_json) AND json_type(unresolved_json)='array'),\n updated_at TEXT NOT NULL DEFAULT(datetime('now'))\n)"
+  },
+  {
+    "type": "trigger",
+    "name": "decisions_completed_run",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TRIGGER decisions_completed_run BEFORE INSERT ON research_decisions\nWHEN NEW.verdict='PASS' AND NEW.stage IN ('BACKTEST','FORWARD') AND NOT EXISTS (\n SELECT 1 FROM research_runs r JOIN research_results s USING(run_id)\n WHERE r.run_id=NEW.run_id AND s.outcome='COMPLETED'\n AND ((NEW.stage='BACKTEST' AND r.run_type='BACKTEST')\n OR (NEW.stage='FORWARD' AND r.run_type='FORWARD_DEMO')))\nBEGIN SELECT RAISE(ABORT,'PASS requires a completed run of the appropriate type'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "decisions_same_version",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TRIGGER decisions_same_version BEFORE INSERT ON research_decisions\nWHEN NEW.run_id IS NOT NULL AND NOT EXISTS\n (SELECT 1 FROM research_runs WHERE run_id=NEW.run_id AND version_id=NEW.version_id)\nBEGIN SELECT RAISE(ABORT,'Decision run must belong to its version'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_artifacts_delete",
+    "tbl_name": "research_artifacts",
+    "sql": "CREATE TRIGGER immutable_research_artifacts_delete\nBEFORE DELETE ON research_artifacts\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_artifacts_update",
+    "tbl_name": "research_artifacts",
+    "sql": "CREATE TRIGGER immutable_research_artifacts_update\nBEFORE UPDATE ON research_artifacts\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_decisions_delete",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TRIGGER immutable_research_decisions_delete\nBEFORE DELETE ON research_decisions\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_decisions_update",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TRIGGER immutable_research_decisions_update\nBEFORE UPDATE ON research_decisions\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_experiments_delete",
+    "tbl_name": "research_experiments",
+    "sql": "CREATE TRIGGER immutable_research_experiments_delete\nBEFORE DELETE ON research_experiments\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_experiments_update",
+    "tbl_name": "research_experiments",
+    "sql": "CREATE TRIGGER immutable_research_experiments_update\nBEFORE UPDATE ON research_experiments\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_results_delete",
+    "tbl_name": "research_results",
+    "sql": "CREATE TRIGGER immutable_research_results_delete\nBEFORE DELETE ON research_results\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_results_update",
+    "tbl_name": "research_results",
+    "sql": "CREATE TRIGGER immutable_research_results_update\nBEFORE UPDATE ON research_results\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_runs_delete",
+    "tbl_name": "research_runs",
+    "sql": "CREATE TRIGGER immutable_research_runs_delete\nBEFORE DELETE ON research_runs\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_runs_update",
+    "tbl_name": "research_runs",
+    "sql": "CREATE TRIGGER immutable_research_runs_update\nBEFORE UPDATE ON research_runs\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_versions_delete",
+    "tbl_name": "research_versions",
+    "sql": "CREATE TRIGGER immutable_research_versions_delete\nBEFORE DELETE ON research_versions\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "immutable_research_versions_update",
+    "tbl_name": "research_versions",
+    "sql": "CREATE TRIGGER immutable_research_versions_update\nBEFORE UPDATE ON research_versions\nBEGIN SELECT RAISE(ABORT,'Research history is immutable; create a new record'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_artifacts",
+    "tbl_name": "research_artifacts",
+    "sql": "CREATE TRIGGER no_replace_research_artifacts\nBEFORE INSERT ON research_artifacts\nWHEN EXISTS(SELECT 1 FROM research_artifacts WHERE artifact_id=NEW.artifact_id OR (run_id=NEW.run_id AND kind=NEW.kind AND path=NEW.path))\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_decisions",
+    "tbl_name": "research_decisions",
+    "sql": "CREATE TRIGGER no_replace_research_decisions\nBEFORE INSERT ON research_decisions\nWHEN EXISTS(SELECT 1 FROM research_decisions WHERE decision_id=NEW.decision_id)\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_experiments",
+    "tbl_name": "research_experiments",
+    "sql": "CREATE TRIGGER no_replace_research_experiments\nBEFORE INSERT ON research_experiments\nWHEN EXISTS(SELECT 1 FROM research_experiments WHERE experiment_id=NEW.experiment_id)\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_results",
+    "tbl_name": "research_results",
+    "sql": "CREATE TRIGGER no_replace_research_results\nBEFORE INSERT ON research_results\nWHEN EXISTS(SELECT 1 FROM research_results WHERE run_id=NEW.run_id)\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_runs",
+    "tbl_name": "research_runs",
+    "sql": "CREATE TRIGGER no_replace_research_runs\nBEFORE INSERT ON research_runs\nWHEN EXISTS(SELECT 1 FROM research_runs WHERE run_id=NEW.run_id)\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "no_replace_research_versions",
+    "tbl_name": "research_versions",
+    "sql": "CREATE TRIGGER no_replace_research_versions\nBEFORE INSERT ON research_versions\nWHEN EXISTS(SELECT 1 FROM research_versions WHERE version_id=NEW.version_id OR (strategy_id=NEW.strategy_id AND snapshot_sha256=NEW.snapshot_sha256))\nBEGIN SELECT RAISE(ABORT,'Existing research record cannot be replaced'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "opportunity_initialize",
+    "tbl_name": "strategies",
+    "sql": "CREATE TRIGGER opportunity_initialize AFTER INSERT ON strategies\nBEGIN INSERT INTO strategy_opportunity_controls(strategy_id) VALUES (NEW.id); END"
+  },
+  {
+    "type": "trigger",
+    "name": "results_same_run",
+    "tbl_name": "research_results",
+    "sql": "CREATE TRIGGER results_same_run BEFORE INSERT ON research_results\nWHEN NOT EXISTS (SELECT 1 FROM research_artifacts WHERE artifact_id=NEW.evidence_artifact_id AND run_id=NEW.run_id)\nBEGIN SELECT RAISE(ABORT,'Result evidence must belong to its run'); END"
+  },
+  {
+    "type": "trigger",
+    "name": "strategy_lifecycle_initialize",
+    "tbl_name": "strategies",
+    "sql": "CREATE TRIGGER strategy_lifecycle_initialize\nAFTER INSERT ON strategies\nBEGIN\n    INSERT INTO strategy_lifecycle\n    SELECT NEW.id, phase, 'UNKNOWN', 'Not yet specified',\n           'Not yet checked', 'Not yet supplied'\n    FROM lifecycle_phase_types;\nEND"
+  },
+  {
+    "type": "view",
+    "name": "research_latest_decisions",
+    "tbl_name": "research_latest_decisions",
+    "sql": "CREATE VIEW research_latest_decisions AS\nSELECT d.* FROM research_decisions d WHERE d.decision_id=(\n SELECT max(x.decision_id) FROM research_decisions x\n WHERE x.version_id=d.version_id AND x.stage=d.stage)"
+  },
+  {
+    "type": "view",
+    "name": "research_run_summary",
+    "tbl_name": "research_run_summary",
+    "sql": "CREATE VIEW research_run_summary AS\nSELECT r.run_id,r.version_id,r.experiment_id,r.run_type,r.split_role,\n       COALESCE(s.outcome,'NOT_REPORTED') outcome,s.trade_count,s.net_profit,\n       s.currency,s.expectancy_r,s.max_drawdown_pct\nFROM research_runs r LEFT JOIN research_results s USING(run_id)"
+  },
+  {
+    "type": "view",
+    "name": "strategy_lifecycle_gaps",
+    "tbl_name": "strategy_lifecycle_gaps",
+    "sql": "CREATE VIEW strategy_lifecycle_gaps AS\nSELECT s.id AS strategy_id, p.phase,\n       COALESCE(l.status, 'MISSING') AS status\nFROM strategies s CROSS JOIN lifecycle_phase_types p\nLEFT JOIN strategy_lifecycle l ON l.strategy_id=s.id AND l.phase=p.phase\nWHERE l.phase IS NULL OR l.status='UNKNOWN'"
+  },
+  {
+    "type": "view",
+    "name": "strategy_rulebook_four_columns",
+    "tbl_name": "strategy_rulebook_four_columns",
+    "sql": "CREATE VIEW strategy_rulebook_four_columns AS\nSELECT s.strategy_id,s.strategy_name,\n json_object(\n   'timezone',m.timezone_basis,'window_est',s.entry_window_est,\n   'window_mmt_winter',s.entry_window_mmt,'mmt_timezone',m.mmt_timezone,\n   'display_basis',m.display_basis,'htf_regime_gate',s.htf_context_gate,\n   'blocked_est',s.blocked_window_est,'blocked_mmt_winter',s.blocked_window_mmt,\n   'allow_neutral_htf',s.allow_neutral_htf,'max_impulse_age_hrs',s.max_impulse_age_hrs,\n   'clock_windows',json((SELECT json_group_array(json_object(\n       'start_minute',w.start_minute,'end_minute_exclusive',w.end_minute,'timezone',w.timezone))\n       FROM (SELECT * FROM trading_strategy_entry_windows WHERE strategy_id=s.strategy_id ORDER BY window_no) w)))\n AS entry_window,\n s.trigger_rule AS trigger,\n s.confirmation_rule AS confirmation,\n json_object('SL',s.stop_loss_rule,'TP',s.take_profit_rule,\n   'Exit',json_object('session_cutoff_est',s.session_cutoff_est,'session_cutoff_mmt_winter',s.session_cutoff_mmt,\n      'time_stop_rule',CASE WHEN s.strategy_id='btc_bias_20bar_sweep' THEN s.trailing_or_scale_rule ELSE NULL END,\n      'setup_expiry_hours',s.max_impulse_age_hrs),\n   'Trailing_or_scale',s.trailing_or_scale_rule,'freeze_stop_after_entry',s.freeze_stop_after_entry,\n   'max_risk_pct',s.max_risk_pct,'max_spread_to_sl_pct',s.max_spread_to_sl_pct) AS trade_management\nFROM trading_strategies s JOIN trading_strategy_profile_meta m USING(strategy_id)"
+  }
+]

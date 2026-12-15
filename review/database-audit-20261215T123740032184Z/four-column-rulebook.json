@@ -1,0 +1,163 @@
+[
+  {
+    "strategy_id": "backburner_rsi_pullback",
+    "strategy_name": "BackBurner",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "00:00-23:59 (event-driven within 3h of H1 impulse)",
+      "window_mmt_winter": "00:00-23:59 (event-driven within 3h of H1 impulse)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Long only after a strong bullish H1 breakout impulse",
+      "blocked_est": "More than 3 hours after H1 impulse",
+      "blocked_mmt_winter": "More than 3 hours after H1 impulse",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": 3.0,
+      "clock_windows": [
+        {
+          "start_minute": 0,
+          "end_minute_exclusive": 1440,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "First M5 RSI dip <30 (or <35-40 on strong H1 impulse at breakout/EMA retest)",
+    "confirmation": "Bullish M5 candle closes with RSI recovering to >=30 (or >=40)",
+    "trade_management": {
+      "SL": "Below M5 pullback/sweep low plus spread buffer",
+      "TP": "Scale out on initial momentum bounce or resistance zone",
+      "Exit": {
+        "session_cutoff_est": null,
+        "session_cutoff_mmt_winter": null,
+        "time_stop_rule": null,
+        "setup_expiry_hours": 3.0
+      },
+      "Trailing_or_scale": "Trail stop under higher M5 lows; expire setup if impulse fades",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    }
+  },
+  {
+    "strategy_id": "btc_bias_20bar_sweep",
+    "strategy_name": "BTC Bias",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "03:00-16:00 (plus active Asian trend)",
+      "window_mmt_winter": "14:30-03:30 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Follow clear directional H1 trend only; block neutral/range-bound H1",
+      "blocked_est": "Neutral H1 regime windows",
+      "blocked_mmt_winter": "Neutral H1 regime windows",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 180,
+          "end_minute_exclusive": 960,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "Sweep of preceding 20-bar high (H1 downtrend) or 20-bar low (H1 uptrend)",
+    "confirmation": "Reclaim close back inside 20-bar level with directional body and follow-through",
+    "trade_management": {
+      "SL": "Frozen beyond sweep wick extreme plus spread buffer",
+      "TP": "Prior opposing swing/liquidity pool or 2R target",
+      "Exit": {
+        "session_cutoff_est": "16:00",
+        "session_cutoff_mmt_winter": "03:30 (+1d)",
+        "time_stop_rule": "Time-stop if price stalls without momentum expansion",
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Time-stop if price stalls without momentum expansion",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    }
+  },
+  {
+    "strategy_id": "ny4h_fakeout",
+    "strategy_name": "NY4H",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "04:00-16:00",
+      "window_mmt_winter": "15:30-03:30 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Mark high/low of first 4H NY candle (00:00-04:00 NY); trade false breakouts after 04:00 NY close",
+      "blocked_est": "00:00-04:00",
+      "blocked_mmt_winter": "11:30-15:30",
+      "allow_neutral_htf": 1,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 240,
+          "end_minute_exclusive": 960,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "M5 candle breaks and closes outside the completed 00:00-04:00 NY H4 high/low",
+    "confirmation": "Subsequent M5 candle closes back inside the H4 range (SELL below high / BUY above low)",
+    "trade_management": {
+      "SL": "At the tip of the breakout sweep (ujung tembusan) plus spread buffer",
+      "TP": "2x SL (2R) target; close remaining position at 16:00 NY cutoff",
+      "Exit": {
+        "session_cutoff_est": "16:00",
+        "session_cutoff_mmt_winter": "03:30 (+1d)",
+        "time_stop_rule": null,
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Optional 1R partial or flat at 16:00 NY (03:30 MMT)",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    }
+  },
+  {
+    "strategy_id": "pivot_market_variant",
+    "strategy_name": "Pivot Market Variant",
+    "entry_window": {
+      "timezone": "America/New_York",
+      "window_est": "07:00-09:30, 10:35-14:00",
+      "window_mmt_winter": "18:30-21:00, 22:05-01:30 (+1d)",
+      "mmt_timezone": "Asia/Rangoon",
+      "display_basis": "EST/MMT text is a UTC-5 winter example; derive other dates using IANA zones",
+      "htf_regime_gate": "Follow H1 trend with EMA and RSI alignment (>50 long, <50 short)",
+      "blocked_est": "09:30-10:35",
+      "blocked_mmt_winter": "21:00-22:05",
+      "allow_neutral_htf": 0,
+      "max_impulse_age_hrs": null,
+      "clock_windows": [
+        {
+          "start_minute": 420,
+          "end_minute_exclusive": 570,
+          "timezone": "America/New_York"
+        },
+        {
+          "start_minute": 635,
+          "end_minute_exclusive": 840,
+          "timezone": "America/New_York"
+        }
+      ]
+    },
+    "trigger": "Price pulls back to touch or sweep a Daily/Weekly Pivot level",
+    "confirmation": "M5 rejection candle (pin bar or engulfing) closes in H1 trend direction",
+    "trade_management": {
+      "SL": "Beyond relevant H1/Pivot swing level (wider than raw M5 wick) plus buffer",
+      "TP": "1.5R to 2R+ or next opposing Pivot level",
+      "Exit": {
+        "session_cutoff_est": "14:00",
+        "session_cutoff_mmt_winter": "01:30 (+1d)",
+        "time_stop_rule": null,
+        "setup_expiry_hours": null
+      },
+      "Trailing_or_scale": "Optional 50% partial close at 1R with stop moved to breakeven",
+      "freeze_stop_after_entry": 1,
+      "max_risk_pct": 0.5,
+      "max_spread_to_sl_pct": 15.0
+    }
+  }
+]

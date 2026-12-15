@@ -1,5 +1,20 @@
 # Strategy database (`E:\4NY Sclap\strategy_db`)
 
+## Latest database audit — 2026-12-15
+
+The read-only [audit and review snapshot](../review/database-audit-20261215T123740032184Z/README.md)
+confirms SQLite integrity and foreign keys are healthy. The registry has five
+strategies, four standardized profiles, 35 lifecycle records, 18 version
+snapshots, 36 experiment definitions and 37 decisions. All 29 database fixture
+tests passed. No working database data was changed by the export.
+
+Five artifact records have stale fingerprints across two changed files: the
+shared BacktestControls.mqh and the BackBurner EA source. Two legacy NY4H
+lifecycle phases and its opportunity-control record remain UNKNOWN. All four
+standardized profiles still require implementation alignment. Saved backtests
+exist under `backtests/`, but `research_runs` and `research_results` each contain
+zero rows; uploading a snapshot does not import or admit those results.
+
 ## Standardized rulebook profiles - 2026-12-15
 Four supplied normalized profiles are now stored in `trading_strategies`, mapped
 to existing strategy IDs. Query `strategy_rulebook_four_columns` for Entry Window,
@@ -38,7 +53,7 @@ Idempotent: re-running refreshes seeds and the artifact hash without duplicating
 
 | id | code | version | status | edge |
 |---|---|---|---|---|
-| `ny-4h-range-5m-reentry` | `NY4H_5M_REENTRY` | v1 | CANDIDATE | UNVERIFIED |
+| `ny-4h-range-5m-reentry` | `NY4H_5M_REENTRY` | v1+bt1 | CANDIDATE | UNVERIFIED |
 | fxa-ema8-21-m5-pullback | FXA_EMA821_M5 | v1-research | PARKED | UNVERIFIED |
 | pivot-ema-rsi-scalper-v148 | PIVOT_EMA_RSI_V148 | 1.48+bt1 | CANDIDATE | UNVERIFIED |
 | btc-scalp-bias-v300 | BTC_SCALP_BIAS_V300 | 3.00+bt1 | CANDIDATE | UNVERIFIED |

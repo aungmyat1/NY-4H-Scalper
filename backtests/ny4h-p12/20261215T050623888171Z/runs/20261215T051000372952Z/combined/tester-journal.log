@@ -1,0 +1,109 @@
+RL	0	11:41:49.239	Tester	Cloud servers switched off
+OP	0	11:41:52.377	Tester	Local network farm switched off
+NG	0	11:41:52.377	Tester	"P12\20261215T050623888171Z\NY4H_P12_Research.ex5" X64
+NE	0	11:41:53.040	Tester	BTCUSD: history check started
+DJ	0	11:41:53.140	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+JI	0	11:41:53.156	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+EP	0	11:41:53.156	Tester	BTCUSD: preliminary downloading of history ticks completed
+NL	0	11:41:53.156	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+EK	0	11:41:53.166	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+RG	0	11:41:53.166	Tester	BTCUSD: preliminary downloading of history ticks completed
+MN	0	11:41:53.166	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+HJ	0	11:41:53.225	Core 01	agent process started on 127.0.0.1:3000
+KL	0	11:41:53.225	Core 01	connecting to 127.0.0.1:3000
+PK	0	11:41:54.258	Core 01	connected
+CR	0	11:41:54.278	Core 01	authorized (agent build 6410)
+HK	0	11:41:54.288	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\P12\20261215T050623888171Z\NY4H_P12_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+HE	0	11:41:54.305	Core 01	common synchronization completed
+OM	0	11:41:54.731	Core 01	BTCUSD: history for 2025 year synchronized
+QE	0	11:41:54.899	Core 01	BTCUSD: history for 2026 year synchronized
+RS	0	11:41:54.899	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+GE	0	11:41:54.900	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.578
+KF	0	11:41:57.020	Core 01	BTCUSD: ticks synchronization started
+MN	0	11:41:59.024	Core 01	BTCUSD: ticks downloading completed
+GD	0	11:41:59.045	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+JN	0	11:42:02.070	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DD	0	11:42:02.070	Core 01	cloud network mode is off
+OP	0	11:42:02.070	Core 01	initialization finished
+RI	0	11:42:02.070	Core 01	login (build 6410)
+PF	0	11:42:02.070	Core 01	38288 bytes of account info loaded
+IQ	0	11:42:02.070	Core 01	1478 bytes of tester parameters loaded
+MF	0	11:42:02.070	Core 01	19140 bytes of input parameters loaded
+DS	0	11:42:02.070	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+DI	0	11:42:02.070	Core 01	expert file added: Experts\P12\20261215T050623888171Z\NY4H_P12_Research.ex5. 54764 bytes loaded
+PF	0	11:42:02.070	Core 01	1004 Mb available, 12 blocks set for ticks generating
+EG	0	11:42:02.070	Core 01	initial deposit 100.00 USD, leverage 1:500
+LN	0	11:42:02.070	Core 01	successfully initialized
+ND	0	11:42:02.070	Core 01	64 Kb of total initialization data received
+RP	0	11:42:02.070	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+NJ	0	11:42:02.070	Core 01	BTCUSD: symbol to be synchronized
+HN	0	11:42:02.070	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+OD	0	11:42:02.070	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.665
+ND	0	11:42:02.070	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CL	0	11:42:02.070	Core 01	BTCUSD: ticks synchronization started
+FG	0	11:42:02.070	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:04.094
+MN	0	11:42:02.070	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+OS	0	11:42:02.070	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CL	0	11:42:02.070	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+DG	0	11:42:02.070	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+JH	0	11:42:02.070	Core 01	BTCUSD,M5: testing of Experts\P12\20261215T050623888171Z\NY4H_P12_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CD	0	11:42:02.070	Core 01	  === Strategy Tester experiment controls ====
+HS	0	11:42:02.070	Core 01	  InpBTEnable=true
+FE	0	11:42:02.070	Core 01	  InpBTFixedLots=0.01
+IS	0	11:42:02.070	Core 01	  InpBTWindowStart=1796986800
+MK	0	11:42:02.070	Core 01	  InpBTWindowEnd=1797030000
+IL	0	11:42:02.070	Core 01	  InpBTCloseAtEnd=true
+IS	0	11:42:02.070	Core 01	  InpBTMaxEntries=0
+PI	0	11:42:02.070	Core 01	  InpBTStopAfterFirstNetWin=true
+KO	0	11:42:02.070	Core 01	  InpBTEquityLossHaltPct=2
+RD	0	11:42:02.070	Core 01	  === Execution & Safety ====
+LS	0	11:42:02.070	Core 01	  InpDryRun=false
+CK	0	11:42:02.070	Core 01	  InpMagicNumber=114498502
+LF	0	11:42:02.070	Core 01	  InpRiskPercent=0.25
+NN	0	11:42:02.070	Core 01	  InpFallbackFixedLots=0.01
+GD	0	11:42:02.070	Core 01	  InpMaxSpreadToSLPct=15.0
+JM	0	11:42:02.070	Core 01	  InpMaxOpenPositions=1
+FJ	0	11:42:02.070	Core 01	  InpMaxTradesPerDay=3
+EJ	0	11:42:02.070	Core 01	  InpDrawRangeLines=true
+QL	0	11:42:02.070	Core 01	  === New York Timezone Alignment ====
+MH	0	11:42:02.070	Core 01	  InpNYTimeMode=1
+PP	0	11:42:02.070	Core 01	  InpBrokerGMTOffsetWinter=2
+KF	0	11:42:02.070	Core 01	  InpManualNYShiftHours=-7
+LN	0	11:42:02.070	Core 01	  === 4H Range & 5M Re-Entry Rules ====
+PG	0	11:42:02.070	Core 01	  InpRewardToRisk=2.0
+JH	0	11:42:02.070	Core 01	  InpSLBufferPoints=10.0
+IS	0	11:42:02.070	Core 01	  InpMinRangePoints=20.0
+MD	0	11:42:02.070	Core 01	  InpUseWideBreakoutCap=false
+DO	0	11:42:02.070	Core 01	  InpMaxBreakoutATRMult=2.5
+DH	0	11:42:02.070	Core 01	  InpSwingLookbackBars=12
+LS	0	11:42:02.070	Core 01	  InpStopTradingNYHour=16
+EF	0	11:42:02.070	Core 01	  === Isolated priorities 1 and 2 ====
+FR	0	11:42:02.070	Core 01	  InpP12RegimeGate=true
+EM	0	11:42:02.070	Core 01	  InpP12BufferedStop=true
+LJ	0	11:42:02.070	Core 01	  InpP12ATRBuffer=0.3
+CN	0	11:42:02.070	Core 01	  InpP12RangeSlopeMax=0.1
+OJ	0	11:42:02.070	Core 01	  InpP12RangeATRExpansionMax=1.1
+MS	0	11:42:02.070	Core 01	  InpP12RiskSizing=true
+MN	0	11:42:02.070	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+HI	0	11:42:02.070	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+LS	0	11:42:02.070	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+HI	0	11:42:02.070	Core 01	2026.12.11 00:05:00   Locked NY 4H Range [20261210]: High=48879.13000 | Low=47513.70000 | Height=136543.0 pts | Bars=48
+II	0	11:42:02.070	Core 01	2026.12.11 11:05:00   Locked NY 4H Range [20261211]: High=46948.08000 | Low=46198.28000 | Height=74980.0 pts | Bars=48
+MM	0	11:42:02.070	Core 01	2026.12.11 13:25:00   P12_REGIME_PASS dir=-1 H1close=46834.18 EMA=47634.18 slope_ATR=-0.2307 ATR_ratio=1.0622
+IL	0	11:42:02.070	Core 01	2026.12.11 13:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.73000000 budget=0.25000000
+JN	0	11:42:02.070	Core 01	2026.12.11 14:15:00   P12_REGIME_PASS dir=-1 H1close=46938.42 EMA=47606.89 slope_ATR=-0.1878 ATR_ratio=1.0253
+IM	0	11:42:02.070	Core 01	2026.12.11 14:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.65000000 budget=0.25000000
+KO	0	11:42:02.070	Core 01	2026.12.11 17:25:00   P12_BLOCK H1 regime dir=1 closed_H1=45717.65
+HK	0	11:42:02.070	Core 01	2026.12.11 17:35:00   P12_BLOCK H1 regime dir=1 closed_H1=45717.65
+LG	0	11:42:02.070	Core 01	2026.12.11 19:15:00   P12_REGIME_PASS dir=-1 H1close=46734.69 EMA=47405.79 slope_ATR=-0.2325 ATR_ratio=1.1946
+OJ	0	11:42:02.070	Core 01	2026.12.11 19:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.96000000 budget=0.25000000
+QH	0	11:42:02.070	Core 01	2026.12.11 20:05:00   P12_REGIME_PASS dir=-1 H1close=46978.51 EMA=47389.04 slope_ATR=-0.1352 ATR_ratio=1.1213
+RK	0	11:42:02.070	Core 01	2026.12.11 20:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.62000000 budget=0.25000000
+LJ	0	11:42:02.070	Core 01	final balance 100.00 USD
+JN	0	11:42:02.070	Core 01	2026.12.11 23:59:58   P12_SUMMARY regime_blocks=2 risk_blocks=4
+PJ	0	11:42:02.070	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:04.783. Test passed in 0:00:03.010 (including ticks preprocessing 0:00:00.078).
+DN	0	11:42:02.070	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:07.793 (including 0:00:04.783 for history data synchronization)
+FK	0	11:42:02.070	Core 01	242 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+JO	0	11:42:02.070	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\P12R_20261215T051000372952Z_combined\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+NK	0	11:42:02.178	Tester	automatic testing finished
+NR	0	11:42:02.178	Core 01	connection closed

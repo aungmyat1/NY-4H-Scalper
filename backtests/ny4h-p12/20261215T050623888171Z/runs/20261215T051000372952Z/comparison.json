@@ -1,0 +1,89 @@
+{
+  "scope": "December11 two-factor diagnostic with no external benchmark",
+  "results": [
+    {
+      "arm": "control",
+      "gate": false,
+      "buffer": false,
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": "0.00",
+      "drawdown": "0.00 (0.00%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "summaries": [
+        "regime_blocks=0 risk_blocks=4"
+      ],
+      "regime_blocks": 0,
+      "risk_blocks": 4,
+      "report": "control/P12_control_20261215T051000372952Z.htm",
+      "spread_blocks": 2,
+      "profit_factor_interpretation": "Not meaningful: zero trades"
+    },
+    {
+      "arm": "regime_only",
+      "gate": true,
+      "buffer": false,
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": "0.00",
+      "drawdown": "0.00 (0.00%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "summaries": [
+        "regime_blocks=2 risk_blocks=2"
+      ],
+      "regime_blocks": 2,
+      "risk_blocks": 2,
+      "report": "regime_only/P12_regime_only_20261215T051000372952Z.htm",
+      "spread_blocks": 2,
+      "profit_factor_interpretation": "Not meaningful: zero trades"
+    },
+    {
+      "arm": "buffer_only",
+      "gate": false,
+      "buffer": true,
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": "0.00",
+      "drawdown": "0.00 (0.00%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "summaries": [
+        "regime_blocks=0 risk_blocks=6"
+      ],
+      "regime_blocks": 0,
+      "risk_blocks": 6,
+      "report": "buffer_only/P12_buffer_only_20261215T051000372952Z.htm",
+      "spread_blocks": 0,
+      "profit_factor_interpretation": "Not meaningful: zero trades"
+    },
+    {
+      "arm": "combined",
+      "gate": true,
+      "buffer": true,
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": "0.00",
+      "drawdown": "0.00 (0.00%)",
+      "ticks": 651328,
+      "bars": 288,
+      "leverage": "1:500",
+      "history_quality": "100% real ticks",
+      "summaries": [
+        "regime_blocks=2 risk_blocks=4"
+      ],
+      "regime_blocks": 2,
+      "risk_blocks": 4,
+      "report": "combined/P12_combined_20261215T051000372952Z.htm",
+      "spread_blocks": 0,
+      "profit_factor_interpretation": "Not meaningful: zero trades"
+    }
+  ]
+}

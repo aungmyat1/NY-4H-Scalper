@@ -13,6 +13,13 @@ user instruction. Do not infer profitability from this single session.
 
 ## Start here
 
+- [NY4H isolated priorities1/2 test](ny4h-p12/20261215T050623888171Z/runs/20261215T051000372952Z/RESULTS.md):
+  closed-H1 trend/range gate and0.3 M5 ATR+spread sweep stop tested in a four-arm
+  December11 comparison, with existing2R/cutoff management unchanged.16 helper
+  checks pass; both EAs compile cleanly. All four USD100/0.25%-risk arms place
+  zero orders due to monetary/spread/regime gates. This establishes gate behavior,
+  not positive expectancy. External performance benchmark was dropped by owner.
+
 - [Current NY4H first4H database correction](../review/ny4h-first4h-20261215/README.md):
   owner restored00:00-04:00 NY reference,04:00-16:00 eligibility, outside-close /
   subsequent inside-close confirmation, sweep-tip SL and fixed2R/session cutoff.

@@ -83,6 +83,7 @@ def main():
         inputs.update(InpBTEnable="true", InpBTWindowStart="2026.12.11 15:00:00",
                       InpBTWindowEnd="2026.12.11 23:00:00", InpBTStopAfterFirstNetWin="true",
                       InpBTEquityLossHaltPct="2", InpRiskPct="0.25", InpDiagnosticFixedLots="false")
+        inputs["InpBTFixedLots"]="0.01" # Dormant in risk mode; never suggest0.1 as a primary default.
         if args.ny_execution_check:
             inputs.update(InpDiagnosticFixedLots="true", InpBTFixedLots="0.01")
         text = "; V2 declared diagnostic: risk-sized, no hindsight parameter search\n" + "\n".join(f"{k}={v}" for k, v in inputs.items()) + "\n"

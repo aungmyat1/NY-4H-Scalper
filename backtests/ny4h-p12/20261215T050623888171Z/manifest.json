@@ -1,0 +1,46 @@
+{
+  "compiles": {
+    "NY4H_P12_Research": "Result: 0 errors, 0 warnings, 2415 ms elapsed, cpu='X64 Regular'",
+    "NY4H_P12_Checks": "Result: 0 errors, 0 warnings, 1236 ms elapsed, cpu='X64 Regular'"
+  },
+  "presets": [
+    {
+      "label": "control",
+      "gate": false,
+      "buffer": false,
+      "expert": "P12\\20261215T050623888171Z\\NY4H_P12_Research.ex5",
+      "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P12_control_20261215T050623888171Z.set",
+      "strategy_backtest_executed": true
+    },
+    {
+      "label": "regime_only",
+      "gate": true,
+      "buffer": false,
+      "expert": "P12\\20261215T050623888171Z\\NY4H_P12_Research.ex5",
+      "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P12_regime_only_20261215T050623888171Z.set",
+      "strategy_backtest_executed": true
+    },
+    {
+      "label": "buffer_only",
+      "gate": false,
+      "buffer": true,
+      "expert": "P12\\20261215T050623888171Z\\NY4H_P12_Research.ex5",
+      "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P12_buffer_only_20261215T050623888171Z.set",
+      "strategy_backtest_executed": true
+    },
+    {
+      "label": "combined",
+      "gate": true,
+      "buffer": true,
+      "expert": "P12\\20261215T050623888171Z\\NY4H_P12_Research.ex5",
+      "installed_preset": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P12_combined_20261215T050623888171Z.set",
+      "strategy_backtest_executed": true
+    }
+  ],
+  "prepared_diagnostic": "December11 BTCUSD M5 USD100 1:500 0.25% planned risk;04:00-16:00 NY",
+  "rule_checks": "16 passed,0 failed; tester-only check EA contains no trading calls",
+  "sizing_policy": "0.25% planned risk via actual-side OrderCalcProfit, round volume down, reject minimum-risk overshoot; dormant0.01 fixed-lot field is not a fallback",
+  "strategy_backtests_executed": true,
+  "scope": "Declared December11 two-factor diagnostic; no external benchmark",
+  "latest_run": "E:\\4NY Sclap\\backtests\\ny4h-p12\\20261215T050623888171Z\\runs\\20261215T051000372952Z"
+}

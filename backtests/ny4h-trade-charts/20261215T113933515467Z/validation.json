@@ -1,0 +1,8 @@
+{
+  "candles": 3456,
+  "trades": 52,
+  "entry_bid_matches_candle_open": 52,
+  "exporter_trades": 0,
+  "exporter_ticks": 8242129,
+  "exporter_quality": "100% real ticks"
+}

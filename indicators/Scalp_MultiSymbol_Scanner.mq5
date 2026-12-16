@@ -6,7 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.22"
+#property version   "1.23"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -56,7 +56,7 @@ input int             InpRedrawGuardSec = 1;                              // Min
 input bool            InpPopupAlert     = true;                           // Popup Alert() on new closed-M5 trigger
 input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
 input bool            InpLogCsv         = true;                           // Append triggered signals to CSV in MQL5/Files
-input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // CSV filename inside MQL5/Files
+input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // Base CSV filename inside MQL5/Files (NY-dated)
 input int             InpCornerX        = 14;                             // Dashboard X offset (px)
 input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
 input int             InpFontSize       = 9;                              // Dashboard font size
@@ -316,7 +316,36 @@ bool BuildNy4HRange(const string sym, const datetime nowServer,
   }
 
 //+------------------------------------------------------------------+
-//| Append a triggered signal row to the CSV in MQL5/Files           |
+//| Format a datetime as YYYY-MM-DD                                  |
+//+------------------------------------------------------------------+
+string FormatYyyyMmDd(const datetime t)
+  {
+   MqlDateTime dt;
+   TimeToStruct(t, dt);
+   return StringFormat("%04d-%02d-%02d", dt.year, dt.mon, dt.day);
+  }
+
+//+------------------------------------------------------------------+
+//| Build a NY-dated CSV path: <base>_YYYY-MM-DD.csv in MQL5/Files   |
+//+------------------------------------------------------------------+
+string BuildNyDailyCsvName(const string baseName, const datetime nyRefTime)
+  {
+   string cleanBase = baseName;
+   StringTrimLeft(cleanBase);
+   StringTrimRight(cleanBase);
+   if(StringLen(cleanBase) == 0)
+      cleanBase = "Scalp_Scanner_Signals.csv";
+
+   string dateTag = FormatYyyyMmDd(nyRefTime);
+   int len = StringLen(cleanBase);
+   if(len >= 4 && StringCompare(StringSubstr(cleanBase, len - 4, 4), ".csv", false) == 0)
+      return StringSubstr(cleanBase, 0, len - 4) + "_" + dateTag + ".csv";
+
+   return cleanBase + "_" + dateTag + ".csv";
+  }
+
+//+------------------------------------------------------------------+
+//| Append a triggered signal row to the NY-dated CSV                |
 //+------------------------------------------------------------------+
 void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const string dirTag,
                      const datetime barTime, const double entry, const double sl, const double tp)
@@ -324,11 +353,15 @@ void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const stri
    if(!InpLogCsv || StringLen(InpCsvFileName) == 0)
       return;
 
+   datetime nowSrv = TimeCurrent();
+   datetime nyRef  = (barTime > 0) ? NyFromServer(barTime) : NyFromServer(nowSrv);
+   string fileName = BuildNyDailyCsvName(InpCsvFileName, nyRef);
+
    ResetLastError();
-   int handle = FileOpen(InpCsvFileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI, ',');
+   int handle = FileOpen(fileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI, ',');
    if(handle == INVALID_HANDLE)
      {
-      PrintFormat("Warning: FileOpen failed for '%s' (err=%d)", InpCsvFileName, GetLastError());
+      PrintFormat("Warning: FileOpen failed for '%s' (err=%d)", fileName, GetLastError());
       return;
      }
 
@@ -338,14 +371,16 @@ void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const stri
    if(isEmpty)
      {
       FileWrite(handle,
-                "server_time", "ny_time", "bar_time", "symbol", "strategy", "direction",
-                "score", "status", "regime", "adx", "spread_to_sl_pct", "entry", "sl", "tp");
+                "server_time", "ny_time", "ny_date", "bar_time", "symbol", "strategy",
+                "direction", "score", "status", "regime", "adx", "spread_to_sl_pct",
+                "entry", "sl", "tp");
      }
 
    int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
    FileWrite(handle,
-             TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS),
-             TimeToString(NyFromServer(TimeCurrent()), TIME_DATE | TIME_SECONDS),
+             TimeToString(nowSrv, TIME_DATE | TIME_SECONDS),
+             TimeToString(NyFromServer(nowSrv), TIME_DATE | TIME_SECONDS),
+             FormatYyyyMmDd(nyRef),
              TimeToString(barTime, TIME_DATE | TIME_MINUTES),
              it.symbol,
              stratTag,
@@ -396,6 +431,19 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
       Alert(msg);
    if(InpPushAlert)
       SendNotification(msg);
+
+   PrintFormat("[%s] %s %s (%s) score=%d %s/%s | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
+               it.symbol,
+               stratTag,
+               dirTag,
+               FormatHhMm(barTime),
+               it.score,
+               it.statusTag,
+               it.regimeTag,
+               DoubleToString(entry, digits),
+               DoubleToString(sl, digits),
+               DoubleToString(tp, digits),
+               it.spreadRatio * 100.0);
   }
 
 //+------------------------------------------------------------------+

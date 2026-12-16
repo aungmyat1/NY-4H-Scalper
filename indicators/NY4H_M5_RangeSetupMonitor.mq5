@@ -1,8 +1,8 @@
 ﻿//+------------------------------------------------------------------+
-//|                                       NY4H_M5_MultiScanner.mq5 |
-//|     Multi-symbol NY 00-04H range + M5 sweep-reclaim alert scanner |
+//|                                    NY4H_M5_RangeSetupMonitor.mq5 |
+//|     Multi-symbol NY 00-04H range + M5 sweep-reclaim setup monitor |
 //+------------------------------------------------------------------+
-#property copyright "NY4H M5 MultiScanner"
+#property copyright "NY4H M5 RangeSetupMonitor"
 #property link      ""
 #property version   "1.00"
 #property indicator_chart_window
@@ -464,7 +464,7 @@ void RenderDashboard(const datetime serverNow)
    string nyClock = TimeToString(NyFromServer(serverNow), TIME_MINUTES);
 
    UpsertLabel("TITLE", InpCornerX, InpCornerY,
-               StringFormat("NY4H M5 SCANNER | NY %s | End %02d:00 NY", nyClock, InpSessionEndHourNY),
+               StringFormat("NY4H M5 RANGE SETUP | NY %s | End %02d:00 NY", nyClock, InpSessionEndHourNY),
                clrWhite, true);
    UpsertLabel("HDR", InpCornerX, InpCornerY + step,
                StringFormat("%-12s %-14s %-10s %-10s", "SYMBOL", "STATE", "SPR/RISK", "LAST_ALERT"),
@@ -573,7 +573,7 @@ void OnTimer()
   }
 
 //+------------------------------------------------------------------+
-//| Tick handler delegates to timer-throttled scanner                |
+//| Tick handler delegates to timer-throttled monitor                 |
 //+------------------------------------------------------------------+
 int OnCalculate(const int rates_total,
                 const int prev_calculated,

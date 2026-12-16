@@ -1,57 +1,91 @@
 //+------------------------------------------------------------------+
 //|                                   Scalp_MultiSymbol_Scanner.mq5 |
-//|  24/7 multi-symbol scalping condition ranker: Spread/SL, ATR     |
-//|  baseline health, H1 EMA bias, ADX regime & tick pulse.          |
+//|  24/7 condition ranker + 4 closed-M5 strategy alert detectors:   |
+//|  TREND_PB (trend pullback), RNG_FADE (range mean-reversion),      |
+//|  NY4H_RECL (NY 00-04 range sweep & reclaim), BRK_EXP (breakout).  |
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.10"
+#property version   "1.20"
 #property indicator_chart_window
 #property indicator_plots 0
 
-//--- Input parameters
-input string          InpSymbols        = "EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,XAUUSD-VIP,BTCUSD"; // Watchlist (comma-separated)
-input ENUM_TIMEFRAMES InpExecTf         = PERIOD_M5;                      // Execution TF for Spread & ATR
+enum ENUM_STRAT_ID
+  {
+   STRAT_NONE     = -1,
+   STRAT_TREND_PB = 0,
+   STRAT_RNG_FADE = 1,
+   STRAT_NY4H_RCL = 2,
+   STRAT_BRK_EXP  = 3
+  };
+
+//--- Inputs: watchlist & ranker
+input string          InpSymbols        = "EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD"; // Watchlist (comma-separated)
+input ENUM_TIMEFRAMES InpExecTf         = PERIOD_M5;                      // Execution TF for spread, ATR & detectors
 input int             InpAtrPeriod      = 14;                             // ATR period on execution TF
 input int             InpAtrBaselineBars= 20;                             // Rolling bars for ATR baseline
 input double          InpSlAtrMult      = 1.0;                            // Stop-loss multiple of ATR (SL = Mult * ATR)
 input double          InpMaxSpreadRatio = 0.15;                           // Max allowed Spread / SL ratio (0.15 = 15%)
+input double          InpMaxSpikeAtrMult= 3.0;                            // Skip bar if closed range > Mult * ATR (0 = off)
 input ENUM_TIMEFRAMES InpBiasTf         = PERIOD_H1;                      // Bias timeframe
-input int             InpEmaPeriod      = 50;                             // Bias EMA period
+input int             InpEmaPeriod      = 50;                             // Bias EMA period on InpBiasTf
 input ENUM_TIMEFRAMES InpAdxTf          = PERIOD_M15;                     // Regime timeframe for ADX
 input int             InpAdxPeriod      = 14;                             // ADX period
 input double          InpAdxTrendMin    = 22.0;                           // ADX threshold for TREND regime
 input double          InpAdxRangeMax    = 18.0;                           // ADX threshold for RANGE regime
 input int             InpTickWindowSec  = 60;                             // Recent tick activity window (seconds)
 input int             InpTickBaseMult   = 5;                              // Baseline window multiplier (5 * 60s = 5m avg/min)
-input int             InpRefreshSec     = 2;                              // Minimum dashboard redraw interval (sec)
-input int             InpCornerX        = 16;                             // Panel X offset (px)
-input int             InpCornerY        = 28;                             // Panel Y offset (px)
-input int             InpFontSize       = 9;                              // Panel font size
 
-//--- Symbol state structure
-struct SymbolScanRow
+//--- Inputs: strategy parameters
+input int             InpPbEmaPeriod    = 20;                             // M5 EMA period for Trend Pullback
+input double          InpPbPullTolAtr   = 0.25;                           // Pullback tolerance = Mult * ATR
+input int             InpRangeBars      = 24;                             // Lookback M5 bars for Range Mean-Reversion
+input int             InpNyServerShift  = -7;                             // NY offset from broker server time (hours)
+input int             InpSessionEndHourNY = 16;                           // NY session end hour for NY4H Sweep-Reclaim
+input bool            InpSkipNyWeekend  = true;                           // Skip NY Sat/Sun for FX/metals (crypto exempt)
+input int             InpMaxReclaimBars = 12;                             // Max M5 bars to reclaim after sweep
+input double          InpSqueezeAtrMult = 0.80;                           // Compression: ATR < Mult * baseline
+input int             InpBreakoutBars   = 12;                             // Lookback M5 bars for Breakout channel
+input double          InpBreakoutRangeMult = 1.15;                        // Breakout bar range >= Mult * ATR
+input double          InpTargetR        = 2.0;                            // Target multiple of risk (R)
+
+//--- Inputs: alerts & display
+input int             InpScanIntervalSec= 2;                              // Timer scan interval (sec)
+input int             InpRedrawGuardSec = 1;                              // Minimum seconds between chart redraws
+input bool            InpPopupAlert     = true;                           // Popup Alert() on new closed-M5 trigger
+input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
+input int             InpCornerX        = 14;                             // Dashboard X offset (px)
+input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
+input int             InpFontSize       = 9;                              // Dashboard font size
+
+//--- Per-symbol runtime state
+struct SymbolScanItem
   {
-   string symbol;
-   bool   valid;
-   int    score;         // 0..100 composite condition score
-   double spreadRatio;   // Spread / SL distance
-   double atrRatio;      // Current ATR / Baseline ATR
-   string biasLabel;     // BULL / BEAR / FLAT
-   double adxValue;      // Current ADX
-   string regimeLabel;   // TREND / RANGE / MID
-   double tickRatio;     // Recent tick rate / baseline tick rate
-   string statusLabel;   // PRIME / GOOD / WATCH / SKIP
-   color  rowColor;
+   string   symbol;
+   int      atrHandle;
+   int      adxHandle;
+   int      h1EmaHandle;
+   int      m5EmaHandle;
+   bool     valid;
+   int      score;         // 0..100 composite condition score
+   double   spreadRatio;   // Spread / SL distance
+   double   atrRatio;      // Current ATR / Baseline ATR
+   double   adxValue;      // Current ADX
+   string   regimeTag;     // TREND / RANGE / MID
+   double   tickRatio;     // Recent tick rate / baseline tick rate
+   string   statusTag;     // PRIME / GOOD / WATCH / SKIP
+   string   lastStratTag;  // Last strategy that fired on a closed M5 bar
+   string   lastDirTag;    // BUY / SELL for that strategy
+   datetime lastProcessedBar;
+   datetime lastAlertBar[4];
+   color    rowColor;
   };
 
-//--- Global handles & state
-string        g_symbols[];
-int           g_atrHandles[];
-int           g_emaHandles[];
-int           g_adxHandles[];
-datetime      g_lastDrawTime = 0;
-string        g_prefix       = "SCALP_SCAN_";
+//--- Globals
+SymbolScanItem g_items[];
+datetime       g_lastScanTime   = 0;
+datetime       g_lastRedrawTime = 0;
+string         g_prefix         = "SCALP_SCAN_";
 
 //+------------------------------------------------------------------+
 //| Short timeframe name (PERIOD_M15 -> M15)                         |
@@ -66,7 +100,7 @@ string ShortTf(const ENUM_TIMEFRAMES tf)
 //+------------------------------------------------------------------+
 //| Clamp helper                                                     |
 //+------------------------------------------------------------------+
-double ClampDouble(const double v, const double lo, const double hi)
+double ClampDbl(const double v, const double lo, const double hi)
   {
    if(v < lo)
       return lo;
@@ -76,7 +110,51 @@ double ClampDouble(const double v, const double lo, const double hi)
   }
 
 //+------------------------------------------------------------------+
-//| Compute rolling baseline SMA of ATR buffer (index 0 = newest)    |
+//| NY <-> server time conversion                                    |
+//| The shift is applied in long arithmetic: casting a negative int  |
+//| to datetime would wrap and underflow the subtraction.            |
+//+------------------------------------------------------------------+
+long NyShiftSeconds()
+  {
+   return (long)InpNyServerShift * 3600;
+  }
+
+datetime NyFromServer(const datetime t)
+  {
+   return (datetime)((long)t + NyShiftSeconds());
+  }
+
+datetime ServerFromNy(const datetime t)
+  {
+   return (datetime)((long)t - NyShiftSeconds());
+  }
+
+datetime DayStart(const datetime t)
+  {
+   MqlDateTime dt;
+   TimeToStruct(t, dt);
+   dt.hour = 0;
+   dt.min  = 0;
+   dt.sec  = 0;
+   return StructToTime(dt);
+  }
+
+bool IsCryptoSymbol(const string sym)
+  {
+   return (ENUM_SYMBOL_SECTOR)SymbolInfoInteger(sym, SYMBOL_SECTOR) == SECTOR_CURRENCY_CRYPTO;
+  }
+
+bool IsNyWeekend(const datetime nyTime, const string sym)
+  {
+   if(!InpSkipNyWeekend || IsCryptoSymbol(sym))
+      return false;
+   MqlDateTime dt;
+   TimeToStruct(nyTime, dt);
+   return (dt.day_of_week == 0 || dt.day_of_week == 6);
+  }
+
+//+------------------------------------------------------------------+
+//| Rolling ATR baseline from the execution-TF ATR handle (1..bars)  |
 //+------------------------------------------------------------------+
 double CalcAtrBaseline(const int atrHandle, const int bars)
   {
@@ -85,325 +163,533 @@ double CalcAtrBaseline(const int atrHandle, const int bars)
 
    double buf[];
    ArraySetAsSeries(buf, true);
-   int copied = CopyBuffer(atrHandle, 0, 1, bars, buf);
-   if(copied <= 0)
+   int n = CopyBuffer(atrHandle, 0, 1, bars, buf);
+   if(n <= 0)
       return 0.0;
 
    double sum = 0.0;
-   for(int i = 0; i < copied; i++)
+   for(int i = 0; i < n; i++)
       sum += buf[i];
-   return sum / copied;
+   return sum / n;
   }
 
 //+------------------------------------------------------------------+
-//| Compute recent vs baseline tick activity ratio                   |
+//| Recent vs baseline tick activity ratio                           |
 //+------------------------------------------------------------------+
-double CalcTickActivityRatio(const string sym, const datetime nowServer)
+double CalcTickRatio(const string sym, const datetime nowServer)
   {
    int winSec = MathMax(10, InpTickWindowSec);
    int mult   = MathMax(2, InpTickBaseMult);
 
-   ulong recentFromMs = (ulong)(nowServer - winSec) * 1000;
-   ulong toMs         = (ulong)nowServer * 1000 + 999;
-   ulong baseFromMs   = (ulong)(nowServer - (winSec * mult)) * 1000;
+   ulong recFrom = (ulong)((long)nowServer - winSec) * 1000;
+   ulong toMs    = (ulong)nowServer * 1000 + 999;
+   ulong basFrom = (ulong)((long)nowServer - (long)(winSec * mult)) * 1000;
 
-   MqlTick recentTicks[];
-   MqlTick baseTicks[];
+   MqlTick recTicks[];
+   MqlTick basTicks[];
+   int recCnt = CopyTicksRange(sym, recTicks, COPY_TICKS_ALL, recFrom, toMs);
+   int basCnt = CopyTicksRange(sym, basTicks, COPY_TICKS_ALL, basFrom, recFrom - 1);
 
-   int recentCount = CopyTicksRange(sym, recentTicks, COPY_TICKS_ALL, recentFromMs, toMs);
-   int baseCount   = CopyTicksRange(sym, baseTicks, COPY_TICKS_ALL, baseFromMs, recentFromMs - 1);
+   if(recCnt < 0)
+      recCnt = 0;
+   if(basCnt <= 0)
+      return (recCnt > 0) ? 1.0 : 0.0;
 
-   if(recentCount < 0)
-      recentCount = 0;
-   if(baseCount <= 0)
-      return (recentCount > 0) ? 1.0 : 0.0;
+   double avgBase = (double)basCnt / (double)(mult - 1);
+   if(avgBase <= 0.0)
+      return (recCnt > 0) ? 1.0 : 0.0;
 
-   double avgBaseWindowTicks = (double)baseCount / (double)(mult - 1);
-   if(avgBaseWindowTicks <= 0.0)
-      return (recentCount > 0) ? 1.0 : 0.0;
-
-   return (double)recentCount / avgBaseWindowTicks;
+   return (double)recCnt / avgBase;
   }
 
 //+------------------------------------------------------------------+
-//| Parse comma-separated symbols and initialize indicator handles   |
+//| Bias EMA vs close at refTime: +1 BULL, -1 BEAR, 0 FLAT           |
 //+------------------------------------------------------------------+
-int OnInit()
+int GetBiasAt(const string sym, const int emaHandle, const ENUM_TIMEFRAMES tf,
+              const datetime refTime)
   {
-   string raw[];
-   int count = StringSplit(InpSymbols, ',', raw);
-   if(count <= 0)
+   if(emaHandle == INVALID_HANDLE)
+      return 0;
+
+   double emaBuf[];
+   MqlRates rates[];
+   ArraySetAsSeries(emaBuf, true);
+   ArraySetAsSeries(rates, true);
+
+   if(CopyBuffer(emaHandle, 0, refTime, 2, emaBuf) < 1)
+      return 0;
+   if(CopyRates(sym, tf, refTime, 2, rates) < 1)
+      return 0;
+
+   if(rates[0].close > emaBuf[0])
+      return +1;
+   if(rates[0].close < emaBuf[0])
+      return -1;
+   return 0;
+  }
+
+//+------------------------------------------------------------------+
+//| Build the NY 00:00-04:00 range from the four closed H1 bars      |
+//+------------------------------------------------------------------+
+bool BuildNy4HRange(const string sym, const datetime nowServer,
+                    double &outRh, double &outRl,
+                    datetime &outCutoffNy, datetime &outEndNy)
+  {
+   outRh = 0.0;
+   outRl = 0.0;
+
+   datetime nyNow = NyFromServer(nowServer);
+   datetime nyDay = DayStart(nyNow);
+   outCutoffNy = nyDay + (datetime)(4 * 3600);
+   outEndNy    = nyDay + (datetime)((long)InpSessionEndHourNY * 3600);
+
+   if(IsNyWeekend(nyDay, sym) || nyNow < outCutoffNy)
+      return false;
+
+   MqlRates h1[];
+   ArraySetAsSeries(h1, true);
+   int cnt = CopyRates(sym, PERIOD_H1, 0, 120, h1);
+   if(cnt < 4)
+      return false;
+
+   double rh = -DBL_MAX;
+   double rl = DBL_MAX;
+   int matched = 0;
+
+   for(int h = 0; h < 4; h++)
      {
-      ArrayResize(g_symbols, 1);
-      g_symbols[0] = _Symbol;
-      count = 1;
-     }
-   else
-     {
-      ArrayResize(g_symbols, 0);
-      for(int i = 0; i < count; i++)
+      datetime barNy     = nyDay + (datetime)((long)h * 3600);
+      datetime barServer = ServerFromNy(barNy);
+
+      for(int i = 0; i < cnt; i++)
         {
-         string s = raw[i];
-         StringTrimLeft(s);
-         StringTrimRight(s);
-         if(StringLen(s) == 0)
-            continue;
-
-         if(!SymbolSelect(s, true))
-            PrintFormat("Warning: SymbolSelect failed for '%s' (err=%d)", s, GetLastError());
-
-         int idx = ArraySize(g_symbols);
-         ArrayResize(g_symbols, idx + 1);
-         g_symbols[idx] = s;
+         if(h1[i].time <= barServer && barServer < h1[i].time + 3600)
+           {
+            if((h1[i].time + 3600) > nowServer) // bar not fully closed yet
+               return false;
+            if(h1[i].high > rh)
+               rh = h1[i].high;
+            if(h1[i].low < rl)
+               rl = h1[i].low;
+            matched++;
+            break;
+           }
         }
-      count = ArraySize(g_symbols);
-      if(count == 0)
+     }
+
+   if(matched < 4 || rh <= rl)
+      return false;
+
+   outRh = rh;
+   outRl = rl;
+   return true;
+  }
+
+//+------------------------------------------------------------------+
+//| Emit an alert once per (strategy, closed M5 bar)                 |
+//+------------------------------------------------------------------+
+void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const string stratTag,
+                     const string dirTag, const datetime barTime,
+                     const double entry, const double sl, const double tp)
+  {
+   int sIdx = (int)stratId;
+   if(sIdx < 0 || sIdx > 3)
+      return;
+   if(barTime <= it.lastAlertBar[sIdx])
+      return;
+
+   it.lastAlertBar[sIdx] = barTime;
+   it.lastStratTag       = stratTag;
+   it.lastDirTag         = dirTag;
+
+   int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
+   string msg = StringFormat("[%s] %s %s | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
+                             it.symbol,
+                             stratTag,
+                             dirTag,
+                             DoubleToString(entry, digits),
+                             DoubleToString(sl, digits),
+                             DoubleToString(tp, digits),
+                             it.spreadRatio * 100.0);
+   if(InpPopupAlert)
+      Alert(msg);
+   if(InpPushAlert)
+      SendNotification(msg);
+  }
+
+//+------------------------------------------------------------------+
+//| Evaluate the four detectors on the last closed M5 bar            |
+//+------------------------------------------------------------------+
+void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
+                                const double atrCur, const double atrBase, const double spreadPrice)
+  {
+   MqlRates m5[];
+   ArraySetAsSeries(m5, true); // index 0 = forming bar, index 1 = latest closed bar
+   int lookback = MathMax(InpRangeBars + InpBreakoutBars + 20, InpMaxReclaimBars + 60);
+
+   int cnt = CopyRates(it.symbol, InpExecTf, 0, lookback, m5);
+   if(cnt < 30 || atrCur <= 0.0)
+      return;
+
+   datetime closedBarTime = m5[1].time;
+   if(closedBarTime <= it.lastProcessedBar)
+      return;
+   it.lastProcessedBar = closedBarTime;
+
+   //--- Spike guard on the closed bar
+   double barRange = m5[1].high - m5[1].low;
+   if(InpMaxSpikeAtrMult > 0.0 && barRange > (InpMaxSpikeAtrMult * atrCur))
+      return;
+
+   double riskDist = atrCur * InpSlAtrMult;
+   if(riskDist <= 0.0)
+      return;
+
+   int h1Bias = GetBiasAt(it.symbol, it.h1EmaHandle, InpBiasTf, closedBarTime);
+
+   //--- 1. TREND_PB: pullback into the M5 EMA that closes back with the H1 trend
+   double pbEmaBuf[];
+   ArraySetAsSeries(pbEmaBuf, true);
+   if(it.m5EmaHandle != INVALID_HANDLE && CopyBuffer(it.m5EmaHandle, 0, 1, 2, pbEmaBuf) >= 1)
+     {
+      double emaPb   = pbEmaBuf[0];
+      double pullTol = InpPbPullTolAtr * atrCur;
+
+      if(it.regimeTag == "TREND" && h1Bias == +1 && m5[1].close > emaPb && m5[1].low <= (emaPb + pullTol))
         {
-         ArrayResize(g_symbols, 1);
-         g_symbols[0] = _Symbol;
-         count = 1;
+         double sl    = MathMin(m5[1].low, emaPb) - (0.25 * atrCur) - spreadPrice;
+         double entry = m5[1].close;
+         double risk  = entry - sl;
+         if(risk > 0.0)
+            MaybeEmitSignal(it, STRAT_TREND_PB, "TREND_PB", "BUY", closedBarTime,
+                            entry, sl, entry + InpTargetR * risk);
+        }
+      else if(it.regimeTag == "TREND" && h1Bias == -1 && m5[1].close < emaPb && m5[1].high >= (emaPb - pullTol))
+        {
+         double sl    = MathMax(m5[1].high, emaPb) + (0.25 * atrCur) + spreadPrice;
+         double entry = m5[1].close;
+         double risk  = sl - entry;
+         if(risk > 0.0)
+            MaybeEmitSignal(it, STRAT_TREND_PB, "TREND_PB", "SELL", closedBarTime,
+                            entry, sl, entry - InpTargetR * risk);
         }
      }
 
-   ArrayResize(g_atrHandles, count);
-   ArrayResize(g_emaHandles, count);
-   ArrayResize(g_adxHandles, count);
-
-   for(int i = 0; i < count; i++)
+   //--- 2. RNG_FADE: fade a probe outside the rolling box that closes back inside
+   int rBars = MathMin(InpRangeBars, cnt - 2);
+   if(it.regimeTag == "RANGE" && rBars >= 5)
      {
-      g_atrHandles[i] = iATR(g_symbols[i], InpExecTf, InpAtrPeriod);
-      g_emaHandles[i] = iMA(g_symbols[i], InpBiasTf, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
-      g_adxHandles[i] = iADX(g_symbols[i], InpAdxTf, InpAdxPeriod);
+      double rHi = -DBL_MAX;
+      double rLo = DBL_MAX;
+      for(int i = 2; i < 2 + rBars; i++)
+        {
+         if(m5[i].high > rHi)
+            rHi = m5[i].high;
+         if(m5[i].low < rLo)
+            rLo = m5[i].low;
+        }
+
+      if(rHi > rLo)
+        {
+         if(m5[1].low <= rLo && m5[1].close > rLo && m5[1].close < rHi)
+           {
+            double sl    = m5[1].low - (0.25 * atrCur) - spreadPrice;
+            double entry = m5[1].close;
+            double risk  = entry - sl;
+            if(risk > 0.0)
+               MaybeEmitSignal(it, STRAT_RNG_FADE, "RNG_FADE", "BUY", closedBarTime,
+                               entry, sl, entry + InpTargetR * risk);
+           }
+         else if(m5[1].high >= rHi && m5[1].close < rHi && m5[1].close > rLo)
+           {
+            double sl    = m5[1].high + (0.25 * atrCur) + spreadPrice;
+            double entry = m5[1].close;
+            double risk  = sl - entry;
+            if(risk > 0.0)
+               MaybeEmitSignal(it, STRAT_RNG_FADE, "RNG_FADE", "SELL", closedBarTime,
+                               entry, sl, entry - InpTargetR * risk);
+           }
+        }
      }
 
-   g_lastDrawTime = 0;
-   EventSetTimer(MathMax(1, InpRefreshSec));
-   ScanAndRender();
-   return(INIT_SUCCEEDED);
-  }
-
-//+------------------------------------------------------------------+
-//| Release indicator handles and remove chart objects               |
-//+------------------------------------------------------------------+
-void OnDeinit(const int reason)
-  {
-   EventKillTimer();
-   int n = ArraySize(g_symbols);
-   for(int i = 0; i < n; i++)
+   //--- 3. NY4H_RECL: NY 00-04 range sweep, then a closed M5 reclaim back inside
+   double rh = 0.0, rl = 0.0;
+   datetime cutoffNy = 0, endNy = 0;
+   if(BuildNy4HRange(it.symbol, nowServer, rh, rl, cutoffNy, endNy))
      {
-      if(g_atrHandles[i] != INVALID_HANDLE)
-         IndicatorRelease(g_atrHandles[i]);
-      if(g_emaHandles[i] != INVALID_HANDLE)
-         IndicatorRelease(g_emaHandles[i]);
-      if(g_adxHandles[i] != INVALID_HANDLE)
-         IndicatorRelease(g_adxHandles[i]);
+      datetime barNy = NyFromServer(closedBarTime);
+      if(barNy >= cutoffNy && barNy < endNy)
+        {
+         int    pending   = 0;
+         double extreme   = 0.0;
+         int    barsSince = 0;
+
+         // Replay history chronologically (oldest -> newest) up to the bar before m5[1]
+         for(int i = cnt - 1; i >= 2; i--)
+           {
+            datetime iNy = NyFromServer(m5[i].time);
+            if(iNy < cutoffNy || iNy >= endNy)
+               continue;
+
+            if(pending != 0)
+              {
+               barsSince++;
+               if(barsSince > InpMaxReclaimBars)
+                 {
+                  pending   = 0;
+                  extreme   = 0.0;
+                  barsSince = 0;
+                 }
+              }
+
+            bool swHi = (m5[i].high > rh);
+            bool swLo = (m5[i].low < rl);
+            if(swHi && swLo) // ambiguous two-sided sweep: stand down
+              {
+               pending   = 0;
+               extreme   = 0.0;
+               barsSince = 0;
+               continue;
+              }
+
+            if(pending == +1 && m5[i].close <= rh)
+              {
+               pending   = 0;
+               extreme   = 0.0;
+               barsSince = 0;
+              }
+            else if(pending == -1 && m5[i].close >= rl)
+              {
+               pending   = 0;
+               extreme   = 0.0;
+               barsSince = 0;
+              }
+
+            if(pending == +1 && m5[i].high > extreme)
+               extreme = m5[i].high;
+            if(pending == -1 && m5[i].low < extreme)
+               extreme = m5[i].low;
+
+            if(m5[i].close > rh)
+              {
+               pending   = +1;
+               extreme   = m5[i].high;
+               barsSince = 0;
+              }
+            else if(m5[i].close < rl)
+              {
+               pending   = -1;
+               extreme   = m5[i].low;
+               barsSince = 0;
+              }
+           }
+
+         if(pending != 0)
+           {
+            barsSince++;
+            if(barsSince <= InpMaxReclaimBars)
+              {
+               if(pending == +1 && m5[1].high > extreme)
+                  extreme = m5[1].high;
+               if(pending == -1 && m5[1].low < extreme)
+                  extreme = m5[1].low;
+
+               if(pending == +1 && m5[1].close <= rh && (h1Bias == -1 || h1Bias == 0))
+                 {
+                  double sl    = extreme + (0.25 * atrCur) + spreadPrice;
+                  double entry = m5[1].close;
+                  double risk  = sl - entry;
+                  if(risk > 0.0)
+                     MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "SELL", closedBarTime,
+                                     entry, sl, entry - InpTargetR * risk);
+                 }
+               else if(pending == -1 && m5[1].close >= rl && (h1Bias == +1 || h1Bias == 0))
+                 {
+                  double sl    = extreme - (0.25 * atrCur) - spreadPrice;
+                  double entry = m5[1].close;
+                  double risk  = entry - sl;
+                  if(risk > 0.0)
+                     MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "BUY", closedBarTime,
+                                     entry, sl, entry + InpTargetR * risk);
+                 }
+              }
+           }
+        }
      }
-   ObjectsDeleteAll(0, g_prefix);
+
+   //--- 4. BRK_EXP: breakout of the recent channel while ATR is still compressed
+   int bBars = MathMin(InpBreakoutBars, cnt - 2);
+   if(bBars >= 5 && atrBase > 0.0 && atrCur <= (InpSqueezeAtrMult * atrBase * 1.4))
+     {
+      double bHi = -DBL_MAX;
+      double bLo = DBL_MAX;
+      for(int i = 2; i < 2 + bBars; i++)
+        {
+         if(m5[i].high > bHi)
+            bHi = m5[i].high;
+         if(m5[i].low < bLo)
+            bLo = m5[i].low;
+        }
+
+      if(bHi > bLo && barRange >= (InpBreakoutRangeMult * atrCur))
+        {
+         if(m5[1].close > bHi && (h1Bias == +1 || h1Bias == 0))
+           {
+            double entry = m5[1].close;
+            double sl    = entry - riskDist;
+            MaybeEmitSignal(it, STRAT_BRK_EXP, "BRK_EXP", "BUY", closedBarTime,
+                            entry, sl, entry + InpTargetR * riskDist);
+           }
+         else if(m5[1].close < bLo && (h1Bias == -1 || h1Bias == 0))
+           {
+            double entry = m5[1].close;
+            double sl    = entry + riskDist;
+            MaybeEmitSignal(it, STRAT_BRK_EXP, "BRK_EXP", "SELL", closedBarTime,
+                            entry, sl, entry - InpTargetR * riskDist);
+           }
+        }
+     }
   }
 
 //+------------------------------------------------------------------+
-//| Periodic 24/7 scan & rank loop                                   |
+//| Score a symbol, then run the strategy detectors                  |
 //+------------------------------------------------------------------+
-void OnTimer()
+void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
   {
-   datetime now = TimeCurrent();
-   if(now <= 0)
+   it.valid       = false;
+   it.score       = 0;
+   it.spreadRatio = 999.0;
+   it.atrRatio    = 0.0;
+   it.adxValue    = 0.0;
+   it.regimeTag   = "N/A";
+   it.tickRatio   = 0.0;
+   it.statusTag   = "SKIP";
+   it.rowColor    = clrSilver;
+
+   double point   = SymbolInfoDouble(it.symbol, SYMBOL_POINT);
+   long   sprPts  = SymbolInfoInteger(it.symbol, SYMBOL_SPREAD);
+   if(point <= 0.0 || sprPts < 0)
       return;
-   if(g_lastDrawTime > 0 && (now - g_lastDrawTime) < InpRefreshSec)
-      return;
-
-   g_lastDrawTime = now;
-   ScanAndRender();
-  }
-
-//+------------------------------------------------------------------+
-//| Indicator calculation entry point                                |
-//+------------------------------------------------------------------+
-int OnCalculate(const int rates_total,
-                const int prev_calculated,
-                const datetime &time[],
-                const double &open[],
-                const double &high[],
-                const double &low[],
-                const double &close[],
-                const long &tick_volume[],
-                const long &volume[],
-                const int &spread[])
-  {
-   OnTimer();
-   return(rates_total);
-  }
-//+------------------------------------------------------------------+
-//| Evaluate a single symbol across all scanner rules                |
-//+------------------------------------------------------------------+
-SymbolScanRow EvaluateSymbol(const int idx, const datetime nowServer)
-  {
-   SymbolScanRow row;
-   row.symbol      = g_symbols[idx];
-   row.valid       = false;
-   row.score       = 0;
-   row.spreadRatio = 999.0;
-   row.atrRatio    = 0.0;
-   row.biasLabel   = "N/A";
-   row.adxValue    = 0.0;
-   row.regimeLabel = "N/A";
-   row.tickRatio   = 0.0;
-   row.statusLabel = "SKIP";
-   row.rowColor    = clrSilver;
-
-   double point = SymbolInfoDouble(row.symbol, SYMBOL_POINT);
-   long spreadPts = SymbolInfoInteger(row.symbol, SYMBOL_SPREAD);
-   if(point <= 0.0 || spreadPts < 0)
-      return row;
 
    double atrBuf[];
-   double emaBuf[];
    double adxBuf[];
    ArraySetAsSeries(atrBuf, true);
-   ArraySetAsSeries(emaBuf, true);
    ArraySetAsSeries(adxBuf, true);
 
-   if(g_atrHandles[idx] == INVALID_HANDLE || CopyBuffer(g_atrHandles[idx], 0, 0, 2, atrBuf) < 1)
-      return row;
-   if(g_emaHandles[idx] == INVALID_HANDLE || CopyBuffer(g_emaHandles[idx], 0, 0, 2, emaBuf) < 1)
-      return row;
-   if(g_adxHandles[idx] == INVALID_HANDLE || CopyBuffer(g_adxHandles[idx], 0, 0, 2, adxBuf) < 1)
-      return row;
+   if(it.atrHandle == INVALID_HANDLE || CopyBuffer(it.atrHandle, 0, 0, 2, atrBuf) < 1)
+      return;
+   if(it.adxHandle == INVALID_HANDLE || CopyBuffer(it.adxHandle, 0, 0, 2, adxBuf) < 1)
+      return;
 
-   double atr = atrBuf[0];
-   double slDist = atr * InpSlAtrMult;
-   double spreadPrice = (double)spreadPts * point;
+   double atrCur   = atrBuf[0];
+   double atrBase  = CalcAtrBaseline(it.atrHandle, InpAtrBaselineBars);
+   double slDist   = atrCur * InpSlAtrMult;
+   double sprPrice = (double)sprPts * point;
+   if(atrCur <= 0.0 || slDist <= 0.0)
+      return;
 
-   if(atr <= 0.0 || slDist <= 0.0)
-      return row;
-
-   row.valid       = true;
-   row.spreadRatio = spreadPrice / slDist;
-   double atrBase  = CalcAtrBaseline(g_atrHandles[idx], InpAtrBaselineBars);
-   row.atrRatio    = (atrBase > 0.0) ? (atr / atrBase) : 1.0;
-   row.tickRatio   = CalcTickActivityRatio(row.symbol, nowServer);
-
-   //--- H1 50 EMA bias
-   double h1Close = iClose(row.symbol, InpBiasTf, 0);
-   double ema50   = emaBuf[0];
-   if(h1Close > ema50)
-      row.biasLabel = "BULL";
-   else if(h1Close < ema50)
-      row.biasLabel = "BEAR";
-   else
-      row.biasLabel = "FLAT";
-
-   //--- ADX regime
-   row.adxValue = adxBuf[0];
-   if(row.adxValue >= InpAdxTrendMin)
-      row.regimeLabel = "TREND";
-   else if(row.adxValue <= InpAdxRangeMax)
-      row.regimeLabel = "RANGE";
-   else
-      row.regimeLabel = "MID";
+   it.valid       = true;
+   it.spreadRatio = sprPrice / slDist;
+   it.atrRatio    = (atrBase > 0.0) ? (atrCur / atrBase) : 1.0;
+   it.adxValue    = adxBuf[0];
+   it.tickRatio   = CalcTickRatio(it.symbol, nowServer);
 
    //--- 1. Spread-to-SL score (0..35 pts)
-   double sprPts = 0.0;
+   double sprPtsScore = 0.0;
    if(InpMaxSpreadRatio <= 0.0)
-     {
-      sprPts = 35.0;
-     }
-   else if(row.spreadRatio <= InpMaxSpreadRatio)
-     {
-      double ratioNorm = ClampDouble(row.spreadRatio / InpMaxSpreadRatio, 0.0, 1.0);
-      sprPts = 35.0 * (1.0 - 0.5 * ratioNorm); // 35 at 0%, ~17.5 at cap
-     }
+      sprPtsScore = 35.0;
+   else if(it.spreadRatio <= InpMaxSpreadRatio)
+      sprPtsScore = 35.0 * (1.0 - 0.5 * ClampDbl(it.spreadRatio / InpMaxSpreadRatio, 0.0, 1.0));
    else
-     {
-      double over = ClampDouble((row.spreadRatio - InpMaxSpreadRatio) / InpMaxSpreadRatio, 0.0, 1.0);
-      sprPts = 10.0 * (1.0 - over);
-     }
+      sprPtsScore = 10.0 * (1.0 - ClampDbl((it.spreadRatio - InpMaxSpreadRatio) / InpMaxSpreadRatio, 0.0, 1.0));
 
    //--- 2. ATR baseline health score (0..25 pts)
-   double atrPts = 0.0;
-   if(row.atrRatio < 0.70)
-     {
-      atrPts = 25.0 * ClampDouble(row.atrRatio / 0.70, 0.0, 1.0); // dead/compressed
-     }
-   else if(row.atrRatio <= 2.50)
-     {
-      atrPts = 25.0; // healthy active range/expansion
-     }
-   else
-     {
-      double spikePenalty = ClampDouble((row.atrRatio - 2.50) / 2.50, 0.0, 1.0);
-      atrPts = 25.0 * (1.0 - 0.7 * spikePenalty);
-     }
+   double atrPtsScore = 25.0;
+   if(it.atrRatio < 0.70)
+      atrPtsScore = 25.0 * ClampDbl(it.atrRatio / 0.70, 0.0, 1.0);
+   else if(it.atrRatio > 2.50)
+      atrPtsScore = 25.0 * (1.0 - 0.7 * ClampDbl((it.atrRatio - 2.50) / 2.50, 0.0, 1.0));
 
    //--- 3. ADX regime score (0..20 pts)
-   double adxPts = 0.0;
-   if(row.regimeLabel == "TREND")
-      adxPts = 20.0;
-   else if(row.regimeLabel == "RANGE")
-      adxPts = 18.0;
+   double adxPtsScore = 9.0;
+   if(it.adxValue >= InpAdxTrendMin)
+     {
+      it.regimeTag = "TREND";
+      adxPtsScore  = 20.0;
+     }
+   else if(it.adxValue <= InpAdxRangeMax)
+     {
+      it.regimeTag = "RANGE";
+      adxPtsScore  = 18.0;
+     }
    else
-      adxPts = 9.0;
+     {
+      it.regimeTag = "MID";
+     }
 
    //--- 4. Tick activity score (0..20 pts)
-   double tickPts = 20.0 * ClampDouble(row.tickRatio / 1.0, 0.0, 1.25) / 1.25;
-   if(row.tickRatio < 0.25)
-      tickPts *= 0.4; // very quiet / stale feed
+   double tickPtsScore = 20.0 * ClampDbl(it.tickRatio / 1.0, 0.0, 1.25) / 1.25;
+   if(it.tickRatio < 0.25)
+      tickPtsScore *= 0.4;
 
-   row.score = (int)MathRound(ClampDouble(sprPts + atrPts + adxPts + tickPts, 0.0, 100.0));
+   it.score = (int)MathRound(ClampDbl(sprPtsScore + atrPtsScore + adxPtsScore + tickPtsScore, 0.0, 100.0));
 
    //--- Status gate: spread & tick pulse are hard requirements
-   bool spreadOk = (InpMaxSpreadRatio <= 0.0 || row.spreadRatio <= InpMaxSpreadRatio);
-   if(!spreadOk || row.tickRatio < 0.20)
+   bool spreadPass = (InpMaxSpreadRatio <= 0.0 || it.spreadRatio <= InpMaxSpreadRatio);
+   if(!spreadPass || it.tickRatio < 0.20)
      {
-      row.statusLabel = "SKIP";
-      row.rowColor    = clrTomato;
+      it.statusTag = "SKIP";
+      it.rowColor  = clrTomato;
+      return;
      }
-   else if(row.score >= 78)
+
+   if(it.score >= 78)
      {
-      row.statusLabel = "PRIME";
-      row.rowColor    = clrLimeGreen;
+      it.statusTag = "PRIME";
+      it.rowColor  = clrLimeGreen;
      }
-   else if(row.score >= 60)
+   else if(it.score >= 60)
      {
-      row.statusLabel = "GOOD";
-      row.rowColor    = clrDodgerBlue;
+      it.statusTag = "GOOD";
+      it.rowColor  = clrDodgerBlue;
      }
    else
      {
-      row.statusLabel = "WATCH";
-      row.rowColor    = clrGold;
+      it.statusTag = "WATCH";
+      it.rowColor  = clrGold;
      }
 
-   return row;
+   EvaluateClosedM5Strategies(it, nowServer, atrCur, atrBase, sprPrice);
   }
 
 //+------------------------------------------------------------------+
-//| Sort rows descending by composite scalping score                 |
+//| Sort items descending by composite score                         |
 //+------------------------------------------------------------------+
-void SortRowsByScore(SymbolScanRow &rows[])
+void SortItems()
   {
-   int n = ArraySize(rows);
+   int n = ArraySize(g_items);
    for(int i = 0; i < n - 1; i++)
      {
-      int bestIdx = i;
+      int best = i;
       for(int j = i + 1; j < n; j++)
         {
-         if(rows[j].score > rows[bestIdx].score)
-            bestIdx = j;
+         if(g_items[j].score > g_items[best].score)
+            best = j;
         }
-      if(bestIdx != i)
+      if(best != i)
         {
-         SymbolScanRow tmp = rows[i];
-         rows[i] = rows[bestIdx];
-         rows[bestIdx] = tmp;
+         SymbolScanItem tmp = g_items[i];
+         g_items[i]    = g_items[best];
+         g_items[best] = tmp;
         }
      }
   }
 
 //+------------------------------------------------------------------+
-//| Create or update a label object on chart                         |
+//| Create or update a chart label                                   |
 //+------------------------------------------------------------------+
-void UpsertLabel(const string name, const int x, const int y, const string text, const color clr, const bool bold = false)
+void UpsertLabel(const string name, const int x, const int y, const string text,
+                 const color clr, const bool bold = false)
   {
    string objName = g_prefix + name;
    if(ObjectFind(0, objName) < 0)
@@ -423,54 +709,165 @@ void UpsertLabel(const string name, const int x, const int y, const string text,
   }
 
 //+------------------------------------------------------------------+
-//| Scan all watchlist symbols, rank by score and draw the board     |
+//| Render the dashboard (every line kept under MT5's 63-char cap)   |
 //+------------------------------------------------------------------+
-void ScanAndRender()
+void RenderBoard(const datetime nowServer)
+  {
+   if(g_lastRedrawTime > 0 && ((long)nowServer - (long)g_lastRedrawTime) < InpRedrawGuardSec)
+      return;
+   g_lastRedrawTime = nowServer;
+
+   int n    = ArraySize(g_items);
+   int step = InpFontSize + 7;
+
+   UpsertLabel("TITLE", InpCornerX, InpCornerY,
+               StringFormat("4-STRAT SCANNER | %s %s | Spr<=%.0f%%",
+                            ShortTf(InpExecTf),
+                            TimeToString(nowServer, TIME_MINUTES),
+                            InpMaxSpreadRatio * 100.0),
+               clrWhite, true);
+
+   UpsertLabel("HEADER", InpCornerX, InpCornerY + step,
+               StringFormat("%-2s %-10s %4s %6s %5s %5s %-9s %-4s",
+                            "#", "SYMBOL", "SCR", "SPR/SL", "REG", "ADX", "LAST_STR", "DIR"),
+               clrAqua, true);
+
+   for(int i = 0; i < n; i++)
+     {
+      string sprStr = g_items[i].valid ? StringFormat("%6.1f%%", g_items[i].spreadRatio * 100.0) : "   N/A ";
+      string adxStr = g_items[i].valid ? StringFormat("%5.1f", g_items[i].adxValue) : "  N/A ";
+      string regStr = g_items[i].valid ? StringFormat("%-5s", g_items[i].regimeTag) : "N/A  ";
+      string line   = StringFormat("%-2d %-10s %4d %6s %5s %5s %-9s %-4s",
+                                   i + 1, g_items[i].symbol, g_items[i].score,
+                                   sprStr, regStr, adxStr,
+                                   g_items[i].lastStratTag, g_items[i].lastDirTag);
+
+      UpsertLabel("ROW_" + IntegerToString(i), InpCornerX, InpCornerY + step * (i + 2),
+                  line, g_items[i].rowColor,
+                  (g_items[i].lastStratTag != "-" && g_items[i].statusTag != "SKIP"));
+     }
+
+   ChartRedraw(0);
+  }
+
+//+------------------------------------------------------------------+
+//| Initialize one watchlist item                                    |
+//+------------------------------------------------------------------+
+void InitItem(SymbolScanItem &it, const string sym)
+  {
+   it.symbol           = sym;
+   it.atrHandle        = iATR(sym, InpExecTf, InpAtrPeriod);
+   it.adxHandle        = iADX(sym, InpAdxTf, InpAdxPeriod);
+   it.h1EmaHandle      = iMA(sym, InpBiasTf, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+   it.m5EmaHandle      = iMA(sym, InpExecTf, InpPbEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+   it.valid            = false;
+   it.score            = 0;
+   it.spreadRatio      = 999.0;
+   it.atrRatio         = 0.0;
+   it.adxValue         = 0.0;
+   it.regimeTag        = "N/A";
+   it.tickRatio        = 0.0;
+   it.statusTag        = "SKIP";
+   it.lastStratTag     = "-";
+   it.lastDirTag       = "-";
+   it.lastProcessedBar = 0;
+   it.rowColor         = clrSilver;
+   for(int k = 0; k < 4; k++)
+      it.lastAlertBar[k] = 0;
+  }
+
+//+------------------------------------------------------------------+
+//| Initialization                                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+  {
+   string parts[];
+   int rawCnt = StringSplit(InpSymbols, ',', parts);
+   ArrayResize(g_items, 0);
+
+   for(int i = 0; i < rawCnt; i++)
+     {
+      string s = parts[i];
+      StringTrimLeft(s);
+      StringTrimRight(s);
+      if(StringLen(s) == 0)
+         continue;
+
+      if(!SymbolSelect(s, true))
+         PrintFormat("Warning: SymbolSelect failed for '%s' (err=%d)", s, GetLastError());
+
+      int idx = ArraySize(g_items);
+      ArrayResize(g_items, idx + 1);
+      InitItem(g_items[idx], s);
+     }
+
+   if(ArraySize(g_items) == 0)
+     {
+      ArrayResize(g_items, 1);
+      InitItem(g_items[0], _Symbol);
+     }
+
+   g_lastScanTime   = 0;
+   g_lastRedrawTime = 0;
+   EventSetTimer(MathMax(1, InpScanIntervalSec));
+   OnTimer();
+   return(INIT_SUCCEEDED);
+  }
+
+//+------------------------------------------------------------------+
+//| Deinitialization                                                 |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason)
+  {
+   EventKillTimer();
+   for(int i = 0; i < ArraySize(g_items); i++)
+     {
+      if(g_items[i].atrHandle != INVALID_HANDLE)
+         IndicatorRelease(g_items[i].atrHandle);
+      if(g_items[i].adxHandle != INVALID_HANDLE)
+         IndicatorRelease(g_items[i].adxHandle);
+      if(g_items[i].h1EmaHandle != INVALID_HANDLE)
+         IndicatorRelease(g_items[i].h1EmaHandle);
+      if(g_items[i].m5EmaHandle != INVALID_HANDLE)
+         IndicatorRelease(g_items[i].m5EmaHandle);
+     }
+   ObjectsDeleteAll(0, g_prefix);
+  }
+
+//+------------------------------------------------------------------+
+//| Periodic 24/7 scan, rank & strategy loop                         |
+//+------------------------------------------------------------------+
+void OnTimer()
   {
    datetime now = TimeCurrent();
    if(now <= 0)
       return;
+   if(g_lastScanTime > 0 && ((long)now - (long)g_lastScanTime) < InpScanIntervalSec)
+      return;
 
-   int n = ArraySize(g_symbols);
-   int lineStep = InpFontSize + 7;
+   g_lastScanTime = now;
+   for(int i = 0; i < ArraySize(g_items); i++)
+      ScoreAndScanSymbol(g_items[i], now);
 
-   SymbolScanRow rows[];
-   ArrayResize(rows, n);
-   for(int i = 0; i < n; i++)
-      rows[i] = EvaluateSymbol(i, now);
+   SortItems();
+   RenderBoard(now);
+  }
 
-   SortRowsByScore(rows);
-
-   string title = StringFormat("24/7 SCALP RANKER | %s EMA%d %s | ADX%d %s | Spr<=%.0f%% | %s",
-                               ShortTf(InpExecTf),
-                               InpEmaPeriod,
-                               ShortTf(InpBiasTf),
-                               InpAdxPeriod,
-                               ShortTf(InpAdxTf),
-                               InpMaxSpreadRatio * 100.0,
-                               TimeToString(now, TIME_MINUTES));
-   UpsertLabel("TITLE", InpCornerX, InpCornerY, title, clrWhite, true);
-
-   string header = StringFormat("%-2s %-10s %4s %6s %5s %5s %10s %5s %-5s",
-                                "#", "SYMBOL", "SCORE", "SPR/SL", "ATR/B", "BIAS", "ADX(REG)", "TCK/B", "STATE");
-   UpsertLabel("HEADER", InpCornerX, InpCornerY + lineStep, header, clrAqua, true);
-
-   for(int i = 0; i < n; i++)
-     {
-      string sprText = rows[i].valid ? StringFormat("%6.1f%%", rows[i].spreadRatio * 100.0) : "   N/A ";
-      string atrText = rows[i].valid ? StringFormat("%5.2fx", rows[i].atrRatio) : "  N/A ";
-      string adxText = rows[i].valid ? StringFormat("%4.1f %-5s", rows[i].adxValue, rows[i].regimeLabel) : "  N/A    ";
-      string tckText = rows[i].valid ? StringFormat("%5.2fx", rows[i].tickRatio) : "  N/A ";
-      string line    = StringFormat("%-2d %-10s %4d %6s %5s %5s %10s %5s %-5s",
-                                    i + 1, rows[i].symbol, rows[i].score,
-                                    sprText, atrText, rows[i].biasLabel,
-                                    adxText, tckText, rows[i].statusLabel);
-
-      int y = InpCornerY + lineStep * (i + 2);
-      UpsertLabel("ROW_" + IntegerToString(i), InpCornerX, y, line, rows[i].rowColor,
-                  (i == 0 && rows[i].score >= 78));
-     }
-
-   ChartRedraw(0);
+//+------------------------------------------------------------------+
+//| Tick handler                                                     |
+//+------------------------------------------------------------------+
+int OnCalculate(const int rates_total,
+                const int prev_calculated,
+                const datetime &time[],
+                const double &open[],
+                const double &high[],
+                const double &low[],
+                const double &close[],
+                const long &tick_volume[],
+                const long &volume[],
+                const int &spread[])
+  {
+   OnTimer();
+   return(rates_total);
   }
 //+------------------------------------------------------------------+

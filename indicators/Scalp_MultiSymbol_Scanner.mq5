@@ -6,7 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.21"
+#property version   "1.22"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -55,6 +55,8 @@ input int             InpScanIntervalSec= 2;                              // Tim
 input int             InpRedrawGuardSec = 1;                              // Minimum seconds between chart redraws
 input bool            InpPopupAlert     = true;                           // Popup Alert() on new closed-M5 trigger
 input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
+input bool            InpLogCsv         = true;                           // Append triggered signals to CSV in MQL5/Files
+input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // CSV filename inside MQL5/Files
 input int             InpCornerX        = 14;                             // Dashboard X offset (px)
 input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
 input int             InpFontSize       = 9;                              // Dashboard font size
@@ -77,6 +79,7 @@ struct SymbolScanItem
    string   statusTag;     // PRIME / GOOD / WATCH / SKIP
    string   lastStratTag;  // Last strategy that fired on a closed M5 bar
    string   lastDirTag;    // BUY / SELL for that strategy
+   datetime lastSignalTime;// Timestamp of the last triggered signal
    datetime lastProcessedBar;
    datetime lastAlertBar[4];
    color    rowColor;
@@ -104,6 +107,16 @@ string ShortTf(const ENUM_TIMEFRAMES tf)
 int TfSeconds(const ENUM_TIMEFRAMES tf)
   {
    return PeriodSeconds(tf);
+  }
+
+//+------------------------------------------------------------------+
+//| Format a datetime as HH:MM, or "--:--" when unset                |
+//+------------------------------------------------------------------+
+string FormatHhMm(const datetime t)
+  {
+   if(t <= 0)
+      return "--:--";
+   return TimeToString(t, TIME_MINUTES);
   }
 
 //+------------------------------------------------------------------+
@@ -303,6 +316,53 @@ bool BuildNy4HRange(const string sym, const datetime nowServer,
   }
 
 //+------------------------------------------------------------------+
+//| Append a triggered signal row to the CSV in MQL5/Files           |
+//+------------------------------------------------------------------+
+void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const string dirTag,
+                     const datetime barTime, const double entry, const double sl, const double tp)
+  {
+   if(!InpLogCsv || StringLen(InpCsvFileName) == 0)
+      return;
+
+   ResetLastError();
+   int handle = FileOpen(InpCsvFileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI, ',');
+   if(handle == INVALID_HANDLE)
+     {
+      PrintFormat("Warning: FileOpen failed for '%s' (err=%d)", InpCsvFileName, GetLastError());
+      return;
+     }
+
+   bool isEmpty = (FileSize(handle) == 0);
+   FileSeek(handle, 0, SEEK_END);
+
+   if(isEmpty)
+     {
+      FileWrite(handle,
+                "server_time", "ny_time", "bar_time", "symbol", "strategy", "direction",
+                "score", "status", "regime", "adx", "spread_to_sl_pct", "entry", "sl", "tp");
+     }
+
+   int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
+   FileWrite(handle,
+             TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS),
+             TimeToString(NyFromServer(TimeCurrent()), TIME_DATE | TIME_SECONDS),
+             TimeToString(barTime, TIME_DATE | TIME_MINUTES),
+             it.symbol,
+             stratTag,
+             dirTag,
+             IntegerToString(it.score),
+             it.statusTag,
+             it.regimeTag,
+             DoubleToString(it.adxValue, 1),
+             DoubleToString(it.spreadRatio * 100.0, 2),
+             DoubleToString(entry, digits),
+             DoubleToString(sl, digits),
+             DoubleToString(tp, digits));
+
+   FileClose(handle);
+  }
+
+//+------------------------------------------------------------------+
 //| Emit an alert once per (strategy, closed M5 bar)                 |
 //+------------------------------------------------------------------+
 void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const string stratTag,
@@ -318,12 +378,16 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
    it.lastAlertBar[sIdx] = barTime;
    it.lastStratTag       = stratTag;
    it.lastDirTag         = dirTag;
+   it.lastSignalTime     = barTime;
+
+   AppendSignalCsv(it, stratTag, dirTag, barTime, entry, sl, tp);
 
    int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
-   string msg = StringFormat("[%s] %s %s | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
+   string msg = StringFormat("[%s] %s %s (%s) | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
                              it.symbol,
                              stratTag,
                              dirTag,
+                             FormatHhMm(barTime),
                              DoubleToString(entry, digits),
                              DoubleToString(sl, digits),
                              DoubleToString(tp, digits),
@@ -790,19 +854,20 @@ void RenderBoard(const datetime nowServer)
                clrWhite, true);
 
    UpsertLabel("HEADER", InpCornerX, InpCornerY + step,
-               StringFormat("%-2s %-10s %4s %6s %5s %5s %-9s %-4s",
-                            "#", "SYMBOL", "SCR", "SPR/SL", "REG", "ADX", "LAST_STR", "DIR"),
+               StringFormat("%-2s %-10s %4s %6s %5s %5s %-9s %-4s %-5s",
+                            "#", "SYMBOL", "SCR", "SPR/SL", "REG", "ADX", "LAST_STR", "DIR", "TIME"),
                clrAqua, true);
 
    for(int i = 0; i < n; i++)
      {
-      string sprStr = g_items[i].valid ? StringFormat("%6.1f%%", g_items[i].spreadRatio * 100.0) : "   N/A ";
-      string adxStr = g_items[i].valid ? StringFormat("%5.1f", g_items[i].adxValue) : "  N/A ";
-      string regStr = g_items[i].valid ? StringFormat("%-5s", g_items[i].regimeTag) : "N/A  ";
-      string line   = StringFormat("%-2d %-10s %4d %6s %5s %5s %-9s %-4s",
-                                   i + 1, g_items[i].symbol, g_items[i].score,
-                                   sprStr, regStr, adxStr,
-                                   g_items[i].lastStratTag, g_items[i].lastDirTag);
+      string sprStr  = g_items[i].valid ? StringFormat("%6.1f%%", g_items[i].spreadRatio * 100.0) : "   N/A ";
+      string adxStr  = g_items[i].valid ? StringFormat("%5.1f", g_items[i].adxValue) : "  N/A ";
+      string regStr  = g_items[i].valid ? StringFormat("%-5s", g_items[i].regimeTag) : "N/A  ";
+      string timeStr = FormatHhMm(g_items[i].lastSignalTime);
+      string line    = StringFormat("%-2d %-10s %4d %6s %5s %5s %-9s %-4s %-5s",
+                                    i + 1, g_items[i].symbol, g_items[i].score,
+                                    sprStr, regStr, adxStr,
+                                    g_items[i].lastStratTag, g_items[i].lastDirTag, timeStr);
 
       UpsertLabel("ROW_" + IntegerToString(i), InpCornerX, InpCornerY + step * (i + 2),
                   line, g_items[i].rowColor,
@@ -832,6 +897,7 @@ void InitItem(SymbolScanItem &it, const string sym)
    it.statusTag        = "SKIP";
    it.lastStratTag     = "-";
    it.lastDirTag       = "-";
+   it.lastSignalTime   = 0;
    it.lastProcessedBar = 0;
    it.rowColor         = clrSilver;
    for(int k = 0; k < 4; k++)

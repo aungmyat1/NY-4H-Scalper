@@ -21,10 +21,10 @@ enum ENUM_BIAS_MODE
   };
 
 //--- Inputs
-input string            InpSymbols          = "EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,XAUUSD-VIP"; // Watchlist (comma-separated)
+input string            InpSymbols          = "EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD"; // Watchlist (comma-separated)
 input int               InpNyServerShift    = -7;     // NY offset from broker server time (hours)
 input int               InpSessionEndHourNY = 16;     // Session window end hour in NY (0..23)
-input bool              InpSkipNyWeekend    = true;   // Skip Sat/Sun (set false for 24/7 crypto)
+input bool              InpSkipNyWeekend    = true;   // Skip Sat/Sun for FX/metals (crypto is always exempt)
 input ENUM_RECLAIM_MODE InpReclaimMode    = RECLAIM_OUTSIDE_CLOSE; // Sweep arming mode
 input int               InpMaxReclaimBars   = 12;     // Max M5 bars allowed to reclaim after arming
 input int               InpAtrPeriod        = 14;     // M5 ATR period for stop buffer
@@ -85,9 +85,14 @@ datetime DayStart(const datetime t)
 //+------------------------------------------------------------------+
 //| Check weekend filter on NY timestamp                             |
 //+------------------------------------------------------------------+
-bool IsSkippedWeekend(const datetime nyTime)
+bool IsCryptoSymbol(const string sym)
   {
-   if(!InpSkipNyWeekend)
+   return (ENUM_SYMBOL_SECTOR)SymbolInfoInteger(sym, SYMBOL_SECTOR) == SECTOR_CURRENCY_CRYPTO;
+  }
+
+bool IsSkippedWeekend(const datetime nyTime, const string sym)
+  {
+   if(!InpSkipNyWeekend || IsCryptoSymbol(sym))
       return false;
    MqlDateTime dt;
    TimeToStruct(nyTime, dt);
@@ -220,7 +225,7 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
    datetime cutoffNy = nyTodayStart + (datetime)(4 * 3600);
    datetime sessionEndNy = nyTodayStart + (datetime)(InpSessionEndHourNY * 3600);
 
-   if(IsSkippedWeekend(nyTodayStart))
+   if(IsSkippedWeekend(nyTodayStart, st.symbol))
      {
       st.stateLabel = "WEEKEND";
       st.rowColor   = clrSilver;

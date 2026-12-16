@@ -6,7 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.20"
+#property version   "1.21"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -40,11 +40,12 @@ input int             InpTickBaseMult   = 5;                              // Bas
 input int             InpPbEmaPeriod    = 20;                             // M5 EMA period for Trend Pullback
 input double          InpPbPullTolAtr   = 0.25;                           // Pullback tolerance = Mult * ATR
 input int             InpRangeBars      = 24;                             // Lookback M5 bars for Range Mean-Reversion
+input double          InpMinRangeAtrMult= 1.50;                           // Min range width = Mult * ATR for RNG_FADE
 input int             InpNyServerShift  = -7;                             // NY offset from broker server time (hours)
 input int             InpSessionEndHourNY = 16;                           // NY session end hour for NY4H Sweep-Reclaim
 input bool            InpSkipNyWeekend  = true;                           // Skip NY Sat/Sun for FX/metals (crypto exempt)
 input int             InpMaxReclaimBars = 12;                             // Max M5 bars to reclaim after sweep
-input double          InpSqueezeAtrMult = 0.80;                           // Compression: ATR < Mult * baseline
+input double          InpSqueezeAtrMult = 0.80;                           // Prior-bar compression: ATR_prev <= Mult * baseline
 input int             InpBreakoutBars   = 12;                             // Lookback M5 bars for Breakout channel
 input double          InpBreakoutRangeMult = 1.15;                        // Breakout bar range >= Mult * ATR
 input double          InpTargetR        = 2.0;                            // Target multiple of risk (R)
@@ -95,6 +96,14 @@ string ShortTf(const ENUM_TIMEFRAMES tf)
    string s = EnumToString(tf);
    StringReplace(s, "PERIOD_", "");
    return s;
+  }
+
+//+------------------------------------------------------------------+
+//| Timeframe duration in seconds                                    |
+//+------------------------------------------------------------------+
+int TfSeconds(const ENUM_TIMEFRAMES tf)
+  {
+   return PeriodSeconds(tf);
   }
 
 //+------------------------------------------------------------------+
@@ -203,7 +212,9 @@ double CalcTickRatio(const string sym, const datetime nowServer)
   }
 
 //+------------------------------------------------------------------+
-//| Bias EMA vs close at refTime: +1 BULL, -1 BEAR, 0 FLAT           |
+//| Bias EMA vs close, anchored to the last COMPLETED bias-TF bar.   |
+//| Using refTime directly would read a mid-bar forming candle and    |
+//| flip the bias mid-hour. +1 BULL, -1 BEAR, 0 FLAT.                |
 //+------------------------------------------------------------------+
 int GetBiasAt(const string sym, const int emaHandle, const ENUM_TIMEFRAMES tf,
               const datetime refTime)
@@ -211,14 +222,20 @@ int GetBiasAt(const string sym, const int emaHandle, const ENUM_TIMEFRAMES tf,
    if(emaHandle == INVALID_HANDLE)
       return 0;
 
+   int sec = TfSeconds(tf);
+   if(sec <= 0)
+      sec = 3600;
+
+   datetime closedRef = (datetime)((long)refTime - (long)sec);
+
    double emaBuf[];
    MqlRates rates[];
    ArraySetAsSeries(emaBuf, true);
    ArraySetAsSeries(rates, true);
 
-   if(CopyBuffer(emaHandle, 0, refTime, 2, emaBuf) < 1)
+   if(CopyBuffer(emaHandle, 0, closedRef, 2, emaBuf) < 1)
       return 0;
-   if(CopyRates(sym, tf, refTime, 2, rates) < 1)
+   if(CopyRates(sym, tf, closedRef, 2, rates) < 1)
       return 0;
 
    if(rates[0].close > emaBuf[0])
@@ -347,15 +364,18 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
 
    int h1Bias = GetBiasAt(it.symbol, it.h1EmaHandle, InpBiasTf, closedBarTime);
 
-   //--- 1. TREND_PB: pullback into the M5 EMA that closes back with the H1 trend
+   //--- 1. TREND_PB: pullback into M5 EMA + directional confirmation close
    double pbEmaBuf[];
    ArraySetAsSeries(pbEmaBuf, true);
    if(it.m5EmaHandle != INVALID_HANDLE && CopyBuffer(it.m5EmaHandle, 0, 1, 2, pbEmaBuf) >= 1)
      {
-      double emaPb   = pbEmaBuf[0];
-      double pullTol = InpPbPullTolAtr * atrCur;
+      double emaPb     = pbEmaBuf[0];
+      double pullTol   = InpPbPullTolAtr * atrCur;
+      bool   bullClose = (m5[1].close > m5[1].open);
+      bool   bearClose = (m5[1].close < m5[1].open);
 
-      if(it.regimeTag == "TREND" && h1Bias == +1 && m5[1].close > emaPb && m5[1].low <= (emaPb + pullTol))
+      if(it.regimeTag == "TREND" && h1Bias == +1 && bullClose &&
+         m5[1].close > emaPb && m5[1].low <= (emaPb + pullTol))
         {
          double sl    = MathMin(m5[1].low, emaPb) - (0.25 * atrCur) - spreadPrice;
          double entry = m5[1].close;
@@ -364,7 +384,8 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
             MaybeEmitSignal(it, STRAT_TREND_PB, "TREND_PB", "BUY", closedBarTime,
                             entry, sl, entry + InpTargetR * risk);
         }
-      else if(it.regimeTag == "TREND" && h1Bias == -1 && m5[1].close < emaPb && m5[1].high >= (emaPb - pullTol))
+      else if(it.regimeTag == "TREND" && h1Bias == -1 && bearClose &&
+              m5[1].close < emaPb && m5[1].high >= (emaPb - pullTol))
         {
          double sl    = MathMax(m5[1].high, emaPb) + (0.25 * atrCur) + spreadPrice;
          double entry = m5[1].close;
@@ -375,7 +396,7 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
         }
      }
 
-   //--- 2. RNG_FADE: fade a probe outside the rolling box that closes back inside
+   //--- 2. RNG_FADE: fade a boundary probe in a sufficiently wide range
    int rBars = MathMin(InpRangeBars, cnt - 2);
    if(it.regimeTag == "RANGE" && rBars >= 5)
      {
@@ -389,9 +410,12 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
             rLo = m5[i].low;
         }
 
-      if(rHi > rLo)
+      double rangeWidth = rHi - rLo;
+      double minWidth   = InpMinRangeAtrMult * atrCur;
+
+      if(rHi > rLo && rangeWidth >= minWidth)
         {
-         if(m5[1].low <= rLo && m5[1].close > rLo && m5[1].close < rHi)
+         if(m5[1].low <= rLo && m5[1].close > rLo && m5[1].close < rHi && m5[1].close > m5[1].open)
            {
             double sl    = m5[1].low - (0.25 * atrCur) - spreadPrice;
             double entry = m5[1].close;
@@ -400,7 +424,7 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
                MaybeEmitSignal(it, STRAT_RNG_FADE, "RNG_FADE", "BUY", closedBarTime,
                                entry, sl, entry + InpTargetR * risk);
            }
-         else if(m5[1].high >= rHi && m5[1].close < rHi && m5[1].close > rLo)
+         else if(m5[1].high >= rHi && m5[1].close < rHi && m5[1].close > rLo && m5[1].close < m5[1].open)
            {
             double sl    = m5[1].high + (0.25 * atrCur) + spreadPrice;
             double entry = m5[1].close;
@@ -517,9 +541,17 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
         }
      }
 
-   //--- 4. BRK_EXP: breakout of the recent channel while ATR is still compressed
-   int bBars = MathMin(InpBreakoutBars, cnt - 2);
-   if(bBars >= 5 && atrBase > 0.0 && atrCur <= (InpSqueezeAtrMult * atrBase * 1.4))
+   //--- 4. BRK_EXP: prior squeeze + first clean close outside the channel
+   int bBars = MathMin(InpBreakoutBars, cnt - 3);
+   double atrPrevBuf[];
+   ArraySetAsSeries(atrPrevBuf, true);
+   double atrPrev = (it.atrHandle != INVALID_HANDLE && CopyBuffer(it.atrHandle, 0, 2, 1, atrPrevBuf) == 1)
+                    ? atrPrevBuf[0]
+                    : atrCur;
+
+   bool squeezedBefore = (atrBase > 0.0 && atrPrev <= (InpSqueezeAtrMult * atrBase));
+
+   if(bBars >= 5 && squeezedBefore && barRange >= (InpBreakoutRangeMult * atrCur))
      {
       double bHi = -DBL_MAX;
       double bLo = DBL_MAX;
@@ -531,16 +563,16 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
             bLo = m5[i].low;
         }
 
-      if(bHi > bLo && barRange >= (InpBreakoutRangeMult * atrCur))
+      if(bHi > bLo)
         {
-         if(m5[1].close > bHi && (h1Bias == +1 || h1Bias == 0))
+         if(m5[2].close <= bHi && m5[1].close > bHi && (h1Bias == +1 || h1Bias == 0))
            {
             double entry = m5[1].close;
             double sl    = entry - riskDist;
             MaybeEmitSignal(it, STRAT_BRK_EXP, "BRK_EXP", "BUY", closedBarTime,
                             entry, sl, entry + InpTargetR * riskDist);
            }
-         else if(m5[1].close < bLo && (h1Bias == -1 || h1Bias == 0))
+         else if(m5[2].close >= bLo && m5[1].close < bLo && (h1Bias == -1 || h1Bias == 0))
            {
             double entry = m5[1].close;
             double sl    = entry + riskDist;
@@ -663,7 +695,37 @@ void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
   }
 
 //+------------------------------------------------------------------+
-//| Sort items descending by composite score                         |
+//| Status priority: tradable tiers rank above SKIP                  |
+//+------------------------------------------------------------------+
+int StatusSortRank(const string statusTag)
+  {
+   if(statusTag == "PRIME")
+      return 3;
+   if(statusTag == "GOOD")
+      return 2;
+   if(statusTag == "WATCH")
+      return 1;
+   return 0; // SKIP or uninitialized
+  }
+
+//+------------------------------------------------------------------+
+//| Ordering: tier first, then score desc, then symbol for stability |
+//+------------------------------------------------------------------+
+bool ShouldRankBefore(const SymbolScanItem &a, const SymbolScanItem &b)
+  {
+   int rankA = StatusSortRank(a.statusTag);
+   int rankB = StatusSortRank(b.statusTag);
+   if(rankA != rankB)
+      return (rankA > rankB);
+
+   if(a.score != b.score)
+      return (a.score > b.score);
+
+   return (StringCompare(a.symbol, b.symbol) < 0);
+  }
+
+//+------------------------------------------------------------------+
+//| Sort items: tradable tiers above SKIP, then descending by score  |
 //+------------------------------------------------------------------+
 void SortItems()
   {
@@ -673,7 +735,7 @@ void SortItems()
       int best = i;
       for(int j = i + 1; j < n; j++)
         {
-         if(g_items[j].score > g_items[best].score)
+         if(ShouldRankBefore(g_items[j], g_items[best]))
             best = j;
         }
       if(best != i)

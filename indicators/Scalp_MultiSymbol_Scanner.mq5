@@ -70,6 +70,7 @@ input bool            InpPopupAlert     = true;                           // Pop
 input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
 input bool            InpLogCsv         = true;                           // Append triggered signals to CSV in MQL5/Files
 input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // Base CSV filename inside MQL5/Files (NY-dated)
+input string          InpCsvSourceTag   = "";                             // Source tag written to CSV (blank = host chart symbol:period)
 input int             InpCornerX        = 14;                             // Dashboard X offset (px)
 input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
 input int             InpFontSize       = 9;                              // Dashboard font size
@@ -98,11 +99,25 @@ struct SymbolScanItem
    color    rowColor;
   };
 
+//--- Most recent alert, rendered as a HUD line
+struct ScannerLastAlert
+  {
+   datetime alertTime;
+   string   symbol;
+   string   strategy;
+   string   status;
+   double   entry;
+   double   sl;
+   double   tp;
+   int      digits;
+  };
+
 //--- Globals
-SymbolScanItem g_items[];
-datetime       g_lastScanTime   = 0;
-datetime       g_lastRedrawTime = 0;
-string         g_prefix         = "SCALP_SCAN_";
+SymbolScanItem   g_items[];
+ScannerLastAlert g_lastAlert;
+datetime         g_lastScanTime   = 0;
+ulong            g_lastRedrawMs   = 0;
+string           g_prefix         = "SCALP_SCAN_";
 
 //+------------------------------------------------------------------+
 //| Short timeframe name (PERIOD_M15 -> M15)                         |
@@ -426,10 +441,17 @@ void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const stri
    if(isEmpty)
      {
       FileWrite(handle,
-                "server_time", "ny_time", "ny_date", "bar_time", "symbol", "strategy",
+                "server_time", "ny_time", "ny_date", "bar_time", "source_tag", "symbol", "strategy",
                 "direction", "score", "status", "regime", "adx", "spread_to_sl_pct",
                 "entry", "sl", "tp");
      }
+
+   //--- Identifies which scanner instance produced the row when several share one CSV
+   string srcTag = InpCsvSourceTag;
+   StringTrimLeft(srcTag);
+   StringTrimRight(srcTag);
+   if(StringLen(srcTag) == 0)
+      srcTag = _Symbol + ":" + EnumToString((ENUM_TIMEFRAMES)Period());
 
    int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
    FileWrite(handle,
@@ -437,6 +459,7 @@ void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const stri
              TimeToString(NyFromServer(nowSrv), TIME_DATE | TIME_SECONDS),
              FormatYyyyMmDd(nyRef),
              TimeToString(barTime, TIME_DATE | TIME_MINUTES),
+             srcTag,
              it.symbol,
              stratTag,
              dirTag,
@@ -473,6 +496,18 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
    AppendSignalCsv(it, stratTag, dirTag, barTime, entry, sl, tp);
 
    int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
+   if(digits <= 0)
+      digits = 5;
+
+   g_lastAlert.alertTime = TimeCurrent();
+   g_lastAlert.symbol    = it.symbol;
+   g_lastAlert.strategy  = stratTag;
+   g_lastAlert.status    = dirTag;
+   g_lastAlert.entry     = entry;
+   g_lastAlert.sl        = sl;
+   g_lastAlert.tp        = tp;
+   g_lastAlert.digits    = digits;
+
    string msg = StringFormat("[%s] %s %s (%s) | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
                              it.symbol,
                              stratTag,
@@ -946,14 +981,29 @@ void UpsertLabel(const string name, const int x, const int y, const string text,
   }
 
 //+------------------------------------------------------------------+
+//| Most recent alert as a single HUD line                           |
+//+------------------------------------------------------------------+
+string BuildLastAlertLine()
+  {
+   if(g_lastAlert.alertTime <= 0 || g_lastAlert.symbol == "")
+      return "Last Alert: NONE";
+
+   MqlDateTime dt;
+   TimeToStruct(g_lastAlert.alertTime, dt);
+   int dig = (g_lastAlert.digits > 0) ? g_lastAlert.digits : 5;
+   return StringFormat("Last Alert: %02d:%02d:%02d | %s [%s] %s @ %s",
+                       dt.hour, dt.min, dt.sec,
+                       g_lastAlert.symbol,
+                       g_lastAlert.strategy,
+                       g_lastAlert.status,
+                       DoubleToString(g_lastAlert.entry, dig));
+  }
+
+//+------------------------------------------------------------------+
 //| Render the dashboard (every line kept under MT5's 63-char cap)   |
 //+------------------------------------------------------------------+
-void RenderBoard(const datetime nowServer)
+void RenderBoard(const datetime nowServer, const bool forceRedraw = false)
   {
-   if(g_lastRedrawTime > 0 && ((long)nowServer - (long)g_lastRedrawTime) < InpRedrawGuardSec)
-      return;
-   g_lastRedrawTime = nowServer;
-
    int n    = ArraySize(g_items);
    int step = InpFontSize + 7;
 
@@ -985,7 +1035,17 @@ void RenderBoard(const datetime nowServer)
                   (g_items[i].lastStratTag != "-" && g_items[i].statusTag != "SKIP"));
      }
 
-   ChartRedraw(0);
+   UpsertLabel("LAST_ALERT", InpCornerX, InpCornerY + step * (n + 2),
+               BuildLastAlertLine(),
+               (g_lastAlert.alertTime > 0 ? clrYellow : clrGray), false);
+
+   ulong nowMs   = GetTickCount64();
+   ulong guardMs = (ulong)MathMax(1, InpRedrawGuardSec) * 1000ULL;
+   if(forceRedraw || (nowMs - g_lastRedrawMs) >= guardMs)
+     {
+      g_lastRedrawMs = nowMs;
+      ChartRedraw(0);
+     }
   }
 
 //+------------------------------------------------------------------+
@@ -1058,8 +1118,9 @@ int OnInit()
       InitItem(g_items[0], _Symbol);
      }
 
+   ZeroMemory(g_lastAlert);
    g_lastScanTime   = 0;
-   g_lastRedrawTime = 0;
+   g_lastRedrawMs   = 0;
    EventSetTimer(MathMax(1, InpScanIntervalSec));
    OnTimer();
    return(INIT_SUCCEEDED);
@@ -1118,6 +1179,12 @@ int OnCalculate(const int rates_total,
                 const long &volume[],
                 const int &spread[])
   {
+   if(prev_calculated > 0)
+     {
+      datetime now = TimeCurrent();
+      if(now > 0 && g_lastScanTime > 0 && ((long)now - (long)g_lastScanTime) < MathMax(1, InpScanIntervalSec))
+         return(rates_total);
+     }
    OnTimer();
    return(rates_total);
   }

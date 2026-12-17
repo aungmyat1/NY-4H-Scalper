@@ -1,11 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //|                                    NY4H_M5_RangeSetupMonitor.mq5 |
 //|     Multi-symbol NY 00-04H range + M5 sweep-reclaim setup monitor |
-//|     v1.10: M5/H1 range builder, bias toggle, auto US EST/EDT      |
+//|     v1.11: M5/H1 range builder, bias toggle, auto US EST/EDT,     |
+//|     per-symbol signal-bar alert dedup, throttled redraw + HUD     |
 //+------------------------------------------------------------------+
 #property copyright "NY4H M5 RangeSetupMonitor"
 #property link      ""
-#property version   "1.10"
+#property version   "1.11"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -41,6 +42,7 @@ input int               InpEmaPeriod        = 50;     // H1 EMA period
 input ENUM_BIAS_MODE    InpBiasMode         = BIAS_AT_SIGNAL; // When to evaluate H1 EMA bias
 input int               InpLookbackM5Bars   = 600;    // M5 bars fetched per symbol
 input int               InpScanIntervalSec  = 3;      // Min seconds between watchlist scans
+input int               InpRedrawGuardSec   = 3;      // Min seconds between ChartRedraw calls
 input bool              InpPopupAlert       = true;   // Trigger MT5 popup Alert() on new reclaim
 input bool              InpPushAlert        = false;  // Trigger MT5 mobile push notification on new reclaim
 input int               InpCornerX          = 16;     // Dashboard X offset
@@ -62,9 +64,23 @@ struct SymbolScannerState
    color    rowColor;
   };
 
+//--- Most recent alert, rendered as a HUD line
+struct LastAlertSnapshot
+  {
+   datetime alertTime;
+   string   symbol;
+   string   state;
+   double   entry;
+   double   sl;
+   double   tp;
+   int      digits;
+  };
+
 //--- Globals
 SymbolScannerState g_states[];
+LastAlertSnapshot  g_lastAlert;
 datetime           g_lastScanTime = 0;
+ulong              g_lastRedrawMs = 0;
 string             g_prefix       = "NY4H_SCAN_";
 
 //+------------------------------------------------------------------+
@@ -275,16 +291,32 @@ int GetSymbolH1Bias(const string sym, const int emaHandle, const datetime target
   }
 
 //+------------------------------------------------------------------+
-//| Dispatch alert once per new reclaim bar time                     |
+//| Dispatch alert once per closed M5 bar of the SIGNAL symbol       |
+//| (not the host chart symbol), and record it for the HUD.          |
 //+------------------------------------------------------------------+
 void FireNewReclaimAlert(SymbolScannerState &st, const string dirText, const datetime barServerTime,
                          const double entryPrice, const double slPrice, const double tpPrice, const double spreadRatio)
   {
+   // Dedup on the SIGNAL bar of the signal symbol (not the current clock bar),
+   // so a stale reclaim bar cannot re-alert on every subsequent scan cycle.
+   if(barServerTime <= 0)
+      return;
    if(barServerTime <= st.lastAlertBarTime)
       return;
 
    st.lastAlertBarTime = barServerTime;
    int digits = (int)SymbolInfoInteger(st.symbol, SYMBOL_DIGITS);
+   if(digits <= 0)
+      digits = 5;
+
+   g_lastAlert.alertTime = TimeCurrent();
+   g_lastAlert.symbol    = st.symbol;
+   g_lastAlert.state     = dirText;
+   g_lastAlert.entry     = entryPrice;
+   g_lastAlert.sl        = slPrice;
+   g_lastAlert.tp        = tpPrice;
+   g_lastAlert.digits    = digits;
+
    string nyStr = TimeToString(NyFromServer(barServerTime), TIME_DATE | TIME_MINUTES);
    string msg = StringFormat("[%s] NY4H M5 %s | NY %s | Entry %s SL %s TP %s | Spr/Risk %.1f%%",
                              st.symbol,
@@ -577,9 +609,27 @@ void UpsertLabel(const string name, const int x, const int y, const string text,
   }
 
 //+------------------------------------------------------------------+
+//| Most recent alert as a single HUD line                           |
+//+------------------------------------------------------------------+
+string BuildLastAlertText()
+  {
+   if(g_lastAlert.alertTime <= 0 || g_lastAlert.symbol == "")
+      return "Last Alert: NONE";
+
+   MqlDateTime dt;
+   TimeToStruct(g_lastAlert.alertTime, dt);
+   int dig = (g_lastAlert.digits > 0) ? g_lastAlert.digits : 5;
+   return StringFormat("Last Alert: %02d:%02d:%02d | %s %s @ %s",
+                       dt.hour, dt.min, dt.sec,
+                       g_lastAlert.symbol,
+                       g_lastAlert.state,
+                       DoubleToString(g_lastAlert.entry, dig));
+  }
+
+//+------------------------------------------------------------------+
 //| Render watchlist status table                                    |
 //+------------------------------------------------------------------+
-void RenderDashboard(const datetime serverNow)
+void RenderDashboard(const datetime serverNow, const bool forceRedraw = false)
   {
    int n = ArraySize(g_states);
    int step = InpFontSize + 7;
@@ -613,7 +663,18 @@ void RenderDashboard(const datetime serverNow)
       UpsertLabel("ROW_" + IntegerToString(i), InpCornerX, InpCornerY + step * (i + 2),
                   line, g_states[i].rowColor, false);
      }
-   ChartRedraw(0);
+
+   UpsertLabel("LAST_ALERT", InpCornerX, InpCornerY + step * (n + 2),
+               BuildLastAlertText(),
+               (g_lastAlert.alertTime > 0 ? clrYellow : clrGray), false);
+
+   ulong nowMs   = GetTickCount64();
+   ulong guardMs = (ulong)MathMax(1, InpRedrawGuardSec) * 1000ULL;
+   if(forceRedraw || (nowMs - g_lastRedrawMs) >= guardMs)
+     {
+      g_lastRedrawMs = nowMs;
+      ChartRedraw(0);
+     }
   }
 
 //+------------------------------------------------------------------+
@@ -662,7 +723,9 @@ int OnInit()
      }
 
    EventSetTimer(MathMax(1, InpScanIntervalSec));
+   ZeroMemory(g_lastAlert);
    g_lastScanTime = 0;
+   g_lastRedrawMs = 0;
    OnTimer();
    return(INIT_SUCCEEDED);
   }
@@ -713,6 +776,12 @@ int OnCalculate(const int rates_total,
                 const long &volume[],
                 const int &spread[])
   {
+   if(prev_calculated > 0)
+     {
+      datetime now = TimeCurrent();
+      if(now > 0 && g_lastScanTime > 0 && (now - g_lastScanTime) < MathMax(1, InpScanIntervalSec))
+         return(rates_total);
+     }
    OnTimer();
    return(rates_total);
   }

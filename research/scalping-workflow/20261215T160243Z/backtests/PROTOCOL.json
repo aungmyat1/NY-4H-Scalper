@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-RESOURCE-NY4H102-01",
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT",
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "from_broker": "2026.11.30",
+  "to_broker_exclusive": "2026.12.12",
+  "model": 4,
+  "risk_pct": 0.25,
+  "deposit_tracks": [
+    100,
+    10000
+  ],
+  "leverage": "1:500",
+  "rules": "Owner-defined1.02 wick breakout / same-or-later strict interior close / minimum1tick stop /2R",
+  "parameters": "Exact First4H_RangeReclaim_BTC_M5.set",
+  "weekends": "Skipped, as preset",
+  "equity_halt": "2% below initial attach balance; flag resets daily but anchor does not",
+  "winner_halt": false,
+  "adapter": "Tester-only guard; CTrade.SetTypeFillingBySymbol for symbol-supported filling; observation hooks. No entry/stop/target/volume predicate changes.",
+  "sources": {
+    "First4H_RangeReclaim_EA.mq5": "b53d083b5847c637d8f652f59ec0e151bad3f5a520a2c1db534f45f4276c88b6",
+    "First4H_RangeReclaim_Core.mqh": "07129eb953ae43816b3df07e45a56c3f851bc3badf9c203059c14febd8f72cf2",
+    "First4H_RangeReclaim_BTC_M5.set": "6bb338e780ddeeb23c2d9ea5457284015cedbff51b5b36b11d9ec6811d9a1196",
+    "MeasuredSource.mq5": "b3ccc1f0122adef6ad198928d8d2b7ed8d8aa5f2162993ccfa0a42fd7d83c12a",
+    "ResourceNYResearch.mq5": "119091c0361ff5fc6a15d975aa1d6bf66b41e46d7a862d0b96be10a0325b65b3"
+  },
+  "cost_limit": "Native historical reported costs; no configured execution delay; live cost/latency realism unverified",
+  "frozen_utc": "2026-12-15T16:02:44.460684+00:00"
+}

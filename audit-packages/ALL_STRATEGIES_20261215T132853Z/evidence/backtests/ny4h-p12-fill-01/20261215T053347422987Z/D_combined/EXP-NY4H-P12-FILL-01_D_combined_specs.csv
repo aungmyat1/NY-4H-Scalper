@@ -1,0 +1,2 @@
+experiment_id,arm,initial_balance,risk_pct,contract_size,point,tick_size,tick_value,tick_value_loss,volume_min,volume_max,volume_step,stops_level,filling_flags,execution_mode,calc_mode,account_margin_mode,terminal_build,ny_shift,daily_start_hour,daily_end_hour,min_lot_policy
+EXP-NY4H-P12-FILL-01,D_combined,10000.00,0.2500,1.00000000,0.0100000000,0.0100000000,0.0100000000,0.0100000000,0.01000000,100.00000000,0.01000000,0,2,2,5,2,6410,-7,4,16,REJECT minimum-volume overshoot; no volume fallback

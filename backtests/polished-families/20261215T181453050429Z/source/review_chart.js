@@ -1,0 +1,30 @@
+"use strict";
+const $=id=>document.getElementById(id);let timeframe="candles",events=[],selected=null;
+$("rules").textContent=window.RULE_TEXT;
+function parseCSV(text){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(ch===','&&!quoted){row.push(field);field="";}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(Boolean))rows.push(row);row=[];field="";}else field+=ch;}if(field||row.length){row.push(field);rows.push(row);}if(quoted)throw Error("Unclosed CSV quote");return rows;}
+function timestamp(s){if(typeof s==='number')return s*1000;return Date.parse(String(s).replace(/^(\d{4})\.(\d{2})\.(\d{2})/,'$1-$2-$3').replace(' ','T')+'Z');}
+function detailFields(s){const obj={};for(const item of s.split('|')){const i=item.indexOf('=');if(i>=0)obj[item.slice(0,i)]=item.slice(i+1);}return obj;}
+$("upload").onchange=async e=>{try{const rows=parseCSV((await e.target.files[0].text()).replace(/^\uFEFF/,'')),headers=rows.shift();for(const col of ['server_time','phase','detail','context_json'])if(!headers.includes(col))throw Error("Missing column "+col);events=rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??'']))).filter(r=>['SIGNAL','PLANNED_ORDER','ACTUAL_FILL_ACCOUNTING','EXECUTED_DEAL','POST_FILL_GUARD_CLOSE'].includes(r.phase));$("events").replaceChildren();events.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.server_time+' ? '+r.phase;$("events").appendChild(o);});selected=events[0]||null;render();}catch(err){$("status").textContent='Import failed: '+err.message;}};
+$("events").onchange=e=>{selected=events[Number(e.target.value)]||null;render();};$("future").onchange=render;
+document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{timeframe=b.dataset.tf;render();});
+function render(){const canvas=$("chart"),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=540,ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=h*ratio;ctx.scale(ratio,ratio);ctx.clearRect(0,0,w,h);let context={},fields={};if(selected){try{context=JSON.parse(selected.context_json);}catch{}fields=detailFields(selected.detail);}
+ const eventTime=selected?timestamp(selected.server_time):NaN,seconds=timeframe==='candles'?300:timeframe==='h1'?3600:14400;
+ let bars=window.MARKET[timeframe],full=bars;const hasMatch=Number.isFinite(eventTime)&&eventTime>=timestamp(full[0].server)&&eventTime<=timestamp(full.at(-1).server)+seconds*1000;
+ if(selected&&!hasMatch){$("status").textContent='Selected event has no matching saved candle window. No chart alignment claimed.';$("details").textContent=JSON.stringify({event:selected,context,fields},null,2);return;}
+ if(selected){const end=$("future").checked?eventTime+seconds*1000*25:eventTime;bars=bars.filter(b=>timestamp(b.server)+seconds*1000<=end).slice(-130);}else bars=bars.slice(0,timeframe==='candles'?110:70);
+ if(!bars.length){$("status").textContent='No completed candles available before this event.';return;}
+ const overlays=[];function line(name,value){value=Number(value);if(Number.isFinite(value)&&value>0)overlays.push({name,value});}
+ line('H4 high',context.range_high);line('H4 low',context.range_low);for(const n of ['PP','S1','S2','R1','R2'])line(n,context[n]);line('Boundary / pivot',context.pivot_or_boundary);line('Sweep extreme',context.sweep_extreme_incl_confirm);line('Breakout extreme',context.breakout_bar_extreme);line('Retest swing',context.retest_swing_extreme);
+ line('Entry',fields.actual_fill||fields.planned_entry);line('SL',fields.actual_sl||fields.final_sl_price);line('TP',fields.actual_tp||fields.planned_tp);
+ let low=Math.min(...bars.map(b=>b.l),...overlays.map(o=>o.value)),high=Math.max(...bars.map(b=>b.h),...overlays.map(o=>o.value));const pad=(high-low)*.07||1;low-=pad;high+=pad;const left=65,right=w-175,top=25,bottom=h-48,y=p=>bottom-(p-low)/(high-low)*(bottom-top),step=(right-left)/bars.length,x=i=>left+(i+.5)*step;
+ ctx.font='12px system-ui';ctx.strokeStyle='#253140';ctx.fillStyle='#aab9c9';for(let i=0;i<=6;i++){const value=low+(high-low)*i/6,yy=y(value);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(value.toFixed(2),4,yy+4);}
+ bars.forEach((b,i)=>{ctx.strokeStyle=b.c>=b.o?'#5bc0a1':'#db6b88';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x(i),y(b.h));ctx.lineTo(x(i),y(b.l));ctx.stroke();ctx.fillRect(x(i)-Math.max(1,step*.3),Math.min(y(b.o),y(b.c)),Math.max(2,step*.6),Math.max(1,Math.abs(y(b.o)-y(b.c))));});
+ overlays.forEach((o,i)=>{ctx.strokeStyle='#d5dbe5';ctx.setLineDash(i%2?[4,4]:[]);ctx.beginPath();ctx.moveTo(left,y(o.value));ctx.lineTo(right,y(o.value));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#e0e5ee';ctx.fillText(o.name+' '+o.value.toFixed(2),right+7,y(o.value)+4);});
+ function marker(label,sec,color){if(!sec)return;const ts=timestamp(sec),i=bars.findIndex(b=>timestamp(b.server)<=ts&&ts<timestamp(b.server)+seconds*1000);if(i<0)return;ctx.strokeStyle=color;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(x(i),top);ctx.lineTo(x(i),bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.fillText(label,x(i)+4,top+(label==='Trigger'?12:30));}
+ marker('Trigger',context.trigger_bar_server,'#ddbd82');marker('Confirmation',context.signal_bar_server,'#8fc9ff');
+ ctx.fillStyle='#b4c4d7';ctx.fillText(bars[0].server,left,h-14);ctx.fillText(bars.at(-1).server,Math.max(left,right-150),h-14);
+ $("status").textContent=selected?'Imported '+selected.phase+' ? '+(context.setup_tag||'')+' ? '+(context.contact_type||'')+' ? times shown in broker server time':'Price context only ? import this version?s telemetry to review actual signals and fills.';
+ $("details").textContent=selected?JSON.stringify({phase:selected.phase,server_time:selected.server_time,context,accounting:fields},null,2):'No trades of the polished version have been executed or supplied.';
+}
+window.addEventListener('resize',render);render();
+if(typeof module!=='undefined')module.exports={parseCSV,detailFields};

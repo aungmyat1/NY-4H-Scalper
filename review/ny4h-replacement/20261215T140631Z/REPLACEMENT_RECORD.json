@@ -1,0 +1,51 @@
+{
+  "strategy_id": "ny4h_fakeout",
+  "registry_id": "ny-4h-range-5m-reentry",
+  "strategy_name": "NY4H First4H Range Reclaim",
+  "version": "F4H_USER_REPLACEMENT_1.00",
+  "status": "DRAFT_UNVALIDATED",
+  "entry_window": "04:00-16:00 NY; weekends skipped; first00:00-04:00 range from four closed H1 bars",
+  "trigger": "Closed M5 close>range high or close<range low; track breakout extreme",
+  "confirmation": "Later M5 close<=high after upper break (SELL), or close>=low after lower break (BUY); does not require both bounds; reclaim expiry0=unlimited",
+  "trade_management": "0.25% current-equity sizing; min-lot risk<=budget and<=USD35; raw extreme stop by default;2R; max3 fills/NYday; winner halt OFF; initial-balance2% equity entry halt ON;16NY close; no partial/BE/trail",
+  "parameters": {
+    "InpNyUtcOffsetHours": "-7",
+    "InpEntryStartHourNY": "4",
+    "InpEntryEndHourNY": "16",
+    "InpSkipWeekendsNY": "true",
+    "InpMaxReclaimBars": "0",
+    "InpRewardToRisk": "2.0",
+    "InpUseStopBuffer": "false",
+    "InpAtrBufferMult": "0.30",
+    "InpAtrPeriod": "14",
+    "InpAddSpreadToStop": "false",
+    "InpMaxSpreadToSlPct": "15.0",
+    "InpRiskPctEquity": "0.25",
+    "InpMaxMinLotRiskUsd": "35.0",
+    "InpMaxFillsPerDay": "3",
+    "InpHaltOnDailyWinner": "false",
+    "InpDailyWinnerUsd": "40.0",
+    "InpHaltOnEquityLossPct": "true",
+    "InpEquityLossPct": "2.0",
+    "InpMagicNumber": "20261215",
+    "InpDeviationPoints": "20"
+  },
+  "source_files": [
+    "First4H_RangeReclaim_Core.mqh",
+    "First4H_RangeReclaim_EA.mq5",
+    "First4H_RangeReclaim_BTC_M5.set"
+  ],
+  "limitations": [
+    "UNVALIDATED user-supplied replacement; historical P12/legacy results do not validate this version.",
+    "InpNyUtcOffsetHours is a server-to-NY shift, not a NY UTC offset; -7 assumes broker UTC+2 and NY UTC-5. No automatic DST handling.",
+    "Reclaim code tests only the broken boundary: upper close<=high / lower close>=low. A close beyond the opposite range boundary also confirms.",
+    "H1 range uses four completed bars with opens within the window; fractional-hour broker offsets are not validated.",
+    "Equity halt resets its flag each NY day but remains measured from initial attach balance, not daily starting equity.",
+    "Risk sizing lacks final requested-volume OrderCalcProfit recheck; missing volume specs fall back to0.01.",
+    "Winner threshold uses accumulated exit-deal profit/swap/commission, not full-position net costs; entry charges/fees are not fully attributed.",
+    "Filled count accepts PLACED without a nonzero deal and excludes DONE_PARTIAL. No explicit margin/OrderCheck or symbol filling-policy selection.",
+    "Cutoff checks current NY hour; a gap across midnight can defer closing an old position. No tester-only initialization guard in supplied code."
+  ],
+  "backtest_status": "NOT_RUN",
+  "source_claim": "User-supplied implementation; video equivalence not independently verified"
+}

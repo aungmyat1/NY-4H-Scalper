@@ -1,0 +1,31 @@
+{
+  "strategy": "pivot-ema-rsi-scalper-v148",
+  "supplemental_check": false,
+  "equity_entry_halt_pct": 2,
+  "trades": 1,
+  "net_profit_usd": -13.49,
+  "final_balance_usd": 86.51,
+  "max_equity_drawdown": "13.49 (13.49%)",
+  "ticks": 651328,
+  "bars": 288,
+  "leverage": "1:500",
+  "reported_history_quality": "100% real ticks",
+  "halt_messages": [
+    "equity loss threshold: initial=100.00 equity=97.67 limit=2.00%; existing position management continues."
+  ],
+  "report": "pivot-ema-rsi-scalper-v148/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033847940333Z.htm",
+  "input_changes": {
+    "InpExecutionMode": [
+      "1",
+      "0"
+    ],
+    "InpBTStopAfterFirstNetWin": [
+      null,
+      "true"
+    ],
+    "InpBTEquityLossHaltPct": [
+      null,
+      "2"
+    ]
+  }
+}

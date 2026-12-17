@@ -1,0 +1,21 @@
+﻿const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const root=path.resolve('ea/families_v1');
+const draw=new Proxy({}, {get:(t,k)=>t[k]??(()=>{}),set:(t,k,v)=>(t[k]=v,true)});
+const nodes={};function node(id){return nodes[id]??=(id==='chart'?{clientWidth:1000,getContext:()=>draw}:{textContent:'',value:'',checked:false,replaceChildren(){},appendChild(){}});}
+const sandbox={window:{devicePixelRatio:1,addEventListener(){}},document:{getElementById:node,querySelectorAll:()=>[],createElement:()=>({})},console};
+vm.createContext(sandbox);
+for(const f of ['historical_candles.js','specification.js','review_chart.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),sandbox,{filename:f});
+const context={signal_bar_server:Date.parse('2026-11-30T04:00:00Z')/1000,trigger_bar_server:Date.parse('2026-11-30T03:55:00Z')/1000,setup_tag:'SYNTHETIC_TEST_ONLY',contact_type:'TOUCH_OR_SWEEP',pivot_or_boundary:59000,range_high:60000,range_low:58000};
+const cells=['2026.11.30 04:05:00','2026.11.29 21:05:00','2026121601','ACTUAL_FILL_ACCOUNTING','actual_fill=59010|actual_sl=58900|actual_tp=59230',JSON.stringify(context)];
+const csv='server_time,ny_time,magic,phase,detail,context_json\r\n'+cells.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')+'\r\n';
+sandbox.testCSV=csv;
+assert(vm.runInContext('JSON.parse(parseCSV(testCSV)[1][5]).setup_tag',sandbox)==='SYNTHETIC_TEST_ONLY');
+assert(vm.runInContext('parseCSV(testCSV)[1].length',sandbox)===6);
+vm.runInContext('selected=Object.fromEntries(parseCSV(testCSV)[0].map((h,i)=>[h,parseCSV(testCSV)[1][i]]));render();',sandbox);
+assert(nodes.status.textContent.includes('Imported ACTUAL_FILL_ACCOUNTING'));
+vm.runInContext('timeframe="h1";render();timeframe="h4";render();',sandbox);
+assert.throws(()=>vm.runInContext('parseCSV(\'a,"bad\')',sandbox));
+sandbox.multiline='"one\nline","comma,quote""value"\n';
+assert(vm.runInContext('parseCSV(multiline)[0][0]',sandbox)==='one\nline');
+assert(vm.runInContext('parseCSV(multiline)[0][1]',sandbox)==='comma,quote"value');
+console.log('Passed: quoted JSON CSV roundtrip; six-column import; M5/H1/H4 render paths; malformed/multiline CSV handling. Synthetic fixture only; no trade execution.');

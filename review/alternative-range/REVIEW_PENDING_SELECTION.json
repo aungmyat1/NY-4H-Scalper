@@ -1,0 +1,29 @@
+{
+  "status": "AWAITING_RANGE_MODEL_SELECTION_NO_ACTIVE_RULE_CHANGE",
+  "supplied_attachment": "49bec36e-9e6f-4333-bc8d-66800e2f4ac5",
+  "reviewed_common_rules": {
+    "timezone": "explicit verified server-to-NY shift; do not silently span DST changes",
+    "constituent_prices": "full high/low wicks of completed source candles",
+    "completeness": "require exact expected timestamps and bar count; missing history blocks eligibility",
+    "immutable_width_gate": "0.5 <= box_width / H1_ATR14_at_range_lock <= 3.0; ATR snapshot uses last H1 bar completed at range end, never the forming H1 candle",
+    "entry_window": "retain current weekdays NY04:00-16:00 unless selected model explicitly requires later start; no signal bar opens before range end or entry start",
+    "reset": "clear pending sweeps at cutoff and NY date transition; close on first available cutoff tick or next available late tick",
+    "entry": "same/later completed M5 reclaim, strict interior, directional H1 EMA50, both-boundary exclusion",
+    "execution": "inherit shared actual-fill 2R and strict equity-risk guards",
+    "comparison": "new versioned candidate; prior H4 results do not represent changed range"
+  },
+  "models": {
+    "A": "previous NY calendar day 19:00 through current NY00:00; five completed H1 candles",
+    "B_SESSION": "previous NY calendar day 08:00-16:00; eight completed H1 candles; no silent prior-business-day fallback",
+    "B_DAY": "previous NY calendar day00:00 through current NY00:00; 24 completed H1 candles",
+    "C": "16 completed M15 candles ending at current NY04:00, anchored to that exact endpoint, not rolling forward when EA starts late"
+  },
+  "interpretation_notes": [
+    "08:00-16:00 is a project NY session window, not the official US cash-equity session.",
+    "Asian box is a fixed NY-time label, not an automatic Asia-market timezone definition.",
+    "A 19:00-00:00 box spans five hours; the replacement should be named Alternative Range Reclaim, not first-H4 range.",
+    "Model C four-hour span at04:00 equals the original00:00-04:00 interval; granularity/width gate alone do not make a distinct time window.",
+    "Closed historical H1 ATR at lock requires warm-up history; unavailable data blocks the day.",
+    "Missing-bar handling must distinguish unavailable downloaded history from a legitimate market closure; strict policy blocks both."
+  ]
+}

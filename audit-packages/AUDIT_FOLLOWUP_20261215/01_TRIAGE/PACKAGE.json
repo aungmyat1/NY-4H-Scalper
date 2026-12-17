@@ -1,0 +1,14 @@
+{
+  "source_commit": "142e0f170395c9bb4b9d636aa305c537805e6664",
+  "created_utc": "2026-12-15T13:29:36.429657+00:00",
+  "database_source": "E:\\4NY Sclap\\strategy_db\\strategies.db",
+  "database_snapshot": "database/strategies.current.snapshot.db",
+  "strategies": [
+    "NY4H",
+    "Pivot",
+    "BTC Bias",
+    "BackBurner"
+  ],
+  "filled_trades": 55,
+  "plotly_separated": true
+}

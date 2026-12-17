@@ -1,0 +1,5 @@
+Comparison,Changed factor,Trade count change,Net USD change,PF before,PF after
+B_regime versus A_control,H1 gate (buffer off),-7,26.93,0.45,0.31
+D_combined versus C_buffer,H1 gate (buffer on),-7,49.13,0.46,0.38
+C_buffer versus A_control,Buffer (H1 off),-1,8.12,0.45,0.46
+D_combined versus B_regime,Buffer (H1 on),-1,30.32,0.31,0.38

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "H4": {
+      "signals": 100,
+      "bias_allows": 30,
+      "bias_blocks": 70,
+      "decision_mismatches": 0
+    },
+    "PIVOT": {
+      "signals": 30,
+      "bias_allows": 30,
+      "bias_blocks": 0,
+      "decision_mismatches": 0
+    }
+  },
+  "all_signal_decisions_match": true,
+  "native_timestamps_checked": 130,
+  "signal_records_checked": 130,
+  "forming_H1_used": false,
+  "series_copy_order_verified": true,
+  "EMA50_recurrence_verified": true,
+  "strategy_orders_sent_by_diagnostic": 0,
+  "scope_limit": "Pivot audit covers recorded signal confirmations, not every discarded pivot arm or every tick bias transition."
+}

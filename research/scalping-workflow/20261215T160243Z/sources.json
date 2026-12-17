@@ -1,0 +1,158 @@
+{
+  "reviewed_date": "2026-12-15",
+  "scope": "Nineteen directly related source references assessed; access limitations recorded; not an exhaustive internet review",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Owner-referenced Data Trader video",
+      "url": "https://www.youtube.com/watch?v=O5eC5lY7ZXY",
+      "type": "primary_reference",
+      "access": "Page reachable; no transcript/video content available to web reader",
+      "finding": "Do not claim independent video verification. Owner interpretation defines current1.02."
+    },
+    {
+      "id": "S02",
+      "title": "BabyPips Trading Fakeouts",
+      "url": "https://www.babypips.com/learn/forex/trading-fakeouts-2",
+      "type": "education",
+      "access": "Public introduction only; full lesson premium",
+      "finding": "Introduces failed-break reversal. Does not supply a fully accessible mechanical scalping system or raw trade data."
+    },
+    {
+      "id": "S03",
+      "title": "BabyPips Pivot Breakouts",
+      "url": "https://www.babypips.com/learn/forex/playing-the-breaks-with-pivot-points",
+      "type": "education",
+      "access": "Public article reviewed",
+      "finding": "Distinguishes close-through entry from breakout-retest entry; discusses pivot targets/stops. Numeric engineering choices require explicit project assumptions."
+    },
+    {
+      "id": "S04",
+      "title": "Bear Bull Traders Tradebook PDF",
+      "url": "https://bearbulltraders.com/wp-content/uploads/pdfs/BBT_Tradebook_strategies_cheatsheet_PDF.pdf",
+      "type": "written_strategy",
+      "access": "Five-page PDF reviewed, ORB on pages4-5",
+      "finding": "Equity five-minute opening-range continuation; stock selection, VWAP and technical targets matter. Not NY4H fakeout, not a BTC-ready2R system."
+    },
+    {
+      "id": "S05",
+      "title": "Fidelity Identifying Chart Patterns",
+      "url": "https://media.fidelity.com/assets/Fidelity.com_VMS/904/347/TA_Session_3_Identifying_Chart_Patterns.pdf",
+      "type": "education",
+      "access": "51-page PDF; false/failed breakouts and protective stops reviewed",
+      "finding": "Illustrates breakout failure and protective stop concepts. No complete single numerical scalping strategy or raw backtest dataset."
+    },
+    {
+      "id": "S06",
+      "title": "Third-party verification of Data Trader4H/M5",
+      "url": "https://note.com/parpurin/n/n421142bac6f7?hl=en",
+      "type": "third_party_interpretation",
+      "access": "Public rules section reviewed; paid section not accessed",
+      "finding": "Uses outside CLOSE then inside CLOSE; interprets session boundary and holds positions beyond day end. Conflicts with owner wick/same-bar rule and16NY forced exit. Published performance claims are not imported as verified results."
+    },
+    {
+      "id": "S07",
+      "title": "TradingView Bar Replay instructions",
+      "url": "https://www.tradingview.com/support/solutions/43000474024-how-do-i-turn-bar-replay-on/",
+      "type": "tool_documentation",
+      "access": "Public guide reviewed",
+      "finding": "Historical replay with synchronized timeframes and drawings; not a source of an audited trade dataset. Ordinary broker/paper orders are distinct from replay trading."
+    },
+    {
+      "id": "S08",
+      "title": "MT5 Strategy Testing",
+      "url": "https://www.metatrader5.com/en/terminal/help/algotrading/testing",
+      "type": "tool_documentation",
+      "access": "Public official guide reviewed",
+      "finding": "Defines tester setup and forward/optimization workflow; native report and journals required for execution evidence."
+    },
+    {
+      "id": "S09",
+      "title": "MQL5 OrderCalcProfit",
+      "url": "https://www.mql5.com/en/docs/trading/ordercalcprofit",
+      "type": "api_documentation",
+      "access": "Public official reference reviewed",
+      "finding": "Estimated trade profit/loss is returned in account currency. Use final prices and volume; not a guarantee against execution gaps or fees."
+    },
+    {
+      "id": "S10",
+      "title": "BabyPips Pivot Range Trading",
+      "url": "https://www.babypips.com/learn/forex/range-trading-with-pivot-points",
+      "type": "education",
+      "access": "Public article reviewed",
+      "finding": "Daily support/resistance bounce, confirmation and structural targets. Not a broker tick dataset."
+    },
+    {
+      "id": "S11",
+      "title": "IG Identifying Ranges",
+      "url": "https://www.ig.com/uk/learn-to-trade/ig-academy/range-trading/identifying-ranges",
+      "type": "education",
+      "access": "Public article reviewed",
+      "finding": "Daily floor formulas and regime context; no complete numerical scalper or raw results."
+    },
+    {
+      "id": "S12",
+      "title": "FTMO Academy Pivot Points",
+      "url": "https://academy.ftmo.com/en/courses/technical-analysis-of-financial-markets/chart-patterns-trading/pivot-points",
+      "type": "education",
+      "access": "Public article reviewed",
+      "finding": "Separates bounce, breakout/retest and directional-bias uses. Different pivot families must remain separate."
+    },
+    {
+      "id": "S13",
+      "title": "1minute Scalping with Pivot Points",
+      "url": "https://www.forexstrategiesresources.com/scalping-forex-strategies/136-1-min-scalping-with-pivot-points/",
+      "type": "third_party_strategy",
+      "access": "Public article reviewed",
+      "finding": "FX M1/M5 touch-based scalp with small pip stops/targets; subjective trend/profit-taking, unsupported win-rate claims and larger-order advice make direct automation inappropriate."
+    },
+    {
+      "id": "S14",
+      "title": "MQL5 MultiRobot Pivot discussion",
+      "url": "https://www.mql5.com/en/forum/265580",
+      "type": "community_project",
+      "access": "Public thread reviewed; attachment code not downloaded",
+      "finding": "Describes M1 pivot bounce idea and shared project. Insufficient exact entry/exit detail for verified replication."
+    },
+    {
+      "id": "S15",
+      "title": "TradingConToto Scalping Strategy",
+      "url": "https://in.tradingview.com/script/6VzzunaT/",
+      "type": "community_script",
+      "access": "Search-index description available; direct page access failed; code not inspected",
+      "finding": "Uses dynamic pivot highs/lows and EMAs, not standard daily PP/S1/R1. Exclude from daily-floor pivot comparison until code/time-of-confirmation audit."
+    },
+    {
+      "id": "S16",
+      "title": "Pivot Scalper X marketplace description",
+      "url": "https://www.mql5.com/en/market/product/161277",
+      "type": "commercial_claim",
+      "access": "Public vendor description reviewed; source unavailable; no purchase/download",
+      "finding": "Daily floor levels plus oscillator mean reversion. Vendor-reported performance is not independent evidence or an auditable trade export; not reproduced."
+    },
+    {
+      "id": "S17",
+      "title": "Walker England Camarilla scalping article",
+      "url": "https://finance.yahoo.com/news/scalping-pivot-points-190000709.html",
+      "type": "education",
+      "access": "Search-index text available; direct opening failed",
+      "finding": "Camarilla R3/S3 reversal and R4/S4 breakout family. Text has an inconsistent uptrend direction sentence; do not copy it into execution logic."
+    },
+    {
+      "id": "S18",
+      "title": "TradingView Pivot Points Standard",
+      "url": "https://www.tradingview.com/support/solutions/43000521824-pivot-points-standard/",
+      "type": "tool_documentation",
+      "access": "Official reference reviewed",
+      "finding": "Calculation type and source timeframe affect levels; separate traditional/classic/Camarilla and session conventions."
+    },
+    {
+      "id": "S19",
+      "title": "StockSharp TradingConToto example",
+      "url": "https://doc.stocksharp.com/en/api-examples/1290_Scalping_By_TradingConToto",
+      "type": "secondary_code_example",
+      "access": "Search-index code/description excerpt inspected; not executed",
+      "finding": "Description names pivot-line breaks but code excerpt shows EMA crossover. Not accepted as a faithful daily-pivot implementation."
+    }
+  ]
+}

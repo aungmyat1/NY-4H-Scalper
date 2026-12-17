@@ -1,0 +1,24 @@
+# NY4H P12 direct rule-to-code verification
+
+Scope: exact frozen source/includes and actual SET/telemetry in EXP-NY4H-P12-FILL-01.52 P12 fills, not53. Tester From2026.11.30 inclusive to2026.12.12 exclusive; final trading dateDecember11. No code or database changed, and no new backtests run.
+
+## Rule map (line numbers in frozen run/source)
+
+- Range: NY4H_P12_ExecutionTelemetry.mq5:255,314. Closed M5 bars in00:00<=NY<04:00; requires00:00 start and at least48 bars; minimum width20 points. Range locking is observed when the04:00-open M5 closes at04:05 because the time check uses the latest closed bar open. That04:00 signal bar is still processed; no pre-completion entry occurs.
+- Signal: EA:584,604,617,631,651,664. Strict close>high or close<low arms breakout. A later close inside (inclusive equality at either boundary) confirms opposite direction. Further outside bars extend the sweep extreme; the confirmation candle wick is included too. No expiry, directional confirmation-body requirement or structure shift exists. Opposite outside breaks reset the other state. Reclaim consumes state even when entry is blocked.
+- Admission/order: EA:483. Diagnostic audit and ENTRY_ATTEMPT precede session/halt rejection, then quote/stop validity, optional H1 gate, spread, sizing, margin and final cash-risk checks. SETUP/ENTRY_ATTEMPT are not promises of an executable order; calculated min-lot/spread diagnostics do not mean subsequent gates passed.
+- H1: EA:498 and NY4H_P12_Rules.mqh:2. Closed shifts1 and4; static CopyBuffer array newest isindex3, oldestindex0. Slope=(EMA50[1]-EMA50[4])/ATR14[1]. Range admits both directions when abs(slope)<=0.1 and ATR1/ATR4<=1.1. Otherwise only matching clear EMA direction is admitted. Expanding ATR is not a universal veto on trend-aligned entries. Invalid helper data blocks.
+- Stop: EA:423, rules helper P12SweepStop. C/D use tracked extreme plus/minus0.3 closed M5 ATR+current ask-bid spread, rounded outward to trade tick. A/B use10 points; wide-breakout substitute disabled in all arms. Neither branch moves the original protective stop after fill.
+- Risk: EA:380,532,538. Current equity*0.25%; OrderCalcProfit at minimum volume, reject overshoot, floor volume to step, then recheck actual requested-volume modeled loss. The fallback-lot and old clamping functions exist but are unreachable with P12RiskSizing=true. Decimal rounding of minimum-volume cash P/L can cause inefficient rejection; final guard protected the cap in the observed control event.
+- TP/fill: EA:526,552,563. Target2R from requested executable ask/bid and original stop; prices normalized to symbol digits. CTrade result needs accepted retcode plus nonzero deal; actual positions captured in telemetry. Actual realized R can differ from2 because of exit price/costs. No partial/BE/trailing code is added.
+- Sessions/halts: FillBacktestControls.mqh BTCanEnter, BTResetNYDay, BTUpdateEntryHalt, BTCloseAtWindowEnd. Actual entry clock04<=NY<16, global window also enforced. First fully closed net winner or2% NY-day-start equity drawdown latches entry halt until next NY day. Equity includes floating P/L; halt does not forcibly cap an open loss. Native three-fill counter is in EA daily state. Cutoff closes at first available tick at/after entry-date16:00 or global end, retrying failures on later ticks.
+
+## Verification results and limits
+
+verification.json checks all four arms: frozen source/binary/preset hashes, LF-normalized configuration hash, all52 entry times, all signal risk-budget formulas and all52 initial modeled risk amounts versus request budgets. Config hash in prepared.json uses LF-normalized text, whereas SHA256SUMS hashes actual file bytes. This distinction must be explicit in external hash verification.
+
+Observed:52 fills/closures across four arms; stop,2R and cutoff exits; daily winner/position/cap admission behavior. No profitability conclusion follows: all arms lost money. Not exercised:2% daily halt trigger, missing-tick cutoff fallback, partial fills, malformed historical series, nonzero commission cases. A count/start range check is not an explicit timestamp-continuity test. Generic multi-symbol portability is not established: TP uses digit normalization, with tested tick size equal to point0.01. Some early quote/invalid-stop returns lack a structured FTBlock record, so the funnel is not exhaustive for every theoretical error path.
+
+## Disposition
+
+The principal executed baseline mechanics match the locked P12 rule description, with the exact semantics and limits above. Preserve this baseline. Before a later candidate, document boundary equality, no-expiry consumption, confirmation-wick inclusion, hash normalization and rejected-order telemetry explicitly. A maximum3-bar reclaim would be a new signal rule and a separately labelled experiment, not a correction silently applied to these results.

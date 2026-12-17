@@ -1,0 +1,1 @@
+Upload01 first, then02 and03. Add04 arm evidence for reconciliation. The separate JSON files contain full signal and setup audit data. These files contain expanded raw text; no ZIP extraction or Plotly library is needed. Source boundaries and hashes are retained.

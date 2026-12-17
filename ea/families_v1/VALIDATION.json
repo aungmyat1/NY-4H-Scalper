@@ -1,0 +1,22 @@
+{
+  "compilation": {
+    "H4RangeReclaim_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 2208 ms elapsed, cpu='X64 Regular'"
+    },
+    "PivotReactionContinuation_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 1967 ms elapsed, cpu='X64 Regular'"
+    }
+  },
+  "backtest_run": true,
+  "native_experiment": "EXP-POLISHED-FAMILIES-EXECFIX-01",
+  "native_result_directory": "E:\\4NY Sclap\\backtests\\polished-families\\20261215T181838233888Z",
+  "all_error_partial_fill_restart_paths_validated": false,
+  "native_closed_positions": 20,
+  "native_report_count_net_reconciled": true,
+  "viewer_checks": "Actual native events, all three timeframe render paths via Node stubs; not a visual browser test",
+  "prior_zero_fill_run": "Execution defect only; OrderCheck code0 erroneously rejected. Preserved separately.",
+  "active_database_modified": false,
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT"
+}

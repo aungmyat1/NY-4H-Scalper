@@ -1,0 +1,87 @@
+CS	0	10:10:28.725	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:10:28.726	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 59 / 234 Gb disk, UAC, GMT+6
+CS	0	10:10:28.727	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:10:28.730	Startup	cloud network mode is off
+CS	0	10:10:28.730	Startup	initialization finished
+CS	0	10:10:29.193	127.0.0.1	login (build 6410)
+CS	0	10:10:29.205	Network	38288 bytes of account info loaded
+CS	0	10:10:29.205	Network	1478 bytes of tester parameters loaded
+CS	0	10:10:29.205	Network	10436 bytes of input parameters loaded
+CS	0	10:10:29.213	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:10:29.213	Tester	expert file added: Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5. 44902 bytes loaded
+CS	0	10:10:29.222	Tester	1070 Mb available, 12 blocks set for ticks generating
+CS	0	10:10:29.222	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:10:29.222	Tester	successfully initialized
+CS	0	10:10:29.222	Network	54 Kb of total initialization data received
+CS	0	10:10:29.223	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:10:29.244	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:10:29.245	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:10:30.249	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.998
+CS	0	10:10:30.249	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:10:30.250	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:10:30.309	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.062
+CS	0	10:10:30.310	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:10:30.529	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:10:30.529	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:10:30.666	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:10:30.666	Tester	BTCUSD,M5: testing of Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:10:30.666	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:10:30.666	Tester	  InpBTEnable=true
+CS	0	10:10:30.666	Tester	  InpBTFixedLots=0.1
+CS	0	10:10:30.666	Tester	  InpBTWindowStart=1797001200
+CS	0	10:10:30.666	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:10:30.666	Tester	  InpBTCloseAtEnd=true
+CS	0	10:10:30.666	Tester	  InpBTMaxEntries=0
+CS	0	10:10:30.666	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:10:30.666	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:10:30.666	Tester	  InpAllowLive=false
+CS	0	10:10:30.666	Tester	  InpRiskPercent=0.25
+CS	0	10:10:30.666	Tester	  InpBreakoutLookback=20
+CS	0	10:10:30.666	Tester	  InpImpulseATR=1.5
+CS	0	10:10:30.666	Tester	  InpContextHours=6
+CS	0	10:10:30.666	Tester	  InpConfirmBars=3
+CS	0	10:10:30.666	Tester	  InpOversold=30.0
+CS	0	10:10:30.666	Tester	  InpStopBufferATR=0.1
+CS	0	10:10:30.666	Tester	  InpTargetR=1.5
+CS	0	10:10:30.666	Tester	  InpMaxSpreadStopPct=15.0
+CS	0	10:10:30.666	Tester	  InpMagicNumber=2026121404
+CS	0	10:10:30.869	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	10:10:30.869	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	10:10:30.869	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 00:00:00   BB_INIT v1.01: unchanged entry thresholds; tester diagnostics enabled; retry unavailable data within the same M5 bar.
+CS	0	10:10:30.914	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:10:31.330	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 00:00:00   BB_H1 closed=2026.12.10 23:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.667 close=47352.83 prior_high=49853.56
+CS	0	10:10:31.374	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 01:00:00   BB_H1 closed=2026.12.11 00:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.059 close=46966.61 prior_high=49231.07
+CS	0	10:10:31.446	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 02:00:00   BB_H1 closed=2026.12.11 01:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.145 close=46910.42 prior_high=49190.21
+CS	0	10:10:31.550	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 03:00:00   BB_H1 closed=2026.12.11 02:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.242 close=47347.59 prior_high=49039.61
+CS	0	10:10:31.629	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 04:00:00   BB_H1 closed=2026.12.11 03:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.832 close=47247.07 prior_high=48879.13
+CS	0	10:10:31.695	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 05:00:00   BB_H1 closed=2026.12.11 04:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.944 close=46747.39 prior_high=48879.13
+CS	0	10:10:31.820	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 06:00:00   BB_H1 closed=2026.12.11 05:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.882 close=46641.81 prior_high=48872.59
+CS	0	10:10:31.936	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 07:00:00   BB_H1 closed=2026.12.11 06:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.861 close=46683.55 prior_high=48806.99
+CS	0	10:10:32.025	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 08:00:00   BB_H1 closed=2026.12.11 07:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.590 close=46605.38 prior_high=48806.99
+CS	0	10:10:32.202	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 09:00:00   BB_H1 closed=2026.12.11 08:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.101 close=46839.87 prior_high=48806.99
+CS	0	10:10:32.286	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 10:00:00   BB_H1 closed=2026.12.11 09:00 breakout=0 bullish=0 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=1.573 close=46294.07 prior_high=48806.99
+CS	0	10:10:32.491	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 11:00:00   BB_H1 closed=2026.12.11 10:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.271 close=46506.12 prior_high=48806.99
+CS	0	10:10:32.588	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 12:00:00   BB_H1 closed=2026.12.11 11:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=1.005 close=46857.52 prior_high=48806.99
+CS	0	10:10:32.676	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 13:00:00   BB_H1 closed=2026.12.11 12:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.802 close=46834.18 prior_high=48694.18
+CS	0	10:10:32.720	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 14:00:00   BB_H1 closed=2026.12.11 13:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.689 close=46938.42 prior_high=48035.46
+CS	0	10:10:32.781	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 15:00:00   BB_H1 closed=2026.12.11 14:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.661 close=46747.65 prior_high=47746.60
+CS	0	10:10:32.846	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 16:00:00   BB_H1 closed=2026.12.11 15:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.718 close=46580.76 prior_high=47740.97
+CS	0	10:10:32.941	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 17:00:00   BB_H1 closed=2026.12.11 16:00 breakout=0 bullish=0 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=2.097 close=45717.65 prior_high=47716.88
+CS	0	10:10:32.997	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 18:00:00   BB_H1 closed=2026.12.11 17:00 breakout=0 bullish=1 impulse_size=1 ema_stack=0 ema_rising=0 range_atr=2.436 close=46701.83 prior_high=47655.31
+CS	0	10:10:33.044	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 19:00:00   BB_H1 closed=2026.12.11 18:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.941 close=46734.69 prior_high=47655.31
+CS	0	10:10:33.080	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 20:00:00   BB_H1 closed=2026.12.11 19:00 breakout=0 bullish=1 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.698 close=46978.51 prior_high=47549.19
+CS	0	10:10:33.128	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 21:00:00   BB_H1 closed=2026.12.11 20:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.597 close=46803.24 prior_high=47459.48
+CS	0	10:10:33.172	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 22:00:00   BB_H1 closed=2026.12.11 21:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.591 close=46642.69 prior_high=47442.25
+CS	0	10:10:33.224	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 23:00:00   BB_H1 closed=2026.12.11 22:00 breakout=0 bullish=0 impulse_size=0 ema_stack=0 ema_rising=0 range_atr=0.429 close=46518.24 prior_high=47442.25
+CS	0	10:10:33.338	Tester	final balance 100.00 USD
+CS	0	10:10:33.338	TCG_BackBurner_BTC_M5_Research (BTCUSD,M5)	2026.12.11 23:59:58   BB_SUMMARY bars=288 data_waits=0 h1_checks=24 contexts=0 arms=0 confirmations=0 expired_setups=0 window_blocks=0 position_blocks=0 spread_blocks=0 requests=0
+CS	0	10:10:33.368	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.090. Test passed in 0:00:03.087 (including ticks preprocessing 0:00:00.047).
+CS	0	10:10:33.368	Tester	BTCUSD,M5: total time from login to stop testing 0:00:04.177 (including 0:00:01.090 for history data synchronization)
+CS	0	10:10:33.368	Tester	243 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	10:10:33.368	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\FW_20261215T033847940333Z_bb\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:10:33.373	Tester	test Experts\FirstWin\20261215T033847940333Z\bb\TCG_BackBurner_BTC_M5_Research.ex5 on BTCUSD,M5 thread finished
+CS	0	10:10:35.083	127.0.0.1	tester forced to close
+CS	0	10:10:35.090	127.0.0.1	prepare for shutdown
+CS	0	10:10:35.096	127.0.0.1	stop immediately
+CS	0	10:10:35.096	127.0.0.1	shutdown finished
+CS	0	10:10:35.381	Server	MetaTester 5 stopped

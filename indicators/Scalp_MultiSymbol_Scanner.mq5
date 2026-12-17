@@ -6,7 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.23"
+#property version   "1.24"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -39,16 +39,29 @@ input int             InpTickBaseMult   = 5;                              // Bas
 //--- Inputs: strategy parameters
 input int             InpPbEmaPeriod    = 20;                             // M5 EMA period for Trend Pullback
 input double          InpPbPullTolAtr   = 0.25;                           // Pullback tolerance = Mult * ATR
+input double          InpPbAtrStopMult  = 0.25;                           // Trend Pullback SL buffer = Mult * ATR
+input double          InpPbTargetR      = 2.0;                            // Trend Pullback target multiple of risk
 input int             InpRangeBars      = 24;                             // Lookback M5 bars for Range Mean-Reversion
 input double          InpMinRangeAtrMult= 1.50;                           // Min range width = Mult * ATR for RNG_FADE
-input int             InpNyServerShift  = -7;                             // NY offset from broker server time (hours)
+input int             InpNyServerShift  = -7;                             // Fallback NY offset from server (hours) when AutoDst=off
+input bool            InpAutoDstNY      = true;                           // Compute US EST/EDT offset dynamically
 input int             InpSessionEndHourNY = 16;                           // NY session end hour for NY4H Sweep-Reclaim
 input bool            InpSkipNyWeekend  = true;                           // Skip NY Sat/Sun for FX/metals (crypto exempt)
 input int             InpMaxReclaimBars = 12;                             // Max M5 bars to reclaim after sweep
+input bool            InpNy4hBuildRangeFromM5 = true;                     // NY4H range: true = 48x M5 bars, false = 4x H1
+input bool            InpNy4hUseH1Bias  = false;                          // NY4H bias gate: false = pure M5 reclaim
+input int             InpNy4hRangeStartMin = 0;                           // NY4H range start, minutes from 00:00 NY
+input int             InpNy4hRangeEndMin = 240;                           // NY4H range end, minutes from 00:00 NY
+input bool            InpNy4hArmOnWick  = false;                          // NY4H arming: true = wick sweep, false = M5 close
+input double          InpNy4hAtrMult    = 0.25;                           // NY4H stop buffer = mult * ATR + spread
+input double          InpNy4hTargetR    = 2.0;                            // NY4H target multiple of risk
 input double          InpSqueezeAtrMult = 0.80;                           // Prior-bar compression: ATR_prev <= Mult * baseline
 input int             InpBreakoutBars   = 12;                             // Lookback M5 bars for Breakout channel
 input double          InpBreakoutRangeMult = 1.15;                        // Breakout bar range >= Mult * ATR
-input double          InpTargetR        = 2.0;                            // Target multiple of risk (R)
+input double          InpBrkMinBodyAtrMult = 0.0;                         // Breakout body >= Mult * ATR (0 = off)
+input double          InpBrkAtrStopMult = 1.0;                            // Breakout SL = Mult * ATR
+input double          InpBrkTargetR     = 2.0;                            // Breakout target multiple of risk
+input double          InpTargetR        = 2.0;                            // Target multiple of risk (RNG_FADE)
 
 //--- Inputs: alerts & display
 input int             InpScanIntervalSec= 2;                              // Timer scan interval (sec)
@@ -132,23 +145,63 @@ double ClampDbl(const double v, const double lo, const double hi)
   }
 
 //+------------------------------------------------------------------+
-//| NY <-> server time conversion                                    |
-//| The shift is applied in long arithmetic: casting a negative int  |
-//| to datetime would wrap and underflow the subtraction.            |
+//| US Eastern offset (EST -5h / EDT -4h) for a UTC-referenced time  |
 //+------------------------------------------------------------------+
-long NyShiftSeconds()
+int UsEasternOffsetSec(const datetime refTime)
   {
-   return (long)InpNyServerShift * 3600;
+   MqlDateTime dt;
+   TimeToStruct(refTime, dt);
+   int year = dt.year;
+
+   // DST starts 02:00 local EST on the second Sunday of March = 07:00 UTC
+   MqlDateTime m;
+   ZeroMemory(m);
+   m.year = year; m.mon = 3; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = ((7 - m.day_of_week) % 7 + 1) + 7;
+   m.hour = 7; m.min = 0; m.sec = 0;
+   datetime dstStartUtc = StructToTime(m);
+
+   // DST ends 02:00 local EDT on the first Sunday of November = 06:00 UTC
+   ZeroMemory(m);
+   m.year = year; m.mon = 11; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = (7 - m.day_of_week) % 7 + 1;
+   m.hour = 6; m.min = 0; m.sec = 0;
+   datetime dstEndUtc = StructToTime(m);
+
+   return (refTime >= dstStartUtc && refTime < dstEndUtc) ? (-4 * 3600) : (-5 * 3600);
+  }
+
+//+------------------------------------------------------------------+
+//| NY <-> server shift. Manual mode uses InpNyServerShift hours;     |
+//| auto mode derives the broker GMT offset then applies US Eastern.  |
+//+------------------------------------------------------------------+
+long NyShiftSeconds(const datetime anchorServerTime)
+  {
+   if(!InpAutoDstNY)
+      return (long)InpNyServerShift * 3600;
+
+   datetime nowSrv = TimeCurrent();
+   datetime nowGmt = TimeGMT();
+   if(nowSrv <= 0 || nowGmt <= 0)
+      return (long)InpNyServerShift * 3600;
+
+   long srvMinusGmt = (long)nowSrv - (long)nowGmt;
+   datetime anchor  = (anchorServerTime > 0) ? anchorServerTime : nowSrv;
+   long nyMinusGmt  = (long)UsEasternOffsetSec((datetime)((long)anchor - srvMinusGmt));
+   return nyMinusGmt - srvMinusGmt;
   }
 
 datetime NyFromServer(const datetime t)
   {
-   return (datetime)((long)t + NyShiftSeconds());
+   return (datetime)((long)t + NyShiftSeconds(t));
   }
 
 datetime ServerFromNy(const datetime t)
   {
-   return (datetime)((long)t - NyShiftSeconds());
+   datetime provisional = (datetime)((long)t - NyShiftSeconds(TimeCurrent()));
+   return (datetime)((long)t - NyShiftSeconds(provisional));
   }
 
 datetime DayStart(const datetime t)
@@ -259,7 +312,7 @@ int GetBiasAt(const string sym, const int emaHandle, const ENUM_TIMEFRAMES tf,
   }
 
 //+------------------------------------------------------------------+
-//| Build the NY 00:00-04:00 range from the four closed H1 bars      |
+//| Build the NY range window (default 00:00-04:00) from M5 or H1    |
 //+------------------------------------------------------------------+
 bool BuildNy4HRange(const string sym, const datetime nowServer,
                     double &outRh, double &outRl,
@@ -270,44 +323,46 @@ bool BuildNy4HRange(const string sym, const datetime nowServer,
 
    datetime nyNow = NyFromServer(nowServer);
    datetime nyDay = DayStart(nyNow);
-   outCutoffNy = nyDay + (datetime)(4 * 3600);
+   outCutoffNy = nyDay + (datetime)((long)InpNy4hRangeEndMin * 60);
    outEndNy    = nyDay + (datetime)((long)InpSessionEndHourNY * 3600);
 
    if(IsNyWeekend(nyDay, sym) || nyNow < outCutoffNy)
       return false;
 
-   MqlRates h1[];
-   ArraySetAsSeries(h1, true);
-   int cnt = CopyRates(sym, PERIOD_H1, 0, 120, h1);
-   if(cnt < 4)
+   datetime winStartNy = nyDay + (datetime)((long)InpNy4hRangeStartMin * 60);
+   datetime winEndNy   = outCutoffNy;
+   ENUM_TIMEFRAMES tf  = InpNy4hBuildRangeFromM5 ? PERIOD_M5 : PERIOD_H1;
+   int tfSec           = PeriodSeconds(tf);
+
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int cnt = CopyRates(sym, tf, ServerFromNy(winStartNy), ServerFromNy(winEndNy) - 1, rates);
+   if(cnt <= 0)
       return false;
 
    double rh = -DBL_MAX;
    double rl = DBL_MAX;
    int matched = 0;
 
-   for(int h = 0; h < 4; h++)
+   for(int i = 0; i < cnt; i++)
      {
-      datetime barNy     = nyDay + (datetime)((long)h * 3600);
-      datetime barServer = ServerFromNy(barNy);
-
-      for(int i = 0; i < cnt; i++)
-        {
-         if(h1[i].time <= barServer && barServer < h1[i].time + 3600)
-           {
-            if((h1[i].time + 3600) > nowServer) // bar not fully closed yet
-               return false;
-            if(h1[i].high > rh)
-               rh = h1[i].high;
-            if(h1[i].low < rl)
-               rl = h1[i].low;
-            matched++;
-            break;
-           }
-        }
+      datetime barNy = NyFromServer(rates[i].time);
+      if(barNy < winStartNy || barNy >= winEndNy)
+         continue;
+      if((rates[i].time + tfSec) > nowServer) // bar not fully closed yet
+         return false;
+      if(rates[i].high > rh)
+         rh = rates[i].high;
+      if(rates[i].low < rl)
+         rl = rates[i].low;
+      matched++;
      }
 
-   if(matched < 4 || rh <= rl)
+   int minBars = InpNy4hBuildRangeFromM5
+                 ? MathMax(1, (int)MathFloor(((InpNy4hRangeEndMin - InpNy4hRangeStartMin) / 5) * 0.80))
+                 : 4;
+
+   if(matched < minBars || rh <= rl)
       return false;
 
    outRh = rh;
@@ -489,22 +544,22 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
       if(it.regimeTag == "TREND" && h1Bias == +1 && bullClose &&
          m5[1].close > emaPb && m5[1].low <= (emaPb + pullTol))
         {
-         double sl    = MathMin(m5[1].low, emaPb) - (0.25 * atrCur) - spreadPrice;
+               double sl    = MathMin(m5[1].low, emaPb) - (InpPbAtrStopMult * atrCur) - spreadPrice;
          double entry = m5[1].close;
          double risk  = entry - sl;
          if(risk > 0.0)
             MaybeEmitSignal(it, STRAT_TREND_PB, "TREND_PB", "BUY", closedBarTime,
-                            entry, sl, entry + InpTargetR * risk);
+                                  entry, sl, entry + InpPbTargetR * risk);
         }
       else if(it.regimeTag == "TREND" && h1Bias == -1 && bearClose &&
               m5[1].close < emaPb && m5[1].high >= (emaPb - pullTol))
         {
-         double sl    = MathMax(m5[1].high, emaPb) + (0.25 * atrCur) + spreadPrice;
+               double sl    = MathMax(m5[1].high, emaPb) + (InpPbAtrStopMult * atrCur) + spreadPrice;
          double entry = m5[1].close;
          double risk  = sl - entry;
          if(risk > 0.0)
             MaybeEmitSignal(it, STRAT_TREND_PB, "TREND_PB", "SELL", closedBarTime,
-                            entry, sl, entry - InpTargetR * risk);
+                                  entry, sl, entry - InpPbTargetR * risk);
         }
      }
 
@@ -548,7 +603,7 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
         }
      }
 
-   //--- 3. NY4H_RECL: NY 00-04 range sweep, then a closed M5 reclaim back inside
+   //--- 3. NY4H_RECL: NY range sweep, then a closed M5 reclaim back inside
    double rh = 0.0, rl = 0.0;
    datetime cutoffNy = 0, endNy = 0;
    if(BuildNy4HRange(it.symbol, nowServer, rh, rl, cutoffNy, endNy))
@@ -578,8 +633,8 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
                  }
               }
 
-            bool swHi = (m5[i].high > rh);
-            bool swLo = (m5[i].low < rl);
+               bool swHi = InpNy4hArmOnWick ? (m5[i].high > rh) : (m5[i].close > rh);
+               bool swLo = InpNy4hArmOnWick ? (m5[i].low < rl)  : (m5[i].close < rl);
             if(swHi && swLo) // ambiguous two-sided sweep: stand down
               {
                pending   = 0;
@@ -606,13 +661,13 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
             if(pending == -1 && m5[i].low < extreme)
                extreme = m5[i].low;
 
-            if(m5[i].close > rh)
+               if(swHi)
               {
                pending   = +1;
                extreme   = m5[i].high;
                barsSince = 0;
               }
-            else if(m5[i].close < rl)
+               else if(swLo)
               {
                pending   = -1;
                extreme   = m5[i].low;
@@ -630,23 +685,26 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
                if(pending == -1 && m5[1].low < extreme)
                   extreme = m5[1].low;
 
-               if(pending == +1 && m5[1].close <= rh && (h1Bias == -1 || h1Bias == 0))
+                  bool biasAllowsSell = (!InpNy4hUseH1Bias || h1Bias == -1);
+                  bool biasAllowsBuy  = (!InpNy4hUseH1Bias || h1Bias == +1);
+
+                  if(pending == +1 && m5[1].close <= rh && biasAllowsSell)
                  {
-                  double sl    = extreme + (0.25 * atrCur) + spreadPrice;
+                     double sl    = extreme + (InpNy4hAtrMult * atrCur) + spreadPrice;
                   double entry = m5[1].close;
                   double risk  = sl - entry;
                   if(risk > 0.0)
                      MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "SELL", closedBarTime,
-                                     entry, sl, entry - InpTargetR * risk);
+                                        entry, sl, entry - InpNy4hTargetR * risk);
                  }
-               else if(pending == -1 && m5[1].close >= rl && (h1Bias == +1 || h1Bias == 0))
+                  else if(pending == -1 && m5[1].close >= rl && biasAllowsBuy)
                  {
-                  double sl    = extreme - (0.25 * atrCur) - spreadPrice;
+                     double sl    = extreme - (InpNy4hAtrMult * atrCur) - spreadPrice;
                   double entry = m5[1].close;
                   double risk  = entry - sl;
                   if(risk > 0.0)
                      MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "BUY", closedBarTime,
-                                     entry, sl, entry + InpTargetR * risk);
+                                        entry, sl, entry + InpNy4hTargetR * risk);
                  }
               }
            }
@@ -663,7 +721,12 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
 
    bool squeezedBefore = (atrBase > 0.0 && atrPrev <= (InpSqueezeAtrMult * atrBase));
 
-   if(bBars >= 5 && squeezedBefore && barRange >= (InpBreakoutRangeMult * atrCur))
+      double brkRisk = atrCur * InpBrkAtrStopMult;
+      double brkBody = MathAbs(m5[1].close - m5[1].open);
+      bool   bodyOk  = (InpBrkMinBodyAtrMult <= 0.0 || brkBody >= (InpBrkMinBodyAtrMult * atrCur));
+
+      if(bBars >= 5 && squeezedBefore && bodyOk && brkRisk > 0.0 &&
+         barRange >= (InpBreakoutRangeMult * atrCur))
      {
       double bHi = -DBL_MAX;
       double bLo = DBL_MAX;
@@ -680,16 +743,16 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
          if(m5[2].close <= bHi && m5[1].close > bHi && (h1Bias == +1 || h1Bias == 0))
            {
             double entry = m5[1].close;
-            double sl    = entry - riskDist;
+                     double sl    = entry - brkRisk;
             MaybeEmitSignal(it, STRAT_BRK_EXP, "BRK_EXP", "BUY", closedBarTime,
-                            entry, sl, entry + InpTargetR * riskDist);
+                                     entry, sl, entry + InpBrkTargetR * brkRisk);
            }
          else if(m5[2].close >= bLo && m5[1].close < bLo && (h1Bias == -1 || h1Bias == 0))
            {
             double entry = m5[1].close;
-            double sl    = entry + riskDist;
+                     double sl    = entry + brkRisk;
             MaybeEmitSignal(it, STRAT_BRK_EXP, "BRK_EXP", "SELL", closedBarTime,
-                            entry, sl, entry - InpTargetR * riskDist);
+                                     entry, sl, entry - InpBrkTargetR * brkRisk);
            }
         }
      }
@@ -926,6 +989,18 @@ void RenderBoard(const datetime nowServer)
   }
 
 //+------------------------------------------------------------------+
+//| Split a symbol CSV list. Semicolon or pipe also accepted so the   |
+//| list can be passed through contexts that reserve commas.          |
+//+------------------------------------------------------------------+
+int SplitSymbolList(const string csv, string &parts[])
+  {
+   string normalized = csv;
+   StringReplace(normalized, ";", ",");
+   StringReplace(normalized, "|", ",");
+   return StringSplit(normalized, ',', parts);
+  }
+
+//+------------------------------------------------------------------+
 //| Initialize one watchlist item                                    |
 //+------------------------------------------------------------------+
 void InitItem(SymbolScanItem &it, const string sym)
@@ -958,7 +1033,7 @@ void InitItem(SymbolScanItem &it, const string sym)
 int OnInit()
   {
    string parts[];
-   int rawCnt = StringSplit(InpSymbols, ',', parts);
+   int rawCnt = SplitSymbolList(InpSymbols, parts);
    ArrayResize(g_items, 0);
 
    for(int i = 0; i < rawCnt; i++)

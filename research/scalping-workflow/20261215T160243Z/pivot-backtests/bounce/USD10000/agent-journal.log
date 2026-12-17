@@ -1,0 +1,80 @@
+CS	0	23:16:08.685	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:16:08.685	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+CS	0	23:16:08.687	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:16:08.689	Startup	cloud network mode is off
+CS	0	23:16:08.689	Startup	initialization finished
+CS	0	23:16:09.134	127.0.0.1	login (build 6410)
+CS	0	23:16:09.147	Network	38288 bytes of account info loaded
+CS	0	23:16:09.147	Network	1478 bytes of tester parameters loaded
+CS	0	23:16:09.147	Network	8900 bytes of input parameters loaded
+CS	0	23:16:09.150	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:16:09.150	Tester	expert file added: Experts\Resource\ResourceNYResearch.ex5. 45458 bytes loaded
+CS	0	23:16:09.154	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	23:16:09.154	Tester	successfully initialized
+CS	0	23:16:09.155	Network	54 Kb of total initialization data received
+CS	0	23:16:09.155	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:16:09.165	Symbols	BTCUSD: symbol to be synchronized
+CS	0	23:16:09.166	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	23:16:09.615	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.446
+CS	0	23:16:09.615	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	23:16:09.616	Ticks	BTCUSD: ticks synchronization started
+CS	0	23:17:56.301	Ticks	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:01:46.687
+CS	0	23:17:56.301	Ticks	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+CS	0	23:17:56.479	History	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CS	0	23:17:56.479	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	23:17:56.568	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:17:56.568	Tester	BTCUSD,M5: testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:17:56.568	Tester	  InpMode=0
+CS	0	23:17:56.568	Tester	  InpNyUtcOffsetHours=-7
+CS	0	23:17:56.568	Tester	  InpEntryStartHourNY=8
+CS	0	23:17:56.568	Tester	  InpEntryEndHourNY=16
+CS	0	23:17:56.568	Tester	  InpSkipWeekendsNY=true
+CS	0	23:17:56.568	Tester	  InpRiskPctEquity=0.25
+CS	0	23:17:56.568	Tester	  InpMaxMinLotRiskUsd=35
+CS	0	23:17:56.568	Tester	  InpMaxSpreadToSlPct=15
+CS	0	23:17:56.568	Tester	  InpMaxFillsPerDay=3
+CS	0	23:17:56.568	Tester	  InpSlopeATR=0.1
+CS	0	23:17:56.568	Tester	  InpRetestBars=3
+CS	0	23:17:56.568	Tester	  InpToleranceATR=0.1
+CS	0	23:17:56.568	Tester	  InpBufferATR=0.1
+CS	0	23:17:56.568	Tester	  InpMinRR=1.5
+CS	0	23:17:56.568	Tester	  InpMaxHoldMinutes=60
+CS	0	23:17:56.568	Tester	  InpMagicNumber=2026121601
+CS	0	23:17:56.568	Tester	  InpResearchTrack=USD10000
+CS	0	23:17:56.743	History	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CS	0	23:17:56.743	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	23:17:56.751	ResourceNYResearch (BTCUSD,M5)	2026.11.30 00:00:00   RESOURCE_ADAPTER tester only; symbol-supported filling; measurement hooks only
+CS	0	23:17:58.079	Ticks	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+CS	0	23:17:58.451	History	BTCUSD,Daily: history cache allocated for 699 bars and contains 690 bars from 2025.01.01 00:00 to 2026.11.29 00:00
+CS	0	23:17:58.523	History	BTCUSD,Daily: 1 bar from 2026.11.30 00:00 added
+CS	0	23:17:58.523	History	BTCUSD,Daily: history begins from 2025.01.01 00:00
+CS	0	23:18:01.890	Trade	2026.12.10 17:10:00   market buy 0.07 BTCUSD sl: 47314.52 tp: 49301.83 (47645.91 / 47662.89)
+CS	0	23:18:01.890	Trades	2026.12.10 17:10:00   deal #2 buy 0.07 BTCUSD at 47662.89 done (based on order #2)
+CS	0	23:18:01.890	Trade	2026.12.10 17:10:00   deal performed [#2 buy 0.07 BTCUSD at 47662.89]
+CS	0	23:18:01.891	Trade	2026.12.10 17:10:00   order performed buy 0.07 at 47662.89 [#2 buy 0.07 BTCUSD at 47662.89]
+CS	0	23:18:01.892	ResourceNYResearch (BTCUSD,M5)	2026.12.10 17:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47314.52 tp: 49301.83 [done at 47662.89]
+CS	0	23:18:01.906	Trade	2026.12.10 17:32:51   stop loss triggered #2 buy 0.07 BTCUSD 47662.89 sl: 47314.52 tp: 49301.83 [#3 sell 0.07 BTCUSD at 47314.52]
+CS	0	23:18:01.906	Trades	2026.12.10 17:32:51   deal #3 sell 0.07 BTCUSD at 47308.67 done (based on order #3)
+CS	0	23:18:01.906	Trade	2026.12.10 17:32:51   deal performed [#3 sell 0.07 BTCUSD at 47308.67]
+CS	0	23:18:01.906	Trade	2026.12.10 17:32:51   order performed sell 0.07 at 47308.67 [#3 sell 0.07 BTCUSD at 47314.52]
+CS	0	23:18:01.908	Trade	2026.12.10 17:40:00   market buy 0.08 BTCUSD sl: 47331.72 tp: 49301.83 (47620.52 / 47637.58)
+CS	0	23:18:01.908	Trades	2026.12.10 17:40:00   deal #4 buy 0.08 BTCUSD at 47637.58 done (based on order #4)
+CS	0	23:18:01.908	Trade	2026.12.10 17:40:00   deal performed [#4 buy 0.08 BTCUSD at 47637.58]
+CS	0	23:18:01.908	Trade	2026.12.10 17:40:00   order performed buy 0.08 at 47637.58 [#4 buy 0.08 BTCUSD at 47637.58]
+CS	0	23:18:01.908	ResourceNYResearch (BTCUSD,M5)	2026.12.10 17:40:00   CTrade::OrderSend: market buy 0.08 BTCUSD sl: 47331.72 tp: 49301.83 [done at 47637.58]
+CS	0	23:18:01.917	Trade	2026.12.10 17:58:06   stop loss triggered #4 buy 0.08 BTCUSD 47637.58 sl: 47331.72 tp: 49301.83 [#5 sell 0.08 BTCUSD at 47331.72]
+CS	0	23:18:01.917	Trades	2026.12.10 17:58:06   deal #5 sell 0.08 BTCUSD at 47326.45 done (based on order #5)
+CS	0	23:18:01.917	Trade	2026.12.10 17:58:06   deal performed [#5 sell 0.08 BTCUSD at 47326.45]
+CS	0	23:18:01.917	Trade	2026.12.10 17:58:06   order performed sell 0.08 at 47326.45 [#5 sell 0.08 BTCUSD at 47331.72]
+CS	0	23:18:02.153	Tester	final balance 9950.32 USD
+CS	0	23:18:02.153	ResourceNYResearch (BTCUSD,M5)	2026.12.11 23:59:58   RESOURCE_TELEMETRY unclosed=0
+CS	0	23:18:02.167	Tester	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:01:47.152. Test passed in 0:00:05.881 (including ticks preprocessing 0:00:01.312).
+CS	0	23:18:02.167	Tester	BTCUSD,M5: total time from login to stop testing 0:01:53.033 (including 0:01:47.152 for history data synchronization)
+CS	0	23:18:02.167	Tester	491 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+CS	0	23:18:02.168	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\RSC102_20261215T164544131490Z_USD10000\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	23:18:02.168	Tester	test Experts\Resource\ResourceNYResearch.ex5 on BTCUSD,M5 thread finished
+CS	0	23:18:02.468	127.0.0.1	tester forced to close
+CS	0	23:18:02.469	127.0.0.1	prepare for shutdown
+CS	0	23:18:02.469	127.0.0.1	stop immediately
+CS	0	23:18:02.469	127.0.0.1	shutdown finished
+CS	0	23:18:02.754	Server	MetaTester 5 stopped

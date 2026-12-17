@@ -1,0 +1,67 @@
+{
+  "experiment_id": "EXP-RESOURCE-PIVOT-BOUNCE-01",
+  "results": [
+    {
+      "experiment_id": "EXP-RESOURCE-PIVOT-BOUNCE-01",
+      "track": "USD10000",
+      "deposit": 10000,
+      "trades": 2,
+      "net_profit_usd": -49.68,
+      "profit_factor": "0.00",
+      "equity_drawdown": "72.03 (0.72%)",
+      "ticks": 8242129,
+      "bars": 3456,
+      "quality": "100% real ticks",
+      "leverage": "1:500",
+      "signal_events": 8,
+      "trade_records": [
+        {
+          "experiment_id": "EXP-RESOURCE-PIVOT-BOUNCE-01",
+          "track": "USD10000",
+          "position_id": "2",
+          "direction": "1",
+          "entry_server": "2026.12.10 17:10:00",
+          "entry_ny": "2026.12.10 10:10:00",
+          "entry": "47662.89",
+          "sl": "47314.52",
+          "tp": "49301.83",
+          "volume": "0.07",
+          "initial_risk_cash": "24.38",
+          "entry_spread": "16.979999999995925",
+          "exit_server": "2026.12.10 17:32:51",
+          "exit_ny": "2026.12.10 10:32:51",
+          "exit": "47308.67",
+          "exit_reason": "DEAL_REASON_SL",
+          "net_usd": "-24.79",
+          "net_r": "-1.01681706",
+          "mae_r": "-1.016792490742597",
+          "mfe_r": "1.0694663719608373"
+        },
+        {
+          "experiment_id": "EXP-RESOURCE-PIVOT-BOUNCE-01",
+          "track": "USD10000",
+          "position_id": "4",
+          "direction": "1",
+          "entry_server": "2026.12.10 17:40:00",
+          "entry_ny": "2026.12.10 10:40:00",
+          "entry": "47637.58",
+          "sl": "47331.72",
+          "tp": "49301.83",
+          "volume": "0.08",
+          "initial_risk_cash": "24.47",
+          "entry_spread": "17.060000000004948",
+          "exit_server": "2026.12.10 17:58:06",
+          "exit_ny": "2026.12.10 10:58:06",
+          "exit": "47326.45",
+          "exit_reason": "DEAL_REASON_SL",
+          "net_usd": "-24.89",
+          "net_r": "-1.01716387",
+          "mae_r": "-1.0172301052769375",
+          "mfe_r": "0.43575492055188186"
+        }
+      ],
+      "source_protocol": "../PROTOCOL.json",
+      "report": "ResourceNY102_USD10000.htm"
+    }
+  ]
+}

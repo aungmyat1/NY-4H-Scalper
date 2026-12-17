@@ -1,0 +1,194 @@
+LL	0	12:06:44.245	Tester	Cloud servers switched off
+JP	0	12:06:49.507	Tester	Local network farm switched off
+QI	0	12:06:49.507	Tester	"F01\NY4H_P12_ExecutionTelemetry.ex5" X64
+JS	0	12:06:51.055	Tester	BTCUSD: history check started
+QH	0	12:06:51.156	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+ON	0	12:06:51.199	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+LS	0	12:06:51.199	Tester	BTCUSD: preliminary downloading of history ticks completed
+OJ	0	12:06:51.199	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+KH	0	12:06:51.250	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+PQ	0	12:06:51.250	Tester	BTCUSD: preliminary downloading of history ticks completed
+GO	0	12:06:51.250	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+RE	0	12:06:51.351	Core 01	agent process started on 127.0.0.1:3000
+IR	0	12:06:51.351	Core 01	connecting to 127.0.0.1:3000
+PE	0	12:06:52.887	Core 01	connected
+PE	0	12:06:52.905	Core 01	authorized (agent build 6410)
+IS	0	12:06:52.917	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00
+FH	0	12:06:52.930	Core 01	common synchronization completed
+EQ	0	12:06:53.347	Core 01	BTCUSD: history for 2025 year synchronized
+OH	0	12:06:53.548	Core 01	BTCUSD: history for 2026 year synchronized
+HL	0	12:06:53.548	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+OF	0	12:06:53.549	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.594
+CQ	0	12:06:56.117	Core 01	BTCUSD: ticks synchronization started
+NI	0	12:07:01.142	Core 01	BTCUSD: ticks downloading completed
+KL	0	12:07:01.231	Core 01	BTCUSD: ticks synchronization [33570 Kb]
+PK	0	12:07:01.244	Core 01	MetaTester 5 started on 127.0.0.1:3000
+FP	0	12:07:01.244	Core 01	cloud network mode is off
+EG	0	12:07:01.244	Core 01	initialization finished
+PM	0	12:07:01.244	Core 01	login (build 6410)
+JI	0	12:07:01.244	Core 01	38288 bytes of account info loaded
+GM	0	12:07:01.244	Core 01	1478 bytes of tester parameters loaded
+LI	0	12:07:01.244	Core 01	21700 bytes of input parameters loaded
+FO	0	12:07:01.244	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+KK	0	12:07:01.244	Core 01	expert file added: Experts\F01\NY4H_P12_ExecutionTelemetry.ex5. 78358 bytes loaded
+HH	0	12:07:01.244	Core 01	1108 Mb available, 13 blocks set for ticks generating
+IM	0	12:07:01.244	Core 01	initial deposit 100.00 USD, leverage 1:500
+PH	0	12:07:01.244	Core 01	successfully initialized
+EN	0	12:07:01.244	Core 01	87 Kb of total initialization data received
+NJ	0	12:07:01.244	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+RP	0	12:07:01.244	Core 01	BTCUSD: symbol to be synchronized
+DD	0	12:07:01.244	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CN	0	12:07:01.244	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.158
+RN	0	12:07:01.244	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+GJ	0	12:07:01.244	Core 01	BTCUSD: ticks synchronization started
+FS	0	12:07:01.909	Core 01	BTCUSD: ticks synchronization completed [19880 Kb]
+GH	0	12:07:08.523	Core 01	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:00:08.313
+FJ	0	12:07:08.523	Core 01	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+PO	0	12:07:08.523	Core 01	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+HH	0	12:07:08.523	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+KS	0	12:07:08.523	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CJ	0	12:07:08.523	Core 01	BTCUSD,M5: testing of Experts\F01\NY4H_P12_ExecutionTelemetry.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+JQ	0	12:07:08.523	Core 01	  === Strategy Tester experiment controls ====
+ME	0	12:07:08.523	Core 01	  InpBTEnable=true
+GF	0	12:07:08.523	Core 01	  InpBTFixedLots=0.01
+RL	0	12:07:08.523	Core 01	  InpBTWindowStart=1796036400
+HE	0	12:07:08.523	Core 01	  InpBTWindowEnd=1797030000
+DO	0	12:07:08.523	Core 01	  InpBTCloseAtEnd=true
+LE	0	12:07:08.523	Core 01	  InpBTMaxEntries=0
+EK	0	12:07:08.523	Core 01	  InpBTStopAfterFirstNetWin=true
+JM	0	12:07:08.523	Core 01	  InpBTEquityLossHaltPct=2
+FF	0	12:07:08.523	Core 01	  InpBTDayNYShiftHours=-7
+OR	0	12:07:08.523	Core 01	  InpBTNYEntryStartHour=4
+QG	0	12:07:08.523	Core 01	  InpBTNYEntryEndHour=16
+GN	0	12:07:08.523	Core 01	  === Execution & Safety ====
+EI	0	12:07:08.523	Core 01	  InpDryRun=false
+NE	0	12:07:08.523	Core 01	  InpMagicNumber=114498502
+EL	0	12:07:08.523	Core 01	  InpRiskPercent=0.25
+CH	0	12:07:08.523	Core 01	  InpFallbackFixedLots=0.01
+RN	0	12:07:08.523	Core 01	  InpMaxSpreadToSLPct=15.0
+OG	0	12:07:08.523	Core 01	  InpMaxOpenPositions=1
+KD	0	12:07:08.523	Core 01	  InpMaxTradesPerDay=3
+LP	0	12:07:08.523	Core 01	  InpDrawRangeLines=true
+HJ	0	12:07:08.523	Core 01	  === New York Timezone Alignment ====
+DN	0	12:07:08.523	Core 01	  InpNYTimeMode=1
+IJ	0	12:07:08.523	Core 01	  InpBrokerGMTOffsetWinter=2
+FL	0	12:07:08.523	Core 01	  InpManualNYShiftHours=-7
+EP	0	12:07:08.523	Core 01	  === 4H Range & 5M Re-Entry Rules ====
+KH	0	12:07:08.523	Core 01	  InpRewardToRisk=2
+KR	0	12:07:08.523	Core 01	  InpSLBufferPoints=10.0
+LI	0	12:07:08.523	Core 01	  InpMinRangePoints=20.0
+HR	0	12:07:08.523	Core 01	  InpUseWideBreakoutCap=false
+QE	0	12:07:08.523	Core 01	  InpMaxBreakoutATRMult=2.5
+QR	0	12:07:08.523	Core 01	  InpSwingLookbackBars=12
+IM	0	12:07:08.523	Core 01	  InpStopTradingNYHour=16
+HK	0	12:07:08.523	Core 01	  === Isolated priorities 1 and 2 ====
+OL	0	12:07:08.523	Core 01	  InpP12RegimeGate=true
+HG	0	12:07:08.523	Core 01	  InpP12BufferedStop=true
+IL	0	12:07:08.523	Core 01	  InpP12ATRBuffer=0.3
+RD	0	12:07:08.523	Core 01	  InpP12RangeSlopeMax=0.1
+NG	0	12:07:08.523	Core 01	  InpP12RangeATRExpansionMax=1.1
+PM	0	12:07:08.523	Core 01	  InpP12RiskSizing=true
+HD	0	12:07:08.523	Core 01	  InpExperimentId=EXP-NY4H-P12-DIAG-02
+JS	0	12:07:08.523	Core 01	  InpArmLabel=D_combined
+KE	0	12:07:08.523	Core 01	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+IF	0	12:07:08.523	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+EP	0	12:07:08.523	Core 01	2026.11.30 00:00:00   EXP_ID=EXP-NY4H-P12-DIAG-02 ARM=D_combined TELEMETRY_READY
+EM	0	12:07:08.523	Core 01	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+EI	0	12:07:08.523	Core 01	2026.11.30 00:00:00   BT_NY_DAY_RESET start_server=2026.11.29 07:00:00 initial_equity=100.00000000
+IK	0	12:07:08.523	Core 01	2026.11.30 00:05:00   Locked NY 4H Range [20261129]: High=59639.14000 | Low=58419.70000 | Height=121944.0 pts | Bars=48
+FN	0	12:07:08.523	Core 01	2026.11.30 07:00:00   BT_NY_DAY_RESET start_server=2026.11.30 07:00:00 initial_equity=100.00000000
+RM	0	12:07:08.523	Core 01	2026.11.30 11:05:00   Locked NY 4H Range [20261130]: High=60628.54000 | Low=59376.39000 | Height=125215.0 pts | Bars=48
+KM	0	12:07:08.523	Core 01	2026.11.30 11:20:00   P12_REGIME_PASS dir=1 H1close=59549.20 EMA=59818.02 slope_ATR=-0.0119 ATR_ratio=0.9608
+JR	0	12:07:08.523	Core 01	2026.11.30 11:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.23000000 budget=0.25000000
+JR	0	12:07:08.523	Core 01	2026.11.30 12:10:00   P12_REGIME_PASS dir=1 H1close=59259.84 EMA=59796.13 slope_ATR=-0.0675 ATR_ratio=0.9539
+GS	0	12:07:08.523	Core 01	2026.11.30 12:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.23000000 budget=0.25000000
+CR	0	12:07:08.523	Core 01	2026.11.30 14:30:00   P12_REGIME_PASS dir=1 H1close=59374.88 EMA=59775.49 slope_ATR=-0.0792 ATR_ratio=0.9381
+ES	0	12:07:08.523	Core 01	2026.11.30 14:30:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.93000000 budget=0.25000000
+CS	0	12:07:08.523	Core 01	2026.11.30 16:45:00   P12_REGIME_PASS dir=1 H1close=59162.41 EMA=59744.87 slope_ATR=-0.0890 ATR_ratio=0.9140
+FP	0	12:07:08.523	Core 01	2026.11.30 16:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=7.28000000 budget=0.25000000
+LQ	0	12:07:08.523	Core 01	2026.12.01 07:00:00   BT_NY_DAY_RESET start_server=2026.12.01 07:00:00 initial_equity=100.00000000
+DP	0	12:07:08.523	Core 01	2026.12.01 11:05:00   Locked NY 4H Range [20261201]: High=61000.12000 | Low=60232.58000 | Height=76754.0 pts | Bars=48
+RF	0	12:07:08.523	Core 01	2026.12.01 11:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=60893.22
+OR	0	12:07:08.523	Core 01	2026.12.01 12:00:00   P12_BLOCK H1 regime dir=-1 closed_H1=60947.86
+KN	0	12:07:08.523	Core 01	2026.12.01 15:20:00   P12_BLOCK H1 regime dir=-1 closed_H1=61204.59
+MJ	0	12:07:08.523	Core 01	2026.12.01 17:05:00   P12_BLOCK H1 regime dir=-1 closed_H1=61080.52
+IF	0	12:07:08.523	Core 01	2026.12.01 18:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=61024.49
+FS	0	12:07:08.523	Core 01	2026.12.02 07:00:00   BT_NY_DAY_RESET start_server=2026.12.02 07:00:00 initial_equity=100.00000000
+KN	0	12:07:08.523	Core 01	2026.12.02 11:05:00   Locked NY 4H Range [20261202]: High=60738.18000 | Low=59670.08000 | Height=106810.0 pts | Bars=48
+GP	0	12:07:08.523	Core 01	2026.12.02 13:05:00   P12_REGIME_PASS dir=1 H1close=59631.20 EMA=60043.88 slope_ATR=-0.0718 ATR_ratio=1.0459
+EQ	0	12:07:08.523	Core 01	2026.12.02 13:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.02000000 budget=0.25000000
+GQ	0	12:07:08.523	Core 01	2026.12.02 16:55:00   P12_REGIME_PASS dir=1 H1close=59837.30 EMA=60033.79 slope_ATR=-0.0254 ATR_ratio=0.9078
+OF	0	12:07:08.523	Core 01	2026.12.02 16:55:00   P12_BLOCK minimum risk/calculation: minimum_loss=6.29000000 budget=0.25000000
+MQ	0	12:07:08.523	Core 01	2026.12.02 18:00:00   P12_REGIME_PASS dir=1 H1close=59697.02 EMA=60004.36 slope_ATR=-0.0843 ATR_ratio=1.0834
+EF	0	12:07:08.523	Core 01	2026.12.02 18:00:00   P12_BLOCK minimum risk/calculation: minimum_loss=5.71000000 budget=0.25000000
+LF	0	12:07:08.523	Core 01	2026.12.02 18:10:00   P12_REGIME_PASS dir=1 H1close=59697.02 EMA=60004.36 slope_ATR=-0.0843 ATR_ratio=1.0834
+CG	0	12:07:08.523	Core 01	2026.12.02 18:10:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.66000000 budget=0.25000000
+RG	0	12:07:08.523	Core 01	2026.12.02 18:45:00   P12_REGIME_PASS dir=1 H1close=59697.02 EMA=60004.36 slope_ATR=-0.0843 ATR_ratio=1.0834
+ED	0	12:07:08.523	Core 01	2026.12.02 18:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.36000000 budget=0.25000000
+OF	0	12:07:08.523	Core 01	2026.12.02 21:15:00   P12_BLOCK H1 regime dir=1 closed_H1=59396.19
+PR	0	12:07:08.523	Core 01	2026.12.02 22:50:00   P12_BLOCK H1 regime dir=1 closed_H1=59794.54
+FM	0	12:07:08.523	Core 01	2026.12.03 07:00:00   BT_NY_DAY_RESET start_server=2026.12.03 07:00:00 initial_equity=100.00000000
+IL	0	12:07:08.523	Core 01	2026.12.03 11:05:00   Locked NY 4H Range [20261203]: High=58767.90000 | Low=55855.65000 | Height=291225.0 pts | Bars=48
+CP	0	12:07:08.523	Core 01	2026.12.03 11:10:00   P12_BLOCK H1 regime dir=1 closed_H1=55898.33
+PH	0	12:07:08.523	Core 01	2026.12.04 07:00:00   BT_NY_DAY_RESET start_server=2026.12.04 07:00:00 initial_equity=100.00000000
+NJ	0	12:07:08.523	Core 01	2026.12.04 11:05:00   Locked NY 4H Range [20261204]: High=52673.77000 | Low=50104.89000 | Height=256888.0 pts | Bars=48
+IM	0	12:07:10.976	Core 01	2026.12.05 07:00:00   BT_NY_DAY_RESET start_server=2026.12.05 07:00:00 initial_equity=100.00000000
+RL	0	12:07:10.976	Core 01	2026.12.05 11:05:00   Locked NY 4H Range [20261205]: High=45410.59000 | Low=44191.35000 | Height=121924.0 pts | Bars=48
+GP	0	12:07:10.976	Core 01	2026.12.05 12:40:00   P12_BLOCK H1 regime dir=1 closed_H1=44343.84
+QK	0	12:07:10.976	Core 01	2026.12.05 13:35:00   P12_BLOCK H1 regime dir=1 closed_H1=44109.72
+IG	0	12:07:10.976	Core 01	2026.12.05 19:25:00   P12_BLOCK H1 regime dir=1 closed_H1=43350.29
+CP	0	12:07:10.976	Core 01	2026.12.06 07:00:00   BT_NY_DAY_RESET start_server=2026.12.06 07:00:00 initial_equity=100.00000000
+QQ	0	12:07:10.976	Core 01	2026.12.06 11:05:00   Locked NY 4H Range [20261206]: High=44227.28000 | Low=43411.23000 | Height=81605.0 pts | Bars=48
+CF	0	12:07:10.976	Core 01	2026.12.07 07:00:00   BT_NY_DAY_RESET start_server=2026.12.07 07:00:00 initial_equity=100.00000000
+PD	0	12:07:10.976	Core 01	2026.12.07 11:05:00   Locked NY 4H Range [20261207]: High=48654.25000 | Low=47379.26000 | Height=127499.0 pts | Bars=48
+KG	0	12:07:10.976	Core 01	2026.12.07 14:20:00   P12_REGIME_PASS dir=1 H1close=47590.54 EMA=46643.60 slope_ATR=0.2032 ATR_ratio=1.0259
+DJ	0	12:07:10.976	Core 01	2026.12.07 14:20:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.15000000 budget=0.25000000
+KH	0	12:07:10.976	Core 01	2026.12.07 17:35:00   P12_REGIME_PASS dir=1 H1close=46523.81 EMA=46645.98 slope_ATR=0.0035 ATR_ratio=0.9769
+HH	0	12:07:10.976	Core 01	2026.12.07 17:35:00   P12_BLOCK minimum risk/calculation: minimum_loss=15.14000000 budget=0.25000000
+PI	0	12:07:10.976	Core 01	2026.12.07 18:45:00   P12_REGIME_PASS dir=1 H1close=47608.32 EMA=46683.72 slope_ATR=0.0421 ATR_ratio=1.0755
+QH	0	12:07:10.976	Core 01	2026.12.07 18:45:00   P12_BLOCK minimum risk/calculation: minimum_loss=3.21000000 budget=0.25000000
+HI	0	12:07:10.976	Core 01	2026.12.07 19:10:00   P12_BLOCK H1 regime dir=1 closed_H1=47456.85
+DE	0	12:07:10.976	Core 01	2026.12.07 19:45:00   P12_BLOCK H1 regime dir=1 closed_H1=47456.85
+MQ	0	12:07:10.976	Core 01	2026.12.07 20:05:00   P12_REGIME_PASS dir=1 H1close=47310.97 EMA=46737.45 slope_ATR=0.1277 ATR_ratio=1.0530
+CP	0	12:07:10.976	Core 01	2026.12.07 20:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.43000000 budget=0.25000000
+GQ	0	12:07:10.976	Core 01	2026.12.08 07:00:00   BT_NY_DAY_RESET start_server=2026.12.08 07:00:00 initial_equity=100.00000000
+IS	0	12:07:10.976	Core 01	2026.12.08 11:05:00   Locked NY 4H Range [20261208]: High=47972.38000 | Low=47190.14000 | Height=78224.0 pts | Bars=48
+GF	0	12:07:10.976	Core 01	2026.12.08 14:25:00   P12_BLOCK H1 regime dir=-1 closed_H1=47866.24
+NP	0	12:07:10.976	Core 01	2026.12.08 20:05:00   P12_BLOCK H1 regime dir=1 closed_H1=46916.15
+MH	0	12:07:10.976	Core 01	2026.12.09 07:00:00   BT_NY_DAY_RESET start_server=2026.12.09 07:00:00 initial_equity=100.00000000
+LJ	0	12:07:10.976	Core 01	2026.12.09 11:05:00   Locked NY 4H Range [20261209]: High=48568.05000 | Low=47433.26000 | Height=113479.0 pts | Bars=48
+MO	0	12:07:10.976	Core 01	2026.12.09 13:00:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+OK	0	12:07:10.976	Core 01	2026.12.09 13:15:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+RG	0	12:07:10.976	Core 01	2026.12.09 13:45:00   P12_BLOCK H1 regime dir=-1 closed_H1=48562.30
+QR	0	12:07:10.976	Core 01	2026.12.10 07:00:00   BT_NY_DAY_RESET start_server=2026.12.10 07:00:00 initial_equity=100.00000000
+CP	0	12:07:10.976	Core 01	2026.12.10 11:05:00   Locked NY 4H Range [20261210]: High=48879.13000 | Low=47513.70000 | Height=136543.0 pts | Bars=48
+KQ	0	12:07:10.976	Core 01	2026.12.10 17:40:00   P12_REGIME_PASS dir=1 H1close=47874.35 EMA=48471.45 slope_ATR=-0.0912 ATR_ratio=1.0537
+FF	0	12:07:10.976	Core 01	2026.12.10 17:40:00   P12_BLOCK minimum risk/calculation: minimum_loss=4.69000000 budget=0.25000000
+LD	0	12:07:10.976	Core 01	2026.12.10 18:20:00   P12_BLOCK H1 regime dir=1 closed_H1=47236.12
+GP	0	12:07:10.976	Core 01	2026.12.10 18:30:00   P12_BLOCK H1 regime dir=1 closed_H1=47236.12
+RL	0	12:07:10.976	Core 01	2026.12.10 20:10:00   P12_BLOCK H1 regime dir=1 closed_H1=47500.52
+CG	0	12:07:10.976	Core 01	2026.12.10 20:20:00   P12_BLOCK H1 regime dir=1 closed_H1=47500.52
+RS	0	12:07:10.976	Core 01	2026.12.10 21:50:00   P12_BLOCK H1 regime dir=1 closed_H1=47421.91
+CO	0	12:07:10.976	Core 01	2026.12.10 22:05:00   P12_BLOCK H1 regime dir=1 closed_H1=47485.53
+FK	0	12:07:10.976	Core 01	2026.12.10 22:20:00   P12_BLOCK H1 regime dir=1 closed_H1=47485.53
+ME	0	12:07:10.976	Core 01	2026.12.11 07:00:00   BT_NY_DAY_RESET start_server=2026.12.11 07:00:00 initial_equity=100.00000000
+GD	0	12:07:10.976	Core 01	2026.12.11 11:05:00   Locked NY 4H Range [20261211]: High=46948.08000 | Low=46198.28000 | Height=74980.0 pts | Bars=48
+CH	0	12:07:10.976	Core 01	2026.12.11 13:25:00   P12_REGIME_PASS dir=-1 H1close=46834.18 EMA=47634.18 slope_ATR=-0.2307 ATR_ratio=1.0622
+OK	0	12:07:10.976	Core 01	2026.12.11 13:25:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.73000000 budget=0.25000000
+PI	0	12:07:10.976	Core 01	2026.12.11 14:15:00   P12_REGIME_PASS dir=-1 H1close=46938.42 EMA=47606.89 slope_ATR=-0.1878 ATR_ratio=1.0253
+OH	0	12:07:10.976	Core 01	2026.12.11 14:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.65000000 budget=0.25000000
+EJ	0	12:07:10.976	Core 01	2026.12.11 17:25:00   P12_BLOCK H1 regime dir=1 closed_H1=45717.65
+JF	0	12:07:10.976	Core 01	2026.12.11 17:35:00   P12_BLOCK H1 regime dir=1 closed_H1=45717.65
+FR	0	12:07:10.976	Core 01	2026.12.11 19:15:00   P12_REGIME_PASS dir=-1 H1close=46734.69 EMA=47405.79 slope_ATR=-0.2325 ATR_ratio=1.1946
+IQ	0	12:07:10.976	Core 01	2026.12.11 19:15:00   P12_BLOCK minimum risk/calculation: minimum_loss=2.96000000 budget=0.25000000
+GS	0	12:07:10.976	Core 01	2026.12.11 20:05:00   P12_REGIME_PASS dir=-1 H1close=46978.51 EMA=47389.04 slope_ATR=-0.1352 ATR_ratio=1.1213
+HF	0	12:07:10.976	Core 01	2026.12.11 20:05:00   P12_BLOCK minimum risk/calculation: minimum_loss=1.62000000 budget=0.25000000
+FG	0	12:07:10.976	Core 01	final balance 100.00 USD
+II	0	12:07:10.976	Core 01	2026.12.11 23:59:58   EXP_ID=EXP-NY4H-P12-DIAG-02 ARM=D_combined FT_SUMMARY raw_setups=45 native_blocks=0 entry_attempts=45 regime_blocks=27 spread_blocks=0 risk_blocks=18 margin_blocks=0 order_rejects=0 confirmed_fills=0 closed_positions=0 unclosed=0 ticks_observed=8242129
+FQ	0	12:07:10.976	Core 01	2026.12.11 23:59:58   P12_SUMMARY regime_blocks=27 risk_blocks=18
+FL	0	12:07:10.976	Core 01	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:00:09.491. Test passed in 0:00:08.582 (including ticks preprocessing 0:00:02.516).
+PO	0	12:07:10.976	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:18.073 (including 0:00:09.491 for history data synchronization)
+RI	0	12:07:10.976	Core 01	446 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+HR	0	12:07:10.976	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\F01_20261215T053347422987Z_023\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+OH	0	12:07:11.038	Tester	automatic testing finished
+DS	0	12:07:11.039	Core 01	connection closed

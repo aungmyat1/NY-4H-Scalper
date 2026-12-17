@@ -1,0 +1,24 @@
+HO	0	00:48:49.994	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181838233888Z_H4\MQL5 folder
+KG	0	00:48:49.994	Terminal	453 files updated
+KL	0	00:48:51.254	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181838233888Z_H4\test.ini"
+EF	0	00:48:51.664	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+ES	0	00:48:51.664	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 40 / 234 Gb disk, UAC, GMT+6
+JQ	0	00:48:51.664	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181838233888Z_H4
+FO	0	00:48:51.664	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181838233888Z_H4\test.ini
+JQ	3	00:48:51.670	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+JO	3	00:48:51.670	Compiler	Please update your MetaEditor to the latest version
+LI	0	00:48:56.864	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+IK	0	00:48:57.477	Network	'1144985': authorized on VTMarkets-Demo through AS05 (ping: 266.93 ms, build 6063)
+LE	0	00:48:57.477	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.15 20:16:24
+GG	0	00:48:58.529	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+IH	0	00:48:58.529	Network	'1144985': trading has been enabled, demo account - hedging mode
+OM	0	00:48:58.529	Network	'1144985': balance management has been disabled - demo account
+EI	0	00:48:59.699	Network	'1144985': scanning network for access points
+OE	0	00:49:00.553	Tester	automatic testing started
+NF	0	00:49:15.781	Network	'1144985': scanning network finished
+KO	0	00:49:15.782	Network	'1144985': auto connecting to better point was skipped due tester is working
+JL	0	00:49:36.556	Tester	last test passed with result "successfully finished" in 0:00:06.039
+CR	0	00:49:41.732	Terminal	exit with code 0
+OO	0	00:49:41.737	Network	'1144985': disconnected from VTMarkets-Demo
+PH	0	00:49:45.102	Terminal	stopped with 0
+HL	0	00:49:45.213	Terminal	shutdown with 0

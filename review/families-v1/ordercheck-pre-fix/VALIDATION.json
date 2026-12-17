@@ -1,0 +1,27 @@
+{
+  "compilation": {
+    "H4RangeReclaim_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 1942 ms elapsed, cpu='X64 Regular'"
+    },
+    "PivotReactionContinuation_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 1818 ms elapsed, cpu='X64 Regular'"
+    }
+  },
+  "preset_defaults_match_source": true,
+  "viewer_tests": "CSV JSON quoting/import, M5/H1/H4 drawing paths, malformed/multiline CSV; Node DOM/canvas stubs, synthetic fixture",
+  "visual_browser_tested": false,
+  "backtest_run": false,
+  "native_execution_validated": false,
+  "active_database_modified": false,
+  "prior_candidate_snapshot": "review/families-v1/pre-polish",
+  "classification": "POLISHED_CANDIDATE_COMPILE_AND_IMPORT_CHECKS_ONLY",
+  "known_limits": [
+    "No post-fill execution/partial-fill/closure/restart scenario tested",
+    "Post-fill guards react to already-existing exposure; close requests can fail or slip",
+    "Original request budget and full signal context are not recovered across restart",
+    "Fixed NY offset requires verified schedule for DST-spanning windows",
+    "No completed trade MAE/MFE aggregation exporter in this candidate layer"
+  ]
+}

@@ -1,0 +1,801 @@
+Actual arm inputs, results and trade lifecycles. Signal-level evidence is supplied separately.
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/inputs.set
+SHA256: 48bda66080b47c763165102b999881f54da4184b03e6b64c82747744880e3438
+======================================================================
+InpDryRun=false
+InpMagicNumber=114498502
+InpRiskPercent=0.25
+InpFallbackFixedLots=0.01
+InpMaxSpreadToSLPct=15.0
+InpMaxOpenPositions=1
+InpMaxTradesPerDay=3
+InpDrawRangeLines=true
+InpNYTimeMode=1
+InpBrokerGMTOffsetWinter=2
+InpManualNYShiftHours=-7
+InpRewardToRisk=2
+InpSLBufferPoints=10.0
+InpMinRangePoints=20.0
+InpUseWideBreakoutCap=false
+InpMaxBreakoutATRMult=2.5
+InpSwingLookbackBars=12
+InpStopTradingNYHour=16
+InpP12RegimeGate=true
+InpP12BufferedStop=true
+InpP12ATRBuffer=0.3
+InpP12RangeSlopeMax=0.1
+InpP12RangeATRExpansionMax=1.1
+InpP12RiskSizing=true
+InpBTEnable=true
+InpBTFixedLots=0.01
+InpBTWindowStart=2026.11.30 11:00:00
+InpBTWindowEnd=2026.12.11 23:00:00
+InpBTCloseAtEnd=true
+InpBTMaxEntries=0
+InpBTStopAfterFirstNetWin=true
+InpBTEquityLossHaltPct=2
+InpBTDayNYShiftHours=-7
+InpBTNYEntryStartHour=4
+InpBTNYEntryEndHour=16
+InpExperimentId=EXP-NY4H-P12-FILL-01
+InpArmLabel=D_combined
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/tester-effective.ini
+SHA256: e424c98bc81c433fbe5d212e981e52772f12210a414902ee212e277cd24d276b
+======================================================================
+[Common]
+Server=VTMarkets-Demo
+Login=1144985
+[Experts]
+AllowLiveTrading=0
+AllowDllImport=0
+[Tester]
+Expert=F01\NY4H_P12_ExecutionTelemetry.ex5
+ExpertParameters=EXP-NY4H-P12-FILL-01_D_combined.set
+Symbol=BTCUSD
+Period=M5
+Model=4
+Optimization=0
+ForwardMode=0
+FromDate=2026.11.30
+ToDate=2026.12.12
+Deposit=10000
+Currency=USD
+Leverage=1:500
+UseLocal=1
+UseRemote=0
+UseCloud=0
+Visual=0
+Report=EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z
+ReplaceReport=0
+ShutdownTerminal=1
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/prepared.json
+SHA256: 22c1379acf4a373c843c373318dc0f8518c1c48838f14ede9dca0fd3665e353d
+======================================================================
+{
+  "experiment_id": "EXP-NY4H-P12-FILL-01",
+  "arm": "D_combined",
+  "source_sha256": "8ba6eecca8a8b10f325b2665e7af87cdf7d09eb2222872c4e0b2003a59ff800a",
+  "binary_sha256": "609fbc5d98f5fb70419c917c730f9e0c1a271ea9790616f20b8fc2bbe48c351d",
+  "preset_sha256": "48bda66080b47c763165102b999881f54da4184b03e6b64c82747744880e3438",
+  "config_sha256": "f2b04e1a3fe387fd808964a0db4e460267fbf6a95c696812717c6e8f9cfe3aea",
+  "frozen_before_launch_utc": "2026-12-15T05:41:27.986146+00:00"
+}
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/result.json
+SHA256: 0934cd89369c0af82b457f59355675509ee933adf406017d0be9c6b1d6099624
+======================================================================
+{
+  "experiment_id": "EXP-NY4H-P12-FILL-01",
+  "arm": "D_combined",
+  "trades": 9,
+  "net_profit_usd": -86.45,
+  "profit_factor": "0.38",
+  "expectancy_usd": "-9.61",
+  "equity_drawdown": "181.41 (1.81%)",
+  "balance_drawdown": "136.74 (1.37%)",
+  "ticks": 8242129,
+  "bars": 3456,
+  "history_quality": "100% real ticks",
+  "leverage": "1:500",
+  "phases": {
+    "SETUP": 45,
+    "ENTRY_ATTEMPT": 27,
+    "REQUEST": 9,
+    "FILLED": 9,
+    "BLOCK_NATIVE": 18,
+    "BLOCK_REGIME": 14,
+    "BLOCK_SESSION_OR_HALT": 4
+  },
+  "exit_breakdown": {
+    "STOP_LOSS": 5,
+    "NY_SESSION_CUTOFF": 3,
+    "TAKE_PROFIT_2R": 1
+  },
+  "win_rate_pct": 22.22222222222222,
+  "realized_r_sum": -3.70991507,
+  "mean_mae_r": -0.8441703355555554,
+  "mean_mfe_r": 0.8081999577777778,
+  "longest_net_losing_streak": 6,
+  "broker_specs": [
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "initial_balance": "10000.00",
+      "risk_pct": "0.2500",
+      "contract_size": "1.00000000",
+      "point": "0.0100000000",
+      "tick_size": "0.0100000000",
+      "tick_value": "0.0100000000",
+      "tick_value_loss": "0.0100000000",
+      "volume_min": "0.01000000",
+      "volume_max": "100.00000000",
+      "volume_step": "0.01000000",
+      "stops_level": "0",
+      "filling_flags": "2",
+      "execution_mode": "2",
+      "calc_mode": "5",
+      "account_margin_mode": "2",
+      "terminal_build": "6410",
+      "ny_shift": "-7",
+      "daily_start_hour": "4",
+      "daily_end_hour": "16",
+      "min_lot_policy": "REJECT minimum-volume overshoot; no volume fallback"
+    }
+  ],
+  "observed_filling_modes": [
+    "ORDER_FILLING_IOC"
+  ],
+  "telemetry_summary": [
+    "raw_setups=45 native_blocks=18 entry_attempts=27 regime_blocks=14 spread_blocks=0 risk_blocks=0 margin_blocks=0 order_rejects=0 confirmed_fills=9 closed_positions=9 unclosed=0 ticks_observed=8242129"
+  ],
+  "days": [
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.11.30",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 4,
+      "fills": 3,
+      "net_profit": -71.3,
+      "ny_day_reset_observed_server": "2026.11.30 07:00:00",
+      "cutoff_observed_server": "2026.11.30 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.01",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 5,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.01 07:00:00",
+      "cutoff_observed_server": "2026.12.01 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.02",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 7,
+      "fills": 2,
+      "net_profit": -28.57,
+      "ny_day_reset_observed_server": "2026.12.02 07:00:00",
+      "cutoff_observed_server": "2026.12.02 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.03",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 1,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.03 07:00:00",
+      "cutoff_observed_server": "2026.12.03 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.04",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 0,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.04 07:00:00",
+      "cutoff_observed_server": "2026.12.04 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.05",
+      "weekend": true,
+      "m5_observations": 288,
+      "setups": 3,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.05 07:00:00",
+      "cutoff_observed_server": "2026.12.05 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.06",
+      "weekend": true,
+      "m5_observations": 288,
+      "setups": 0,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.06 07:00:00",
+      "cutoff_observed_server": "2026.12.06 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.07",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 6,
+      "fills": 2,
+      "net_profit": -21.47,
+      "ny_day_reset_observed_server": "2026.12.07 07:00:00",
+      "cutoff_observed_server": "2026.12.07 23:00:00",
+      "net_winner_halt_observed": true,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.08",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 2,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.08 07:00:00",
+      "cutoff_observed_server": "2026.12.08 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.09",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 3,
+      "fills": 0,
+      "net_profit": 0,
+      "ny_day_reset_observed_server": "2026.12.09 07:00:00",
+      "cutoff_observed_server": "2026.12.09 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.10",
+      "weekend": false,
+      "m5_observations": 288,
+      "setups": 8,
+      "fills": 1,
+      "net_profit": -15.4,
+      "ny_day_reset_observed_server": "2026.12.10 07:00:00",
+      "cutoff_observed_server": "2026.12.10 23:00:00",
+      "net_winner_halt_observed": false,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "ny_date": "2026.12.11",
+      "weekend": false,
+      "m5_observations": 204,
+      "setups": 6,
+      "fills": 1,
+      "net_profit": 50.29,
+      "ny_day_reset_observed_server": "2026.12.11 07:00:00",
+      "cutoff_observed_server": "2026.12.11 23:00:00",
+      "net_winner_halt_observed": true,
+      "equity_halt_observed": false,
+      "range_locked_observed": true
+    }
+  ],
+  "directions": {
+    "long": {
+      "trades": 8,
+      "net_profit": -136.74,
+      "win_rate_pct": 12.5
+    },
+    "short": {
+      "trades": 1,
+      "net_profit": 50.29,
+      "win_rate_pct": 100.0
+    }
+  },
+  "dec11_1025_long": [
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_42",
+      "phase": "SETUP",
+      "server_time": "2026.12.11 17:25:00",
+      "ny_time": "2026.12.11 10:25:00",
+      "direction": "1",
+      "bid": "46230.22000000",
+      "ask": "46247.33000000",
+      "sl": "0.00000000",
+      "tp": "0.00000000",
+      "volume": "0.00000000",
+      "reason": "native_allowed=1 positions=0 daily_fills=1",
+      "equity_at_evaluation": "9913.55000000",
+      "dynamic_risk_budget_usd": "24.78387500",
+      "min_lot_stop_loss_usd": "-1.00000000",
+      "spread_to_sl_pct": "-1.00000000",
+      "range_high": "46948.08000000",
+      "range_low": "46198.28000000",
+      "range_locked": "true",
+      "daily_fill_count": "1",
+      "daily_halt_reason": "daily_net_winner_halt"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_42",
+      "phase": "ENTRY_ATTEMPT",
+      "server_time": "2026.12.11 17:25:00",
+      "ny_time": "2026.12.11 10:25:00",
+      "direction": "1",
+      "bid": "46230.22000000",
+      "ask": "46247.33000000",
+      "sl": "0.00000000",
+      "tp": "0.00000000",
+      "volume": "0.00000000",
+      "reason": "",
+      "equity_at_evaluation": "9913.55000000",
+      "dynamic_risk_budget_usd": "24.78387500",
+      "min_lot_stop_loss_usd": "6.96000000",
+      "spread_to_sl_pct": "2.45618065",
+      "range_high": "46948.08000000",
+      "range_low": "46198.28000000",
+      "range_locked": "true",
+      "daily_fill_count": "1",
+      "daily_halt_reason": "daily_net_winner_halt"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_42",
+      "phase": "BLOCK_SESSION_OR_HALT",
+      "server_time": "2026.12.11 17:25:00",
+      "ny_time": "2026.12.11 10:25:00",
+      "direction": "1",
+      "bid": "46230.22000000",
+      "ask": "46247.33000000",
+      "sl": "0.00000000",
+      "tp": "0.00000000",
+      "volume": "0.00000000",
+      "reason": "daily_net_winner_halt",
+      "equity_at_evaluation": "9913.55000000",
+      "dynamic_risk_budget_usd": "24.78387500",
+      "min_lot_stop_loss_usd": "6.96000000",
+      "spread_to_sl_pct": "2.45618065",
+      "range_high": "46948.08000000",
+      "range_low": "46198.28000000",
+      "range_locked": "true",
+      "daily_fill_count": "1",
+      "daily_halt_reason": "daily_net_winner_halt"
+    }
+  ],
+  "risk_basis": "0.25% of mark-to-market ACCOUNT_EQUITY at evaluation; planned stop loss excludes uncertain future fees/slippage",
+  "budgets_observed": [
+    24.65815,
+    24.690775,
+    24.69665,
+    24.750325,
+    24.761375,
+    24.783875,
+    24.82175,
+    24.876525,
+    24.938275,
+    25.0
+  ],
+  "report": "EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z.htm",
+  "validation_errors": [],
+  "p1": true,
+  "p2": true,
+  "initial_deposit_usd": 10000,
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT",
+  "daily_reset_snapshot_checks": {
+    "2026.11.30": true,
+    "2026.12.01": true,
+    "2026.12.02": true,
+    "2026.12.03": true,
+    "2026.12.04": true,
+    "2026.12.05": true,
+    "2026.12.06": true,
+    "2026.12.07": true,
+    "2026.12.08": true,
+    "2026.12.09": true,
+    "2026.12.10": true,
+    "2026.12.11": true
+  },
+  "rejection_reasons": {
+    "none": 9,
+    "position_open": 18,
+    "h1_regime": 14,
+    "daily_net_winner_halt": 4
+  },
+  "entry_adverse_slippage_pts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stop_fill_adverse_slippage_pts": [
+    136.0000000000582,
+    47.999999999592546,
+    192.00000000055297,
+    73.99999999979627,
+    115.00000000014552
+  ],
+  "fill_risk_over_request_budget_count": 0,
+  "observed_min_lot_risk_range_usd": [
+    1.62,
+    39.77
+  ]
+}
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/trades.json
+SHA256: d290635861c020ec30222121b8cd86824016323b4476b4f79abad340782dfa6d
+======================================================================
+{
+  "experiment_id": "EXP-NY4H-P12-FILL-01",
+  "records": [
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_1",
+      "position_id": "2",
+      "direction": "1",
+      "entry_server": "2026.11.30 11:20:00",
+      "entry_ny": "2026.11.30 04:20:00",
+      "requested_price": "59431.79000000",
+      "entry_price": "59431.79000000",
+      "initial_sl": "59208.69000000",
+      "initial_tp": "59877.99000000",
+      "volume": "0.11000000",
+      "entry_spread_price": "17.12000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "223.10000000",
+      "initial_risk_cash": "24.54000000",
+      "exit_server": "2026.11.30 14:06:33",
+      "exit_ny": "2026.11.30 07:06:33",
+      "exit_price": "59207.33000000",
+      "exit_reason": "STOP_LOSS",
+      "net_profit": "-24.69000000",
+      "net_r": "-1.00611247",
+      "mae_r": "-1.00609592",
+      "mfe_r": "1.57754370",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "2",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 25.0,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 1.999999999999987,
+      "stop_fill_adverse_slippage_pts": 136.0000000000582
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_3",
+      "position_id": "4",
+      "direction": "1",
+      "entry_server": "2026.11.30 14:30:00",
+      "entry_ny": "2026.11.30 07:30:00",
+      "requested_price": "59438.17000000",
+      "entry_price": "59438.17000000",
+      "initial_sl": "58944.77000000",
+      "initial_tp": "60424.97000000",
+      "volume": "0.05000000",
+      "entry_spread_price": "17.10000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "493.40000000",
+      "initial_risk_cash": "24.67000000",
+      "exit_server": "2026.11.30 16:08:44",
+      "exit_ny": "2026.11.30 09:08:44",
+      "exit_price": "58944.29000000",
+      "exit_reason": "STOP_LOSS",
+      "net_profit": "-24.70000000",
+      "net_r": "-1.00121605",
+      "mae_r": "-1.00097284",
+      "mfe_r": "0.97115930",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "4",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.938275,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 2.0000000000000058,
+      "stop_fill_adverse_slippage_pts": 47.999999999592546
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_4",
+      "position_id": "6",
+      "direction": "1",
+      "entry_server": "2026.11.30 16:45:00",
+      "entry_ny": "2026.11.30 09:45:00",
+      "requested_price": "59430.95000000",
+      "entry_price": "59430.95000000",
+      "initial_sl": "58702.51000000",
+      "initial_tp": "60887.83000000",
+      "volume": "0.03000000",
+      "entry_spread_price": "17.09000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "728.44000000",
+      "initial_risk_cash": "21.85000000",
+      "exit_server": "2026.11.30 16:54:00",
+      "exit_ny": "2026.11.30 09:54:00",
+      "exit_price": "58700.59000000",
+      "exit_reason": "STOP_LOSS",
+      "net_profit": "-21.91000000",
+      "net_r": "-1.00274600",
+      "mae_r": "-1.00263577",
+      "mfe_r": "0.13029213",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "6",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.876525,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 2.000000000000006,
+      "stop_fill_adverse_slippage_pts": 192.00000000055297
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_10",
+      "position_id": "8",
+      "direction": "1",
+      "entry_server": "2026.12.02 13:05:00",
+      "entry_ny": "2026.12.02 06:05:00",
+      "requested_price": "59835.56000000",
+      "entry_price": "59835.56000000",
+      "initial_sl": "59534.38000000",
+      "initial_tp": "60437.92000000",
+      "volume": "0.08000000",
+      "entry_spread_price": "16.99000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "301.18000000",
+      "initial_risk_cash": "24.09000000",
+      "exit_server": "2026.12.02 16:07:59",
+      "exit_ny": "2026.12.02 09:07:59",
+      "exit_price": "59533.64000000",
+      "exit_reason": "STOP_LOSS",
+      "net_profit": "-24.15000000",
+      "net_r": "-1.00249066",
+      "mae_r": "-1.00245700",
+      "mfe_r": "1.03559333",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "8",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.82175,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 2.0000000000000018,
+      "stop_fill_adverse_slippage_pts": 73.99999999979627
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_11",
+      "position_id": "10",
+      "direction": "1",
+      "entry_server": "2026.12.02 16:55:00",
+      "entry_ny": "2026.12.02 09:55:00",
+      "requested_price": "59793.23000000",
+      "entry_price": "59793.23000000",
+      "initial_sl": "59163.74000000",
+      "initial_tp": "61052.21000000",
+      "volume": "0.03000000",
+      "entry_spread_price": "16.95000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "629.49000000",
+      "initial_risk_cash": "18.89000000",
+      "exit_server": "2026.12.02 23:00:00",
+      "exit_ny": "2026.12.02 16:00:00",
+      "exit_price": "59645.91000000",
+      "exit_reason": "NY_SESSION_CUTOFF",
+      "net_profit": "-4.42000000",
+      "net_r": "-0.23398624",
+      "mae_r": "-0.91705984",
+      "mfe_r": "0.62962080",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "10",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.761375,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 1.9999999999999936,
+      "stop_fill_adverse_slippage_pts": null
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_21",
+      "position_id": "12",
+      "direction": "1",
+      "entry_server": "2026.12.07 14:20:00",
+      "entry_ny": "2026.12.07 07:20:00",
+      "requested_price": "47407.05000000",
+      "entry_price": "47407.05000000",
+      "initial_sl": "47191.67000000",
+      "initial_tp": "47837.81000000",
+      "volume": "0.11000000",
+      "entry_spread_price": "17.07000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "215.38000000",
+      "initial_risk_cash": "23.70000000",
+      "exit_server": "2026.12.07 14:27:22",
+      "exit_ny": "2026.12.07 07:27:22",
+      "exit_price": "47190.52000000",
+      "exit_reason": "STOP_LOSS",
+      "net_profit": "-23.82000000",
+      "net_r": "-1.00506329",
+      "mae_r": "-1.00533940",
+      "mfe_r": "0.05339400",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "12",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.750325,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 1.9999999999999758,
+      "stop_fill_adverse_slippage_pts": 115.00000000014552
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_22",
+      "position_id": "14",
+      "direction": "1",
+      "entry_server": "2026.12.07 17:35:00",
+      "entry_ny": "2026.12.07 10:35:00",
+      "requested_price": "47433.40000000",
+      "entry_price": "47433.40000000",
+      "initial_sl": "45918.72000000",
+      "initial_tp": "50462.76000000",
+      "volume": "0.01000000",
+      "entry_spread_price": "17.01000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "1514.68000000",
+      "initial_risk_cash": "15.14000000",
+      "exit_server": "2026.12.07 23:00:00",
+      "exit_ny": "2026.12.07 16:00:00",
+      "exit_price": "47668.48000000",
+      "exit_reason": "NY_SESSION_CUTOFF",
+      "net_profit": "2.35000000",
+      "net_r": "0.15521797",
+      "mae_r": "-0.19118230",
+      "mfe_r": "0.54863734",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "14",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.690775,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 2.0000000000000004,
+      "stop_fill_adverse_slippage_pts": null
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_32",
+      "position_id": "16",
+      "direction": "1",
+      "entry_server": "2026.12.10 17:40:00",
+      "entry_ny": "2026.12.10 10:40:00",
+      "requested_price": "47637.58000000",
+      "entry_price": "47637.58000000",
+      "initial_sl": "47168.84000000",
+      "initial_tp": "48575.06000000",
+      "volume": "0.05000000",
+      "entry_spread_price": "17.06000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "468.74000000",
+      "initial_risk_cash": "23.44000000",
+      "exit_server": "2026.12.10 23:00:00",
+      "exit_ny": "2026.12.10 16:00:00",
+      "exit_price": "47329.55000000",
+      "exit_reason": "NY_SESSION_CUTOFF",
+      "net_profit": "-15.40000000",
+      "net_r": "-0.65699659",
+      "mae_r": "-0.98862909",
+      "mfe_r": "0.28433673",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "16",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.69665,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 1.9999999999999913,
+      "stop_fill_adverse_slippage_pts": null
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "arm": "D_combined",
+      "signal_id": "EXP-NY4H-P12-FILL-01_D_combined_40",
+      "position_id": "18",
+      "direction": "-1",
+      "entry_server": "2026.12.11 13:25:00",
+      "entry_ny": "2026.12.11 06:25:00",
+      "requested_price": "46901.69000000",
+      "entry_price": "46901.69000000",
+      "initial_sl": "47175.16000000",
+      "initial_tp": "46354.75000000",
+      "volume": "0.09000000",
+      "entry_spread_price": "17.02000000",
+      "entry_slippage_price": "0.00000000",
+      "initial_risk_price": "273.47000000",
+      "initial_risk_cash": "24.61000000",
+      "exit_server": "2026.12.11 16:35:05",
+      "exit_ny": "2026.12.11 09:35:05",
+      "exit_price": "46342.93000000",
+      "exit_reason": "TAKE_PROFIT_2R",
+      "net_profit": "50.29000000",
+      "net_r": "2.04347826",
+      "mae_r": "-0.48316086",
+      "mfe_r": "2.04322229",
+      "filling_mode": "ORDER_FILLING_IOC",
+      "trade_id": "18",
+      "entry_slippage_pts": 0.0,
+      "modeled_budget_at_request": 24.65815,
+      "actual_initial_risk_cash_over_request_budget": false,
+      "target_distance_r_at_fill": 2.0000000000000084,
+      "stop_fill_adverse_slippage_pts": null
+    }
+  ]
+}
+

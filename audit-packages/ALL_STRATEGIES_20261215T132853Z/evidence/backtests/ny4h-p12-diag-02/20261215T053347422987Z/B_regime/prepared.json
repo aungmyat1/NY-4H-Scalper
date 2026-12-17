@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-NY4H-P12-DIAG-02",
+  "arm": "B_regime",
+  "source_sha256": "8ba6eecca8a8b10f325b2665e7af87cdf7d09eb2222872c4e0b2003a59ff800a",
+  "binary_sha256": "609fbc5d98f5fb70419c917c730f9e0c1a271ea9790616f20b8fc2bbe48c351d",
+  "preset_sha256": "a9ce797a40f0bb9fd52d8bac2ce3546caedb50365ca7b0b4fcf57ff6c47e4652",
+  "config_sha256": "8b33e8873e85614c3e9de96bc1f22022d2ca5ec68028194e90bbd441085a3ee8",
+  "frozen_before_launch_utc": "2026-12-15T05:34:52.819843+00:00"
+}

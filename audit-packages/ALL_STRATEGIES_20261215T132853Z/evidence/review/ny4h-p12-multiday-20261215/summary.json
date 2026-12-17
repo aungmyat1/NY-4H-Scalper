@@ -1,0 +1,223 @@
+[
+  {
+    "experiment_id": "EXP-NY4H-P12-DIAG-02",
+    "output": "E:\\4NY Sclap\\backtests\\ny4h-p12-diag-02\\20261215T053347422987Z",
+    "arms": [
+      {
+        "arm": "A_control",
+        "trades": 0,
+        "net_profit_usd": 0.0,
+        "profit_factor": null,
+        "exit_breakdown": {},
+        "mean_mae_r": null,
+        "mean_mfe_r": null,
+        "rejection_reasons": {
+          "min_lot_risk": 41,
+          "spread_cap": 4
+        },
+        "budgets_observed": [
+          0.25
+        ]
+      },
+      {
+        "arm": "B_regime",
+        "trades": 0,
+        "net_profit_usd": 0.0,
+        "profit_factor": null,
+        "exit_breakdown": {},
+        "mean_mae_r": null,
+        "mean_mfe_r": null,
+        "rejection_reasons": {
+          "min_lot_risk": 16,
+          "h1_regime": 27,
+          "spread_cap": 2
+        },
+        "budgets_observed": [
+          0.25
+        ]
+      },
+      {
+        "arm": "C_buffer",
+        "trades": 0,
+        "net_profit_usd": 0.0,
+        "profit_factor": null,
+        "exit_breakdown": {},
+        "mean_mae_r": null,
+        "mean_mfe_r": null,
+        "rejection_reasons": {
+          "min_lot_risk": 44,
+          "spread_cap": 1
+        },
+        "budgets_observed": [
+          0.25
+        ]
+      },
+      {
+        "arm": "D_combined",
+        "trades": 0,
+        "net_profit_usd": 0.0,
+        "profit_factor": null,
+        "exit_breakdown": {},
+        "mean_mae_r": null,
+        "mean_mfe_r": null,
+        "rejection_reasons": {
+          "min_lot_risk": 18,
+          "h1_regime": 27
+        },
+        "budgets_observed": [
+          0.25
+        ]
+      }
+    ]
+  },
+  {
+    "experiment_id": "EXP-NY4H-P12-FILL-01",
+    "output": "E:\\4NY Sclap\\backtests\\ny4h-p12-fill-01\\20261215T053347422987Z",
+    "arms": [
+      {
+        "arm": "A_control",
+        "trades": 17,
+        "net_profit_usd": -143.7,
+        "profit_factor": "0.45",
+        "exit_breakdown": {
+          "STOP_LOSS": 11,
+          "NY_SESSION_CUTOFF": 4,
+          "TAKE_PROFIT_2R": 2
+        },
+        "mean_mae_r": -0.8417362052941176,
+        "mean_mfe_r": 0.7264060047058823,
+        "rejection_reasons": {
+          "none": 17,
+          "daily_cap": 7,
+          "min_lot_risk": 2,
+          "risk_rounding_or_calculation": 1,
+          "position_open": 13,
+          "daily_net_winner_halt": 5
+        },
+        "budgets_observed": [
+          24.5176,
+          24.539075,
+          24.54495,
+          24.5519,
+          24.5723,
+          24.606,
+          24.6278,
+          24.6346,
+          24.64075,
+          24.65575,
+          24.690625,
+          24.700325,
+          24.749625,
+          24.7618,
+          24.820675,
+          24.87565,
+          24.938975,
+          25.0
+        ]
+      },
+      {
+        "arm": "B_regime",
+        "trades": 10,
+        "net_profit_usd": -116.77,
+        "profit_factor": "0.31",
+        "exit_breakdown": {
+          "STOP_LOSS": 7,
+          "NY_SESSION_CUTOFF": 2,
+          "TAKE_PROFIT_2R": 1
+        },
+        "mean_mae_r": -0.8712054499999999,
+        "mean_mfe_r": 0.756776569,
+        "rejection_reasons": {
+          "none": 10,
+          "daily_cap": 5,
+          "h1_regime": 21,
+          "position_open": 5,
+          "daily_net_winner_halt": 4
+        },
+        "budgets_observed": [
+          24.584925,
+          24.63315,
+          24.639025,
+          24.69885,
+          24.70565,
+          24.708075,
+          24.761675,
+          24.820675,
+          24.87565,
+          24.938975,
+          25.0
+        ]
+      },
+      {
+        "arm": "C_buffer",
+        "trades": 16,
+        "net_profit_usd": -135.58,
+        "profit_factor": "0.46",
+        "exit_breakdown": {
+          "STOP_LOSS": 10,
+          "NY_SESSION_CUTOFF": 4,
+          "TAKE_PROFIT_2R": 2
+        },
+        "mean_mae_r": -0.835982495,
+        "mean_mfe_r": 0.71924725625,
+        "rejection_reasons": {
+          "none": 16,
+          "position_open": 20,
+          "daily_cap": 2,
+          "min_lot_risk": 2,
+          "daily_net_winner_halt": 5
+        },
+        "budgets_observed": [
+          24.519075,
+          24.52495,
+          24.549275,
+          24.578625,
+          24.587775,
+          24.619875,
+          24.64275,
+          24.66105,
+          24.683825,
+          24.694875,
+          24.70595,
+          24.75525,
+          24.765925,
+          24.82175,
+          24.876525,
+          24.938275,
+          25.0
+        ]
+      },
+      {
+        "arm": "D_combined",
+        "trades": 9,
+        "net_profit_usd": -86.45,
+        "profit_factor": "0.38",
+        "exit_breakdown": {
+          "STOP_LOSS": 5,
+          "NY_SESSION_CUTOFF": 3,
+          "TAKE_PROFIT_2R": 1
+        },
+        "mean_mae_r": -0.8441703355555554,
+        "mean_mfe_r": 0.8081999577777778,
+        "rejection_reasons": {
+          "none": 9,
+          "position_open": 18,
+          "h1_regime": 14,
+          "daily_net_winner_halt": 4
+        },
+        "budgets_observed": [
+          24.65815,
+          24.690775,
+          24.69665,
+          24.750325,
+          24.761375,
+          24.783875,
+          24.82175,
+          24.876525,
+          24.938275,
+          25.0
+        ]
+      }
+    ]
+  }
+]

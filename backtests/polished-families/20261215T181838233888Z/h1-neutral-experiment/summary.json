@@ -1,0 +1,32 @@
+﻿{
+    "classification":  "development diagnostic; same reused Nov30-Dec11 window, not holdout",
+    "baseline_h1_on":  {
+                           "profit_factor":  2.68,
+                           "net_usd":  121.54,
+                           "trades":  8,
+                           "max_equity_dd_usd":  68.48
+                       },
+    "baseline_h1_off":  {
+                            "profit_factor":  0.88,
+                            "net_usd":  -44.84,
+                            "trades":  25,
+                            "max_equity_dd_usd":  215.74
+                        },
+    "h1_neutral_variant":  {
+                               "bars":  3456,
+                               "logged_h4_signals":  100,
+                               "history":  "100% real ticks",
+                               "max_equity_dd_usd":  121.27,
+                               "spread_blocks":  1,
+                               "rule":  "allow baseline H1 direction OR flat H1; flat if abs(4-bar EMA50 change / completed H1 ATR14)\u003c=0.1 AND ATR14 current/3-bars-prior\u003c=1.1",
+                               "net_usd":  39.79,
+                               "orders_filled":  15,
+                               "profit_factor":  1.21,
+                               "confirmations":  53,
+                               "ticks":  8242129,
+                               "trades":  15,
+                               "regime_blocks":  47,
+                               "other_blocks":  37
+                           },
+    "note":  "Development only, aggregate does not isolate flat-regime PnL. Verify disjoint holdout and regime attribution before any adoption."
+}

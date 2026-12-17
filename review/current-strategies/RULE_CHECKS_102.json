@@ -1,0 +1,9 @@
+{
+  "version": "F4H_WICK_RECLAIM_1.02",
+  "native_deterministic_checks": 17,
+  "failures": 0,
+  "backtest_status": "NOT_RUN",
+  "core_sequence": "completed first NY4H range including wicks -> M5 wick outside/re-entry -> M5 interior close -> entry with protective SL and2R",
+  "same_candle_confirmation": true,
+  "both_boundaries_swept_same_bar": "skip; intrabar direction ambiguous from OHLC"
+}

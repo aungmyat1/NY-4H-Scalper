@@ -1,0 +1,94 @@
+[
+  {
+    "id": "NY4H_OWNER_102",
+    "status": "EXECUTED_DEVELOPMENT_DIAGNOSTIC",
+    "sources": [
+      "S01",
+      "S05"
+    ],
+    "interpretation": "Owner-defined wick rule; not claimed identical to published close-outside interpretation S06",
+    "entry_window": "NY weekdays04:00-16:00;00:00-04:00 range; server shift-7 for this window",
+    "trigger": "M5 wick outside either completed range boundary; both-side same-bar sweep skipped",
+    "confirmation": "Same or later closed M5 strictly inside both bounds",
+    "management": "One-tick-minimum extreme SL, optional buffers off,2R,16NY close; exact user preset;0.25% equity;3 counted fills/day; winner halt off;2% initial-attach-balance equity halt",
+    "project_assumptions": [
+      "Exact session cutoff",
+      "Weekend exclusion",
+      "Strict boundary equality rejection",
+      "Risk/limits",
+      "One-tick buffer"
+    ],
+    "engine": "backtests/source/ResourceNYResearch.mq5"
+  },
+  {
+    "id": "PIVOT_FLOOR_BOUNCE_R1",
+    "status": "EXECUTED_PROJECT_INTERPRETATION_DIAGNOSTIC",
+    "sources": [
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "entry_window": "BTCUSD experimental port; NY weekdays08:00-16:00; previous completed broker-D1 floor pivots",
+    "trigger": "M5 low<=S1 and close>S1 for long; high>=R1 and close<R1 for short",
+    "confirmation": "Directional closed candle;abs((H1EMA50[1]-EMA50[4])/H1ATR14[1])<=0.1",
+    "management": "SL beyond signal wick and pivot by max(0.1ATR,spread,trade tick); targetPP; reward/risk>=1.5;0.25% equity, floor/recheck lots;max3fills/day;one position;60min or16NY exit; no winner/equity halt",
+    "project_assumptions": [
+      "BTC CFD port instead of source FX examples",
+      "Numeric slope gate",
+      "M5 directional rejection",
+      "Buffer formula",
+      "08-16 window",
+      "60min hold",
+      "1.5R admission"
+    ],
+    "engine": "ea/experiments/resources/ResourcePivotResearch.mqh mode0"
+  },
+  {
+    "id": "PIVOT_FLOOR_RETEST_R1",
+    "status": "EXECUTED_PROJECT_INTERPRETATION_DIAGNOSTIC",
+    "sources": [
+      "S03",
+      "S12"
+    ],
+    "entry_window": "Same broker-D1/NY-session conventions as bounce; independent experiment",
+    "trigger": "H1 trend aligned; bullish M5 opens<=R1 and closes>R1, or bearish opens>=S1 and closes<S1",
+    "confirmation": "Later directional retest within3M5 bars, within0.1ATR tolerance, closes on breakout side; H1 direction still agrees",
+    "management": "Signal/pivot structural SL with same buffer; targetR2/S2;min1.5R;0.25% equity;max3fills/day;60min or16NY exit; one position",
+    "project_assumptions": [
+      "EMA50 slope?0.1ATR and closed H1 close side",
+      "3bar expiry",
+      "0.1ATR tolerance",
+      "Structural target and buffer",
+      "Risk/session/hold cap"
+    ],
+    "engine": "ea/experiments/resources/ResourcePivotResearch.mqh mode1"
+  },
+  {
+    "id": "CAMARILLA_SCALP_DRAFT",
+    "status": "NOT_IMPLEMENTED_NOT_BACKTESTED",
+    "sources": [
+      "S12",
+      "S17",
+      "S18"
+    ],
+    "entry_window": "Not frozen; market/session and HLC convention require review",
+    "trigger": "Study S3/R3 rejection separately from S4/R4 breakout",
+    "confirmation": "Not frozen; source direction ambiguity and formulas require code/spec review",
+    "management": "Stops, targets and costs not frozen; no result claimed",
+    "project_assumptions": [],
+    "engine": null
+  },
+  {
+    "id": "EQUITY_5M_ORB_DRAFT",
+    "status": "NOT_PORTABLE_WITH_CURRENT_BTC_DATA",
+    "sources": [
+      "S04"
+    ],
+    "entry_window": "Equity regular-session first5minutes; source stock/catalyst/volume context retained",
+    "trigger": "Break of completed first5minute high/low in continuation direction",
+    "confirmation": "Source VWAP/extension context; exact automation not frozen",
+    "management": "VWAP/technical stop and next structural level; do not silently replace with fixed2R",
+    "project_assumptions": [],
+    "engine": null
+  }
+]

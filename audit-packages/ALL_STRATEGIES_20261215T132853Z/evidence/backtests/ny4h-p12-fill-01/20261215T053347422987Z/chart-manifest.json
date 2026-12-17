@@ -1,0 +1,85 @@
+{
+  "experiment_id": "EXP-NY4H-P12-FILL-01",
+  "charts": [
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "A_control/EXP-NY4H-P12-FILL-01_A_control_20261215T053347422987Z-holding.png",
+      "sha256": "bf8d90c4ba661a5aa3fbe3f1a8d19f18f5be1a4ed7428a4a801edd11f5b64223"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "A_control/EXP-NY4H-P12-FILL-01_A_control_20261215T053347422987Z-hst.png",
+      "sha256": "b631da4cb8f8a1ccfbd0a004fc685a8175edd3e20b7c24192515d9412e837f29"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "A_control/EXP-NY4H-P12-FILL-01_A_control_20261215T053347422987Z-mfemae.png",
+      "sha256": "917ee21c0769c6b93eb7e2dfd66248e33994fff3ef7fbcb3f26068aae34be72a"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "A_control/EXP-NY4H-P12-FILL-01_A_control_20261215T053347422987Z.png",
+      "sha256": "0e6b1d4517da0f55f125ae94cf2e0eec24354f90a8e42631a1c85711e0fcfb34"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "B_regime/EXP-NY4H-P12-FILL-01_B_regime_20261215T053347422987Z-holding.png",
+      "sha256": "47ff8f809ded6139a1daf8a937eeb9cbf061170d6cd7cb69c2d8e62d95314661"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "B_regime/EXP-NY4H-P12-FILL-01_B_regime_20261215T053347422987Z-hst.png",
+      "sha256": "6d59bac58a431926eb59633033914a2d537e8821cf4d7544028a3a2e743bd8b4"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "B_regime/EXP-NY4H-P12-FILL-01_B_regime_20261215T053347422987Z-mfemae.png",
+      "sha256": "bceeb999df49b862c9bbfbd611065ff13d286cd40a8fe8f87df2427ddd5f4a8f"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "B_regime/EXP-NY4H-P12-FILL-01_B_regime_20261215T053347422987Z.png",
+      "sha256": "9ea85364e3e9c7a4df2007e6eabff8355a578bd07960fcad7bbb9779e92f7581"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "C_buffer/EXP-NY4H-P12-FILL-01_C_buffer_20261215T053347422987Z-holding.png",
+      "sha256": "25e39e31f834cd71fb8284b7e2212445b5abdde3275da66af07dc679ca073e7d"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "C_buffer/EXP-NY4H-P12-FILL-01_C_buffer_20261215T053347422987Z-hst.png",
+      "sha256": "19a59591954dc947448ff0715943781875f931cc5b5334e67d079c362e46cabe"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "C_buffer/EXP-NY4H-P12-FILL-01_C_buffer_20261215T053347422987Z-mfemae.png",
+      "sha256": "352fe772b8a669fc29a9e423310896fe61205a5a69a49577f8da7099aa404b59"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "C_buffer/EXP-NY4H-P12-FILL-01_C_buffer_20261215T053347422987Z.png",
+      "sha256": "7aaebe976d6b75e1b8353cea4cdb2953be687593171320b23bfb9bf1aa79c92a"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "D_combined/EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z-holding.png",
+      "sha256": "ec9a89a13dd773ef5adda4cf060d9b54ce01a71bf7c5c161b1331b993f530266"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "D_combined/EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z-hst.png",
+      "sha256": "3eb20edae1a9f62205bfcfa4043f15cb1b2f1184f1b498a2dc027c9c7e749535"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "D_combined/EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z-mfemae.png",
+      "sha256": "3690fe98099c197214a7042690f2d1b56f1ef4ed13e964ba395b87b555f26ae5"
+    },
+    {
+      "experiment_id": "EXP-NY4H-P12-FILL-01",
+      "file": "D_combined/EXP-NY4H-P12-FILL-01_D_combined_20261215T053347422987Z.png",
+      "sha256": "d4d1333cc3e98b6495b3df1b113d36aa12d7630a86411dd91cf57a9f8f08aecc"
+    }
+  ]
+}

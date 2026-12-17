@@ -1,0 +1,13 @@
+{
+  "purpose": "Read-only H1 correctness audit; no trade API calls in diagnostic OnTick/OnInit",
+  "baseline": "E:\\4NY Sclap\\backtests\\polished-families\\20261215T181838233888Z",
+  "signal_records": 130,
+  "unique_timestamps": 130,
+  "shared_frozen_hash": "79cd2aabac020bf5e81d6539e00d6eb2a5699d18430ecb7c06642879dad69581",
+  "shared_audit_copy_hash": "79cd2aabac020bf5e81d6539e00d6eb2a5699d18430ecb7c06642879dad69581",
+  "diagnostic_source_hash": "cf4e27b5d87bb1cba417c06daa45e8a8e7bd9a1e2cadf29b72f5b75955bcb771",
+  "diagnostic_binary_hash": "3fbb4e845b8db9c855f86b0bfa1fb8becadd6d0ac207f9f29dce91e6bb81caf3",
+  "input_times_hash": "aae76a7583763b7ec98df2dee07d27dfaed6d7c2a5598386e5b48476be0b0434",
+  "config_hash": "28524591a7599942a56d25d0919337a109af1fc2a410449602182009176ba312",
+  "frozen_utc": "2026-12-15T18:34:40.843968+00:00"
+}

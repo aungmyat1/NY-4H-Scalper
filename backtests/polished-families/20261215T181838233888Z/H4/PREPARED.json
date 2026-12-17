@@ -1,0 +1,26 @@
+{
+  "family": "H4",
+  "source_hashes": {
+    "Shared_NY_Risk_Execution.mqh": "79cd2aabac020bf5e81d6539e00d6eb2a5699d18430ecb7c06642879dad69581",
+    "H4RangeReclaim_v1_00.mq5": "3c0f2ecf9cbf9b0825ce134aef132a9bfdd74eaba99f32acb759b7df4d013591",
+    "PivotReactionContinuation_v1_00.mq5": "81481fa2703e542f0f06fe35304f5d282fefc7b10d324a392c5c588f3cb66d34",
+    "H4RangeReclaim_v1_00-compile.log": "6509489db066ce0ab5154ac242b456474e4e91a543e9633635f8014f9e4347fc",
+    "PivotReactionContinuation_v1_00-compile.log": "597abcd584830d33306fb238452583f23dc5b317c80055c48e5b6aebf3b9cbe3",
+    "SPECIFICATION.md": "bbe18ea0fa7f7d81d5876ae136bd7b817613e9beb35fd0a07aa9576e72c85ce6",
+    "RULE_REVIEW.html": "37b3a035507ee8f7a49943c85c4c4f8ee3992920a566ef5b0e22ca3b9f449fe9",
+    "H4_MANIFEST.json": "c938f922e554f3818a6970b4673c1a36ee0b78bbeac85bd7de5854ff0ad0e28e",
+    "PIVOT_MANIFEST.json": "757adb9d4340974e4558f017f840522a26022f42498ff4388a8c4ede3b6112c3",
+    "H4RangeReclaim_v1_00.set": "b9dad8f64843c0cdee7312dee8668a83621efd0a3b7e4e4f9422530f3e1d5a40",
+    "PivotReactionContinuation_v1_00.set": "62c3f122551dcc01aa94eee3f5560eb7a03ab96c28959c05f8b8e36830b33194",
+    "specification.js": "f58b0ec2976571b6e1b89ddaf5b645cec9857c3d1bca3bc414d72d175b5aaa03",
+    "historical_candles.js": "7a79740ad66d02da387f56b905ded8e250af3d07b0628f4382e92dfab2b7e4c4",
+    "review_chart.js": "bd9adde4b2bd8976aa64c38fa75b82f28deb342d321a762170a7d39ed77e4305",
+    "SOURCES.md": "41ecb3a4e71175ae3b42c417c431bea8cf6a4dcfcc1ff56d1d921c10c76273dc",
+    "H4RangeReclaim_v1_00.ex5": "5c569905360cac4e7abe3a1cfcec095175da7077f691119cafa606d1310d00e2",
+    "PivotReactionContinuation_v1_00.ex5": "73b3d61a815d9e885bbeb949f162e940f8b1c2c1eefd0ca6b861ea9a61913ce3"
+  },
+  "binary_hash": "5c569905360cac4e7abe3a1cfcec095175da7077f691119cafa606d1310d00e2",
+  "preset_hash": "b9dad8f64843c0cdee7312dee8668a83621efd0a3b7e4e4f9422530f3e1d5a40",
+  "config_hash": "065b3ad14d5e665faeb9232acc7c09aa90c9cd5466a2dde2ca8bafb572d971aa",
+  "prepared_utc": "2026-12-15T18:18:45.558268+00:00"
+}

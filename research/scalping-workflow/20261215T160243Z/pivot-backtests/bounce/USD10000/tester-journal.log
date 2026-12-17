@@ -1,0 +1,100 @@
+RL	0	23:15:54.105	Tester	Cloud servers switched off
+QP	0	23:16:00.702	Tester	Local network farm switched off
+NE	0	23:16:00.702	Tester	"Resource\ResourceNYResearch.ex5" X64
+QS	0	23:16:07.724	Tester	BTCUSD: history check started
+KH	0	23:16:07.826	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+KO	0	23:16:07.904	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+PR	0	23:16:07.904	Tester	BTCUSD: preliminary downloading of history ticks completed
+KJ	0	23:16:07.904	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+MI	0	23:16:07.904	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+RP	0	23:16:07.904	Tester	BTCUSD: preliminary downloading of history ticks completed
+IL	0	23:16:07.904	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+DD	0	23:16:08.079	Core 01	agent process started on 127.0.0.1:3000
+KR	0	23:16:08.079	Core 01	connecting to 127.0.0.1:3000
+ME	0	23:16:09.115	Core 01	connected
+QD	0	23:16:09.138	Core 01	authorized (agent build 6410)
+CL	0	23:16:09.145	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00
+HI	0	23:16:09.155	Core 01	common synchronization completed
+PF	0	23:16:09.416	Core 01	BTCUSD: history for 2025 year synchronized
+II	0	23:16:09.528	Core 01	BTCUSD: history for 2026 year synchronized
+RO	0	23:16:09.528	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+DI	0	23:16:09.529	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.359
+GR	0	23:16:11.627	Core 01	BTCUSD: ticks synchronization started
+CJ	0	23:17:55.529	Core 01	BTCUSD: ticks downloading completed
+HO	0	23:17:55.609	Core 01	BTCUSD: ticks synchronization [33570 Kb]
+KH	0	23:17:55.621	Core 01	MetaTester 5 started on 127.0.0.1:3000
+IQ	0	23:17:55.621	Core 01	cloud network mode is off
+JF	0	23:17:55.621	Core 01	initialization finished
+KR	0	23:17:55.621	Core 01	login (build 6410)
+EH	0	23:17:55.621	Core 01	38288 bytes of account info loaded
+DL	0	23:17:55.621	Core 01	1478 bytes of tester parameters loaded
+LK	0	23:17:55.621	Core 01	8900 bytes of input parameters loaded
+KM	0	23:17:55.621	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+IF	0	23:17:55.621	Core 01	expert file added: Experts\Resource\ResourceNYResearch.ex5. 45458 bytes loaded
+RQ	0	23:17:55.621	Core 01	initial deposit 10000.00 USD, leverage 1:500
+CL	0	23:17:55.621	Core 01	successfully initialized
+DS	0	23:17:55.621	Core 01	54 Kb of total initialization data received
+IQ	0	23:17:55.621	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+EK	0	23:17:55.621	Core 01	BTCUSD: symbol to be synchronized
+OH	0	23:17:55.621	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+IK	0	23:17:55.621	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.446
+ES	0	23:17:55.621	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+LN	0	23:17:55.621	Core 01	BTCUSD: ticks synchronization started
+HD	0	23:17:56.069	Core 01	BTCUSD: ticks synchronization completed [19880 Kb]
+FL	0	23:18:02.169	Core 01	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:01:46.687
+JG	0	23:18:02.169	Core 01	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+LK	0	23:18:02.169	Core 01	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+DD	0	23:18:02.169	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+OL	0	23:18:02.169	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+KS	0	23:18:02.169	Core 01	BTCUSD,M5: testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:18:02.169	Core 01	  InpMode=0
+OG	0	23:18:02.169	Core 01	  InpNyUtcOffsetHours=-7
+QH	0	23:18:02.169	Core 01	  InpEntryStartHourNY=8
+GQ	0	23:18:02.169	Core 01	  InpEntryEndHourNY=16
+FJ	0	23:18:02.169	Core 01	  InpSkipWeekendsNY=true
+FQ	0	23:18:02.169	Core 01	  InpRiskPctEquity=0.25
+FD	0	23:18:02.169	Core 01	  InpMaxMinLotRiskUsd=35
+JK	0	23:18:02.169	Core 01	  InpMaxSpreadToSlPct=15
+PQ	0	23:18:02.169	Core 01	  InpMaxFillsPerDay=3
+QH	0	23:18:02.169	Core 01	  InpSlopeATR=0.1
+LL	0	23:18:02.169	Core 01	  InpRetestBars=3
+IS	0	23:18:02.169	Core 01	  InpToleranceATR=0.1
+PG	0	23:18:02.169	Core 01	  InpBufferATR=0.1
+DS	0	23:18:02.169	Core 01	  InpMinRR=1.5
+HD	0	23:18:02.169	Core 01	  InpMaxHoldMinutes=60
+KF	0	23:18:02.169	Core 01	  InpMagicNumber=2026121601
+QS	0	23:18:02.169	Core 01	  InpResearchTrack=USD10000
+GE	0	23:18:02.169	Core 01	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+MF	0	23:18:02.169	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+HN	0	23:18:02.169	Core 01	2026.11.30 00:00:00   RESOURCE_ADAPTER tester only; symbol-supported filling; measurement hooks only
+IO	0	23:18:02.169	Core 01	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+RR	0	23:18:02.169	Core 01	BTCUSD,Daily: history cache allocated for 699 bars and contains 690 bars from 2025.01.01 00:00 to 2026.11.29 00:00
+MN	0	23:18:02.169	Core 01	BTCUSD,Daily: 1 bar from 2026.11.30 00:00 added
+IF	0	23:18:02.169	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+HS	0	23:18:02.169	Core 01	2026.12.10 17:10:00   market buy 0.07 BTCUSD sl: 47314.52 tp: 49301.83 (47645.91 / 47662.89)
+IP	0	23:18:02.169	Core 01	2026.12.10 17:10:00   deal #2 buy 0.07 BTCUSD at 47662.89 done (based on order #2)
+MQ	0	23:18:02.169	Core 01	2026.12.10 17:10:00   deal performed [#2 buy 0.07 BTCUSD at 47662.89]
+ID	0	23:18:02.169	Core 01	2026.12.10 17:10:00   order performed buy 0.07 at 47662.89 [#2 buy 0.07 BTCUSD at 47662.89]
+FG	0	23:18:02.169	Core 01	2026.12.10 17:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47314.52 tp: 49301.83 [done at 47662.89]
+LD	0	23:18:02.169	Core 01	2026.12.10 17:32:51   stop loss triggered #2 buy 0.07 BTCUSD 47662.89 sl: 47314.52 tp: 49301.83 [#3 sell 0.07 BTCUSD at 47314.52]
+PP	0	23:18:02.169	Core 01	2026.12.10 17:32:51   deal #3 sell 0.07 BTCUSD at 47308.67 done (based on order #3)
+IM	0	23:18:02.169	Core 01	2026.12.10 17:32:51   deal performed [#3 sell 0.07 BTCUSD at 47308.67]
+IG	0	23:18:02.169	Core 01	2026.12.10 17:32:51   order performed sell 0.07 at 47308.67 [#3 sell 0.07 BTCUSD at 47314.52]
+CF	0	23:18:02.169	Core 01	2026.12.10 17:40:00   market buy 0.08 BTCUSD sl: 47331.72 tp: 49301.83 (47620.52 / 47637.58)
+MG	0	23:18:02.169	Core 01	2026.12.10 17:40:00   deal #4 buy 0.08 BTCUSD at 47637.58 done (based on order #4)
+CJ	0	23:18:02.169	Core 01	2026.12.10 17:40:00   deal performed [#4 buy 0.08 BTCUSD at 47637.58]
+NO	0	23:18:02.169	Core 01	2026.12.10 17:40:00   order performed buy 0.08 at 47637.58 [#4 buy 0.08 BTCUSD at 47637.58]
+MR	0	23:18:02.169	Core 01	2026.12.10 17:40:00   CTrade::OrderSend: market buy 0.08 BTCUSD sl: 47331.72 tp: 49301.83 [done at 47637.58]
+DO	0	23:18:02.169	Core 01	2026.12.10 17:58:06   stop loss triggered #4 buy 0.08 BTCUSD 47637.58 sl: 47331.72 tp: 49301.83 [#5 sell 0.08 BTCUSD at 47331.72]
+QJ	0	23:18:02.169	Core 01	2026.12.10 17:58:06   deal #5 sell 0.08 BTCUSD at 47326.45 done (based on order #5)
+JS	0	23:18:02.169	Core 01	2026.12.10 17:58:06   deal performed [#5 sell 0.08 BTCUSD at 47326.45]
+PQ	0	23:18:02.169	Core 01	2026.12.10 17:58:06   order performed sell 0.08 at 47326.45 [#5 sell 0.08 BTCUSD at 47331.72]
+FM	0	23:18:02.169	Core 01	final balance 9950.32 USD
+CK	0	23:18:02.169	Core 01	2026.12.11 23:59:58   RESOURCE_TELEMETRY unclosed=0
+NN	0	23:18:02.169	Core 01	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:01:47.152. Test passed in 0:00:05.881 (including ticks preprocessing 0:00:01.312).
+DI	0	23:18:02.169	Core 01	BTCUSD,M5: total time from login to stop testing 0:01:53.033 (including 0:01:47.152 for history data synchronization)
+QK	0	23:18:02.169	Core 01	491 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+ML	0	23:18:02.169	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\RSC102_20261215T164544131490Z_USD10000\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+GD	0	23:18:02.411	Core 01	test Experts\Resource\ResourceNYResearch.ex5 on BTCUSD,M5 thread finished
+NH	0	23:18:02.468	Tester	automatic testing finished
+IR	0	23:18:02.469	Core 01	connection closed

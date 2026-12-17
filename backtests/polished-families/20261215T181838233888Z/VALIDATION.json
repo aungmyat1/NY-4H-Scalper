@@ -1,0 +1,11 @@
+{
+  "source_binary_preset_config_frozen_before_launch": true,
+  "native_trade_count_net_reconciled": true,
+  "fully_closed_positions": true,
+  "actual_rr_checked_for_nonviolating_fills": true,
+  "matched_tick_bar_coverage": true,
+  "native_runs": 2,
+  "browser_visual_check": false,
+  "all_execution_error_paths_validated": false,
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-RESOURCE-PIVOT-RETEST-01",
+  "classification": "DEVELOPMENT_DIAGNOSTIC_NOT_HOLDOUT",
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "from_broker": "2026.11.30",
+  "to_broker_exclusive": "2026.12.12",
+  "model": 4,
+  "risk_pct": 0.25,
+  "deposit_tracks": [
+    10000
+  ],
+  "leverage": "1:500",
+  "rules": "Project-defined daily floor-pivot retest; see candidate profile; not a verbatim publisher implementation",
+  "parameters": "Exact inputs in supplied SET; source sources-map in candidate_profiles.json",
+  "weekends": "Skipped, as preset",
+  "equity_halt": "None; maximum3 fills/day;60minute/16NY exits",
+  "winner_halt": false,
+  "adapter": "Tester-only guard; CTrade.SetTypeFillingBySymbol for symbol-supported filling; observation hooks. No entry/stop/target/volume predicate changes.",
+  "sources": {
+    "First4H_RangeReclaim_EA.mq5": "b53d083b5847c637d8f652f59ec0e151bad3f5a520a2c1db534f45f4276c88b6",
+    "First4H_RangeReclaim_Core.mqh": "07129eb953ae43816b3df07e45a56c3f851bc3badf9c203059c14febd8f72cf2",
+    "First4H_RangeReclaim_BTC_M5.set": "28dc080852103537f5f544d39191ee94d75d4c67ffeacbe572806d7b0be64c64",
+    "MeasuredSource.mq5": "2a22a657fafec14879092bec4a254e985335e27ca241813816289ee86ab653c6",
+    "ResourceNYResearch.mq5": "d113fe190ab17fdc9bb8358a2be65601d3144d3a47a93b80c6d4fad784c668e5"
+  },
+  "cost_limit": "Native historical reported costs; no configured execution delay; live cost/latency realism unverified",
+  "frozen_utc": "2026-12-15T16:48:57.745127+00:00",
+  "source_field_warning": "In signal CSV range_high means daily R1, range_low means daily S1; not NY4H range"
+}

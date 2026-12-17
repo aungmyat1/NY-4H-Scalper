@@ -1,0 +1,9 @@
+{
+  "native_trade_count_and_net_reconciled": true,
+  "all_initial_request_budgets_checked": true,
+  "checked_trades": 30,
+  "matched_tick_bar_coverage": true,
+  "errors": [],
+  "active_database_modified": false,
+  "classification": "DEVELOPMENT_DIAGNOSTIC"
+}

@@ -1,0 +1,25 @@
+RM	0	00:46:17.046	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181453050429Z_PIVOT\MQL5 folder
+GP	0	00:46:17.047	Terminal	453 files updated
+LN	0	00:46:18.806	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181453050429Z_PIVOT\test.ini"
+JF	0	00:46:19.186	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+IL	0	00:46:19.186	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 41 / 234 Gb disk, UAC, GMT+6
+NS	0	00:46:19.186	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181453050429Z_PIVOT
+HL	0	00:46:19.186	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\FAMPOL_20261215T181453050429Z_PIVOT\test.ini
+GP	3	00:46:19.190	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+GM	3	00:46:19.190	Compiler	Please update your MetaEditor to the latest version
+JO	0	00:46:24.700	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+GD	0	00:46:25.342	Network	'1144985': authorized on VTMarkets-Demo through AS05 (ping: 266.93 ms, build 6063)
+MG	0	00:46:25.342	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.15 20:15:15
+IF	0	00:46:26.417	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+HK	0	00:46:26.417	Network	'1144985': trading has been enabled, demo account - hedging mode
+RO	0	00:46:26.417	Network	'1144985': balance management has been disabled - demo account
+LO	0	00:46:27.222	Network	'1144985': scanning network for access points
+KK	0	00:46:28.951	Trades	'1144985': deal #742397850 sell 0.05 BTCUSD at 45666.68 done (based on order #1071651329)
+RE	0	00:46:38.620	Tester	automatic testing started
+KF	0	00:46:43.331	Network	'1144985': scanning network finished
+KO	0	00:46:43.331	Network	'1144985': auto connecting to better point was skipped due tester is working
+PL	0	00:48:09.725	Tester	last test passed with result "successfully finished" in 0:00:06.975
+KR	0	00:48:15.680	Terminal	exit with code 0
+JO	0	00:48:15.686	Network	'1144985': disconnected from VTMarkets-Demo
+NH	0	00:48:21.402	Terminal	stopped with 0
+DL	0	00:48:21.520	Terminal	shutdown with 0

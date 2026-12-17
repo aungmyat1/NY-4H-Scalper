@@ -1,0 +1,77 @@
+NL	0	01:04:46.838	Tester	Cloud servers switched off
+CP	0	01:04:51.279	Tester	Local network farm switched off
+JD	0	01:04:51.279	Tester	"Audit\H1DirectionAudit.ex5" X64
+JP	0	01:04:51.907	Tester	BTCUSD: history check started
+DI	0	01:04:52.022	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+DL	0	01:04:52.045	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+OR	0	01:04:52.045	Tester	BTCUSD: preliminary downloading of history ticks completed
+PK	0	01:04:52.045	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+LI	0	01:04:52.061	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+OP	0	01:04:52.061	Tester	BTCUSD: preliminary downloading of history ticks completed
+LM	0	01:04:52.061	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+KD	0	01:04:52.162	Core 01	agent process started on 127.0.0.1:3000
+HS	0	01:04:52.162	Core 01	connecting to 127.0.0.1:3000
+KF	0	01:04:53.203	Core 01	connected
+FD	0	01:04:53.252	Core 01	authorized (agent build 6410)
+FM	0	01:04:53.263	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\Audit\H1DirectionAudit.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00
+JN	0	01:04:53.319	Core 01	common synchronization completed
+HG	0	01:04:54.172	Core 01	BTCUSD: history for 2025 year synchronized
+CN	0	01:04:54.428	Core 01	BTCUSD: history for 2026 year synchronized
+DN	0	01:04:54.428	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+MH	0	01:04:54.430	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:01.047
+FS	0	01:04:56.550	Core 01	BTCUSD: ticks synchronization started
+CK	0	01:05:02.586	Core 01	BTCUSD: ticks downloading completed
+EN	0	01:05:02.814	Core 01	BTCUSD: ticks synchronization [33570 Kb]
+CI	0	01:05:02.888	Core 01	MetaTester 5 started on 127.0.0.1:3000
+IS	0	01:05:02.888	Core 01	cloud network mode is off
+JI	0	01:05:02.888	Core 01	initialization finished
+KP	0	01:05:02.888	Core 01	login (build 6410)
+MO	0	01:05:02.888	Core 01	38288 bytes of account info loaded
+DK	0	01:05:02.888	Core 01	1478 bytes of tester parameters loaded
+KL	0	01:05:02.888	Core 01	4804 bytes of input parameters loaded
+CJ	0	01:05:02.888	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+CD	0	01:05:02.888	Core 01	expert file added: Experts\Audit\H1DirectionAudit.ex5. 16614 bytes loaded
+MN	0	01:05:02.888	Core 01	file added: Files\H1_times.txt. 2730 bytes loaded
+RI	0	01:05:02.888	Core 01	initial deposit 10000.00 USD, leverage 1:500
+CD	0	01:05:02.888	Core 01	successfully initialized
+MJ	0	01:05:02.888	Core 01	28 Kb of total initialization data received
+IN	0	01:05:02.888	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+MS	0	01:05:02.888	Core 01	BTCUSD: symbol to be synchronized
+GP	0	01:05:02.888	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+HS	0	01:05:02.888	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.158
+EJ	0	01:05:02.888	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+DF	0	01:05:02.888	Core 01	BTCUSD: ticks synchronization started
+JO	0	01:05:03.424	Core 01	BTCUSD: ticks synchronization completed [19880 Kb]
+ID	0	01:05:09.927	Core 01	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:00:09.250
+IO	0	01:05:09.927	Core 01	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+KS	0	01:05:09.927	Core 01	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CL	0	01:05:09.927	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+PD	0	01:05:09.927	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+FK	0	01:05:09.927	Core 01	BTCUSD,M5: testing of Experts\Audit\H1DirectionAudit.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+JE	0	01:05:09.927	Core 01	  InpTesterOnly=true
+CL	0	01:05:09.927	Core 01	  InpPivotMinRR=1.5
+QO	0	01:05:09.927	Core 01	  InpNYServerShift=-7
+LD	0	01:05:09.927	Core 01	  InpRiskPct=0.25
+KS	0	01:05:09.927	Core 01	  InpMaxMinLotRisk=35.0
+OD	0	01:05:09.927	Core 01	  InpMaxSpreadPct=15.0
+ME	0	01:05:09.927	Core 01	  InpATRBuffer=0.3
+IM	0	01:05:09.927	Core 01	  InpMaxDailyFills=3
+HD	0	01:05:09.927	Core 01	  InpDailyLossPct=2.0
+FP	0	01:05:09.927	Core 01	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+LS	0	01:05:09.927	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+DD	0	01:05:09.927	Core 01	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+QQ	0	01:05:16.751	Core 01	final balance 10000.00 USD
+KD	0	01:05:16.751	Core 01	2026.12.11 23:59:58   H1_AUDIT evaluations=130 expected=130
+GS	0	01:05:16.751	Core 01	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:00:10.474. Test passed in 0:00:13.028 (including ticks preprocessing 0:00:01.469).
+GG	0	01:05:16.751	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:23.502 (including 0:00:10.474 for history data synchronization)
+KQ	0	01:05:16.751	Core 01	440 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+GI	0	01:05:16.751	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\H1AUD_20261215T183439042072Z\Tester\Agent-127.0.0.1-3000\logs\20261216.log" written
+KP	0	01:05:16.981	Tester	automatic testing finished
+JJ	0	01:05:16.982	Core 01	connection closed
+GH	0	01:05:17.110	Tester	MQL5 Cloud Server "MQL5 Cloud Asia 2: 10 gbit" found
+CI	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud USA 1: 10 gbit" found
+KL	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 2: 10 gbit" found
+DE	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud USA 2: 10 gbit" found
+NS	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud Asia 1: 1 gbit" found
+JI	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 3: 10 gbit" found
+JG	0	01:05:17.114	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 1: 10 gbit" found

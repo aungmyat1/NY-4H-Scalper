@@ -1,0 +1,17 @@
+{
+  "experiment_id": "EXP-RESOURCE-NY4H102-01",
+  "track": "USD100",
+  "deposit": 100,
+  "trades": 0,
+  "net_profit_usd": 0.0,
+  "profit_factor": null,
+  "equity_drawdown": "0.00 (0.00%)",
+  "ticks": 8242129,
+  "bars": 3456,
+  "quality": "100% real ticks",
+  "leverage": "1:500",
+  "signal_events": 200,
+  "trade_records": [],
+  "source_protocol": "../PROTOCOL.json",
+  "report": "ResourceNY102_USD100.htm"
+}

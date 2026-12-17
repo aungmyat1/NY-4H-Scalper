@@ -1,0 +1,20 @@
+{
+  "actual_filled_trades": 55,
+  "ny4h": 53,
+  "pivot": 1,
+  "btc_bias": 1,
+  "backburner": 0,
+  "stages_reconstructed": 55,
+  "m5": 3456,
+  "h1": 288,
+  "h4": 72,
+  "all_aggregate_bars_complete": true,
+  "no_lookahead_pivot_source": true,
+  "javascript_render_checks": 346,
+  "trade_selection_preserved_on_timeframe_switch": true,
+  "context_exporter_trades": 0,
+  "context_exporter_ticks": 8242129,
+  "context_exporter_quality": "100% real ticks",
+  "plotly_version": "7.2.0",
+  "browser_ui_preview": "Unavailable browser host; render-function tests and static Plotly preview used"
+}

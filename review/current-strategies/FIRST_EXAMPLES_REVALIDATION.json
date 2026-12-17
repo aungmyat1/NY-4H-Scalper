@@ -1,0 +1,53 @@
+{
+  "scope": "First available earlier demonstration examples, not first executed trades of polished families",
+  "new_family_backtest_run": false,
+  "time_basis": "New York time; M5 timestamps are candle opening times",
+  "h4": {
+    "example": "2026-11-30 BUY reference at 04:20 NY",
+    "range_high": 60628.54,
+    "range_low": 59376.39,
+    "trigger_bar_open": "04:10",
+    "trigger_low": 59290.91,
+    "confirmation_bar_open": "04:15",
+    "confirmation_bar_close_time": "04:20",
+    "confirmation_close": 59414.67,
+    "sweep_low_including_confirmation": 59258.89,
+    "historical_reference_ask": 59431.79,
+    "closed_h1_close": 59549.2,
+    "closed_h1_ema50": 59818.023741920384,
+    "preceding_h1_ema50": 59828.99613954979,
+    "polished_family_verdict": "BLOCK_H1_DIRECTION",
+    "old_illustrative_sl": 59258.88,
+    "old_illustrative_tp": 59777.61,
+    "management_note": "Earlier one-tick demonstration levels are not the new ATR+spread stop. No new entry/SL/TP/PnL claimed."
+  },
+  "pivot": {
+    "example": "2026-12-04 SELL legacy research fill 13:15 NY",
+    "source_broker_d1": "2026-12-03",
+    "source_high": 59634.73,
+    "source_low": 50841.99,
+    "source_close": 53736.54,
+    "displayed_s1": 49840.77,
+    "unrounded_s1": 49840.776666666665,
+    "closed_h1_close": 50175.38,
+    "closed_h1_ema50": 53795.05074165011,
+    "preceding_h1_ema50": 53942.792404574604,
+    "breakout_bar_open": "13:00",
+    "breakout_close": 49652.83,
+    "intervening_bar_open": "13:05",
+    "intervening_close": 49934.41,
+    "later_bar_open": "13:10",
+    "later_close": 49777.74,
+    "polished_family_verdict": "OLD_RETEST_CANCELLED; 13:10 bar creates a new bearish cross, arming a later retest rather than immediate entry",
+    "legacy_fill": 49780.92,
+    "legacy_sl": 50051.72,
+    "legacy_tp": 45945.01,
+    "legacy_net_usd": -25.54,
+    "legacy_metrics_not_polished_results": true
+  },
+  "evidence": [
+    "NY4H_BUY_SELL_DEMO.json",
+    "viewer/data.json",
+    "../../research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/USD10000/result.json"
+  ]
+}

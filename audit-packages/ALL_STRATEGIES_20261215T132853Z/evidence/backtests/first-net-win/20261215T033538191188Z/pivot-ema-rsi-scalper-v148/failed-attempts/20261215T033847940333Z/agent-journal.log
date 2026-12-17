@@ -1,0 +1,24 @@
+CS	0	10:07:53.171	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:07:53.172	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 60 / 234 Gb disk, UAC, GMT+6
+CS	0	10:07:53.173	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:07:53.177	Startup	cloud network mode is off
+CS	0	10:07:53.177	Startup	initialization finished
+CS	0	10:07:53.514	127.0.0.1	login (build 6410)
+CS	0	10:07:53.533	Network	38288 bytes of account info loaded
+CS	0	10:07:53.533	Network	1478 bytes of tester parameters loaded
+CS	0	10:07:53.533	Network	39108 bytes of input parameters loaded
+CS	0	10:07:53.551	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:07:53.553	Tester	expert file added: Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5. 92942 bytes loaded
+CS	0	10:07:53.565	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:07:53.566	Tester	successfully initialized
+CS	0	10:07:53.566	Network	102 Kb of total initialization data received
+CS	0	10:07:53.566	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	2	10:07:53.568	Tester	program file Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalper_v148.ex5 read error
+CS	2	10:07:53.568	Tester	loading of PivotEmaRsiScalper_v148 (BTCUSD,M5) failed
+CS	2	10:07:53.569	Tester	cannot load expert
+CS	0	10:07:53.569	Tester	test Experts\ExternalStrategies\ProjectDatabase\FirstNetWin\20261215T033740155413Z\pivot-ema-rsi-scalper-v148\PivotEmaRsiScalpe thread finished
+CS	0	10:07:53.687	127.0.0.1	tester forced to close
+CS	0	10:07:53.688	127.0.0.1	prepare for shutdown
+CS	0	10:07:53.688	127.0.0.1	stop immediately
+CS	0	10:07:53.688	127.0.0.1	shutdown finished
+CS	0	10:07:53.978	Server	MetaTester 5 stopped

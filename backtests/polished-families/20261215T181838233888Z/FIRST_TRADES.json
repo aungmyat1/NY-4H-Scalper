@@ -1,0 +1,158 @@
+[
+  {
+    "family": "H4",
+    "first_position": {
+      "position_id": "2",
+      "pnl": 49.46,
+      "entry_volume": 0.08,
+      "exit_volume": 0.08,
+      "entry_deals": [
+        {
+          "time": "2026.12.01 09:40:00",
+          "deal": "2",
+          "order": "2",
+          "position": "2",
+          "entry": "0",
+          "volume": "0.08000000",
+          "price": "60351.30000000",
+          "profit": "0.00000000",
+          "commission": "0.00000000",
+          "swap": "0.00000000",
+          "fee": "0.00000000",
+          "reason": "3"
+        }
+      ],
+      "exit_deals": [
+        {
+          "time": "2026.12.01 09:47:52",
+          "deal": "3",
+          "order": "3",
+          "position": "2",
+          "entry": "1",
+          "volume": "0.08000000",
+          "price": "60969.46000000",
+          "profit": "49.46000000",
+          "commission": "0.00000000",
+          "swap": "0.00000000",
+          "fee": "0.00000000",
+          "reason": "5"
+        }
+      ],
+      "context": {
+        "signal_bar_server": 1796142900,
+        "direction": 1,
+        "setup_tag": "H4_BUY",
+        "contact_type": "TOUCH_OR_SWEEP",
+        "pivot_or_boundary": 60232.58,
+        "sweep_extreme_pre_confirm": 0.0,
+        "sweep_extreme_incl_confirm": 60129.46,
+        "bars_to_reclaim": 0,
+        "breakout_bar_extreme": 0.0,
+        "retest_swing_extreme": 0.0,
+        "broker_d1_source": 0,
+        "source_high": 0.0,
+        "source_low": 0.0,
+        "source_close": 0.0,
+        "PP": 0.0,
+        "S1": 0.0,
+        "S2": 0.0,
+        "R1": 0.0,
+        "R2": 0.0,
+        "trigger_bar_server": 1796142900,
+        "range_high": 61000.12,
+        "range_low": 60232.58
+      },
+      "actual_accounting": {
+        "position": "2",
+        "planned_order": "2",
+        "planned_entry": "60351.3000000000",
+        "actual_fill": "60351.3000000000",
+        "actual_sl": "60051.0600000000",
+        "actual_tp": "60951.7800000000",
+        "actual_risk_dist": "300.2400000000",
+        "actual_cash_risk": "24.0200000000",
+        "planned_rr": "2.0000000000",
+        "actual_rr": "2.0000000000",
+        "post_fill_violation": ""
+      }
+    }
+  },
+  {
+    "family": "PIVOT",
+    "first_position": {
+      "position_id": "2",
+      "pnl": -24.07,
+      "entry_volume": 0.14,
+      "exit_volume": 0.14,
+      "entry_deals": [
+        {
+          "time": "2026.11.30 14:50:00",
+          "deal": "2",
+          "order": "2",
+          "position": "2",
+          "entry": "0",
+          "volume": "0.14000000",
+          "price": "58106.42000000",
+          "profit": "0.00000000",
+          "commission": "0.00000000",
+          "swap": "0.00000000",
+          "fee": "0.00000000",
+          "reason": "3"
+        }
+      ],
+      "exit_deals": [
+        {
+          "time": "2026.11.30 15:39:13",
+          "deal": "3",
+          "order": "3",
+          "position": "2",
+          "entry": "1",
+          "volume": "0.14000000",
+          "price": "58278.36000000",
+          "profit": "-24.07000000",
+          "commission": "0.00000000",
+          "swap": "0.00000000",
+          "fee": "0.00000000",
+          "reason": "4"
+        }
+      ],
+      "context": {
+        "signal_bar_server": 1796075100,
+        "direction": -1,
+        "setup_tag": "PIVOT_RETEST",
+        "contact_type": "NEAR_APPROACH_WITHIN_ATR",
+        "pivot_or_boundary": 58165.26,
+        "sweep_extreme_pre_confirm": 0.0,
+        "sweep_extreme_incl_confirm": 0.0,
+        "bars_to_reclaim": -1,
+        "breakout_bar_extreme": 58219.49,
+        "retest_swing_extreme": 58192.07,
+        "broker_d1_source": 1795910400,
+        "source_high": 60985.84,
+        "source_low": 58243.55,
+        "source_close": 59497.26,
+        "PP": 59575.55,
+        "S1": 58165.26,
+        "S2": 56833.26,
+        "R1": 60907.55,
+        "R2": 62317.84,
+        "trigger_bar_server": 1796074500,
+        "range_high": 0.0,
+        "range_low": 0.0
+      },
+      "actual_accounting": {
+        "position": "2",
+        "planned_order": "2",
+        "planned_entry": "58106.4200000000",
+        "actual_fill": "58106.4200000000",
+        "actual_sl": "58276.6100000000",
+        "actual_tp": "56833.2600000000",
+        "actual_risk_dist": "170.1900000000",
+        "actual_cash_risk": "23.8300000000",
+        "planned_rr": "7.4808155591",
+        "actual_rr": "7.4808155591",
+        "post_fill_violation": ""
+      }
+    }
+  }
+]

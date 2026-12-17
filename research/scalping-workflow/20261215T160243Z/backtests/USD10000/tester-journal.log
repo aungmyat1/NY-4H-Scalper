@@ -1,0 +1,305 @@
+DL	0	22:36:09.828	Tester	Cloud servers switched off
+DP	0	22:36:14.297	Tester	Local network farm switched off
+GE	0	22:36:14.297	Tester	"Resource\ResourceNYResearch.ex5" X64
+OS	0	22:36:15.672	Tester	BTCUSD: history check started
+DH	0	22:36:16.006	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+EO	0	22:36:16.040	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+JR	0	22:36:16.040	Tester	BTCUSD: preliminary downloading of history ticks completed
+EJ	0	22:36:16.040	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+EI	0	22:36:16.060	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+JP	0	22:36:16.060	Tester	BTCUSD: preliminary downloading of history ticks completed
+QL	0	22:36:16.060	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+ND	0	22:36:16.190	Core 01	agent process started on 127.0.0.1:3000
+ER	0	22:36:16.190	Core 01	connecting to 127.0.0.1:3000
+FE	0	22:36:17.725	Core 01	connected
+ID	0	22:36:17.781	Core 01	authorized (agent build 6410)
+HL	0	22:36:17.786	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00
+HI	0	22:36:17.827	Core 01	common synchronization completed
+DF	0	22:36:18.518	Core 01	BTCUSD: history for 2025 year synchronized
+DI	0	22:36:18.821	Core 01	BTCUSD: history for 2026 year synchronized
+KO	0	22:36:18.821	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+GI	0	22:36:18.822	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.953
+MR	0	22:36:20.972	Core 01	BTCUSD: ticks synchronization started
+CJ	0	22:38:30.111	Core 01	BTCUSD: ticks downloading completed
+GO	0	22:38:30.504	Core 01	BTCUSD: ticks synchronization [33570 Kb]
+DH	0	22:38:30.614	Core 01	MetaTester 5 started on 127.0.0.1:3000
+RQ	0	22:38:30.614	Core 01	cloud network mode is off
+QF	0	22:38:30.614	Core 01	initialization finished
+DR	0	22:38:30.614	Core 01	login (build 6410)
+NH	0	22:38:30.614	Core 01	38288 bytes of account info loaded
+KL	0	22:38:30.614	Core 01	1478 bytes of tester parameters loaded
+MH	0	22:38:30.614	Core 01	12484 bytes of input parameters loaded
+RL	0	22:38:30.614	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+HF	0	22:38:30.614	Core 01	expert file added: Experts\Resource\ResourceNYResearch.ex5. 48660 bytes loaded
+CQ	0	22:38:30.614	Core 01	initial deposit 10000.00 USD, leverage 1:500
+RL	0	22:38:30.614	Core 01	successfully initialized
+PS	0	22:38:30.614	Core 01	57 Kb of total initialization data received
+PQ	0	22:38:30.614	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+LK	0	22:38:30.614	Core 01	BTCUSD: symbol to be synchronized
+NO	0	22:38:30.614	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+IK	0	22:38:30.614	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.095
+PS	0	22:38:30.614	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+QM	0	22:38:30.614	Core 01	BTCUSD: ticks synchronization started
+HD	0	22:38:31.451	Core 01	BTCUSD: ticks synchronization completed [19880 Kb]
+HL	0	22:38:38.451	Core 01	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:02:13.390
+DG	0	22:38:38.451	Core 01	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+RK	0	22:38:38.451	Core 01	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+NE	0	22:38:38.451	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+ML	0	22:38:38.451	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+QS	0	22:38:38.451	Core 01	BTCUSD,M5: testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+LP	0	22:38:38.451	Core 01	  === Session & 4H Range ====
+ED	0	22:38:38.451	Core 01	  InpNyUtcOffsetHours=-7
+ON	0	22:38:38.451	Core 01	  InpEntryStartHourNY=4
+QD	0	22:38:38.451	Core 01	  InpEntryEndHourNY=16
+DH	0	22:38:38.451	Core 01	  InpSkipWeekendsNY=true
+ES	0	22:38:38.451	Core 01	  InpMaxReclaimBars=0
+JG	0	22:38:38.451	Core 01	  === Entry, Stop & Target ====
+EL	0	22:38:38.451	Core 01	  InpRewardToRisk=2.0
+LD	0	22:38:38.451	Core 01	  InpUseStopBuffer=false
+PD	0	22:38:38.451	Core 01	  InpAtrBufferMult=0.30
+IM	0	22:38:38.451	Core 01	  InpAtrPeriod=14
+LE	0	22:38:38.451	Core 01	  InpAddSpreadToStop=false
+JL	0	22:38:38.451	Core 01	  InpMaxSpreadToSlPct=15.0
+EF	0	22:38:38.451	Core 01	  === Risk & Daily Limits ====
+FD	0	22:38:38.451	Core 01	  InpRiskPctEquity=0.25
+HS	0	22:38:38.451	Core 01	  InpMaxMinLotRiskUsd=35.0
+LH	0	22:38:38.451	Core 01	  InpMaxFillsPerDay=3
+ML	0	22:38:38.451	Core 01	  InpHaltOnDailyWinner=false
+RF	0	22:38:38.451	Core 01	  InpDailyWinnerUsd=40.0
+KR	0	22:38:38.451	Core 01	  InpHaltOnEquityLossPct=true
+CO	0	22:38:38.451	Core 01	  InpEquityLossPct=2.0
+ME	0	22:38:38.451	Core 01	  InpMagicNumber=20261215
+DM	0	22:38:38.451	Core 01	  InpDeviationPoints=20
+OD	0	22:38:38.451	Core 01	  InpResearchTrack=USD10000
+JP	0	22:38:38.451	Core 01	2026.11.30 00:00:00   RESOURCE_ADAPTER tester only; symbol-supported filling; measurement hooks only
+GQ	0	22:38:38.451	Core 01	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+PJ	0	22:38:44.558	Core 01	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CE	0	22:38:44.558	Core 01	BTCUSD,H1: 8 bars from 2026.11.30 00:00 to 2026.11.30 07:00 added
+LI	0	22:38:44.558	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+NO	0	22:38:44.558	Core 01	2026.11.30 11:20:00   market buy 0.14 BTCUSD sl: 59258.88 tp: 59777.61 (59414.67 / 59431.79)
+DL	0	22:38:44.558	Core 01	2026.11.30 11:20:00   deal #2 buy 0.14 BTCUSD at 59431.79 done (based on order #2)
+PE	0	22:38:44.558	Core 01	2026.11.30 11:20:00   deal performed [#2 buy 0.14 BTCUSD at 59431.79]
+FH	0	22:38:44.558	Core 01	2026.11.30 11:20:00   order performed buy 0.14 at 59431.79 [#2 buy 0.14 BTCUSD at 59431.79]
+PK	0	22:38:44.558	Core 01	2026.11.30 11:20:00   CTrade::OrderSend: market buy 0.14 BTCUSD sl: 59258.88 tp: 59777.61 [done at 59431.79]
+IH	0	22:38:44.558	Core 01	2026.11.30 11:26:00   stop loss triggered #2 buy 0.14 BTCUSD 59431.79 sl: 59258.88 tp: 59777.61 [#3 sell 0.14 BTCUSD at 59258.88]
+KD	0	22:38:44.558	Core 01	2026.11.30 11:26:00   deal #3 sell 0.14 BTCUSD at 59257.41 done (based on order #3)
+JI	0	22:38:44.558	Core 01	2026.11.30 11:26:00   deal performed [#3 sell 0.14 BTCUSD at 59257.41]
+GK	0	22:38:44.558	Core 01	2026.11.30 11:26:00   order performed sell 0.14 at 59257.41 [#3 sell 0.14 BTCUSD at 59258.88]
+ME	0	22:38:44.558	Core 01	2026.11.30 12:10:00   market buy 0.09 BTCUSD sl: 59236.98 tp: 60052.56 (59491.81 / 59508.84)
+ER	0	22:38:44.558	Core 01	2026.11.30 12:10:00   deal #4 buy 0.09 BTCUSD at 59508.84 done (based on order #4)
+CN	0	22:38:44.558	Core 01	2026.11.30 12:10:00   deal performed [#4 buy 0.09 BTCUSD at 59508.84]
+RS	0	22:38:44.558	Core 01	2026.11.30 12:10:00   order performed buy 0.09 at 59508.84 [#4 buy 0.09 BTCUSD at 59508.84]
+DF	0	22:38:44.558	Core 01	2026.11.30 12:10:00   CTrade::OrderSend: market buy 0.09 BTCUSD sl: 59236.98 tp: 60052.56 [done at 59508.84]
+KS	0	22:38:44.558	Core 01	2026.11.30 14:06:33   stop loss triggered #4 buy 0.09 BTCUSD 59508.84 sl: 59236.98 tp: 60052.56 [#5 sell 0.09 BTCUSD at 59236.98]
+NN	0	22:38:44.558	Core 01	2026.11.30 14:06:33   deal #5 sell 0.09 BTCUSD at 59227.44 done (based on order #5)
+IO	0	22:38:44.558	Core 01	2026.11.30 14:06:33   deal performed [#5 sell 0.09 BTCUSD at 59227.44]
+KE	0	22:38:44.558	Core 01	2026.11.30 14:06:33   order performed sell 0.09 at 59227.44 [#5 sell 0.09 BTCUSD at 59236.98]
+PH	0	22:38:44.558	Core 01	2026.11.30 14:30:00   market buy 0.05 BTCUSD sl: 58998.57 tp: 60317.37 (59421.07 / 59438.17)
+KI	0	22:38:44.558	Core 01	2026.11.30 14:30:00   deal #6 buy 0.05 BTCUSD at 59438.17 done (based on order #6)
+KH	0	22:38:44.558	Core 01	2026.11.30 14:30:00   deal performed [#6 buy 0.05 BTCUSD at 59438.17]
+RM	0	22:38:44.558	Core 01	2026.11.30 14:30:00   order performed buy 0.05 at 59438.17 [#6 buy 0.05 BTCUSD at 59438.17]
+FL	0	22:38:44.558	Core 01	2026.11.30 14:30:00   CTrade::OrderSend: market buy 0.05 BTCUSD sl: 58998.57 tp: 60317.37 [done at 59438.17]
+MM	0	22:38:44.558	Core 01	2026.11.30 16:06:25   stop loss triggered #6 buy 0.05 BTCUSD 59438.17 sl: 58998.57 tp: 60317.37 [#7 sell 0.05 BTCUSD at 58998.57]
+CH	0	22:38:44.558	Core 01	2026.11.30 16:06:25   deal #7 sell 0.05 BTCUSD at 58998.39 done (based on order #7)
+FR	0	22:38:44.558	Core 01	2026.11.30 16:06:25   deal performed [#7 sell 0.05 BTCUSD at 58998.39]
+OO	0	22:38:44.558	Core 01	2026.11.30 16:06:25   order performed sell 0.05 at 58998.39 [#7 sell 0.05 BTCUSD at 58998.57]
+PQ	0	22:38:44.558	Core 01	2026.12.01 11:15:00   market sell 0.09 BTCUSD sl: 61178.27 tp: 60399.11 (60918.55 / 60935.53)
+CP	0	22:38:44.558	Core 01	2026.12.01 11:15:00   deal #8 sell 0.09 BTCUSD at 60918.55 done (based on order #8)
+CM	0	22:38:44.558	Core 01	2026.12.01 11:15:00   deal performed [#8 sell 0.09 BTCUSD at 60918.55]
+EG	0	22:38:44.558	Core 01	2026.12.01 11:15:00   order performed sell 0.09 at 60918.55 [#8 sell 0.09 BTCUSD at 60918.55]
+EE	0	22:38:44.558	Core 01	2026.12.01 11:15:00   CTrade::OrderSend: market sell 0.09 BTCUSD sl: 61178.27 tp: 60399.11 [done at 60918.55]
+EG	0	22:38:44.558	Core 01	2026.12.01 11:33:26   stop loss triggered #8 sell 0.09 BTCUSD 60918.55 sl: 61178.27 tp: 60399.11 [#9 buy 0.09 BTCUSD at 61178.27]
+LM	0	22:38:44.558	Core 01	2026.12.01 11:33:26   deal #9 buy 0.09 BTCUSD at 61180.18 done (based on order #9)
+QD	0	22:38:44.558	Core 01	2026.12.01 11:33:26   deal performed [#9 buy 0.09 BTCUSD at 61180.18]
+GI	0	22:38:44.558	Core 01	2026.12.01 11:33:26   order performed buy 0.09 at 61180.18 [#9 buy 0.09 BTCUSD at 61178.27]
+IK	0	22:38:44.558	Core 01	2026.12.01 12:00:00   market sell 0.07 BTCUSD sl: 61284.83 tp: 60274.04 (60947.90 / 60964.85)
+KJ	0	22:38:44.558	Core 01	2026.12.01 12:00:00   deal #10 sell 0.07 BTCUSD at 60947.90 done (based on order #10)
+DP	0	22:38:44.558	Core 01	2026.12.01 12:00:00   deal performed [#10 sell 0.07 BTCUSD at 60947.90]
+KR	0	22:38:44.558	Core 01	2026.12.01 12:00:00   order performed sell 0.07 at 60947.90 [#10 sell 0.07 BTCUSD at 60947.90]
+ML	0	22:38:44.558	Core 01	2026.12.01 12:00:00   CTrade::OrderSend: market sell 0.07 BTCUSD sl: 61284.83 tp: 60274.04 [done at 60947.90]
+NP	0	22:38:44.558	Core 01	2026.12.01 12:40:32   stop loss triggered #10 sell 0.07 BTCUSD 60947.90 sl: 61284.83 tp: 60274.04 [#11 buy 0.07 BTCUSD at 61284.83]
+ER	0	22:38:44.558	Core 01	2026.12.01 12:40:32   deal #11 buy 0.07 BTCUSD at 61299.21 done (based on order #11)
+KL	0	22:38:44.558	Core 01	2026.12.01 12:40:32   deal performed [#11 buy 0.07 BTCUSD at 61299.21]
+CQ	0	22:38:44.558	Core 01	2026.12.01 12:40:32   order performed buy 0.07 at 61299.21 [#11 buy 0.07 BTCUSD at 61284.83]
+GR	0	22:38:44.558	Core 01	2026.12.01 15:20:00   market sell 0.04 BTCUSD sl: 61493.86 tp: 59985.91 (60991.21 / 61008.28)
+PE	0	22:38:44.558	Core 01	2026.12.01 15:20:00   deal #12 sell 0.04 BTCUSD at 60991.21 done (based on order #12)
+MK	0	22:38:44.558	Core 01	2026.12.01 15:20:00   deal performed [#12 sell 0.04 BTCUSD at 60991.21]
+PI	0	22:38:44.558	Core 01	2026.12.01 15:20:00   order performed sell 0.04 at 60991.21 [#12 sell 0.04 BTCUSD at 60991.21]
+LG	0	22:38:44.558	Core 01	2026.12.01 15:20:00   CTrade::OrderSend: market sell 0.04 BTCUSD sl: 61493.86 tp: 59985.91 [done at 60991.21]
+OI	0	22:38:44.558	Core 01	2026.12.01 23:00:00   market buy 0.04 BTCUSD, close #12 (60481.31 / 60498.28)
+RR	0	22:38:44.558	Core 01	2026.12.01 23:00:00   deal #13 buy 0.04 BTCUSD at 60498.28 done (based on order #13)
+JL	0	22:38:44.558	Core 01	2026.12.01 23:00:00   deal performed [#13 buy 0.04 BTCUSD at 60498.28]
+RQ	0	22:38:44.558	Core 01	2026.12.01 23:00:00   order performed buy 0.04 at 60498.28 [#13 buy 0.04 BTCUSD at 60498.28]
+IS	0	22:38:44.558	Core 01	2026.12.01 23:00:00   CTrade::OrderSend: market buy 0.04 position #12 BTCUSD [done at 60498.28]
+IM	0	22:38:44.558	Core 01	2026.12.02 12:05:00   market buy 0.21 BTCUSD sl: 59606.85 tp: 59954.70 (59705.74 / 59722.80)
+CJ	0	22:38:44.558	Core 01	2026.12.02 12:05:00   deal #14 buy 0.21 BTCUSD at 59722.80 done (based on order #14)
+RD	0	22:38:44.558	Core 01	2026.12.02 12:05:00   deal performed [#14 buy 0.21 BTCUSD at 59722.80]
+EI	0	22:38:44.558	Core 01	2026.12.02 12:05:00   order performed buy 0.21 at 59722.80 [#14 buy 0.21 BTCUSD at 59722.80]
+DI	0	22:38:44.558	Core 01	2026.12.02 12:05:00   CTrade::OrderSend: market buy 0.21 BTCUSD sl: 59606.85 tp: 59954.70 [done at 59722.80]
+OJ	0	22:38:44.558	Core 01	2026.12.02 12:18:19   stop loss triggered #14 buy 0.21 BTCUSD 59722.80 sl: 59606.85 tp: 59954.70 [#15 sell 0.21 BTCUSD at 59606.85]
+KG	0	22:38:44.558	Core 01	2026.12.02 12:18:19   deal #15 sell 0.21 BTCUSD at 59599.95 done (based on order #15)
+CE	0	22:38:44.558	Core 01	2026.12.02 12:18:19   deal performed [#15 sell 0.21 BTCUSD at 59599.95]
+PO	0	22:38:44.558	Core 01	2026.12.02 12:18:19   order performed sell 0.21 at 59599.95 [#15 sell 0.21 BTCUSD at 59606.85]
+QS	0	22:38:44.558	Core 01	2026.12.02 13:05:00   market buy 0.09 BTCUSD sl: 59574.71 tp: 60357.26 (59818.57 / 59835.56)
+JP	0	22:38:44.558	Core 01	2026.12.02 13:05:00   deal #16 buy 0.09 BTCUSD at 59835.56 done (based on order #16)
+MR	0	22:38:44.558	Core 01	2026.12.02 13:05:00   deal performed [#16 buy 0.09 BTCUSD at 59835.56]
+JP	0	22:38:44.558	Core 01	2026.12.02 13:05:00   order performed buy 0.09 at 59835.56 [#16 buy 0.09 BTCUSD at 59835.56]
+FF	0	22:38:44.558	Core 01	2026.12.02 13:05:00   CTrade::OrderSend: market buy 0.09 BTCUSD sl: 59574.71 tp: 60357.26 [done at 59835.56]
+QS	0	22:38:44.558	Core 01	2026.12.02 16:07:37   stop loss triggered #16 buy 0.09 BTCUSD 59835.56 sl: 59574.71 tp: 60357.26 [#17 sell 0.09 BTCUSD at 59574.71]
+ON	0	22:38:44.558	Core 01	2026.12.02 16:07:37   deal #17 sell 0.09 BTCUSD at 59573.31 done (based on order #17)
+EL	0	22:38:44.558	Core 01	2026.12.02 16:07:37   deal performed [#17 sell 0.09 BTCUSD at 59573.31]
+OF	0	22:38:44.558	Core 01	2026.12.02 16:07:37   order performed sell 0.09 at 59573.31 [#17 sell 0.09 BTCUSD at 59574.71]
+FH	0	22:38:44.558	Core 01	2026.12.02 16:55:00   market buy 0.04 BTCUSD sl: 59233.38 tp: 60912.93 (59776.28 / 59793.23)
+LI	0	22:38:44.558	Core 01	2026.12.02 16:55:00   deal #18 buy 0.04 BTCUSD at 59793.23 done (based on order #18)
+MK	0	22:38:44.558	Core 01	2026.12.02 16:55:00   deal performed [#18 buy 0.04 BTCUSD at 59793.23]
+NO	0	22:38:44.558	Core 01	2026.12.02 16:55:00   order performed buy 0.04 at 59793.23 [#18 buy 0.04 BTCUSD at 59793.23]
+DO	0	22:38:44.558	Core 01	2026.12.02 16:55:00   CTrade::OrderSend: market buy 0.04 BTCUSD sl: 59233.38 tp: 60912.93 [done at 59793.23]
+PL	0	22:38:44.558	Core 01	2026.12.02 17:20:27   stop loss triggered #18 buy 0.04 BTCUSD 59793.23 sl: 59233.38 tp: 60912.93 [#19 sell 0.04 BTCUSD at 59233.38]
+EH	0	22:38:44.558	Core 01	2026.12.02 17:20:27   deal #19 sell 0.04 BTCUSD at 59233.09 done (based on order #19)
+QG	0	22:38:44.558	Core 01	2026.12.02 17:20:27   deal performed [#19 sell 0.04 BTCUSD at 59233.09]
+KM	0	22:38:44.558	Core 01	2026.12.02 17:20:27   order performed sell 0.04 at 59233.09 [#19 sell 0.04 BTCUSD at 59233.38]
+CQ	0	22:38:44.558	Core 01	2026.12.03 11:10:00   market buy 0.07 BTCUSD sl: 55609.28 tp: 56546.72 (55904.66 / 55921.76)
+CN	0	22:38:44.558	Core 01	2026.12.03 11:10:00   deal #20 buy 0.07 BTCUSD at 55921.76 done (based on order #20)
+KP	0	22:38:44.558	Core 01	2026.12.03 11:10:00   deal performed [#20 buy 0.07 BTCUSD at 55921.76]
+LE	0	22:38:44.558	Core 01	2026.12.03 11:10:00   order performed buy 0.07 at 55921.76 [#20 buy 0.07 BTCUSD at 55921.76]
+JE	0	22:38:44.558	Core 01	2026.12.03 11:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 55609.28 tp: 56546.72 [done at 55921.76]
+GF	0	22:38:44.558	Core 01	2026.12.03 11:19:30   stop loss triggered #20 buy 0.07 BTCUSD 55921.76 sl: 55609.28 tp: 56546.72 [#21 sell 0.07 BTCUSD at 55609.28]
+KS	0	22:38:44.558	Core 01	2026.12.03 11:19:30   deal #21 sell 0.07 BTCUSD at 55604.50 done (based on order #21)
+FI	0	22:38:44.558	Core 01	2026.12.03 11:19:30   deal performed [#21 sell 0.07 BTCUSD at 55604.50]
+MD	0	22:38:44.558	Core 01	2026.12.03 11:19:30   order performed sell 0.07 at 55604.50 [#21 sell 0.07 BTCUSD at 55609.28]
+RI	0	22:38:44.558	Core 01	2026.12.04 15:35:00   market sell 0.11 BTCUSD sl: 52718.94 tp: 52056.06 (52497.98 / 52515.08)
+OH	0	22:38:44.558	Core 01	2026.12.04 15:35:00   deal #22 sell 0.11 BTCUSD at 52497.98 done (based on order #22)
+CF	0	22:38:44.558	Core 01	2026.12.04 15:35:00   deal performed [#22 sell 0.11 BTCUSD at 52497.98]
+FM	0	22:38:44.558	Core 01	2026.12.04 15:35:00   order performed sell 0.11 at 52497.98 [#22 sell 0.11 BTCUSD at 52497.98]
+DR	0	22:38:44.558	Core 01	2026.12.04 15:35:00   CTrade::OrderSend: market sell 0.11 BTCUSD sl: 52718.94 tp: 52056.06 [done at 52497.98]
+DO	0	22:38:44.558	Core 01	2026.12.04 15:59:03   take profit triggered #22 sell 0.11 BTCUSD 52497.98 sl: 52718.94 tp: 52056.06 [#23 buy 0.11 BTCUSD at 52056.06]
+OD	0	22:38:44.558	Core 01	2026.12.04 15:59:03   deal #23 buy 0.11 BTCUSD at 52055.39 done (based on order #23)
+JN	0	22:38:44.558	Core 01	2026.12.04 15:59:03   deal performed [#23 buy 0.11 BTCUSD at 52055.39]
+KS	0	22:38:44.558	Core 01	2026.12.04 15:59:03   order performed buy 0.11 at 52055.39 [#23 buy 0.11 BTCUSD at 52056.06]
+DP	0	22:38:50.675	Core 01	2026.12.07 11:05:00   market sell 0.17 BTCUSD sl: 48713.12 tp: 48292.49 (48572.91 / 48589.90)
+HP	0	22:38:50.675	Core 01	2026.12.07 11:05:00   deal #24 sell 0.17 BTCUSD at 48572.91 done (based on order #24)
+NN	0	22:38:50.675	Core 01	2026.12.07 11:05:00   deal performed [#24 sell 0.17 BTCUSD at 48572.91]
+ED	0	22:38:50.675	Core 01	2026.12.07 11:05:00   order performed sell 0.17 at 48572.91 [#24 sell 0.17 BTCUSD at 48572.91]
+OE	0	22:38:50.675	Core 01	2026.12.07 11:05:00   CTrade::OrderSend: market sell 0.17 BTCUSD sl: 48713.12 tp: 48292.49 [done at 48572.91]
+KG	0	22:38:50.675	Core 01	2026.12.07 11:14:18   stop loss triggered #24 sell 0.17 BTCUSD 48572.91 sl: 48713.12 tp: 48292.49 [#25 buy 0.17 BTCUSD at 48713.12]
+HM	0	22:38:50.675	Core 01	2026.12.07 11:14:18   deal #25 buy 0.17 BTCUSD at 48713.77 done (based on order #25)
+KG	0	22:38:50.675	Core 01	2026.12.07 11:14:18   deal performed [#25 buy 0.17 BTCUSD at 48713.77]
+DK	0	22:38:50.675	Core 01	2026.12.07 11:14:18   order performed buy 0.17 at 48713.77 [#25 buy 0.17 BTCUSD at 48713.12]
+PH	0	22:38:50.675	Core 01	2026.12.07 11:20:00   market sell 0.13 BTCUSD sl: 48751.31 tp: 48214.97 (48572.53 / 48589.59)
+MK	0	22:38:50.675	Core 01	2026.12.07 11:20:00   deal #26 sell 0.13 BTCUSD at 48572.53 done (based on order #26)
+EQ	0	22:38:50.675	Core 01	2026.12.07 11:20:00   deal performed [#26 sell 0.13 BTCUSD at 48572.53]
+HS	0	22:38:50.675	Core 01	2026.12.07 11:20:00   order performed sell 0.13 at 48572.53 [#26 sell 0.13 BTCUSD at 48572.53]
+LL	0	22:38:50.675	Core 01	2026.12.07 11:20:00   CTrade::OrderSend: market sell 0.13 BTCUSD sl: 48751.31 tp: 48214.97 [done at 48572.53]
+NN	0	22:38:50.675	Core 01	2026.12.07 11:41:18   take profit triggered #26 sell 0.13 BTCUSD 48572.53 sl: 48751.31 tp: 48214.97 [#27 buy 0.13 BTCUSD at 48214.97]
+KE	0	22:38:50.675	Core 01	2026.12.07 11:41:18   deal #27 buy 0.13 BTCUSD at 48211.22 done (based on order #27)
+JO	0	22:38:50.675	Core 01	2026.12.07 11:41:18   deal performed [#27 buy 0.13 BTCUSD at 48211.22]
+PR	0	22:38:50.675	Core 01	2026.12.07 11:41:18   order performed buy 0.13 at 48211.22 [#27 buy 0.13 BTCUSD at 48214.97]
+FL	0	22:38:50.675	Core 01	2026.12.07 13:50:00   market buy 0.07 BTCUSD sl: 47250.73 tp: 48239.29 (47563.21 / 47580.25)
+HM	0	22:38:50.675	Core 01	2026.12.07 13:50:00   deal #28 buy 0.07 BTCUSD at 47580.25 done (based on order #28)
+HG	0	22:38:50.675	Core 01	2026.12.07 13:50:00   deal performed [#28 buy 0.07 BTCUSD at 47580.25]
+QJ	0	22:38:50.675	Core 01	2026.12.07 13:50:00   order performed buy 0.07 at 47580.25 [#28 buy 0.07 BTCUSD at 47580.25]
+DH	0	22:38:50.675	Core 01	2026.12.07 13:50:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47250.73 tp: 48239.29 [done at 47580.25]
+KI	0	22:38:50.675	Core 01	2026.12.07 14:27:20   stop loss triggered #28 buy 0.07 BTCUSD 47580.25 sl: 47250.73 tp: 48239.29 [#29 sell 0.07 BTCUSD at 47250.73]
+JD	0	22:38:50.675	Core 01	2026.12.07 14:27:20   deal #29 sell 0.07 BTCUSD at 47236.48 done (based on order #29)
+GJ	0	22:38:50.675	Core 01	2026.12.07 14:27:20   deal performed [#29 sell 0.07 BTCUSD at 47236.48]
+KI	0	22:38:50.675	Core 01	2026.12.07 14:27:20   order performed sell 0.07 at 47236.48 [#29 sell 0.07 BTCUSD at 47250.73]
+CJ	0	22:38:50.675	Core 01	2026.12.08 11:35:00   market sell 0.19 BTCUSD sl: 47977.10 tp: 47600.54 (47851.58 / 47868.60)
+JM	0	22:38:50.675	Core 01	2026.12.08 11:35:00   deal #30 sell 0.19 BTCUSD at 47851.58 done (based on order #30)
+CS	0	22:38:50.675	Core 01	2026.12.08 11:35:00   deal performed [#30 sell 0.19 BTCUSD at 47851.58]
+PQ	0	22:38:50.675	Core 01	2026.12.08 11:35:00   order performed sell 0.19 at 47851.58 [#30 sell 0.19 BTCUSD at 47851.58]
+NO	0	22:38:50.675	Core 01	2026.12.08 11:35:00   CTrade::OrderSend: market sell 0.19 BTCUSD sl: 47977.10 tp: 47600.54 [done at 47851.58]
+CP	0	22:38:50.675	Core 01	2026.12.08 11:52:41   take profit triggered #30 sell 0.19 BTCUSD 47851.58 sl: 47977.10 tp: 47600.54 [#31 buy 0.19 BTCUSD at 47600.54]
+LS	0	22:38:50.675	Core 01	2026.12.08 11:52:41   deal #31 buy 0.19 BTCUSD at 47598.61 done (based on order #31)
+DM	0	22:38:50.675	Core 01	2026.12.08 11:52:41   deal performed [#31 buy 0.19 BTCUSD at 47598.61]
+KP	0	22:38:50.675	Core 01	2026.12.08 11:52:41   order performed buy 0.19 at 47598.61 [#31 buy 0.19 BTCUSD at 47600.54]
+IF	0	22:38:50.675	Core 01	2026.12.08 13:20:00   market sell 0.2 BTCUSD sl: 47972.81 tp: 47607.56 (47851.06 / 47868.01)
+OG	0	22:38:50.675	Core 01	2026.12.08 13:20:00   deal #32 sell 0.2 BTCUSD at 47851.06 done (based on order #32)
+JI	0	22:38:50.675	Core 01	2026.12.08 13:20:00   deal performed [#32 sell 0.2 BTCUSD at 47851.06]
+LH	0	22:38:50.675	Core 01	2026.12.08 13:20:00   order performed sell 0.2 at 47851.06 [#32 sell 0.2 BTCUSD at 47851.06]
+KQ	0	22:38:50.675	Core 01	2026.12.08 13:20:00   CTrade::OrderSend: market sell 0.20 BTCUSD sl: 47972.81 tp: 47607.56 [done at 47851.06]
+DJ	0	22:38:50.675	Core 01	2026.12.08 14:14:55   stop loss triggered #32 sell 0.2 BTCUSD 47851.06 sl: 47972.81 tp: 47607.56 [#33 buy 0.2 BTCUSD at 47972.81]
+IJ	0	22:38:50.675	Core 01	2026.12.08 14:14:55   deal #33 buy 0.2 BTCUSD at 47974.64 done (based on order #33)
+QH	0	22:38:50.675	Core 01	2026.12.08 14:14:55   deal performed [#33 buy 0.2 BTCUSD at 47974.64]
+DN	0	22:38:50.675	Core 01	2026.12.08 14:14:55   order performed buy 0.2 at 47974.64 [#33 buy 0.2 BTCUSD at 47972.81]
+EO	0	22:38:50.675	Core 01	2026.12.08 14:25:00   market sell 0.08 BTCUSD sl: 48161.26 tp: 47332.93 (47885.15 / 47902.14)
+PN	0	22:38:50.675	Core 01	2026.12.08 14:25:00   deal #34 sell 0.08 BTCUSD at 47885.15 done (based on order #34)
+EL	0	22:38:50.675	Core 01	2026.12.08 14:25:00   deal performed [#34 sell 0.08 BTCUSD at 47885.15]
+FG	0	22:38:50.675	Core 01	2026.12.08 14:25:00   order performed sell 0.08 at 47885.15 [#34 sell 0.08 BTCUSD at 47885.15]
+FH	0	22:38:50.675	Core 01	2026.12.08 14:25:00   CTrade::OrderSend: market sell 0.08 BTCUSD sl: 48161.26 tp: 47332.93 [done at 47885.15]
+CE	0	22:38:50.675	Core 01	2026.12.08 16:33:02   take profit triggered #34 sell 0.08 BTCUSD 47885.15 sl: 48161.26 tp: 47332.93 [#35 buy 0.08 BTCUSD at 47332.93]
+MN	0	22:38:50.675	Core 01	2026.12.08 16:33:02   deal #35 buy 0.08 BTCUSD at 47331.08 done (based on order #35)
+IP	0	22:38:50.675	Core 01	2026.12.08 16:33:02   deal performed [#35 buy 0.08 BTCUSD at 47331.08]
+KE	0	22:38:50.675	Core 01	2026.12.08 16:33:02   order performed buy 0.08 at 47331.08 [#35 buy 0.08 BTCUSD at 47332.93]
+PF	0	22:38:50.675	Core 01	2026.12.09 11:20:00   market sell 0.08 BTCUSD sl: 48612.58 tp: 47744.44 (48323.20 / 48340.18)
+GI	0	22:38:50.675	Core 01	2026.12.09 11:20:00   deal #36 sell 0.08 BTCUSD at 48323.20 done (based on order #36)
+HD	0	22:38:50.675	Core 01	2026.12.09 11:20:00   deal performed [#36 sell 0.08 BTCUSD at 48323.20]
+IN	0	22:38:50.675	Core 01	2026.12.09 11:20:00   order performed sell 0.08 at 48323.20 [#36 sell 0.08 BTCUSD at 48323.20]
+JS	0	22:38:50.675	Core 01	2026.12.09 11:20:00   CTrade::OrderSend: market sell 0.08 BTCUSD sl: 48612.58 tp: 47744.44 [done at 48323.20]
+IM	0	22:38:50.675	Core 01	2026.12.09 12:21:39   stop loss triggered #36 sell 0.08 BTCUSD 48323.20 sl: 48612.58 tp: 47744.44 [#37 buy 0.08 BTCUSD at 48612.58]
+MG	0	22:38:50.675	Core 01	2026.12.09 12:21:39   deal #37 buy 0.08 BTCUSD at 48618.50 done (based on order #37)
+GI	0	22:38:50.675	Core 01	2026.12.09 12:21:39   deal performed [#37 buy 0.08 BTCUSD at 48618.50]
+HL	0	22:38:50.675	Core 01	2026.12.09 12:21:39   order performed buy 0.08 at 48618.50 [#37 buy 0.08 BTCUSD at 48612.58]
+PQ	0	22:38:50.675	Core 01	2026.12.09 13:00:00   market sell 0.03 BTCUSD sl: 49224.44 tp: 47245.61 (48564.83 / 48581.81)
+PQ	0	22:38:50.675	Core 01	2026.12.09 13:00:00   deal #38 sell 0.03 BTCUSD at 48564.83 done (based on order #38)
+QO	0	22:38:50.675	Core 01	2026.12.09 13:00:00   deal performed [#38 sell 0.03 BTCUSD at 48564.83]
+IE	0	22:38:50.675	Core 01	2026.12.09 13:00:00   order performed sell 0.03 at 48564.83 [#38 sell 0.03 BTCUSD at 48564.83]
+KJ	0	22:38:50.675	Core 01	2026.12.09 13:00:00   CTrade::OrderSend: market sell 0.03 BTCUSD sl: 49224.44 tp: 47245.61 [done at 48564.83]
+QF	0	22:38:50.675	Core 01	2026.12.09 14:38:01   stop loss triggered #38 sell 0.03 BTCUSD 48564.83 sl: 49224.44 tp: 47245.61 [#39 buy 0.03 BTCUSD at 49224.44]
+DL	0	22:38:50.675	Core 01	2026.12.09 14:38:01   deal #39 buy 0.03 BTCUSD at 49227.87 done (based on order #39)
+DF	0	22:38:50.675	Core 01	2026.12.09 14:38:01   deal performed [#39 buy 0.03 BTCUSD at 49227.87]
+QD	0	22:38:50.675	Core 01	2026.12.09 14:38:01   order performed buy 0.03 at 49227.87 [#39 buy 0.03 BTCUSD at 49224.44]
+RF	0	22:38:52.734	Core 01	2026.12.10 11:05:00   market buy 0.19 BTCUSD sl: 47499.14 tp: 47871.68 (47606.24 / 47623.32)
+EG	0	22:38:52.734	Core 01	2026.12.10 11:05:00   deal #40 buy 0.19 BTCUSD at 47623.32 done (based on order #40)
+OI	0	22:38:52.734	Core 01	2026.12.10 11:05:00   deal performed [#40 buy 0.19 BTCUSD at 47623.32]
+OL	0	22:38:52.734	Core 01	2026.12.10 11:05:00   order performed buy 0.19 at 47623.32 [#40 buy 0.19 BTCUSD at 47623.32]
+CR	0	22:38:52.734	Core 01	2026.12.10 11:05:00   CTrade::OrderSend: market buy 0.19 BTCUSD sl: 47499.14 tp: 47871.68 [done at 47623.32]
+IN	0	22:38:52.734	Core 01	2026.12.10 11:41:22   take profit triggered #40 buy 0.19 BTCUSD 47623.32 sl: 47499.14 tp: 47871.68 [#41 sell 0.19 BTCUSD at 47871.68]
+PJ	0	22:38:52.734	Core 01	2026.12.10 11:41:22   deal #41 sell 0.19 BTCUSD at 47876.97 done (based on order #41)
+OP	0	22:38:52.734	Core 01	2026.12.10 11:41:22   deal performed [#41 sell 0.19 BTCUSD at 47876.97]
+CR	0	22:38:52.734	Core 01	2026.12.10 11:41:22   order performed sell 0.19 at 47876.97 [#41 sell 0.19 BTCUSD at 47871.68]
+CO	0	22:38:52.734	Core 01	2026.12.10 17:05:00   market buy 0.15 BTCUSD sl: 47475.49 tp: 47965.87 (47621.84 / 47638.95)
+PL	0	22:38:52.734	Core 01	2026.12.10 17:05:00   deal #42 buy 0.15 BTCUSD at 47638.95 done (based on order #42)
+DF	0	22:38:52.734	Core 01	2026.12.10 17:05:00   deal performed [#42 buy 0.15 BTCUSD at 47638.95]
+MK	0	22:38:52.734	Core 01	2026.12.10 17:05:00   order performed buy 0.15 at 47638.95 [#42 buy 0.15 BTCUSD at 47638.95]
+CK	0	22:38:52.734	Core 01	2026.12.10 17:05:00   CTrade::OrderSend: market buy 0.15 BTCUSD sl: 47475.49 tp: 47965.87 [done at 47638.95]
+IH	0	22:38:52.734	Core 01	2026.12.10 17:06:31   stop loss triggered #42 buy 0.15 BTCUSD 47638.95 sl: 47475.49 tp: 47965.87 [#43 sell 0.15 BTCUSD at 47475.49]
+PE	0	22:38:52.734	Core 01	2026.12.10 17:06:31   deal #43 sell 0.15 BTCUSD at 47475.19 done (based on order #43)
+EK	0	22:38:52.734	Core 01	2026.12.10 17:06:31   deal performed [#43 sell 0.15 BTCUSD at 47475.19]
+HI	0	22:38:52.734	Core 01	2026.12.10 17:06:31   order performed sell 0.15 at 47475.19 [#43 sell 0.15 BTCUSD at 47475.49]
+DD	0	22:38:52.734	Core 01	2026.12.10 17:10:00   market buy 0.07 BTCUSD sl: 47341.23 tp: 48306.21 (47645.91 / 47662.89)
+ME	0	22:38:52.734	Core 01	2026.12.10 17:10:00   deal #44 buy 0.07 BTCUSD at 47662.89 done (based on order #44)
+CO	0	22:38:52.734	Core 01	2026.12.10 17:10:00   deal performed [#44 buy 0.07 BTCUSD at 47662.89]
+MR	0	22:38:52.734	Core 01	2026.12.10 17:10:00   order performed buy 0.07 at 47662.89 [#44 buy 0.07 BTCUSD at 47662.89]
+JP	0	22:38:52.734	Core 01	2026.12.10 17:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47341.23 tp: 48306.21 [done at 47662.89]
+FQ	0	22:38:52.734	Core 01	2026.12.10 17:32:48   stop loss triggered #44 buy 0.07 BTCUSD 47662.89 sl: 47341.23 tp: 48306.21 [#45 sell 0.07 BTCUSD at 47341.23]
+DL	0	22:38:52.734	Core 01	2026.12.10 17:32:48   deal #45 sell 0.07 BTCUSD at 47335.38 done (based on order #45)
+OR	0	22:38:52.734	Core 01	2026.12.10 17:32:48   deal performed [#45 sell 0.07 BTCUSD at 47335.38]
+CP	0	22:38:52.734	Core 01	2026.12.10 17:32:48   order performed sell 0.07 at 47335.38 [#45 sell 0.07 BTCUSD at 47341.23]
+HE	0	22:38:52.734	Core 01	2026.12.11 13:25:00   market sell 0.11 BTCUSD sl: 47120.47 tp: 46464.13 (46901.69 / 46918.71)
+FE	0	22:38:52.734	Core 01	2026.12.11 13:25:00   deal #46 sell 0.11 BTCUSD at 46901.69 done (based on order #46)
+LK	0	22:38:52.734	Core 01	2026.12.11 13:25:00   deal performed [#46 sell 0.11 BTCUSD at 46901.69]
+JI	0	22:38:52.734	Core 01	2026.12.11 13:25:00   order performed sell 0.11 at 46901.69 [#46 sell 0.11 BTCUSD at 46901.69]
+PF	0	22:38:52.734	Core 01	2026.12.11 13:25:00   CTrade::OrderSend: market sell 0.11 BTCUSD sl: 47120.47 tp: 46464.13 [done at 46901.69]
+OK	0	22:38:52.734	Core 01	2026.12.11 16:06:04   take profit triggered #46 sell 0.11 BTCUSD 46901.69 sl: 47120.47 tp: 46464.13 [#47 buy 0.11 BTCUSD at 46464.13]
+EK	0	22:38:52.734	Core 01	2026.12.11 16:06:04   deal #47 buy 0.11 BTCUSD at 46453.95 done (based on order #47)
+NE	0	22:38:52.734	Core 01	2026.12.11 16:06:04   deal performed [#47 buy 0.11 BTCUSD at 46453.95]
+CH	0	22:38:52.734	Core 01	2026.12.11 16:06:04   order performed buy 0.11 at 46453.95 [#47 buy 0.11 BTCUSD at 46464.13]
+DR	0	22:38:52.734	Core 01	2026.12.11 17:25:00   market buy 0.04 BTCUSD sl: 45644.50 tp: 47452.99 (46230.22 / 46247.33)
+LS	0	22:38:52.734	Core 01	2026.12.11 17:25:00   deal #48 buy 0.04 BTCUSD at 46247.33 done (based on order #48)
+RM	0	22:38:52.734	Core 01	2026.12.11 17:25:00   deal performed [#48 buy 0.04 BTCUSD at 46247.33]
+PP	0	22:38:52.734	Core 01	2026.12.11 17:25:00   order performed buy 0.04 at 46247.33 [#48 buy 0.04 BTCUSD at 46247.33]
+CF	0	22:38:52.734	Core 01	2026.12.11 17:25:00   CTrade::OrderSend: market buy 0.04 BTCUSD sl: 45644.50 tp: 47452.99 [done at 46247.33]
+EL	0	22:38:52.734	Core 01	2026.12.11 23:00:00   market sell 0.04 BTCUSD, close #48 (46513.33 / 46530.39)
+RG	0	22:38:52.734	Core 01	2026.12.11 23:00:00   deal #49 sell 0.04 BTCUSD at 46513.33 done (based on order #49)
+ME	0	22:38:52.734	Core 01	2026.12.11 23:00:00   deal performed [#49 sell 0.04 BTCUSD at 46513.33]
+CH	0	22:38:52.734	Core 01	2026.12.11 23:00:00   order performed sell 0.04 at 46513.33 [#49 sell 0.04 BTCUSD at 46513.33]
+DS	0	22:38:52.734	Core 01	2026.12.11 23:00:00   CTrade::OrderSend: market sell 0.04 position #48 BTCUSD [done at 46513.33]
+PS	0	22:38:52.734	Core 01	final balance 9938.23 USD
+CF	0	22:38:52.734	Core 01	2026.12.11 23:59:58   RESOURCE_TELEMETRY unclosed=0
+OS	0	22:38:52.734	Core 01	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:02:14.536. Test passed in 0:00:20.407 (including ticks preprocessing 0:00:04.172).
+QF	0	22:38:52.734	Core 01	BTCUSD,M5: total time from login to stop testing 0:02:34.943 (including 0:02:14.536 for history data synchronization)
+RQ	0	22:38:52.734	Core 01	490 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+OF	0	22:38:52.734	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\RSC102_20261215T160558043987Z_USD10000\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+PR	0	22:38:56.788	Core 01	test Experts\Resource\ResourceNYResearch.ex5 on BTCUSD,M5 thread finished
+FE	0	22:39:18.311	Tester	automatic testing finished
+PL	0	22:39:18.313	Core 01	connection closed

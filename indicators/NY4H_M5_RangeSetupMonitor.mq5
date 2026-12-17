@@ -1,10 +1,11 @@
 ﻿//+------------------------------------------------------------------+
 //|                                    NY4H_M5_RangeSetupMonitor.mq5 |
 //|     Multi-symbol NY 00-04H range + M5 sweep-reclaim setup monitor |
+//|     v1.10: M5/H1 range builder, bias toggle, auto US EST/EDT      |
 //+------------------------------------------------------------------+
 #property copyright "NY4H M5 RangeSetupMonitor"
 #property link      ""
-#property version   "1.00"
+#property version   "1.10"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -22,15 +23,20 @@ enum ENUM_BIAS_MODE
 
 //--- Inputs
 input string            InpSymbols          = "EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD"; // Watchlist (comma-separated)
-input int               InpNyServerShift    = -7;     // NY offset from broker server time (hours)
+input bool              InpAutoDstNY        = true;   // Compute US EST/EDT offset dynamically
+input int               InpNyServerShift    = -7;     // Fallback NY offset from server (hours) when AutoDst=off
+input int               InpRangeStartMin    = 0;      // Range start, minutes from 00:00 NY
+input int               InpRangeEndMin      = 240;    // Range end, minutes from 00:00 NY (240 = 04:00)
 input int               InpSessionEndHourNY = 16;     // Session window end hour in NY (0..23)
 input bool              InpSkipNyWeekend    = true;   // Skip Sat/Sun for FX/metals (crypto is always exempt)
-input ENUM_RECLAIM_MODE InpReclaimMode    = RECLAIM_OUTSIDE_CLOSE; // Sweep arming mode
+input bool              InpBuildRangeFromM5 = true;   // true = 48x M5 bars, false = 4x H1 bars
+input ENUM_RECLAIM_MODE InpReclaimMode      = RECLAIM_OUTSIDE_CLOSE; // Sweep arming mode
 input int               InpMaxReclaimBars   = 12;     // Max M5 bars allowed to reclaim after arming
 input int               InpAtrPeriod        = 14;     // M5 ATR period for stop buffer
 input double            InpStopBufferAtr    = 0.25;   // Stop buffer = extreme +/- (BufferAtr * ATR + spread)
+input double            InpTargetR          = 2.0;    // TP = entry +/- TargetR * risk
 input double            InpMaxSpreadRatio   = 0.15;   // Max allowed Spread / Risk ratio (0.15 = 15%, 0 = off)
-input bool              InpUseH1BiasFilter  = true;   // Filter reclaims by H1 EMA bias
+input bool              InpUseH1Bias        = false;  // Filter reclaims by H1 EMA bias (false = pure M5)
 input int               InpEmaPeriod        = 50;     // H1 EMA period
 input ENUM_BIAS_MODE    InpBiasMode         = BIAS_AT_SIGNAL; // When to evaluate H1 EMA bias
 input int               InpLookbackM5Bars   = 600;    // M5 bars fetched per symbol
@@ -62,11 +68,71 @@ datetime           g_lastScanTime = 0;
 string             g_prefix       = "NY4H_SCAN_";
 
 //+------------------------------------------------------------------+
-//| Convert server datetime to NY datetime (fixed offset shift)      |
+//| US Eastern offset (EST -5h / EDT -4h) for a UTC-referenced time  |
+//+------------------------------------------------------------------+
+int UsEasternOffsetSec(const datetime refTime)
+  {
+   MqlDateTime dt;
+   TimeToStruct(refTime, dt);
+   int year = dt.year;
+
+   // DST starts 02:00 local EST on the second Sunday of March = 07:00 UTC
+   MqlDateTime m;
+   ZeroMemory(m);
+   m.year = year; m.mon = 3; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = ((7 - m.day_of_week) % 7 + 1) + 7;
+   m.hour = 7; m.min = 0; m.sec = 0;
+   datetime dstStartUtc = StructToTime(m);
+
+   // DST ends 02:00 local EDT on the first Sunday of November = 06:00 UTC
+   ZeroMemory(m);
+   m.year = year; m.mon = 11; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = (7 - m.day_of_week) % 7 + 1;
+   m.hour = 6; m.min = 0; m.sec = 0;
+   datetime dstEndUtc = StructToTime(m);
+
+   return (refTime >= dstStartUtc && refTime < dstEndUtc) ? (-4 * 3600) : (-5 * 3600);
+  }
+
+//+------------------------------------------------------------------+
+//| NY <-> server offset in seconds                                  |
+//| Manual mode uses InpNyServerShift hours; auto mode derives the    |
+//| broker's GMT offset from TimeCurrent/TimeGMT then applies NY.     |
+//+------------------------------------------------------------------+
+long NyShiftSeconds(const datetime anchorServerTime)
+  {
+   if(!InpAutoDstNY)
+      return (long)InpNyServerShift * 3600;
+
+   datetime nowSrv = TimeCurrent();
+   datetime nowGmt = TimeGMT();
+   if(nowSrv <= 0 || nowGmt <= 0)
+      return (long)InpNyServerShift * 3600;
+
+   long srvMinusGmt = (long)nowSrv - (long)nowGmt;
+   datetime anchor  = (anchorServerTime > 0) ? anchorServerTime : nowSrv;
+   // NY offset vs broker server, expressed on the GMT-aligned timeline
+   long nyMinusGmt  = (long)UsEasternOffsetSec((datetime)((long)anchor - srvMinusGmt));
+   return nyMinusGmt - srvMinusGmt;
+  }
+
+//+------------------------------------------------------------------+
+//| Convert server datetime to NY datetime                           |
 //+------------------------------------------------------------------+
 datetime NyFromServer(const datetime serverTime)
   {
-   return (datetime)((long)serverTime + (long)InpNyServerShift * 3600);
+   return (datetime)((long)serverTime + NyShiftSeconds(serverTime));
+  }
+
+//+------------------------------------------------------------------+
+//| Convert NY datetime to server datetime                           |
+//+------------------------------------------------------------------+
+datetime ServerFromNy(const datetime nyTime)
+  {
+   datetime provisional = (datetime)((long)nyTime - NyShiftSeconds(TimeCurrent()));
+   return (datetime)((long)nyTime - NyShiftSeconds(provisional));
   }
 
 //+------------------------------------------------------------------+
@@ -100,16 +166,58 @@ bool IsSkippedWeekend(const datetime nyTime, const string sym)
   }
 
 //+------------------------------------------------------------------+
-//| Find index of bar whose timestamp contains targetTime            |
+//| Aggregate highs/lows of bars whose NY timestamp falls in the      |
+//| requested [rangeStartNy, rangeEndNy) window. Returns false when   |
+//| coverage is short or the window is still forming.                |
 //+------------------------------------------------------------------+
-int FindBarContaining(const MqlRates &rates[], const int count, const datetime targetTime, const int tfSec)
+bool BuildRangeFromRates(const MqlRates &rates[], const int count, const int tfSec,
+                         const datetime rangeStartNy, const datetime rangeEndNy,
+                         const datetime serverNow, const int minBars,
+                         double &outHigh, double &outLow, string &reason)
   {
+   outHigh = 0.0;
+   outLow  = 0.0;
+   reason  = "RNG_INVAL";
+
+   if(count <= 0)
+     {
+      reason = "NO_RATES";
+      return false;
+     }
+
+   double hi = -DBL_MAX;
+   double lo = DBL_MAX;
+   int used = 0;
+
    for(int i = 0; i < count; i++)
      {
-      if(rates[i].time <= targetTime && targetTime < rates[i].time + tfSec)
-         return i;
+      datetime barNy = NyFromServer(rates[i].time);
+      if(barNy < rangeStartNy)
+         continue;
+      if(barNy >= rangeEndNy)
+         break;
+      if(rates[i].time + tfSec > serverNow) // bar still forming
+        {
+         reason = "RANGE_FORMING";
+         return false;
+        }
+      if(rates[i].high > hi)
+         hi = rates[i].high;
+      if(rates[i].low < lo)
+         lo = rates[i].low;
+      used++;
      }
-   return -1;
+
+   if(used < minBars || hi <= lo)
+     {
+      reason = "RNG_INCOMPLETE";
+      return false;
+     }
+
+   outHigh = hi;
+   outLow  = lo;
+   reason  = "OK";
+   return true;
   }
 
 //+------------------------------------------------------------------+
@@ -144,7 +252,7 @@ double CalcWilderAtrAt(const MqlRates &rates[], const int count, const int idx, 
 //+------------------------------------------------------------------+
 int GetSymbolH1Bias(const string sym, const int emaHandle, const datetime targetServerTime)
   {
-   if(!InpUseH1BiasFilter || emaHandle == INVALID_HANDLE)
+   if(!InpUseH1Bias || emaHandle == INVALID_HANDLE)
       return 0;
 
    double emaBuf[];
@@ -216,14 +324,15 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
    ArraySetAsSeries(h1, false);
 
    int m5Count = CopyRates(st.symbol, PERIOD_M5, 0, InpLookbackM5Bars, m5);
-   int h1Count = CopyRates(st.symbol, PERIOD_H1, 0, 240, h1);
-   if(m5Count < 30 || h1Count < 6)
+      int h1Count = InpBuildRangeFromM5 ? 0 : CopyRates(st.symbol, PERIOD_H1, 0, 240, h1);
+      if(InpBuildRangeFromM5 ? (m5Count < 30) : (h1Count < 6))
       return;
 
    datetime nyNow = NyFromServer(serverNow);
    datetime nyTodayStart = DayStart(nyNow);
-   datetime cutoffNy = nyTodayStart + (datetime)(4 * 3600);
-   datetime sessionEndNy = nyTodayStart + (datetime)(InpSessionEndHourNY * 3600);
+      datetime rangeStartNy = nyTodayStart + (datetime)((long)InpRangeStartMin * 60);
+      datetime cutoffNy     = nyTodayStart + (datetime)((long)InpRangeEndMin * 60);
+      datetime sessionEndNy = nyTodayStart + (datetime)((long)InpSessionEndHourNY * 3600);
 
    if(IsSkippedWeekend(nyTodayStart, st.symbol))
      {
@@ -234,35 +343,31 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
 
    if(nyNow < cutoffNy)
      {
-      st.stateLabel = "WAIT_0400NY";
+         st.stateLabel = StringFormat("WAIT_%02d%02dNY", InpRangeEndMin / 60, InpRangeEndMin % 60);
       st.rowColor   = clrGold;
       return;
      }
 
-   //--- Build 00:00..03:00 NY 4H range from 4 H1 bars
-   double rh = -DBL_MAX;
-   double rl = DBL_MAX;
-   bool complete4H = true;
+      //--- Build the NY range from M5 (48 bars) or H1 (4 bars) per InpBuildRangeFromM5
+      double rh = 0.0;
+      double rl = 0.0;
+      string rngReason = "OK";
+      bool rngOk = false;
 
-   for(int h = 0; h < 4; h++)
+      if(InpBuildRangeFromM5)
      {
-      datetime barNy = nyTodayStart + (datetime)(h * 3600);
-      datetime barServer = barNy - (datetime)(InpNyServerShift * 3600);
-      int idx = FindBarContaining(h1, h1Count, barServer, 3600);
-      if(idx < 0 || (h1[idx].time + 3600) > serverNow)
-        {
-         complete4H = false;
-         break;
-        }
-      if(h1[idx].high > rh)
-         rh = h1[idx].high;
-      if(h1[idx].low < rl)
-         rl = h1[idx].low;
+         int expectedBars = MathMax(1, (InpRangeEndMin - InpRangeStartMin) / 5);
+         int minBars      = MathMax(1, (int)MathFloor(expectedBars * 0.80));
+         rngOk = BuildRangeFromRates(m5, m5Count, 300, rangeStartNy, cutoffNy,
+                                     serverNow, minBars, rh, rl, rngReason);
      }
+      else
+         rngOk = BuildRangeFromRates(h1, h1Count, 3600, rangeStartNy, cutoffNy,
+                                     serverNow, 4, rh, rl, rngReason);
 
-   if(!complete4H || rh <= rl)
+      if(!rngOk)
      {
-      st.stateLabel = "RNG_INVAL";
+         st.stateLabel = rngReason;
       st.rowColor   = clrSilver;
       return;
      }
@@ -273,7 +378,7 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
 
    long spreadPts = SymbolInfoInteger(st.symbol, SYMBOL_SPREAD);
    double spreadPrice = (spreadPts > 0) ? ((double)spreadPts * point) : 0.0;
-   int cutoffBias = GetSymbolH1Bias(st.symbol, st.emaHandle, cutoffNy - (datetime)(InpNyServerShift * 3600));
+   int cutoffBias = GetSymbolH1Bias(st.symbol, st.emaHandle, ServerFromNy(cutoffNy));
 
    //--- Sweep -> reclaim state machine on closed M5 bars in [04:00 NY, sessionEndNy)
    // pending: 0 = flat, +1 = swept above rangeHigh, -1 = swept below rangeLow
@@ -324,12 +429,12 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
          st.spreadToRisk = sprRatio;
 
          int sigBias = (InpBiasMode == BIAS_AT_CUTOFF) ? cutoffBias : GetSymbolH1Bias(st.symbol, st.emaHandle, m5[i].time);
-         bool biasOk = (!InpUseH1BiasFilter || sigBias == -1);
+         bool biasOk = (!InpUseH1Bias || sigBias == -1);
          bool sprOk  = (InpMaxSpreadRatio <= 0.0 || sprRatio <= InpMaxSpreadRatio);
 
          if(risk > 0.0 && biasOk && sprOk)
            {
-            double tpPrice = entryPrice - (2.0 * risk);
+            double tpPrice = entryPrice - (InpTargetR * risk);
             st.stateLabel = "SELL_RECLAIM";
             st.rowColor   = clrLimeGreen;
             FireNewReclaimAlert(st, "SELL_RECLAIM", m5[i].time, entryPrice, slPrice, tpPrice, sprRatio);
@@ -361,12 +466,12 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
          st.spreadToRisk = sprRatio;
 
          int sigBias = (InpBiasMode == BIAS_AT_CUTOFF) ? cutoffBias : GetSymbolH1Bias(st.symbol, st.emaHandle, m5[i].time);
-         bool biasOk = (!InpUseH1BiasFilter || sigBias == +1);
+         bool biasOk = (!InpUseH1Bias || sigBias == +1);
          bool sprOk  = (InpMaxSpreadRatio <= 0.0 || sprRatio <= InpMaxSpreadRatio);
 
          if(risk > 0.0 && biasOk && sprOk)
            {
-            double tpPrice = entryPrice + (2.0 * risk);
+            double tpPrice = entryPrice + (InpTargetR * risk);
             st.stateLabel = "BUY_RECLAIM";
             st.rowColor   = clrLimeGreen;
             FireNewReclaimAlert(st, "BUY_RECLAIM", m5[i].time, entryPrice, slPrice, tpPrice, sprRatio);
@@ -438,6 +543,18 @@ void ScanSymbol(SymbolScannerState &st, const datetime serverNow)
   }
 
 //+------------------------------------------------------------------+
+//| Split a symbol CSV list. Semicolon or pipe also accepted so the   |
+//| list can be passed through contexts that reserve commas.          |
+//+------------------------------------------------------------------+
+int SplitSymbolList(const string csv, string &parts[])
+  {
+   string normalized = csv;
+   StringReplace(normalized, ";", ",");
+   StringReplace(normalized, "|", ",");
+   return StringSplit(normalized, ',', parts);
+  }
+
+//+------------------------------------------------------------------+
 //| Upsert chart text label                                          |
 //+------------------------------------------------------------------+
 void UpsertLabel(const string name, const int x, const int y, const string text, const color clr, const bool bold = false)
@@ -469,7 +586,12 @@ void RenderDashboard(const datetime serverNow)
    string nyClock = TimeToString(NyFromServer(serverNow), TIME_MINUTES);
 
    UpsertLabel("TITLE", InpCornerX, InpCornerY,
-               StringFormat("NY4H M5 RANGE SETUP | NY %s | End %02d:00 NY", nyClock, InpSessionEndHourNY),
+                  StringFormat("NY4H M5 RANGE SETUP | NY %s | Rng %02d:%02d-%02d:%02d | %s | Bias %s",
+                               nyClock,
+                               InpRangeStartMin / 60, InpRangeStartMin % 60,
+                               InpRangeEndMin / 60, InpRangeEndMin % 60,
+                               InpBuildRangeFromM5 ? "M5" : "H1",
+                               InpUseH1Bias ? "H1" : "OFF"),
                clrWhite, true);
    UpsertLabel("HDR", InpCornerX, InpCornerY + step,
                StringFormat("%-12s %-14s %-10s %-10s", "SYMBOL", "STATE", "SPR/RISK", "LAST_ALERT"),
@@ -500,7 +622,7 @@ void RenderDashboard(const datetime serverNow)
 int OnInit()
   {
    string parts[];
-   int rawCount = StringSplit(InpSymbols, ',', parts);
+   int rawCount = SplitSymbolList(InpSymbols, parts);
    ArrayResize(g_states, 0);
 
    for(int i = 0; i < rawCount; i++)
@@ -515,7 +637,7 @@ int OnInit()
       int idx = ArraySize(g_states);
       ArrayResize(g_states, idx + 1);
       g_states[idx].symbol           = s;
-      g_states[idx].emaHandle        = iMA(s, PERIOD_H1, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+      g_states[idx].emaHandle        = (InpUseH1Bias ? iMA(s, PERIOD_H1, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE) : INVALID_HANDLE);
       g_states[idx].lastAlertBarTime = 0;
       g_states[idx].lastSignalText   = "";
       g_states[idx].stateLabel       = "INIT";
@@ -529,7 +651,7 @@ int OnInit()
      {
       ArrayResize(g_states, 1);
       g_states[0].symbol           = _Symbol;
-      g_states[0].emaHandle        = iMA(_Symbol, PERIOD_H1, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+      g_states[0].emaHandle        = (InpUseH1Bias ? iMA(_Symbol, PERIOD_H1, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE) : INVALID_HANDLE);
       g_states[0].lastAlertBarTime = 0;
       g_states[0].lastSignalText   = "";
       g_states[0].stateLabel       = "INIT";

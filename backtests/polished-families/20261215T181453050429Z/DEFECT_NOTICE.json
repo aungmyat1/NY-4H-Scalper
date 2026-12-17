@@ -1,0 +1,13 @@
+{
+  "classification": "EXECUTION_DEFECT_DIAGNOSTIC_NOT_PERFORMANCE_BASELINE",
+  "defect": "Successful OrderCheck return code0 incorrectly rejected by shared helper",
+  "reference": "https://www.mql5.com/en/docs/trading/ordercheck",
+  "H4_block_counts": {
+    "missing_day_start_anchor_wait_next_NY_day": 1,
+    "H1_direction": 70,
+    "order_check_0_": 26,
+    "spread": 4
+  },
+  "remedy": "Separate execution-fix run; no trading-rule/parameter changes",
+  "source_preserved": true
+}

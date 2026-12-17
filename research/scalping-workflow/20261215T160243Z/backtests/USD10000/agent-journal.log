@@ -1,0 +1,285 @@
+CS	0	22:36:17.662	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	22:36:17.663	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 44 / 234 Gb disk, UAC, GMT+6
+CS	0	22:36:17.666	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	22:36:17.673	Startup	cloud network mode is off
+CS	0	22:36:17.673	Startup	initialization finished
+CS	0	22:36:17.774	127.0.0.1	login (build 6410)
+CS	0	22:36:17.789	Network	38288 bytes of account info loaded
+CS	0	22:36:17.789	Network	1478 bytes of tester parameters loaded
+CS	0	22:36:17.790	Network	12484 bytes of input parameters loaded
+CS	0	22:36:17.810	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	22:36:17.811	Tester	expert file added: Experts\Resource\ResourceNYResearch.ex5. 48660 bytes loaded
+CS	0	22:36:17.824	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	22:36:17.824	Tester	successfully initialized
+CS	0	22:36:17.824	Network	57 Kb of total initialization data received
+CS	0	22:36:17.824	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	22:36:17.853	Symbols	BTCUSD: symbol to be synchronized
+CS	0	22:36:17.854	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	22:36:18.956	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.095
+CS	0	22:36:18.956	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	22:36:18.957	Ticks	BTCUSD: ticks synchronization started
+CS	0	22:38:32.344	Ticks	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:02:13.390
+CS	0	22:38:32.344	Ticks	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+CS	0	22:38:33.121	History	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CS	0	22:38:33.121	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	22:38:33.424	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	22:38:33.424	Tester	BTCUSD,M5: testing of Experts\Resource\ResourceNYResearch.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	22:38:33.424	Tester	  === Session & 4H Range ====
+CS	0	22:38:33.424	Tester	  InpNyUtcOffsetHours=-7
+CS	0	22:38:33.424	Tester	  InpEntryStartHourNY=4
+CS	0	22:38:33.424	Tester	  InpEntryEndHourNY=16
+CS	0	22:38:33.424	Tester	  InpSkipWeekendsNY=true
+CS	0	22:38:33.424	Tester	  InpMaxReclaimBars=0
+CS	0	22:38:33.424	Tester	  === Entry, Stop & Target ====
+CS	0	22:38:33.424	Tester	  InpRewardToRisk=2.0
+CS	0	22:38:33.424	Tester	  InpUseStopBuffer=false
+CS	0	22:38:33.424	Tester	  InpAtrBufferMult=0.30
+CS	0	22:38:33.424	Tester	  InpAtrPeriod=14
+CS	0	22:38:33.424	Tester	  InpAddSpreadToStop=false
+CS	0	22:38:33.424	Tester	  InpMaxSpreadToSlPct=15.0
+CS	0	22:38:33.424	Tester	  === Risk & Daily Limits ====
+CS	0	22:38:33.424	Tester	  InpRiskPctEquity=0.25
+CS	0	22:38:33.424	Tester	  InpMaxMinLotRiskUsd=35.0
+CS	0	22:38:33.424	Tester	  InpMaxFillsPerDay=3
+CS	0	22:38:33.424	Tester	  InpHaltOnDailyWinner=false
+CS	0	22:38:33.424	Tester	  InpDailyWinnerUsd=40.0
+CS	0	22:38:33.424	Tester	  InpHaltOnEquityLossPct=true
+CS	0	22:38:33.424	Tester	  InpEquityLossPct=2.0
+CS	0	22:38:33.424	Tester	  InpMagicNumber=20261215
+CS	0	22:38:33.424	Tester	  InpDeviationPoints=20
+CS	0	22:38:33.424	Tester	  InpResearchTrack=USD10000
+CS	0	22:38:33.614	ResourceNYResearch (BTCUSD,M5)	2026.11.30 00:00:00   RESOURCE_ADAPTER tester only; symbol-supported filling; measurement hooks only
+CS	0	22:38:37.849	Ticks	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+CS	0	22:38:38.751	History	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CS	0	22:38:38.908	History	BTCUSD,H1: 8 bars from 2026.11.30 00:00 to 2026.11.30 07:00 added
+CS	0	22:38:38.908	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	22:38:38.988	Trade	2026.11.30 11:20:00   market buy 0.14 BTCUSD sl: 59258.88 tp: 59777.61 (59414.67 / 59431.79)
+CS	0	22:38:38.988	Trades	2026.11.30 11:20:00   deal #2 buy 0.14 BTCUSD at 59431.79 done (based on order #2)
+CS	0	22:38:38.988	Trade	2026.11.30 11:20:00   deal performed [#2 buy 0.14 BTCUSD at 59431.79]
+CS	0	22:38:38.988	Trade	2026.11.30 11:20:00   order performed buy 0.14 at 59431.79 [#2 buy 0.14 BTCUSD at 59431.79]
+CS	0	22:38:38.988	ResourceNYResearch (BTCUSD,M5)	2026.11.30 11:20:00   CTrade::OrderSend: market buy 0.14 BTCUSD sl: 59258.88 tp: 59777.61 [done at 59431.79]
+CS	0	22:38:39.003	Trade	2026.11.30 11:26:00   stop loss triggered #2 buy 0.14 BTCUSD 59431.79 sl: 59258.88 tp: 59777.61 [#3 sell 0.14 BTCUSD at 59258.88]
+CS	0	22:38:39.003	Trades	2026.11.30 11:26:00   deal #3 sell 0.14 BTCUSD at 59257.41 done (based on order #3)
+CS	0	22:38:39.003	Trade	2026.11.30 11:26:00   deal performed [#3 sell 0.14 BTCUSD at 59257.41]
+CS	0	22:38:39.003	Trade	2026.11.30 11:26:00   order performed sell 0.14 at 59257.41 [#3 sell 0.14 BTCUSD at 59258.88]
+CS	0	22:38:39.003	Trade	2026.11.30 12:10:00   market buy 0.09 BTCUSD sl: 59236.98 tp: 60052.56 (59491.81 / 59508.84)
+CS	0	22:38:39.003	Trades	2026.11.30 12:10:00   deal #4 buy 0.09 BTCUSD at 59508.84 done (based on order #4)
+CS	0	22:38:39.003	Trade	2026.11.30 12:10:00   deal performed [#4 buy 0.09 BTCUSD at 59508.84]
+CS	0	22:38:39.003	Trade	2026.11.30 12:10:00   order performed buy 0.09 at 59508.84 [#4 buy 0.09 BTCUSD at 59508.84]
+CS	0	22:38:39.003	ResourceNYResearch (BTCUSD,M5)	2026.11.30 12:10:00   CTrade::OrderSend: market buy 0.09 BTCUSD sl: 59236.98 tp: 60052.56 [done at 59508.84]
+CS	0	22:38:39.035	Trade	2026.11.30 14:06:33   stop loss triggered #4 buy 0.09 BTCUSD 59508.84 sl: 59236.98 tp: 60052.56 [#5 sell 0.09 BTCUSD at 59236.98]
+CS	0	22:38:39.035	Trades	2026.11.30 14:06:33   deal #5 sell 0.09 BTCUSD at 59227.44 done (based on order #5)
+CS	0	22:38:39.035	Trade	2026.11.30 14:06:33   deal performed [#5 sell 0.09 BTCUSD at 59227.44]
+CS	0	22:38:39.035	Trade	2026.11.30 14:06:33   order performed sell 0.09 at 59227.44 [#5 sell 0.09 BTCUSD at 59236.98]
+CS	0	22:38:39.051	Trade	2026.11.30 14:30:00   market buy 0.05 BTCUSD sl: 58998.57 tp: 60317.37 (59421.07 / 59438.17)
+CS	0	22:38:39.051	Trades	2026.11.30 14:30:00   deal #6 buy 0.05 BTCUSD at 59438.17 done (based on order #6)
+CS	0	22:38:39.051	Trade	2026.11.30 14:30:00   deal performed [#6 buy 0.05 BTCUSD at 59438.17]
+CS	0	22:38:39.051	Trade	2026.11.30 14:30:00   order performed buy 0.05 at 59438.17 [#6 buy 0.05 BTCUSD at 59438.17]
+CS	0	22:38:39.051	ResourceNYResearch (BTCUSD,M5)	2026.11.30 14:30:00   CTrade::OrderSend: market buy 0.05 BTCUSD sl: 58998.57 tp: 60317.37 [done at 59438.17]
+CS	0	22:38:39.114	Trade	2026.11.30 16:06:25   stop loss triggered #6 buy 0.05 BTCUSD 59438.17 sl: 58998.57 tp: 60317.37 [#7 sell 0.05 BTCUSD at 58998.57]
+CS	0	22:38:39.114	Trades	2026.11.30 16:06:25   deal #7 sell 0.05 BTCUSD at 58998.39 done (based on order #7)
+CS	0	22:38:39.114	Trade	2026.11.30 16:06:25   deal performed [#7 sell 0.05 BTCUSD at 58998.39]
+CS	0	22:38:39.114	Trade	2026.11.30 16:06:25   order performed sell 0.05 at 58998.39 [#7 sell 0.05 BTCUSD at 58998.57]
+CS	0	22:38:39.890	Trade	2026.12.01 11:15:00   market sell 0.09 BTCUSD sl: 61178.27 tp: 60399.11 (60918.55 / 60935.53)
+CS	0	22:38:39.890	Trades	2026.12.01 11:15:00   deal #8 sell 0.09 BTCUSD at 60918.55 done (based on order #8)
+CS	0	22:38:39.890	Trade	2026.12.01 11:15:00   deal performed [#8 sell 0.09 BTCUSD at 60918.55]
+CS	0	22:38:39.890	Trade	2026.12.01 11:15:00   order performed sell 0.09 at 60918.55 [#8 sell 0.09 BTCUSD at 60918.55]
+CS	0	22:38:39.890	ResourceNYResearch (BTCUSD,M5)	2026.12.01 11:15:00   CTrade::OrderSend: market sell 0.09 BTCUSD sl: 61178.27 tp: 60399.11 [done at 60918.55]
+CS	0	22:38:39.906	Trade	2026.12.01 11:33:26   stop loss triggered #8 sell 0.09 BTCUSD 60918.55 sl: 61178.27 tp: 60399.11 [#9 buy 0.09 BTCUSD at 61178.27]
+CS	0	22:38:39.906	Trades	2026.12.01 11:33:26   deal #9 buy 0.09 BTCUSD at 61180.18 done (based on order #9)
+CS	0	22:38:39.906	Trade	2026.12.01 11:33:26   deal performed [#9 buy 0.09 BTCUSD at 61180.18]
+CS	0	22:38:39.906	Trade	2026.12.01 11:33:26   order performed buy 0.09 at 61180.18 [#9 buy 0.09 BTCUSD at 61178.27]
+CS	0	22:38:39.906	Trade	2026.12.01 12:00:00   market sell 0.07 BTCUSD sl: 61284.83 tp: 60274.04 (60947.90 / 60964.85)
+CS	0	22:38:39.906	Trades	2026.12.01 12:00:00   deal #10 sell 0.07 BTCUSD at 60947.90 done (based on order #10)
+CS	0	22:38:39.906	Trade	2026.12.01 12:00:00   deal performed [#10 sell 0.07 BTCUSD at 60947.90]
+CS	0	22:38:39.906	Trade	2026.12.01 12:00:00   order performed sell 0.07 at 60947.90 [#10 sell 0.07 BTCUSD at 60947.90]
+CS	0	22:38:39.906	ResourceNYResearch (BTCUSD,M5)	2026.12.01 12:00:00   CTrade::OrderSend: market sell 0.07 BTCUSD sl: 61284.83 tp: 60274.04 [done at 60947.90]
+CS	0	22:38:39.937	Trade	2026.12.01 12:40:32   stop loss triggered #10 sell 0.07 BTCUSD 60947.90 sl: 61284.83 tp: 60274.04 [#11 buy 0.07 BTCUSD at 61284.83]
+CS	0	22:38:39.937	Trades	2026.12.01 12:40:32   deal #11 buy 0.07 BTCUSD at 61299.21 done (based on order #11)
+CS	0	22:38:39.937	Trade	2026.12.01 12:40:32   deal performed [#11 buy 0.07 BTCUSD at 61299.21]
+CS	0	22:38:39.937	Trade	2026.12.01 12:40:32   order performed buy 0.07 at 61299.21 [#11 buy 0.07 BTCUSD at 61284.83]
+CS	0	22:38:40.017	Trade	2026.12.01 15:20:00   market sell 0.04 BTCUSD sl: 61493.86 tp: 59985.91 (60991.21 / 61008.28)
+CS	0	22:38:40.017	Trades	2026.12.01 15:20:00   deal #12 sell 0.04 BTCUSD at 60991.21 done (based on order #12)
+CS	0	22:38:40.017	Trade	2026.12.01 15:20:00   deal performed [#12 sell 0.04 BTCUSD at 60991.21]
+CS	0	22:38:40.017	Trade	2026.12.01 15:20:00   order performed sell 0.04 at 60991.21 [#12 sell 0.04 BTCUSD at 60991.21]
+CS	0	22:38:40.017	ResourceNYResearch (BTCUSD,M5)	2026.12.01 15:20:00   CTrade::OrderSend: market sell 0.04 BTCUSD sl: 61493.86 tp: 59985.91 [done at 60991.21]
+CS	0	22:38:40.485	Trade	2026.12.01 23:00:00   market buy 0.04 BTCUSD, close #12 (60481.31 / 60498.28)
+CS	0	22:38:40.485	Trades	2026.12.01 23:00:00   deal #13 buy 0.04 BTCUSD at 60498.28 done (based on order #13)
+CS	0	22:38:40.485	Trade	2026.12.01 23:00:00   deal performed [#13 buy 0.04 BTCUSD at 60498.28]
+CS	0	22:38:40.485	Trade	2026.12.01 23:00:00   order performed buy 0.04 at 60498.28 [#13 buy 0.04 BTCUSD at 60498.28]
+CS	0	22:38:40.485	ResourceNYResearch (BTCUSD,M5)	2026.12.01 23:00:00   CTrade::OrderSend: market buy 0.04 position #12 BTCUSD [done at 60498.28]
+CS	0	22:38:40.874	Trade	2026.12.02 12:05:00   market buy 0.21 BTCUSD sl: 59606.85 tp: 59954.70 (59705.74 / 59722.80)
+CS	0	22:38:40.874	Trades	2026.12.02 12:05:00   deal #14 buy 0.21 BTCUSD at 59722.80 done (based on order #14)
+CS	0	22:38:40.874	Trade	2026.12.02 12:05:00   deal performed [#14 buy 0.21 BTCUSD at 59722.80]
+CS	0	22:38:40.874	Trade	2026.12.02 12:05:00   order performed buy 0.21 at 59722.80 [#14 buy 0.21 BTCUSD at 59722.80]
+CS	0	22:38:40.874	ResourceNYResearch (BTCUSD,M5)	2026.12.02 12:05:00   CTrade::OrderSend: market buy 0.21 BTCUSD sl: 59606.85 tp: 59954.70 [done at 59722.80]
+CS	0	22:38:40.888	Trade	2026.12.02 12:18:19   stop loss triggered #14 buy 0.21 BTCUSD 59722.80 sl: 59606.85 tp: 59954.70 [#15 sell 0.21 BTCUSD at 59606.85]
+CS	0	22:38:40.888	Trades	2026.12.02 12:18:19   deal #15 sell 0.21 BTCUSD at 59599.95 done (based on order #15)
+CS	0	22:38:40.888	Trade	2026.12.02 12:18:19   deal performed [#15 sell 0.21 BTCUSD at 59599.95]
+CS	0	22:38:40.888	Trade	2026.12.02 12:18:19   order performed sell 0.21 at 59599.95 [#15 sell 0.21 BTCUSD at 59606.85]
+CS	0	22:38:40.888	Trade	2026.12.02 13:05:00   market buy 0.09 BTCUSD sl: 59574.71 tp: 60357.26 (59818.57 / 59835.56)
+CS	0	22:38:40.888	Trades	2026.12.02 13:05:00   deal #16 buy 0.09 BTCUSD at 59835.56 done (based on order #16)
+CS	0	22:38:40.888	Trade	2026.12.02 13:05:00   deal performed [#16 buy 0.09 BTCUSD at 59835.56]
+CS	0	22:38:40.888	Trade	2026.12.02 13:05:00   order performed buy 0.09 at 59835.56 [#16 buy 0.09 BTCUSD at 59835.56]
+CS	0	22:38:40.888	ResourceNYResearch (BTCUSD,M5)	2026.12.02 13:05:00   CTrade::OrderSend: market buy 0.09 BTCUSD sl: 59574.71 tp: 60357.26 [done at 59835.56]
+CS	0	22:38:41.032	Trade	2026.12.02 16:07:37   stop loss triggered #16 buy 0.09 BTCUSD 59835.56 sl: 59574.71 tp: 60357.26 [#17 sell 0.09 BTCUSD at 59574.71]
+CS	0	22:38:41.032	Trades	2026.12.02 16:07:37   deal #17 sell 0.09 BTCUSD at 59573.31 done (based on order #17)
+CS	0	22:38:41.032	Trade	2026.12.02 16:07:37   deal performed [#17 sell 0.09 BTCUSD at 59573.31]
+CS	0	22:38:41.032	Trade	2026.12.02 16:07:37   order performed sell 0.09 at 59573.31 [#17 sell 0.09 BTCUSD at 59574.71]
+CS	0	22:38:41.064	Trade	2026.12.02 16:55:00   market buy 0.04 BTCUSD sl: 59233.38 tp: 60912.93 (59776.28 / 59793.23)
+CS	0	22:38:41.064	Trades	2026.12.02 16:55:00   deal #18 buy 0.04 BTCUSD at 59793.23 done (based on order #18)
+CS	0	22:38:41.064	Trade	2026.12.02 16:55:00   deal performed [#18 buy 0.04 BTCUSD at 59793.23]
+CS	0	22:38:41.064	Trade	2026.12.02 16:55:00   order performed buy 0.04 at 59793.23 [#18 buy 0.04 BTCUSD at 59793.23]
+CS	0	22:38:41.064	ResourceNYResearch (BTCUSD,M5)	2026.12.02 16:55:00   CTrade::OrderSend: market buy 0.04 BTCUSD sl: 59233.38 tp: 60912.93 [done at 59793.23]
+CS	0	22:38:41.111	Trade	2026.12.02 17:20:27   stop loss triggered #18 buy 0.04 BTCUSD 59793.23 sl: 59233.38 tp: 60912.93 [#19 sell 0.04 BTCUSD at 59233.38]
+CS	0	22:38:41.111	Trades	2026.12.02 17:20:27   deal #19 sell 0.04 BTCUSD at 59233.09 done (based on order #19)
+CS	0	22:38:41.111	Trade	2026.12.02 17:20:27   deal performed [#19 sell 0.04 BTCUSD at 59233.09]
+CS	0	22:38:41.111	Trade	2026.12.02 17:20:27   order performed sell 0.04 at 59233.09 [#19 sell 0.04 BTCUSD at 59233.38]
+CS	0	22:38:42.476	Trade	2026.12.03 11:10:00   market buy 0.07 BTCUSD sl: 55609.28 tp: 56546.72 (55904.66 / 55921.76)
+CS	0	22:38:42.476	Trades	2026.12.03 11:10:00   deal #20 buy 0.07 BTCUSD at 55921.76 done (based on order #20)
+CS	0	22:38:42.476	Trade	2026.12.03 11:10:00   deal performed [#20 buy 0.07 BTCUSD at 55921.76]
+CS	0	22:38:42.476	Trade	2026.12.03 11:10:00   order performed buy 0.07 at 55921.76 [#20 buy 0.07 BTCUSD at 55921.76]
+CS	0	22:38:42.476	ResourceNYResearch (BTCUSD,M5)	2026.12.03 11:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 55609.28 tp: 56546.72 [done at 55921.76]
+CS	0	22:38:42.492	Trade	2026.12.03 11:19:30   stop loss triggered #20 buy 0.07 BTCUSD 55921.76 sl: 55609.28 tp: 56546.72 [#21 sell 0.07 BTCUSD at 55609.28]
+CS	0	22:38:42.492	Trades	2026.12.03 11:19:30   deal #21 sell 0.07 BTCUSD at 55604.50 done (based on order #21)
+CS	0	22:38:42.492	Trade	2026.12.03 11:19:30   deal performed [#21 sell 0.07 BTCUSD at 55604.50]
+CS	0	22:38:42.492	Trade	2026.12.03 11:19:30   order performed sell 0.07 at 55604.50 [#21 sell 0.07 BTCUSD at 55609.28]
+CS	0	22:38:44.094	Trade	2026.12.04 15:35:00   market sell 0.11 BTCUSD sl: 52718.94 tp: 52056.06 (52497.98 / 52515.08)
+CS	0	22:38:44.094	Trades	2026.12.04 15:35:00   deal #22 sell 0.11 BTCUSD at 52497.98 done (based on order #22)
+CS	0	22:38:44.094	Trade	2026.12.04 15:35:00   deal performed [#22 sell 0.11 BTCUSD at 52497.98]
+CS	0	22:38:44.094	Trade	2026.12.04 15:35:00   order performed sell 0.11 at 52497.98 [#22 sell 0.11 BTCUSD at 52497.98]
+CS	0	22:38:44.094	ResourceNYResearch (BTCUSD,M5)	2026.12.04 15:35:00   CTrade::OrderSend: market sell 0.11 BTCUSD sl: 52718.94 tp: 52056.06 [done at 52497.98]
+CS	0	22:38:44.142	Trade	2026.12.04 15:59:03   take profit triggered #22 sell 0.11 BTCUSD 52497.98 sl: 52718.94 tp: 52056.06 [#23 buy 0.11 BTCUSD at 52056.06]
+CS	0	22:38:44.142	Trades	2026.12.04 15:59:03   deal #23 buy 0.11 BTCUSD at 52055.39 done (based on order #23)
+CS	0	22:38:44.142	Trade	2026.12.04 15:59:03   deal performed [#23 buy 0.11 BTCUSD at 52055.39]
+CS	0	22:38:44.142	Trade	2026.12.04 15:59:03   order performed buy 0.11 at 52055.39 [#23 buy 0.11 BTCUSD at 52056.06]
+CS	0	22:38:47.850	Trade	2026.12.07 11:05:00   market sell 0.17 BTCUSD sl: 48713.12 tp: 48292.49 (48572.91 / 48589.90)
+CS	0	22:38:47.850	Trades	2026.12.07 11:05:00   deal #24 sell 0.17 BTCUSD at 48572.91 done (based on order #24)
+CS	0	22:38:47.850	Trade	2026.12.07 11:05:00   deal performed [#24 sell 0.17 BTCUSD at 48572.91]
+CS	0	22:38:47.850	Trade	2026.12.07 11:05:00   order performed sell 0.17 at 48572.91 [#24 sell 0.17 BTCUSD at 48572.91]
+CS	0	22:38:47.850	ResourceNYResearch (BTCUSD,M5)	2026.12.07 11:05:00   CTrade::OrderSend: market sell 0.17 BTCUSD sl: 48713.12 tp: 48292.49 [done at 48572.91]
+CS	0	22:38:47.868	Trade	2026.12.07 11:14:18   stop loss triggered #24 sell 0.17 BTCUSD 48572.91 sl: 48713.12 tp: 48292.49 [#25 buy 0.17 BTCUSD at 48713.12]
+CS	0	22:38:47.868	Trades	2026.12.07 11:14:18   deal #25 buy 0.17 BTCUSD at 48713.77 done (based on order #25)
+CS	0	22:38:47.868	Trade	2026.12.07 11:14:18   deal performed [#25 buy 0.17 BTCUSD at 48713.77]
+CS	0	22:38:47.868	Trade	2026.12.07 11:14:18   order performed buy 0.17 at 48713.77 [#25 buy 0.17 BTCUSD at 48713.12]
+CS	0	22:38:47.868	Trade	2026.12.07 11:20:00   market sell 0.13 BTCUSD sl: 48751.31 tp: 48214.97 (48572.53 / 48589.59)
+CS	0	22:38:47.868	Trades	2026.12.07 11:20:00   deal #26 sell 0.13 BTCUSD at 48572.53 done (based on order #26)
+CS	0	22:38:47.868	Trade	2026.12.07 11:20:00   deal performed [#26 sell 0.13 BTCUSD at 48572.53]
+CS	0	22:38:47.868	Trade	2026.12.07 11:20:00   order performed sell 0.13 at 48572.53 [#26 sell 0.13 BTCUSD at 48572.53]
+CS	0	22:38:47.868	ResourceNYResearch (BTCUSD,M5)	2026.12.07 11:20:00   CTrade::OrderSend: market sell 0.13 BTCUSD sl: 48751.31 tp: 48214.97 [done at 48572.53]
+CS	0	22:38:47.868	Trade	2026.12.07 11:41:18   take profit triggered #26 sell 0.13 BTCUSD 48572.53 sl: 48751.31 tp: 48214.97 [#27 buy 0.13 BTCUSD at 48214.97]
+CS	0	22:38:47.868	Trades	2026.12.07 11:41:18   deal #27 buy 0.13 BTCUSD at 48211.22 done (based on order #27)
+CS	0	22:38:47.868	Trade	2026.12.07 11:41:18   deal performed [#27 buy 0.13 BTCUSD at 48211.22]
+CS	0	22:38:47.868	Trade	2026.12.07 11:41:18   order performed buy 0.13 at 48211.22 [#27 buy 0.13 BTCUSD at 48214.97]
+CS	0	22:38:47.882	Trade	2026.12.07 13:50:00   market buy 0.07 BTCUSD sl: 47250.73 tp: 48239.29 (47563.21 / 47580.25)
+CS	0	22:38:47.882	Trades	2026.12.07 13:50:00   deal #28 buy 0.07 BTCUSD at 47580.25 done (based on order #28)
+CS	0	22:38:47.882	Trade	2026.12.07 13:50:00   deal performed [#28 buy 0.07 BTCUSD at 47580.25]
+CS	0	22:38:47.882	Trade	2026.12.07 13:50:00   order performed buy 0.07 at 47580.25 [#28 buy 0.07 BTCUSD at 47580.25]
+CS	0	22:38:47.882	ResourceNYResearch (BTCUSD,M5)	2026.12.07 13:50:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47250.73 tp: 48239.29 [done at 47580.25]
+CS	0	22:38:47.898	Trade	2026.12.07 14:27:20   stop loss triggered #28 buy 0.07 BTCUSD 47580.25 sl: 47250.73 tp: 48239.29 [#29 sell 0.07 BTCUSD at 47250.73]
+CS	0	22:38:47.898	Trades	2026.12.07 14:27:20   deal #29 sell 0.07 BTCUSD at 47236.48 done (based on order #29)
+CS	0	22:38:47.898	Trade	2026.12.07 14:27:20   deal performed [#29 sell 0.07 BTCUSD at 47236.48]
+CS	0	22:38:47.898	Trade	2026.12.07 14:27:20   order performed sell 0.07 at 47236.48 [#29 sell 0.07 BTCUSD at 47250.73]
+CS	0	22:38:48.557	Trade	2026.12.08 11:35:00   market sell 0.19 BTCUSD sl: 47977.10 tp: 47600.54 (47851.58 / 47868.60)
+CS	0	22:38:48.557	Trades	2026.12.08 11:35:00   deal #30 sell 0.19 BTCUSD at 47851.58 done (based on order #30)
+CS	0	22:38:48.557	Trade	2026.12.08 11:35:00   deal performed [#30 sell 0.19 BTCUSD at 47851.58]
+CS	0	22:38:48.557	Trade	2026.12.08 11:35:00   order performed sell 0.19 at 47851.58 [#30 sell 0.19 BTCUSD at 47851.58]
+CS	0	22:38:48.557	ResourceNYResearch (BTCUSD,M5)	2026.12.08 11:35:00   CTrade::OrderSend: market sell 0.19 BTCUSD sl: 47977.10 tp: 47600.54 [done at 47851.58]
+CS	0	22:38:48.573	Trade	2026.12.08 11:52:41   take profit triggered #30 sell 0.19 BTCUSD 47851.58 sl: 47977.10 tp: 47600.54 [#31 buy 0.19 BTCUSD at 47600.54]
+CS	0	22:38:48.573	Trades	2026.12.08 11:52:41   deal #31 buy 0.19 BTCUSD at 47598.61 done (based on order #31)
+CS	0	22:38:48.573	Trade	2026.12.08 11:52:41   deal performed [#31 buy 0.19 BTCUSD at 47598.61]
+CS	0	22:38:48.573	Trade	2026.12.08 11:52:41   order performed buy 0.19 at 47598.61 [#31 buy 0.19 BTCUSD at 47600.54]
+CS	0	22:38:48.598	Trade	2026.12.08 13:20:00   market sell 0.2 BTCUSD sl: 47972.81 tp: 47607.56 (47851.06 / 47868.01)
+CS	0	22:38:48.598	Trades	2026.12.08 13:20:00   deal #32 sell 0.2 BTCUSD at 47851.06 done (based on order #32)
+CS	0	22:38:48.598	Trade	2026.12.08 13:20:00   deal performed [#32 sell 0.2 BTCUSD at 47851.06]
+CS	0	22:38:48.598	Trade	2026.12.08 13:20:00   order performed sell 0.2 at 47851.06 [#32 sell 0.2 BTCUSD at 47851.06]
+CS	0	22:38:48.598	ResourceNYResearch (BTCUSD,M5)	2026.12.08 13:20:00   CTrade::OrderSend: market sell 0.20 BTCUSD sl: 47972.81 tp: 47607.56 [done at 47851.06]
+CS	0	22:38:48.637	Trade	2026.12.08 14:14:55   stop loss triggered #32 sell 0.2 BTCUSD 47851.06 sl: 47972.81 tp: 47607.56 [#33 buy 0.2 BTCUSD at 47972.81]
+CS	0	22:38:48.637	Trades	2026.12.08 14:14:55   deal #33 buy 0.2 BTCUSD at 47974.64 done (based on order #33)
+CS	0	22:38:48.637	Trade	2026.12.08 14:14:55   deal performed [#33 buy 0.2 BTCUSD at 47974.64]
+CS	0	22:38:48.637	Trade	2026.12.08 14:14:55   order performed buy 0.2 at 47974.64 [#33 buy 0.2 BTCUSD at 47972.81]
+CS	0	22:38:48.653	Trade	2026.12.08 14:25:00   market sell 0.08 BTCUSD sl: 48161.26 tp: 47332.93 (47885.15 / 47902.14)
+CS	0	22:38:48.653	Trades	2026.12.08 14:25:00   deal #34 sell 0.08 BTCUSD at 47885.15 done (based on order #34)
+CS	0	22:38:48.653	Trade	2026.12.08 14:25:00   deal performed [#34 sell 0.08 BTCUSD at 47885.15]
+CS	0	22:38:48.653	Trade	2026.12.08 14:25:00   order performed sell 0.08 at 47885.15 [#34 sell 0.08 BTCUSD at 47885.15]
+CS	0	22:38:48.653	ResourceNYResearch (BTCUSD,M5)	2026.12.08 14:25:00   CTrade::OrderSend: market sell 0.08 BTCUSD sl: 48161.26 tp: 47332.93 [done at 47885.15]
+CS	0	22:38:49.058	Trade	2026.12.08 16:33:02   take profit triggered #34 sell 0.08 BTCUSD 47885.15 sl: 48161.26 tp: 47332.93 [#35 buy 0.08 BTCUSD at 47332.93]
+CS	0	22:38:49.058	Trades	2026.12.08 16:33:02   deal #35 buy 0.08 BTCUSD at 47331.08 done (based on order #35)
+CS	0	22:38:49.058	Trade	2026.12.08 16:33:02   deal performed [#35 buy 0.08 BTCUSD at 47331.08]
+CS	0	22:38:49.058	Trade	2026.12.08 16:33:02   order performed buy 0.08 at 47331.08 [#35 buy 0.08 BTCUSD at 47332.93]
+CS	0	22:38:49.876	Trade	2026.12.09 11:20:00   market sell 0.08 BTCUSD sl: 48612.58 tp: 47744.44 (48323.20 / 48340.18)
+CS	0	22:38:49.876	Trades	2026.12.09 11:20:00   deal #36 sell 0.08 BTCUSD at 48323.20 done (based on order #36)
+CS	0	22:38:49.876	Trade	2026.12.09 11:20:00   deal performed [#36 sell 0.08 BTCUSD at 48323.20]
+CS	0	22:38:49.876	Trade	2026.12.09 11:20:00   order performed sell 0.08 at 48323.20 [#36 sell 0.08 BTCUSD at 48323.20]
+CS	0	22:38:49.876	ResourceNYResearch (BTCUSD,M5)	2026.12.09 11:20:00   CTrade::OrderSend: market sell 0.08 BTCUSD sl: 48612.58 tp: 47744.44 [done at 48323.20]
+CS	0	22:38:49.940	Trade	2026.12.09 12:21:39   stop loss triggered #36 sell 0.08 BTCUSD 48323.20 sl: 48612.58 tp: 47744.44 [#37 buy 0.08 BTCUSD at 48612.58]
+CS	0	22:38:49.940	Trades	2026.12.09 12:21:39   deal #37 buy 0.08 BTCUSD at 48618.50 done (based on order #37)
+CS	0	22:38:49.940	Trade	2026.12.09 12:21:39   deal performed [#37 buy 0.08 BTCUSD at 48618.50]
+CS	0	22:38:49.940	Trade	2026.12.09 12:21:39   order performed buy 0.08 at 48618.50 [#37 buy 0.08 BTCUSD at 48612.58]
+CS	0	22:38:49.971	Trade	2026.12.09 13:00:00   market sell 0.03 BTCUSD sl: 49224.44 tp: 47245.61 (48564.83 / 48581.81)
+CS	0	22:38:49.971	Trades	2026.12.09 13:00:00   deal #38 sell 0.03 BTCUSD at 48564.83 done (based on order #38)
+CS	0	22:38:49.971	Trade	2026.12.09 13:00:00   deal performed [#38 sell 0.03 BTCUSD at 48564.83]
+CS	0	22:38:49.971	Trade	2026.12.09 13:00:00   order performed sell 0.03 at 48564.83 [#38 sell 0.03 BTCUSD at 48564.83]
+CS	0	22:38:49.971	ResourceNYResearch (BTCUSD,M5)	2026.12.09 13:00:00   CTrade::OrderSend: market sell 0.03 BTCUSD sl: 49224.44 tp: 47245.61 [done at 48564.83]
+CS	0	22:38:50.078	Trade	2026.12.09 14:38:01   stop loss triggered #38 sell 0.03 BTCUSD 48564.83 sl: 49224.44 tp: 47245.61 [#39 buy 0.03 BTCUSD at 49224.44]
+CS	0	22:38:50.078	Trades	2026.12.09 14:38:01   deal #39 buy 0.03 BTCUSD at 49227.87 done (based on order #39)
+CS	0	22:38:50.078	Trade	2026.12.09 14:38:01   deal performed [#39 buy 0.03 BTCUSD at 49227.87]
+CS	0	22:38:50.078	Trade	2026.12.09 14:38:01   order performed buy 0.03 at 49227.87 [#39 buy 0.03 BTCUSD at 49224.44]
+CS	0	22:38:51.138	Trade	2026.12.10 11:05:00   market buy 0.19 BTCUSD sl: 47499.14 tp: 47871.68 (47606.24 / 47623.32)
+CS	0	22:38:51.138	Trades	2026.12.10 11:05:00   deal #40 buy 0.19 BTCUSD at 47623.32 done (based on order #40)
+CS	0	22:38:51.138	Trade	2026.12.10 11:05:00   deal performed [#40 buy 0.19 BTCUSD at 47623.32]
+CS	0	22:38:51.138	Trade	2026.12.10 11:05:00   order performed buy 0.19 at 47623.32 [#40 buy 0.19 BTCUSD at 47623.32]
+CS	0	22:38:51.138	ResourceNYResearch (BTCUSD,M5)	2026.12.10 11:05:00   CTrade::OrderSend: market buy 0.19 BTCUSD sl: 47499.14 tp: 47871.68 [done at 47623.32]
+CS	0	22:38:51.158	Trade	2026.12.10 11:41:22   take profit triggered #40 buy 0.19 BTCUSD 47623.32 sl: 47499.14 tp: 47871.68 [#41 sell 0.19 BTCUSD at 47871.68]
+CS	0	22:38:51.158	Trades	2026.12.10 11:41:22   deal #41 sell 0.19 BTCUSD at 47876.97 done (based on order #41)
+CS	0	22:38:51.158	Trade	2026.12.10 11:41:22   deal performed [#41 sell 0.19 BTCUSD at 47876.97]
+CS	0	22:38:51.158	Trade	2026.12.10 11:41:22   order performed sell 0.19 at 47876.97 [#41 sell 0.19 BTCUSD at 47871.68]
+CS	0	22:38:51.305	Trade	2026.12.10 17:05:00   market buy 0.15 BTCUSD sl: 47475.49 tp: 47965.87 (47621.84 / 47638.95)
+CS	0	22:38:51.305	Trades	2026.12.10 17:05:00   deal #42 buy 0.15 BTCUSD at 47638.95 done (based on order #42)
+CS	0	22:38:51.305	Trade	2026.12.10 17:05:00   deal performed [#42 buy 0.15 BTCUSD at 47638.95]
+CS	0	22:38:51.305	Trade	2026.12.10 17:05:00   order performed buy 0.15 at 47638.95 [#42 buy 0.15 BTCUSD at 47638.95]
+CS	0	22:38:51.305	ResourceNYResearch (BTCUSD,M5)	2026.12.10 17:05:00   CTrade::OrderSend: market buy 0.15 BTCUSD sl: 47475.49 tp: 47965.87 [done at 47638.95]
+CS	0	22:38:51.305	Trade	2026.12.10 17:06:31   stop loss triggered #42 buy 0.15 BTCUSD 47638.95 sl: 47475.49 tp: 47965.87 [#43 sell 0.15 BTCUSD at 47475.49]
+CS	0	22:38:51.305	Trades	2026.12.10 17:06:31   deal #43 sell 0.15 BTCUSD at 47475.19 done (based on order #43)
+CS	0	22:38:51.305	Trade	2026.12.10 17:06:31   deal performed [#43 sell 0.15 BTCUSD at 47475.19]
+CS	0	22:38:51.305	Trade	2026.12.10 17:06:31   order performed sell 0.15 at 47475.19 [#43 sell 0.15 BTCUSD at 47475.49]
+CS	0	22:38:51.316	Trade	2026.12.10 17:10:00   market buy 0.07 BTCUSD sl: 47341.23 tp: 48306.21 (47645.91 / 47662.89)
+CS	0	22:38:51.316	Trades	2026.12.10 17:10:00   deal #44 buy 0.07 BTCUSD at 47662.89 done (based on order #44)
+CS	0	22:38:51.316	Trade	2026.12.10 17:10:00   deal performed [#44 buy 0.07 BTCUSD at 47662.89]
+CS	0	22:38:51.316	Trade	2026.12.10 17:10:00   order performed buy 0.07 at 47662.89 [#44 buy 0.07 BTCUSD at 47662.89]
+CS	0	22:38:51.316	ResourceNYResearch (BTCUSD,M5)	2026.12.10 17:10:00   CTrade::OrderSend: market buy 0.07 BTCUSD sl: 47341.23 tp: 48306.21 [done at 47662.89]
+CS	0	22:38:51.348	Trade	2026.12.10 17:32:48   stop loss triggered #44 buy 0.07 BTCUSD 47662.89 sl: 47341.23 tp: 48306.21 [#45 sell 0.07 BTCUSD at 47341.23]
+CS	0	22:38:51.348	Trades	2026.12.10 17:32:48   deal #45 sell 0.07 BTCUSD at 47335.38 done (based on order #45)
+CS	0	22:38:51.348	Trade	2026.12.10 17:32:48   deal performed [#45 sell 0.07 BTCUSD at 47335.38]
+CS	0	22:38:51.348	Trade	2026.12.10 17:32:48   order performed sell 0.07 at 47335.38 [#45 sell 0.07 BTCUSD at 47341.23]
+CS	0	22:38:51.961	Trade	2026.12.11 13:25:00   market sell 0.11 BTCUSD sl: 47120.47 tp: 46464.13 (46901.69 / 46918.71)
+CS	0	22:38:51.961	Trades	2026.12.11 13:25:00   deal #46 sell 0.11 BTCUSD at 46901.69 done (based on order #46)
+CS	0	22:38:51.961	Trade	2026.12.11 13:25:00   deal performed [#46 sell 0.11 BTCUSD at 46901.69]
+CS	0	22:38:51.961	Trade	2026.12.11 13:25:00   order performed sell 0.11 at 46901.69 [#46 sell 0.11 BTCUSD at 46901.69]
+CS	0	22:38:51.961	ResourceNYResearch (BTCUSD,M5)	2026.12.11 13:25:00   CTrade::OrderSend: market sell 0.11 BTCUSD sl: 47120.47 tp: 46464.13 [done at 46901.69]
+CS	0	22:38:52.153	Trade	2026.12.11 16:06:04   take profit triggered #46 sell 0.11 BTCUSD 46901.69 sl: 47120.47 tp: 46464.13 [#47 buy 0.11 BTCUSD at 46464.13]
+CS	0	22:38:52.153	Trades	2026.12.11 16:06:04   deal #47 buy 0.11 BTCUSD at 46453.95 done (based on order #47)
+CS	0	22:38:52.153	Trade	2026.12.11 16:06:04   deal performed [#47 buy 0.11 BTCUSD at 46453.95]
+CS	0	22:38:52.153	Trade	2026.12.11 16:06:04   order performed buy 0.11 at 46453.95 [#47 buy 0.11 BTCUSD at 46464.13]
+CS	0	22:38:52.224	Trade	2026.12.11 17:25:00   market buy 0.04 BTCUSD sl: 45644.50 tp: 47452.99 (46230.22 / 46247.33)
+CS	0	22:38:52.224	Trades	2026.12.11 17:25:00   deal #48 buy 0.04 BTCUSD at 46247.33 done (based on order #48)
+CS	0	22:38:52.224	Trade	2026.12.11 17:25:00   deal performed [#48 buy 0.04 BTCUSD at 46247.33]
+CS	0	22:38:52.224	Trade	2026.12.11 17:25:00   order performed buy 0.04 at 46247.33 [#48 buy 0.04 BTCUSD at 46247.33]
+CS	0	22:38:52.224	ResourceNYResearch (BTCUSD,M5)	2026.12.11 17:25:00   CTrade::OrderSend: market buy 0.04 BTCUSD sl: 45644.50 tp: 47452.99 [done at 46247.33]
+CS	0	22:38:52.636	Trade	2026.12.11 23:00:00   market sell 0.04 BTCUSD, close #48 (46513.33 / 46530.39)
+CS	0	22:38:52.636	Trades	2026.12.11 23:00:00   deal #49 sell 0.04 BTCUSD at 46513.33 done (based on order #49)
+CS	0	22:38:52.636	Trade	2026.12.11 23:00:00   deal performed [#49 sell 0.04 BTCUSD at 46513.33]
+CS	0	22:38:52.636	Trade	2026.12.11 23:00:00   order performed sell 0.04 at 46513.33 [#49 sell 0.04 BTCUSD at 46513.33]
+CS	0	22:38:52.636	ResourceNYResearch (BTCUSD,M5)	2026.12.11 23:00:00   CTrade::OrderSend: market sell 0.04 position #48 BTCUSD [done at 46513.33]
+CS	0	22:38:52.652	Tester	final balance 9938.23 USD
+CS	0	22:38:52.652	ResourceNYResearch (BTCUSD,M5)	2026.12.11 23:59:58   RESOURCE_TELEMETRY unclosed=0
+CS	0	22:38:52.718	Tester	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:02:14.536. Test passed in 0:00:20.407 (including ticks preprocessing 0:00:04.172).
+CS	0	22:38:52.718	Tester	BTCUSD,M5: total time from login to stop testing 0:02:34.943 (including 0:02:14.536 for history data synchronization)
+CS	0	22:38:52.718	Tester	490 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+CS	0	22:38:52.718	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\RSC102_20261215T160558043987Z_USD10000\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	22:38:52.724	Tester	test Experts\Resource\ResourceNYResearch.ex5 on BTCUSD,M5 thread finished
+CS	0	22:39:18.312	127.0.0.1	tester forced to close
+CS	0	22:39:18.312	127.0.0.1	prepare for shutdown
+CS	0	22:39:18.312	127.0.0.1	stop immediately
+CS	0	22:39:18.312	127.0.0.1	shutdown finished
+CS	0	22:39:18.578	Server	MetaTester 5 stopped

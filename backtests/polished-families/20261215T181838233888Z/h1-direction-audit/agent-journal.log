@@ -1,0 +1,51 @@
+CS	0	01:04:53.035	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	01:04:53.036	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 39 / 234 Gb disk, UAC, GMT+6
+CS	0	01:04:53.037	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	01:04:53.054	Startup	cloud network mode is off
+CS	0	01:04:53.054	Startup	initialization finished
+CS	0	01:04:53.248	127.0.0.1	login (build 6410)
+CS	0	01:04:53.266	Network	38288 bytes of account info loaded
+CS	0	01:04:53.266	Network	1478 bytes of tester parameters loaded
+CS	0	01:04:53.266	Network	4804 bytes of input parameters loaded
+CS	0	01:04:53.283	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	01:04:53.284	Tester	expert file added: Experts\Audit\H1DirectionAudit.ex5. 16614 bytes loaded
+CS	0	01:04:53.298	Tester	file added: Files\H1_times.txt. 2730 bytes loaded
+CS	0	01:04:53.316	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	01:04:53.317	Tester	successfully initialized
+CS	0	01:04:53.317	Network	28 Kb of total initialization data received
+CS	0	01:04:53.317	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	01:04:53.366	Symbols	BTCUSD: symbol to be synchronized
+CS	0	01:04:53.367	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	01:04:54.545	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:01.158
+CS	0	01:04:54.545	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	01:04:54.546	Ticks	BTCUSD: ticks synchronization started
+CS	0	01:05:03.784	Ticks	BTCUSD: load 52.14 Mb of tick data to synchronize in 0:00:09.250
+CS	0	01:05:03.784	Ticks	BTCUSD: history ticks synchronized from 2026.11.30 to 2026.12.11
+CS	0	01:05:04.267	History	BTCUSD,M5: history cache allocated for 198751 bars and contains 196282 bars from 2025.01.01 00:00 to 2026.11.29 23:55
+CS	0	01:05:04.267	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	01:05:04.384	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	01:05:04.384	Tester	BTCUSD,M5: testing of Experts\Audit\H1DirectionAudit.ex5 from 2026.11.30 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	01:05:04.384	Tester	  InpTesterOnly=true
+CS	0	01:05:04.384	Tester	  InpPivotMinRR=1.5
+CS	0	01:05:04.384	Tester	  InpNYServerShift=-7
+CS	0	01:05:04.384	Tester	  InpRiskPct=0.25
+CS	0	01:05:04.384	Tester	  InpMaxMinLotRisk=35.0
+CS	0	01:05:04.384	Tester	  InpMaxSpreadPct=15.0
+CS	0	01:05:04.384	Tester	  InpATRBuffer=0.3
+CS	0	01:05:04.384	Tester	  InpMaxDailyFills=3
+CS	0	01:05:04.384	Tester	  InpDailyLossPct=2.0
+CS	0	01:05:04.634	History	BTCUSD,H1: history cache allocated for 16570 bars and contains 16364 bars from 2025.01.01 00:00 to 2026.11.29 23:00
+CS	0	01:05:04.634	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	01:05:06.102	Ticks	BTCUSD : real ticks begin from 2026.11.30 00:00:00
+CS	0	01:05:16.728	Tester	final balance 10000.00 USD
+CS	0	01:05:16.728	H1DirectionAudit (BTCUSD,M5)	2026.12.11 23:59:58   H1_AUDIT evaluations=130 expected=130
+CS	0	01:05:16.744	Tester	BTCUSD,M5: 8242129 ticks, 3456 bars generated. Environment synchronized in 0:00:10.474. Test passed in 0:00:13.028 (including ticks preprocessing 0:00:01.469).
+CS	0	01:05:16.744	Tester	BTCUSD,M5: total time from login to stop testing 0:00:23.502 (including 0:00:10.474 for history data synchronization)
+CS	0	01:05:16.744	Tester	440 Mb memory used including 13 Mb of history data, 192 Mb of tick data
+CS	0	01:05:16.744	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\H1AUD_20261215T183439042072Z\Tester\Agent-127.0.0.1-3000\logs\20261216.log" written
+CS	0	01:05:16.744	Tester	test Experts\Audit\H1DirectionAudit.ex5 on BTCUSD,M5 thread finished
+CS	0	01:05:16.981	127.0.0.1	tester forced to close
+CS	0	01:05:16.982	127.0.0.1	prepare for shutdown
+CS	0	01:05:16.982	127.0.0.1	stop immediately
+CS	0	01:05:16.982	127.0.0.1	shutdown finished
+CS	0	01:05:17.244	Server	MetaTester 5 stopped

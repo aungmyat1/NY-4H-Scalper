@@ -1,0 +1,5 @@
+experiment_id,track,deposit,trades,net_profit_usd,profit_factor,equity_drawdown,ticks,bars,quality,leverage,mean_mae_r,mean_mfe_r,mean_hold_minutes,request_risk_checks,native_report,source_protocol
+EXP-RESOURCE-NY4H102-01,USD100,100,0,0.0,,0.00 (0.00%),8242129,3456,100% real ticks,1:500,,,,0,backtests/USD100/ResourceNY102_USD100.htm,backtests/PROTOCOL.json
+EXP-RESOURCE-NY4H102-01,USD10000,10000,24,-61.77,0.84,200.92 (2.01%),8242129,3456,100% real ticks,1:500,-0.837921427322907,0.992733701933694,82.41041666666666,24,backtests/USD10000/ResourceNY102_USD10000.htm,backtests/PROTOCOL.json
+EXP-RESOURCE-PIVOT-BOUNCE-01,USD10000,10000,2,-49.68,0.00,72.03 (0.72%),8242129,3456,100% real ticks,1:500,-1.0170112980097672,0.7526106462563595,20.475,2,pivot-backtests/bounce/USD10000/ResourceNY102_USD10000.htm,pivot-backtests/bounce/PROTOCOL.json
+EXP-RESOURCE-PIVOT-RETEST-01,USD10000,10000,4,-33.38,0.31,56.28 (0.56%),8242129,3456,100% real ticks,1:500,-0.7812326368937146,1.2757625002670427,41.675,4,pivot-backtests/retest/USD10000/ResourceNY102_USD10000.htm,pivot-backtests/retest/PROTOCOL.json

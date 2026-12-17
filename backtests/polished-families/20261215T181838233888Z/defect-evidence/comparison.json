@@ -1,0 +1,47 @@
+{
+  "protocol": "PROTOCOL.json",
+  "results": [
+    {
+      "family": "H4",
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": null,
+      "equity_drawdown": "0.00 (0.00%)",
+      "quality": "100% real ticks",
+      "ticks": 8242129,
+      "bars": 3456,
+      "leverage": "1:500",
+      "phase_counts": {
+        "BLOCK": 101,
+        "SIGNAL": 100,
+        "CONFIRM": 30
+      },
+      "deal_exit_reason_codes": {},
+      "guard_close_events": 0,
+      "native_report": "H4_Polished.htm",
+      "position_records": []
+    },
+    {
+      "family": "PIVOT",
+      "trades": 0,
+      "net_profit_usd": 0.0,
+      "profit_factor": null,
+      "equity_drawdown": "0.00 (0.00%)",
+      "quality": "100% real ticks",
+      "ticks": 8242129,
+      "bars": 3456,
+      "leverage": "1:500",
+      "phase_counts": {
+        "BLOCK": 31,
+        "PIVOT_SOURCE": 12,
+        "ARM": 18,
+        "SIGNAL": 30,
+        "CONFIRM": 30
+      },
+      "deal_exit_reason_codes": {},
+      "guard_close_events": 0,
+      "native_report": "PIVOT_Polished.htm",
+      "position_records": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+InpTesterOnly=true
+InpPivotMinRR=1.50
+InpNYServerShift=-7
+InpRiskPct=0.25
+InpMaxMinLotRisk=35.0
+InpMaxSpreadPct=15.0
+InpATRBuffer=0.30
+InpMaxDailyFills=3
+InpDailyLossPct=2.0
+InpProximityATR=0.50
+InpRetestMaxBars=3
+InpMaxHoldMinutes=60
+InpExclude0930To1035NY=true
+InpTouchOnly=false
+InpUseRetestSwingStop=false

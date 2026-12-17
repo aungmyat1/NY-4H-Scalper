@@ -1,0 +1,128 @@
+CS	0	10:09:17.982	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	10:09:17.983	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 60 / 234 Gb disk, UAC, GMT+6
+CS	0	10:09:17.984	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	10:09:17.988	Startup	cloud network mode is off
+CS	0	10:09:17.989	Startup	initialization finished
+CS	0	10:09:18.429	127.0.0.1	login (build 6410)
+CS	0	10:09:18.447	Network	38288 bytes of account info loaded
+CS	0	10:09:18.447	Network	1478 bytes of tester parameters loaded
+CS	0	10:09:18.447	Network	39108 bytes of input parameters loaded
+CS	0	10:09:18.454	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	10:09:18.454	Tester	expert file added: Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5. 94128 bytes loaded
+CS	0	10:09:18.459	Tester	initial deposit 100.00 USD, leverage 1:500
+CS	0	10:09:18.459	Tester	successfully initialized
+CS	0	10:09:18.459	Network	103 Kb of total initialization data received
+CS	0	10:09:18.459	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	10:09:18.477	Symbols	BTCUSD: symbol to be synchronized
+CS	0	10:09:18.478	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	10:09:19.061	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.577
+CS	0	10:09:19.061	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	10:09:19.062	Ticks	BTCUSD: ticks synchronization started
+CS	0	10:09:19.158	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.109
+CS	0	10:09:19.158	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	10:09:19.339	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	10:09:19.339	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	10:09:19.463	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	10:09:19.463	Tester	BTCUSD,M5: testing of Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	10:09:19.463	Tester	  === Strategy Tester experiment controls ====
+CS	0	10:09:19.463	Tester	  InpBTEnable=true
+CS	0	10:09:19.463	Tester	  InpBTFixedLots=0.1
+CS	0	10:09:19.463	Tester	  InpBTWindowStart=1797001200
+CS	0	10:09:19.463	Tester	  InpBTWindowEnd=1797030000
+CS	0	10:09:19.463	Tester	  InpBTCloseAtEnd=true
+CS	0	10:09:19.463	Tester	  InpBTMaxEntries=0
+CS	0	10:09:19.463	Tester	  InpBTStopAfterFirstNetWin=true
+CS	0	10:09:19.463	Tester	  InpBTEquityLossHaltPct=2
+CS	0	10:09:19.463	Tester	  === Strategy & Confluence (Video Rules) ====
+CS	0	10:09:19.463	Tester	  InpTimeframe=5
+CS	0	10:09:19.463	Tester	  InpAutoEntry=true
+CS	0	10:09:19.463	Tester	  InpTrendTf=16385
+CS	0	10:09:19.463	Tester	  InpTrendEmaLen=50
+CS	0	10:09:19.463	Tester	  InpTrendUse3Ema=false
+CS	0	10:09:19.463	Tester	  InpRequire1HTrend=true
+CS	0	10:09:19.463	Tester	  InpRequirePivot=true
+CS	0	10:09:19.463	Tester	  InpRequireEmaAlign=true
+CS	0	10:09:19.463	Tester	  InpRequireRsiRange=true
+CS	0	10:09:19.463	Tester	  InpRsiMinLong=30.0
+CS	0	10:09:19.463	Tester	  InpRsiMaxLong=70.0
+CS	0	10:09:19.463	Tester	  InpRsiMinShort=30.0
+CS	0	10:09:19.463	Tester	  InpRsiMaxShort=70.0
+CS	0	10:09:19.463	Tester	  InpRequireRsiDiv=false
+CS	0	10:09:19.463	Tester	  InpEmaFast=21
+CS	0	10:09:19.463	Tester	  InpEmaMid=55
+CS	0	10:09:19.463	Tester	  InpEmaSlow=100
+CS	0	10:09:19.463	Tester	  InpRsiPeriod=14
+CS	0	10:09:19.463	Tester	  InpSwingLookback=14
+CS	0	10:09:19.463	Tester	  InpMinSwingBars=3
+CS	0	10:09:19.463	Tester	  InpMinSwingAtrMult=0.5
+CS	0	10:09:19.463	Tester	  InpPivotTolPoints=150.0
+CS	0	10:09:19.463	Tester	  InpPivotTolAtrMult=0.5
+CS	0	10:09:19.463	Tester	  InpSlBufferPoints=30.0
+CS	0	10:09:19.463	Tester	  InpMinRR=1.5
+CS	0	10:09:19.463	Tester	  InpMinWickToBodyRatio=2.0
+CS	0	10:09:19.463	Tester	  === Execution & Limit Orders ====
+CS	0	10:09:19.463	Tester	  InpExecutionMode=0
+CS	0	10:09:19.463	Tester	  InpCancelLimitAtRR=1.0
+CS	0	10:09:19.463	Tester	  InpLimitRetracePct=0.50
+CS	0	10:09:19.463	Tester	  === Risk & Capital Protection ====
+CS	0	10:09:19.463	Tester	  InpRiskPct=0.50
+CS	0	10:09:19.463	Tester	  InpMaxSpreadToSL=15.0
+CS	0	10:09:19.463	Tester	  InpCheckMargin=true
+CS	0	10:09:19.463	Tester	  InpMagicAuto=20261206
+CS	0	10:09:19.463	Tester	  InpMagicManual=20261207
+CS	0	10:09:19.463	Tester	  InpManageManualTrades=false
+CS	0	10:09:19.463	Tester	  InpSlippagePoints=10
+CS	0	10:09:19.463	Tester	  === Trade Management & Scaling (Rule 4: Close half at 1:1) ====
+CS	0	10:09:19.463	Tester	  InpPartialTriggerRR=1.0
+CS	0	10:09:19.463	Tester	  InpPartialClosePct=50.0
+CS	0	10:09:19.463	Tester	  InpEnsureNetProfit=true
+CS	0	10:09:19.463	Tester	  InpBeBufferPoints=500.0
+CS	0	10:09:19.463	Tester	  InpAtrPeriod=14
+CS	0	10:09:19.463	Tester	  InpTrailAtrMult=2.0
+CS	0	10:09:19.463	Tester	  InpTrailStepPoints=30.0
+CS	0	10:09:19.463	Tester	  InpMaxTpRR=3.5
+CS	0	10:09:19.463	Tester	  InpUsePartial=true
+CS	0	10:09:19.463	Tester	  InpUseBreakeven=true
+CS	0	10:09:19.463	Tester	  InpUseTrail=true
+CS	0	10:09:19.463	Tester	  InpBeTriggerRR=1.0
+CS	0	10:09:19.463	Tester	  InpBeBufferAtrMult=0.0
+CS	0	10:09:19.463	Tester	  InpMinSlAtrMult=0.0
+CS	0	10:09:19.463	Tester	  InpManageMode=0
+CS	0	10:09:19.463	Tester	  === Directional Filters (Phase 2 optimization) ====
+CS	0	10:09:19.463	Tester	  InpTradeLongs=true
+CS	0	10:09:19.463	Tester	  InpTradeShorts=true
+CS	0	10:09:19.463	Tester	  === Execution Hardening (v1.44 audit fixes) ====
+CS	0	10:09:19.463	Tester	  InpRetryFailedSignals=false
+CS	0	10:09:19.463	Tester	  InpMaxSignalTries=3
+CS	0	10:09:19.463	Tester	  InpSignalRetryDelayMs=2000
+CS	0	10:09:19.463	Tester	  InpTrailStartRR=1.0
+CS	0	10:09:19.463	Tester	  InpMaxSpreadPointsCost=0.0
+CS	0	10:09:19.463	Tester	  InpGateManualTrades=true
+CS	0	10:09:19.463	Tester	  InpMinDailyRangeAtrMult=0.60
+CS	0	10:09:19.463	Tester	  InpLogDailyGate=false
+CS	0	10:09:19.645	History	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+CS	0	10:09:19.645	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	10:09:19.802	History	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+CS	0	10:09:19.802	History	BTCUSD,Daily: history begins from 2025.01.01 00:00
+CS	0	10:09:19.855	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	10:09:20.640	Trade	2026.12.11 17:30:00   market sell 0.1 BTCUSD sl: 46331.38 tp: 44928.10 (46196.67 / 46213.74)
+CS	0	10:09:20.640	Trades	2026.12.11 17:30:00   deal #2 sell 0.1 BTCUSD at 46196.67 done (based on order #2)
+CS	0	10:09:20.640	Trade	2026.12.11 17:30:00   deal performed [#2 sell 0.1 BTCUSD at 46196.67]
+CS	0	10:09:20.640	Trade	2026.12.11 17:30:00   order performed sell 0.1 at 46196.67 [#2 sell 0.1 BTCUSD at 46196.67]
+CS	0	10:09:20.640	PivotEmaRsiScalper_v148 (BTCUSD,M5)	2026.12.11 17:30:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 46331.38 tp: 44928.10 [done at 46196.67]
+CS	0	10:09:20.640	PivotEmaRsiScalper_v148 (BTCUSD,M5)	2026.12.11 17:30:01   BT_HALT equity loss threshold: initial=100.00 equity=97.67 limit=2.00%; existing position management continues.
+CS	0	10:09:20.642	Trade	2026.12.11 17:32:05   stop loss triggered #2 sell 0.1 BTCUSD 46196.67 sl: 46331.38 tp: 44928.10 [#3 buy 0.1 BTCUSD at 46331.38]
+CS	0	10:09:20.642	Trades	2026.12.11 17:32:05   deal #3 buy 0.1 BTCUSD at 46331.62 done (based on order #3)
+CS	0	10:09:20.642	Trade	2026.12.11 17:32:05   deal performed [#3 buy 0.1 BTCUSD at 46331.62]
+CS	0	10:09:20.642	Trade	2026.12.11 17:32:05   order performed buy 0.1 at 46331.62 [#3 buy 0.1 BTCUSD at 46331.38]
+CS	0	10:09:20.777	Tester	final balance 86.51 USD
+CS	0	10:09:20.782	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:00.704. Test passed in 0:00:01.648 (including ticks preprocessing 0:00:00.032).
+CS	0	10:09:20.782	Tester	BTCUSD,M5: total time from login to stop testing 0:00:02.352 (including 0:00:00.704 for history data synchronization)
+CS	0	10:09:20.782	Tester	262 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	10:09:20.782	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\FW_20261215T033847940333Z_pivot\Tester\Agent-127.0.0.1-3000\logs\20261215.log" written
+CS	0	10:09:20.783	Tester	test Experts\FirstWin\20261215T033847940333Z\pivot\PivotEmaRsiScalper_v148.ex5 on BTCUSD,M5 thread finished
+CS	0	10:09:21.591	127.0.0.1	tester forced to close
+CS	0	10:09:21.591	127.0.0.1	prepare for shutdown
+CS	0	10:09:21.591	127.0.0.1	stop immediately
+CS	0	10:09:21.591	127.0.0.1	shutdown finished
+CS	0	10:09:21.801	Server	MetaTester 5 stopped

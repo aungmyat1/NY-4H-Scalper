@@ -1,0 +1,1514 @@
+[
+  {
+    "server_time": "2026.11.30 00:00:00",
+    "ny_time": "2026.11.29 17:00:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "missing_day_start_anchor_wait_next_NY_day",
+    "context_json": "{}"
+  },
+  {
+    "server_time": "2026.11.30 00:00:00",
+    "ny_time": "2026.11.29 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 15:35:00",
+    "ny_time": "2026.11.30 08:35:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796052600,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":59575.5500000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":59681.6700000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796052600,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:20:00",
+    "ny_time": "2026.11.30 14:20:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796073300,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58336.8300000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796073300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:40:00",
+    "ny_time": "2026.11.30 14:40:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796074500,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=58106.4200000000|final_sl_price=58276.6100000000|planned_tp=56833.2600000000|planned_rr=7.4808155591|buffer_applied=57.1136428571|budget=25.0000000000|volume=0.14000000",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=25.00000000|risk=23.83000000|SL=58276.61000000|TP=56833.26000000",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=2|order=2|position=2|entry=0|volume=0.14000000|price=58106.42000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 21:50:00",
+    "ny_time": "2026.11.30 14:50:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=2|planned_order=2|planned_entry=58106.4200000000|actual_fill=58106.4200000000|actual_sl=58276.6100000000|actual_tp=56833.2600000000|actual_risk_dist=170.1900000000|actual_cash_risk=23.8300000000|planned_rr=7.4808155591|actual_rr=7.4808155591|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:00:00",
+    "ny_time": "2026.11.30 15:00:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796075700,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58204.1700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796075700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:00:00",
+    "ny_time": "2026.11.30 15:00:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796075700,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58204.1700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796075700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:00:00",
+    "ny_time": "2026.11.30 15:00:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796075700,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58204.1700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796075700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:10:00",
+    "ny_time": "2026.11.30 15:10:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796076300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58116.9700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796076300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:10:00",
+    "ny_time": "2026.11.30 15:10:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796076300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58116.9700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796076300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:10:00",
+    "ny_time": "2026.11.30 15:10:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796076300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":58116.9700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796076300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.11.30 22:39:13",
+    "ny_time": "2026.11.30 15:39:13",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=3|order=3|position=2|entry=1|volume=0.14000000|price=58278.36000000|profit=-24.07000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=4",
+    "context_json": "{\"signal_bar_server\":1796075100,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":58165.2600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":58219.4900000000,\"retest_swing_extreme\":58192.0700000000,\"broker_d1_source\":1795910400,\"source_high\":60985.8400000000,\"source_low\":58243.5500000000,\"source_close\":59497.2600000000,\"PP\":59575.5500000000,\"S1\":58165.2600000000,\"S2\":56833.2600000000,\"R1\":60907.5500000000,\"R2\":62317.8400000000,\"trigger_bar_server\":1796074500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 00:00:00",
+    "ny_time": "2026.11.30 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:15:00",
+    "ny_time": "2026.12.01 09:15:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796141400,\"direction\":1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=60607.7000000000|final_sl_price=60289.3200000000|planned_tp=61952.2700000000|planned_rr=4.2231610026|buffer_applied=58.9287142857|budget=24.9398250000|volume=0.07000000",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=24.93982500|risk=22.29000000|SL=60289.32000000|TP=61952.27000000",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=4|order=4|position=4|entry=0|volume=0.07000000|price=60607.70000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:25:00",
+    "ny_time": "2026.12.01 09:25:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=4|planned_order=4|planned_entry=60607.7000000000|actual_fill=60607.7000000000|actual_sl=60289.3200000000|actual_tp=61952.2700000000|actual_risk_dist=318.3800000000|actual_cash_risk=22.2900000000|planned_rr=4.2231610026|actual_rr=4.2231610026|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 16:30:43",
+    "ny_time": "2026.12.01 09:30:43",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=5|order=5|position=4|entry=1|volume=0.07000000|price=60286.03000000|profit=-22.52000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=4",
+    "context_json": "{\"signal_bar_server\":1796142000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60348.2500000000,\"retest_swing_extreme\":60442.9000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796141400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:20:00",
+    "ny_time": "2026.12.01 13:20:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796156100,\"direction\":1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60405.7200000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156100,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:30:00",
+    "ny_time": "2026.12.01 13:30:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796156700,\"direction\":1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=60640.6400000000|final_sl_price=60383.3100000000|planned_tp=61952.2700000000|planned_rr=5.0970737963|buffer_applied=51.4501428571|budget=24.8835250000|volume=0.09000000",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=24.88352500|risk=23.16000000|SL=60383.31000000|TP=61952.27000000",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=6|order=6|position=6|entry=0|volume=0.09000000|price=60640.64000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 20:35:00",
+    "ny_time": "2026.12.01 13:35:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=6|planned_order=6|planned_entry=60640.6400000000|actual_fill=60640.6400000000|actual_sl=60383.3100000000|actual_tp=61952.2700000000|actual_risk_dist=257.3300000000|actual_cash_risk=23.1600000000|planned_rr=5.0970737963|actual_rr=5.0970737963|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 21:35:00",
+    "ny_time": "2026.12.01 14:35:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=6|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 21:35:00",
+    "ny_time": "2026.12.01 14:35:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=7|order=7|position=6|entry=1|volume=0.09000000|price=60739.97000000|profit=8.94000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796157000,\"direction\":1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":60434.7700000000,\"retest_swing_extreme\":60473.5100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796156700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_REJECTION|planned_entry=60555.0400000000|final_sl_price=60436.7700000000|planned_tp=61952.2700000000|planned_rr=11.8139003974|buffer_applied=41.1865714286|budget=24.9058750000|volume=0.21000000",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_REJECTION|ok=1|retcode=10009|budget=24.90587500|risk=24.84000000|SL=60436.77000000|TP=61952.27000000",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=8|order=8|position=8|entry=0|volume=0.21000000|price=60555.04000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:10:00",
+    "ny_time": "2026.12.01 15:10:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=8|planned_order=8|planned_entry=60555.0400000000|actual_fill=60555.0400000000|actual_sl=60436.7700000000|actual_tp=61952.2700000000|actual_risk_dist=118.2700000000|actual_cash_risk=24.8400000000|planned_rr=11.8139003974|actual_rr=11.8139003974|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:20:00",
+    "ny_time": "2026.12.01 15:20:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796163300,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60502.4800000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796163300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:20:00",
+    "ny_time": "2026.12.01 15:20:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796163300,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60502.4800000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796163300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:20:00",
+    "ny_time": "2026.12.01 15:20:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796163300,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60502.4800000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796163300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:45:00",
+    "ny_time": "2026.12.01 15:45:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796164800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60503.4100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796164800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:45:00",
+    "ny_time": "2026.12.01 15:45:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796164800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60503.4100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796164800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:45:00",
+    "ny_time": "2026.12.01 15:45:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796164800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60503.4100000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796164800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.01 22:59:00",
+    "ny_time": "2026.12.01 15:59:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=9|order=9|position=8|entry=1|volume=0.21000000|price=60434.74000000|profit=-25.26000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=4",
+    "context_json": "{\"signal_bar_server\":1796162700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60477.9566666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60509.5200000000,\"broker_d1_source\":1795996800,\"source_high\":60644.1500000000,\"source_low\":57861.7100000000,\"source_close\":59003.6400000000,\"PP\":59169.8333333333,\"S1\":57695.5166666667,\"S2\":56387.3933333333,\"R1\":60477.9566666667,\"R2\":61952.2733333333,\"trigger_bar_server\":1796162700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 00:00:00",
+    "ny_time": "2026.12.01 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_REJECTION|planned_entry=59861.8400000000|final_sl_price=60288.0500000000|planned_tp=58949.1100000000|planned_rr=2.1415030149|buffer_applied=66.5637857143|budget=24.8427250000|volume=0.05000000",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_REJECTION|ok=1|retcode=10009|budget=24.84272500|risk=21.31000000|SL=60288.05000000|TP=58949.11000000",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=10|order=10|position=10|entry=0|volume=0.05000000|price=59861.84000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 18:55:00",
+    "ny_time": "2026.12.02 11:55:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=10|planned_order=10|planned_entry=59861.8400000000|actual_fill=59861.8400000000|actual_sl=60288.0500000000|actual_tp=58949.1100000000|actual_risk_dist=426.2100000000|actual_cash_risk=21.3100000000|planned_rr=2.1415030149|actual_rr=2.1415030149|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 19:55:00",
+    "ny_time": "2026.12.02 12:55:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=10|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.02 19:55:00",
+    "ny_time": "2026.12.02 12:55:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=11|order=11|position=10|entry=1|volume=0.05000000|price=59539.52000000|profit=16.11000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796237400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":60221.4766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":60189.5700000000,\"broker_d1_source\":1796083200,\"source_high\":61493.8500000000,\"source_low\":58781.7000000000,\"source_close\":60388.8800000000,\"PP\":60221.4766666667,\"S1\":58949.1033333333,\"S2\":57509.3266666667,\"R1\":61661.2533333333,\"R2\":62933.6266666667,\"trigger_bar_server\":1796237400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.03 00:00:00",
+    "ny_time": "2026.12.02 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796169600,\"source_high\":60738.1800000000,\"source_low\":58964.7700000000,\"source_close\":59156.1700000000,\"PP\":59619.7066666667,\"S1\":58501.2333333333,\"S2\":57846.2966666667,\"R1\":60274.6433333333,\"R2\":61393.1166666667,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 00:00:00",
+    "ny_time": "2026.12.03 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:05:00",
+    "ny_time": "2026.12.04 13:05:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796414400,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50269.3200000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796414400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:15:00",
+    "ny_time": "2026.12.04 13:15:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796415000,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=49553.4300000000|final_sl_price=50127.4400000000|planned_tp=45945.0200000000|planned_rr=6.2863190537|buffer_applied=104.5116428571|budget=24.8830000000|volume=0.04000000",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=24.88300000|risk=22.96000000|SL=50127.44000000|TP=45945.02000000",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=12|order=12|position=12|entry=0|volume=0.04000000|price=49553.43000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:20:00",
+    "ny_time": "2026.12.04 13:20:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=12|planned_order=12|planned_entry=49553.4300000000|actual_fill=49553.4300000000|actual_sl=50127.4400000000|actual_tp=45945.0200000000|actual_risk_dist=574.0100000000|actual_cash_risk=22.9600000000|planned_rr=6.2863190537|actual_rr=6.2863190537|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796415300,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50022.9200000000,\"retest_swing_extreme\":49879.3600000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415000,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:30:00",
+    "ny_time": "2026.12.04 13:30:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796415900,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50069.7500000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:35:00",
+    "ny_time": "2026.12.04 13:35:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796416200,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50069.7500000000,\"retest_swing_extreme\":50029.2000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:35:00",
+    "ny_time": "2026.12.04 13:35:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796416200,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50069.7500000000,\"retest_swing_extreme\":50029.2000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:35:00",
+    "ny_time": "2026.12.04 13:35:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796416200,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":50069.7500000000,\"retest_swing_extreme\":50029.2000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796415900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:45:00",
+    "ny_time": "2026.12.04 13:45:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796416800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49849.9900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796416800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:45:00",
+    "ny_time": "2026.12.04 13:45:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796416800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49849.9900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796416800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:45:00",
+    "ny_time": "2026.12.04 13:45:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796416800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49849.9900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796416800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:55:00",
+    "ny_time": "2026.12.04 13:55:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796417400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49730.7000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796417400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:55:00",
+    "ny_time": "2026.12.04 13:55:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796417400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49730.7000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796417400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 20:55:00",
+    "ny_time": "2026.12.04 13:55:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796417400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49730.7000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796417400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=12|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796417400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49730.7000000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796417400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_REJECTION|planned_entry=49575.6500000000|final_sl_price=49971.2700000000|planned_tp=45945.0200000000|planned_rr=9.1770638491|buffer_applied=130.4899285714|budget=24.8790750000|volume=0.06000000",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_REJECTION|ok=1|retcode=10009|budget=24.87907500|risk=23.74000000|SL=49971.27000000|TP=45945.02000000",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=13|order=13|position=12|entry=1|volume=0.04000000|price=49592.72000000|profit=-1.57000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=14|planned_order=14|planned_entry=49575.6500000000|actual_fill=49575.6500000000|actual_sl=49971.2700000000|actual_tp=45945.0200000000|actual_risk_dist=395.6200000000|actual_cash_risk=23.7400000000|planned_rr=9.1770638491|actual_rr=9.1770638491|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 21:20:00",
+    "ny_time": "2026.12.04 14:20:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=14|order=14|position=14|entry=0|volume=0.06000000|price=49575.65000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 22:20:00",
+    "ny_time": "2026.12.04 15:20:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=14|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.04 22:20:00",
+    "ny_time": "2026.12.04 15:20:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=15|order=15|position=14|entry=1|volume=0.06000000|price=48300.72000000|profit=76.50000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796418900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":49840.7766666667,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49675.5900000000,\"broker_d1_source\":1796256000,\"source_high\":59634.7300000000,\"source_low\":50841.9900000000,\"source_close\":53736.5400000000,\"PP\":54737.7533333333,\"S1\":49840.7766666667,\"S2\":45945.0133333333,\"R1\":58633.5166666667,\"R2\":63530.4933333333,\"trigger_bar_server\":1796418900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.05 00:00:00",
+    "ny_time": "2026.12.04 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796342400,\"source_high\":54342.8500000000,\"source_low\":47494.2200000000,\"source_close\":48065.0000000000,\"PP\":49967.3566666667,\"S1\":45591.8633333333,\"S2\":43118.7266666667,\"R1\":52440.4933333333,\"R2\":56815.9866666667,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.06 00:00:00",
+    "ny_time": "2026.12.05 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796428800,\"source_high\":48766.1000000000,\"source_low\":40838.5500000000,\"source_close\":43659.4000000000,\"PP\":44421.3500000000,\"S1\":40076.6000000000,\"S2\":36493.8000000000,\"R1\":48004.1500000000,\"R2\":52348.9000000000,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.07 00:00:00",
+    "ny_time": "2026.12.06 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796515200,\"source_high\":47302.1800000000,\"source_low\":42534.2300000000,\"source_close\":46524.1300000000,\"PP\":45453.5133333333,\"S1\":43604.8466666667,\"S2\":40685.5633333333,\"R1\":48372.7966666667,\"R2\":50221.4633333333,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 00:00:00",
+    "ny_time": "2026.12.07 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_REJECTION|planned_entry=47494.8200000000|final_sl_price=47268.6500000000|planned_tp=49107.9300000000|planned_rr=7.1322898705|buffer_applied=58.8032857143|budget=25.0703250000|volume=0.11000000",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_REJECTION|ok=1|retcode=10009|budget=25.07032500|risk=24.88000000|SL=47268.65000000|TP=49107.93000000",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=16|order=16|position=16|entry=0|volume=0.11000000|price=47494.82000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 15:25:00",
+    "ny_time": "2026.12.08 08:25:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=16|planned_order=16|planned_entry=47494.8200000000|actual_fill=47494.8200000000|actual_sl=47268.6500000000|actual_tp=49107.9300000000|actual_risk_dist=226.1700000000|actual_cash_risk=24.8800000000|planned_rr=7.1322898705|actual_rr=7.1322898705|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 16:25:00",
+    "ny_time": "2026.12.08 09:25:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=16|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 16:25:00",
+    "ny_time": "2026.12.08 09:25:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=17|order=17|position=16|entry=1|volume=0.11000000|price=47533.04000000|profit=4.20000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796743200,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47386.6200000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796743200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_REJECTION|planned_entry=47791.0200000000|final_sl_price=47261.8300000000|planned_tp=49107.9300000000|planned_rr=2.4885390880|buffer_applied=65.6277857143|budget=25.0808250000|volume=0.04000000",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_REJECTION|ok=1|retcode=10009|budget=25.08082500|risk=21.17000000|SL=47261.83000000|TP=49107.93000000",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=18|order=18|position=18|entry=0|volume=0.04000000|price=47791.02000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 21:40:00",
+    "ny_time": "2026.12.08 14:40:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=18|planned_order=18|planned_entry=47791.0200000000|actual_fill=47791.0200000000|actual_sl=47261.8300000000|actual_tp=49107.9300000000|actual_risk_dist=529.1900000000|actual_cash_risk=21.1700000000|planned_rr=2.4885390880|actual_rr=2.4885390880|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 22:40:00",
+    "ny_time": "2026.12.08 15:40:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=18|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.08 22:40:00",
+    "ny_time": "2026.12.08 15:40:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=19|order=19|position=18|entry=1|volume=0.04000000|price=47743.37000000|profit=-1.91000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796765700,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47327.4600000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47387.9500000000,\"broker_d1_source\":1796601600,\"source_high\":48751.3000000000,\"source_low\":45546.9900000000,\"source_close\":47684.0900000000,\"PP\":47327.4600000000,\"S1\":45903.6200000000,\"S2\":44123.1500000000,\"R1\":49107.9300000000,\"R2\":50531.7700000000,\"trigger_bar_server\":1796765700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 00:00:00",
+    "ny_time": "2026.12.08 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 21:40:00",
+    "ny_time": "2026.12.09 14:40:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796852100,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49119.2800000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796852100,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 21:40:00",
+    "ny_time": "2026.12.09 14:40:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796852100,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49119.2800000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796852100,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 21:40:00",
+    "ny_time": "2026.12.09 14:40:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "target_RR",
+    "context_json": "{\"signal_bar_server\":1796852100,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49119.2800000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796852100,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 22:25:00",
+    "ny_time": "2026.12.09 15:25:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796854800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49217.8700000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796854800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 22:25:00",
+    "ny_time": "2026.12.09 15:25:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796854800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49217.8700000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796854800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.09 22:25:00",
+    "ny_time": "2026.12.09 15:25:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "target_RR",
+    "context_json": "{\"signal_bar_server\":1796854800,\"direction\":1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":49234.0200000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":49217.8700000000,\"broker_d1_source\":1796688000,\"source_high\":48161.2500000000,\"source_low\":46190.9400000000,\"source_close\":47438.9400000000,\"PP\":47263.7100000000,\"S1\":46366.1700000000,\"S2\":45293.4000000000,\"R1\":48336.4800000000,\"R2\":49234.0200000000,\"trigger_bar_server\":1796854800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 00:00:00",
+    "ny_time": "2026.12.09 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:50:00",
+    "ny_time": "2026.12.10 10:50:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796924700,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=47451.3200000000|final_sl_price=47878.4300000000|planned_tp=45062.8700000000|planned_rr=5.5921191262|buffer_applied=107.5650714286|budget=25.0760500000|volume=0.05000000",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=25.07605000|risk=21.35000000|SL=47878.43000000|TP=45062.87000000",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=20|order=20|position=20|entry=0|volume=0.05000000|price=47451.32000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 17:55:00",
+    "ny_time": "2026.12.10 10:55:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=20|planned_order=20|planned_entry=47451.3200000000|actual_fill=47451.3200000000|actual_sl=47878.4300000000|actual_tp=45062.8700000000|actual_risk_dist=427.1100000000|actual_cash_risk=21.3500000000|planned_rr=5.5921191262|actual_rr=5.5921191262|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:00:00",
+    "ny_time": "2026.12.10 11:00:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796925300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47478.4000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796925300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:00:00",
+    "ny_time": "2026.12.10 11:00:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796925300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47478.4000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796925300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:00:00",
+    "ny_time": "2026.12.10 11:00:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796925300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47478.4000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796925300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:25:00",
+    "ny_time": "2026.12.10 11:25:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796926800,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47606.0700000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796926800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:55:00",
+    "ny_time": "2026.12.10 11:55:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=20|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796926800,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47606.0700000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796926800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 18:55:00",
+    "ny_time": "2026.12.10 11:55:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=21|order=21|position=20|entry=1|volume=0.05000000|price=47738.37000000|profit=-14.35000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796925000,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47770.8600000000,\"retest_swing_extreme\":47592.4700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796924700,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 19:50:00",
+    "ny_time": "2026.12.10 12:50:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796931900,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47702.9900000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796931900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:00:00",
+    "ny_time": "2026.12.10 13:00:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796932500,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=47468.0900000000|final_sl_price=47646.6100000000|planned_tp=45062.8700000000|planned_rr=13.4731122563|buffer_applied=57.8719285714|budget=25.0401750000|volume=0.13000000",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=25.04017500|risk=23.21000000|SL=47646.61000000|TP=45062.87000000",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=22|order=22|position=22|entry=0|volume=0.13000000|price=47468.09000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:05:00",
+    "ny_time": "2026.12.10 13:05:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=22|planned_order=22|planned_entry=47468.0900000000|actual_fill=47468.0900000000|actual_sl=47646.6100000000|actual_tp=45062.8700000000|actual_risk_dist=178.5200000000|actual_cash_risk=23.2100000000|planned_rr=13.4731122563|actual_rr=13.4731122563|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:09:34",
+    "ny_time": "2026.12.10 13:09:34",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=23|order=23|position=22|entry=1|volume=0.13000000|price=47647.21000000|profit=-23.29000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=4",
+    "context_json": "{\"signal_bar_server\":1796932800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47588.7300000000,\"retest_swing_extreme\":47556.8000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796932500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:15:00",
+    "ny_time": "2026.12.10 13:15:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796933400,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47642.2400000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796933400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:30:00",
+    "ny_time": "2026.12.10 13:30:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796934300,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "ORDER_CHECK_PASSED",
+    "detail": "retcode=0",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "PLANNED_ORDER",
+    "detail": "tag=PIVOT_RETEST|planned_entry=47436.5000000000|final_sl_price=47722.6200000000|planned_tp=45062.8700000000|planned_rr=8.2959247868|buffer_applied=57.2942857143|budget=24.9819500000|volume=0.08000000",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "REQUEST_RESULT",
+    "detail": "PIVOT_RETEST|ok=1|retcode=10009|budget=24.98195000|risk=22.89000000|SL=47722.62000000|TP=45062.87000000",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=24|order=24|position=24|entry=0|volume=0.08000000|price=47436.50000000|profit=0.00000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:35:00",
+    "ny_time": "2026.12.10 13:35:00",
+    "magic": "2026121602",
+    "phase": "ACTUAL_FILL_ACCOUNTING",
+    "detail": "position=24|planned_order=24|planned_entry=47436.5000000000|actual_fill=47436.5000000000|actual_sl=47722.6200000000|actual_tp=45062.8700000000|actual_risk_dist=286.1200000000|actual_cash_risk=22.8900000000|planned_rr=8.2959247868|actual_rr=8.2959247868|post_fill_violation=",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:40:00",
+    "ny_time": "2026.12.10 13:40:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796934900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47473.6600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:40:00",
+    "ny_time": "2026.12.10 13:40:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796934900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47473.6600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:40:00",
+    "ny_time": "2026.12.10 13:40:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796934900,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47473.6600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934900,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:50:00",
+    "ny_time": "2026.12.10 13:50:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796935500,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47512.5400000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:50:00",
+    "ny_time": "2026.12.10 13:50:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796935500,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47512.5400000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:50:00",
+    "ny_time": "2026.12.10 13:50:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796935500,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47512.5400000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935500,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:55:00",
+    "ny_time": "2026.12.10 13:55:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796935800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47491.0700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:55:00",
+    "ny_time": "2026.12.10 13:55:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796935800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47491.0700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 20:55:00",
+    "ny_time": "2026.12.10 13:55:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796935800,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47491.0700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796935800,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:20:00",
+    "ny_time": "2026.12.10 14:20:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796937300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47500.5800000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796937300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:20:00",
+    "ny_time": "2026.12.10 14:20:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796937300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47500.5800000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796937300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:20:00",
+    "ny_time": "2026.12.10 14:20:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796937300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47500.5800000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796937300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:35:00",
+    "ny_time": "2026.12.10 14:35:00",
+    "magic": "2026121602",
+    "phase": "EXIT_REQUEST",
+    "detail": "hold_limit|ticket=24|ok=1|retcode=10009",
+    "context_json": "{\"signal_bar_server\":1796937300,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47500.5800000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796937300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:35:00",
+    "ny_time": "2026.12.10 14:35:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796938200,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47497.5700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796938200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:35:00",
+    "ny_time": "2026.12.10 14:35:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796938200,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47497.5700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796938200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:35:00",
+    "ny_time": "2026.12.10 14:35:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796938200,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47497.5700000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796938200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:35:00",
+    "ny_time": "2026.12.10 14:35:00",
+    "magic": "2026121602",
+    "phase": "EXECUTED_DEAL",
+    "detail": "deal=25|order=25|position=24|entry=1|volume=0.08000000|price=47482.95000000|profit=-3.72000000|commission=0.00000000|swap=0.00000000|fee=0.00000000|reason=3",
+    "context_json": "{\"signal_bar_server\":1796934600,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47665.3200000000,\"retest_swing_extreme\":47529.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796934300,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 21:55:00",
+    "ny_time": "2026.12.10 14:55:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796939400,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47631.6500000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796939400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:00:00",
+    "ny_time": "2026.12.10 15:00:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796939700,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47631.6500000000,\"retest_swing_extreme\":47511.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796939400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:00:00",
+    "ny_time": "2026.12.10 15:00:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796939700,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47631.6500000000,\"retest_swing_extreme\":47511.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796939400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:00:00",
+    "ny_time": "2026.12.10 15:00:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796939700,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47631.6500000000,\"retest_swing_extreme\":47511.0900000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796939400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:15:00",
+    "ny_time": "2026.12.10 15:15:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796940600,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47632.3300000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796940600,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:25:00",
+    "ny_time": "2026.12.10 15:25:00",
+    "magic": "2026121602",
+    "phase": "ARM",
+    "detail": "PIVOT_TRUE_CROSS",
+    "context_json": "{\"signal_bar_server\":1796941200,\"direction\":-1,\"setup_tag\":\"PIVOT_BREAKOUT_ARM\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47562.2200000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796941200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:35:00",
+    "ny_time": "2026.12.10 15:35:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796941800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47562.2200000000,\"retest_swing_extreme\":47535.0600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796941200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:35:00",
+    "ny_time": "2026.12.10 15:35:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_RETEST",
+    "context_json": "{\"signal_bar_server\":1796941800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47562.2200000000,\"retest_swing_extreme\":47535.0600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796941200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:35:00",
+    "ny_time": "2026.12.10 15:35:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796941800,\"direction\":-1,\"setup_tag\":\"PIVOT_RETEST\",\"contact_type\":\"TOUCH_OR_SWEEP\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":47562.2200000000,\"retest_swing_extreme\":47535.0600000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796941200,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:45:00",
+    "ny_time": "2026.12.10 15:45:00",
+    "magic": "2026121602",
+    "phase": "SIGNAL",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796942400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47519.0100000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796942400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:45:00",
+    "ny_time": "2026.12.10 15:45:00",
+    "magic": "2026121602",
+    "phase": "CONFIRM",
+    "detail": "PIVOT_REJECTION",
+    "context_json": "{\"signal_bar_server\":1796942400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47519.0100000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796942400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.10 22:45:00",
+    "ny_time": "2026.12.10 15:45:00",
+    "magic": "2026121602",
+    "phase": "BLOCK",
+    "detail": "anchor_or_daily_halt_or_cap_or_position",
+    "context_json": "{\"signal_bar_server\":1796942400,\"direction\":-1,\"setup_tag\":\"PIVOT_REJECTION\",\"contact_type\":\"NEAR_APPROACH_WITHIN_ATR\",\"pivot_or_boundary\":47534.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":47519.0100000000,\"broker_d1_source\":1796774400,\"source_high\":51069.6600000000,\"source_low\":46830.7000000000,\"source_close\":50005.1300000000,\"PP\":49301.8300000000,\"S1\":47534.0000000000,\"S2\":45062.8700000000,\"R1\":51772.9600000000,\"R2\":53540.7900000000,\"trigger_bar_server\":1796942400,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  },
+  {
+    "server_time": "2026.12.11 00:00:00",
+    "ny_time": "2026.12.10 17:00:00",
+    "magic": "2026121602",
+    "phase": "PIVOT_SOURCE",
+    "detail": "previous_completed_broker_D1",
+    "context_json": "{\"signal_bar_server\":0,\"direction\":0,\"setup_tag\":\"PIVOT_REFRESH\",\"contact_type\":\"NOT_APPLICABLE\",\"pivot_or_boundary\":0.0000000000,\"sweep_extreme_pre_confirm\":0.0000000000,\"sweep_extreme_incl_confirm\":0.0000000000,\"bars_to_reclaim\":-1,\"breakout_bar_extreme\":0.0000000000,\"retest_swing_extreme\":0.0000000000,\"broker_d1_source\":1796860800,\"source_high\":50632.6000000000,\"source_low\":47174.1700000000,\"source_close\":47352.8300000000,\"PP\":48386.5333333333,\"S1\":46140.4666666667,\"S2\":44928.1033333333,\"R1\":49598.8966666667,\"R2\":51844.9633333333,\"trigger_bar_server\":0,\"range_high\":0.0000000000,\"range_low\":0.0000000000}"
+  }
+]

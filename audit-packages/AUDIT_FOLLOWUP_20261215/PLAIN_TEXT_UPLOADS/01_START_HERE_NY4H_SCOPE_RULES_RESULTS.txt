@@ -1,0 +1,257 @@
+Start the audit with NY4H P12. This attachment contains actual file text, not an archive manifest. Audit executed rules; do not switch the reference range to noon. Identify concrete discrepancies with filenames and evidence. Do not request the same material as another ZIP.
+
+
+======================================================================
+FILE: CORRECTIONS_AND_SCOPE.md
+SHA256: 4b2e3b44465a496fe4999be156a6e1306482c3a22b3a4cb461412bf437ac3dda
+======================================================================
+# Corrections and audit scope
+
+1. P12 multi-day runs contain52 fills:17+10+16+9. There are53 NY4H fills only after adding the separate legacy December11 fill. Including Pivot and BTC Bias gives55 total saved fills. The legacy cohort has3 fills, not4.
+2. The locked P12 reference is00:00?04:00 NY, entries04:00?16:00. The08:00?12:00 noon-range UpgradeEngine/RULEBOOK V2 is a separately labelled variant. Do not switch P12 to noon or treat that rulebook as its executed specification.
+3. The executed multi-day source is NY4H_P12_ExecutionTelemetry.mq5 with FillBacktestControls.mqh, FillSessionMath.mqh, FillTelemetry.mqh and NY4H_P12_Rules.mqh, bundled in batch03 from the exact run/source directory. NY4H_P12_Research.mq5 alone is the earlier derivative and does not contain the multi-day envelope.
+4. BTC Bias's legacy code admits neutral via htfBias<=0 for shorts (>=0 for longs). Its EMA slope check exists. Neutral admission is a design option; do not call it the cause of the recorded loss without checking that trade's actual context. A stop-out alone does not establish a false breakout.
+5. Keep BTC changes isolated: strict bias first; then a separately labelled stop change; then separately test follow-through. Changing stop and follow-through together confounds attribution.
+6. Establish equal percentage-risk baselines for Pivot/BTC/BackBurner before comparing their new rule variants. Preserve fixed0.1-lot legacy diagnostics as historical evidence.
+7. Review only. No new EA changes, backtests or database updates were performed for these batches. Proposed rule profiles are not executed rules. This attachment's metadata-only review is not a completed code audit.
+
+Upload batch01 then02 then03. Their archives omit Plotly. Exact paths are retained to distinguish sources and cohorts.
+
+
+======================================================================
+FILE: 02_RULES/evidence/ea/experiments/NY4H_P12_PROTOCOL.md
+SHA256: e4d65d3674c59209bee5fcd551b6fc173db3b9a521321c00eb2f28089922136f
+======================================================================
+# NY4H priorities1/2: declared ablation protocol
+
+This implements the owner's request to start with the H1 regime gate and buffered
+sweep stop, before changing reclaim timing or exit management. It is a separate
+tester-only derivative of the original NY4H source, not an edit to that baseline,
+the V2 noon-range variant, the canonical database profile or other three EAs.
+
+## Scope and evidence status
+
+The owner dropped the external performance benchmark. Compare the four declared
+arms on the known December11 session only; no other report is required for this
+comparison. See the latest run pointer for actual execution status. Compilation
+and no-trading helper checks alone are not strategy performance results.
+
+Countertrend fades and wick stop-outs remain hypotheses. Buffering a stop can
+lower stop frequency while increasing distance or reducing risk-sized volume;
+it need not improve expectancy. A filter can remove winners as well as losers.
+
+## Frozen priority1 hypothesis
+
+Evaluate only the last completed H1 close, EMA50 at shifts1/4 and ATR14 at shifts1/4.
+Slope = (EMA50[1]-EMA50[4])/ATR14[1]. ATR expansion = ATR14[1]/ATR14[4].
+
+- Range-like: absolute slope <=0.10 and ATR expansion <=1.10; either fade direction allowed.
+- Bull trend: H1 close>EMA50[1], slope>0.10; buys only, countertrend shorts blocked.
+- Bear trend: H1 close<EMA50[1], slope<-0.10; sells only, countertrend buys blocked.
+- Conflicting price/slope, flat but expanding volatility, missing/invalid/EMPTY
+  indicator values: block. No use of forming H1 values or current clock offsets.
+
+The0.10/1.10 thresholds are explicit project hypotheses, not sourced canonical
+constants. No H4 or today's-open filter is invented in this first test.
+
+## Frozen priority2 hypothesis
+
+Buffered long SL = lowest tracked breakout/re-entry wick - (0.3*M5ATR14 + current spread).
+Buffered short SL = highest tracked breakout/re-entry wick + (0.3*M5ATR14 + current spread).
+Use the completed M5 ATR, actual quote spread and reported tick alignment.
+Missing tick/ATR/quote or a wrong-side stop blocks entry. No ATR/swing substitution
+may pull the structural stop closer. Spread must remain <=15% of SL distance.
+
+Examples: sweep high47000, ATR100, spread17 -> short SL47047.
+Sweep low46000 under the same conditions -> long SL45953. These are illustrative.
+
+## Four prepared arms
+
+| Arm | Regime gate | Buffered sweep stop |
+|---|---|---|
+| control | off | off |
+| regime_only | on | off |
+| buffer_only | off | on |
+| combined | on | on |
+
+All use identical source/binary and otherwise identical inputs. The control uses
+the original source's10-point wick buffer. Wide-breakout ATR/swing stop substitution is disabled in all arms so
+that buffered stops stay beyond the actual tracked extreme. No3-bar fast reclaim,
+new structure-shift requirement, partial, breakeven or trailing logic is added.
+TP remains2R and the common session cutoff remains16:00 NY.
+
+Declared diagnostic settings: BTCUSD M5, real ticks,
+December11-12,2026 broker dates, USD100,1:500, manualNY shift-7, reference00:00-04:00,
+entry04:00-16:00 NY (11:00-23:00 broker), native3 trades/NY day,0.25% planned
+stop-risk sizing, first-net-winner and2% equity entry halts. Broker-calculated loss
+at minimum volume must fit the budget; no minimum-volume/fixed-lot substitution.
+Rounded volume is revalidated using the actual order side, entry and stop.
+Commission/slippage are not guaranteed within this planned stop budget. If minimum
+size cannot fit USD0.25 risk, no order is the correct outcome.
+The dormant fixed-volume input is0.01, ignored while InpP12RiskSizing=true.
+It is not an automatic sizing fallback. At a300-price-unit stop and contract1,
+even0.01 lot models USD3 loss, exceeding USD0.25 and even a USD2 budget on USD100.
+Account leverage does not enter this stop-loss budget; margin is separately checked.
+The existing2% equity entry halt remains, but does not close an open position or
+cap its realized loss. A new consecutive-loss halt is not bundled into priorities1/2.
+
+Keep source/rules, date range, deposit, lot/risk mode, native trade limits,
+winner/loss halts, spread/commission, financing and execution assumptions identical
+across all four arms. State any deliberate change for a later experiment.
+
+## Measurement and decision
+
+Run control, gate-only, buffer-only and combined serially on the same declared
+development dataset. Save native reports, actual SET, journals, source/EX5 hashes,
+actual trades, net expectancy, PF, drawdown and rejected-signal counts. Check whether
+an apparent PF gain comes only from very few trades. Compare normalized R outcomes
+and money risk as well as nominal P/L. Verify representative blocked winners and
+losers without changing thresholds after observing a holdout.
+
+Do not claim edge from a single date or improvement in one metric. Select an
+untouched validation period before inspecting it and preserve the development
+selection history. Costs and adverse fills remain material uncertainties.
+
+## Deferred priorities and payoff arithmetic
+
+Priority3 (1-3-bar fast reclaim/displacement) and priority4 (50% at1R plus BE)
+remain separate future arms; they are not bundled into this test. The other three
+strategies and canonical database record are unchanged. Partial exits do not
+guarantee avoiding losses: half at1R plus half atBE yields about0.5R before costs;
+half at1R plus half at2R yields1.5R total, not2R. A nominal BE stop is not cost-free
+and cannot guarantee its fill price.
+
+## Reproduce preparation and rule checks
+
+python tools/prepare_ny4h_p12.py --run-checks
+
+Result pointer: backtests/NY4H_P12_LATEST.txt. Each arm has a preset and INI;
+manifest.json identifies installed paths and preparation status. Actual run pointer:
+backtests/NY4H_P12_RUN_LATEST.txt. Read its RESULTS.md for measured outcomes.
+Do not launch /config against an already-running terminal and assume it applied.
+The16 deterministic checks exercise trend/range decisions, invalid/empty data and
+additive buffer direction using the same NY4H_P12_Rules.mqh helpers as the EA.
+They do not validate trade frequency, stop fills, runtime risk sizing or PF.
+
+
+======================================================================
+FILE: 03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_Rules.mqh
+SHA256: 5c27bc9c5da5c0acdefe6bbc49f38d09c2f8533dc3fbf7f5d9c62c0ef9ddc06f
+======================================================================
+// Closed-H1 regime hypothesis: fade ranges or trade with a clear EMA trend.
+bool P12RegimeAllowed(int direction,double close,double ema,double older,
+                     double atr,double olderAtr,double slopeLimit,double expansionLimit)
+{
+ if(!MathIsValidNumber(close) || !MathIsValidNumber(ema) || !MathIsValidNumber(older) ||
+    !MathIsValidNumber(atr) || !MathIsValidNumber(olderAtr) || ema==EMPTY_VALUE || older==EMPTY_VALUE || atr==EMPTY_VALUE || olderAtr==EMPTY_VALUE) return false;
+ if((direction!=1 && direction!=-1) || close<=0 || ema<=0 || older<=0 || atr<=0 || olderAtr<=0 || slopeLimit<0 || expansionLimit<1) return false;
+ double slope=(ema-older)/atr;
+ bool range=MathAbs(slope)<=slopeLimit && atr/olderAtr<=expansionLimit;
+ if(range) return true;
+ if(close>ema && slope>slopeLimit) return direction>0;
+ if(close<ema && slope< -slopeLimit) return direction<0;
+ return false;
+}
+double P12SweepStop(int direction,double extreme,double atr,double spread,double multiplier)
+{
+ if(!MathIsValidNumber(extreme) || !MathIsValidNumber(atr) || !MathIsValidNumber(spread) ||
+    !MathIsValidNumber(multiplier) || atr==EMPTY_VALUE) return 0;
+ if((direction!=1 && direction!=-1) || extreme<=0 || atr<=0 || spread<0 || multiplier<0) return 0;
+ double buffer=multiplier*atr+spread;
+ return direction>0 ? extreme-buffer : extreme+buffer;
+}
+
+
+======================================================================
+FILE: 01_TRIAGE/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/RESULTS.md
+SHA256: fbe8a7d8f4f0a133d5072c12ff1e93ca19049e65782460d73737b2b76637fe53
+======================================================================
+# EXP-NY4H-P12-FILL-01 — matched multi-day P1/P2 test
+
+BTCUSD M5, broker dates November 30–December 11, 2026 inclusive; initial USD 10,000; 0.25% of current equity. Ten weekdays and both weekend dates included. Same compiled binary in all arms. Prior December 11 artifacts remain unchanged.
+
+| Arm | Setups | Fills | Net USD | PF | Equity DD | SL / TP / cutoff | Mean MAE / MFE (R) |
+|---|---:|---:|---:|---:|---|---|---|
+| A_control | 45 | 17 | -143.70 | 0.45 | 204.63 (2.05%) | 11 / 2 / 4 | -0.842 / 0.726 |
+| B_regime | 45 | 10 | -116.77 | 0.31 | 177.70 (1.78%) | 7 / 1 / 2 | -0.871 / 0.757 |
+| C_buffer | 45 | 16 | -135.58 | 0.46 | 230.29 (2.29%) | 10 / 2 / 4 | -0.836 / 0.719 |
+| D_combined | 45 | 9 | -86.45 | 0.38 | 181.41 (1.81%) | 5 / 1 / 3 | -0.844 / 0.808 |
+
+## Gate funnel
+
+| Arm | Native cap/position | Daily halt/session | H1 | Spread | Risk | Margin | Order reject |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A_control | 20 | 5 | 0 | 0 | 3 | 0 | 0 |
+| B_regime | 10 | 4 | 21 | 0 | 0 | 0 | 0 |
+| C_buffer | 22 | 5 | 0 | 0 | 2 | 0 | 0 |
+| D_combined | 18 | 4 | 14 | 0 | 0 | 0 | 0 |
+
+## Daily lifecycle
+
+| NY date | Arm | M5 observations | Setups | Fills | Net USD | Winner halt | Equity halt |
+|---|---|---:|---:|---:|---:|---|---|
+| 2026.11.30 | A_control | 288 | 4 | 3 | -71.73 | False | False |
+| 2026.12.01 | A_control | 288 | 5 | 3 | -28.42 | True | False |
+| 2026.12.02 | A_control | 288 | 7 | 3 | -48.73 | False | False |
+| 2026.12.03 | A_control | 288 | 1 | 1 | -22.20 | False | False |
+| 2026.12.04 | A_control | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.05 | A_control | 288 | 3 | 1 | -13.29 | False | False |
+| 2026.12.06 | A_control | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.07 | A_control | 288 | 6 | 1 | +2.35 | True | False |
+| 2026.12.08 | A_control | 288 | 2 | 1 | +44.32 | True | False |
+| 2026.12.09 | A_control | 288 | 3 | 1 | -19.90 | False | False |
+| 2026.12.10 | A_control | 288 | 8 | 2 | -35.36 | False | False |
+| 2026.12.11 | A_control | 204 | 6 | 1 | +49.26 | True | False |
+| 2026.11.30 | B_regime | 288 | 4 | 3 | -71.73 | False | False |
+| 2026.12.01 | B_regime | 288 | 5 | 0 | +0.00 | False | False |
+| 2026.12.02 | B_regime | 288 | 7 | 3 | -48.73 | False | False |
+| 2026.12.03 | B_regime | 288 | 1 | 0 | +0.00 | False | False |
+| 2026.12.04 | B_regime | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.05 | B_regime | 288 | 3 | 0 | +0.00 | False | False |
+| 2026.12.06 | B_regime | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.07 | B_regime | 288 | 6 | 2 | -23.93 | True | False |
+| 2026.12.08 | B_regime | 288 | 2 | 0 | +0.00 | False | False |
+| 2026.12.09 | B_regime | 288 | 3 | 0 | +0.00 | False | False |
+| 2026.12.10 | B_regime | 288 | 8 | 1 | -21.64 | False | False |
+| 2026.12.11 | B_regime | 204 | 6 | 1 | +49.26 | True | False |
+| 2026.11.30 | C_buffer | 288 | 4 | 3 | -71.30 | False | False |
+| 2026.12.01 | C_buffer | 288 | 5 | 3 | -26.60 | True | False |
+| 2026.12.02 | C_buffer | 288 | 7 | 2 | -28.57 | False | False |
+| 2026.12.03 | C_buffer | 288 | 1 | 1 | -25.58 | False | False |
+| 2026.12.04 | C_buffer | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.05 | C_buffer | 288 | 3 | 1 | -16.50 | False | False |
+| 2026.12.06 | C_buffer | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.07 | C_buffer | 288 | 6 | 2 | -21.47 | True | False |
+| 2026.12.08 | C_buffer | 288 | 2 | 1 | +47.12 | True | False |
+| 2026.12.09 | C_buffer | 288 | 3 | 1 | -21.99 | False | False |
+| 2026.12.10 | C_buffer | 288 | 8 | 1 | -15.40 | False | False |
+| 2026.12.11 | C_buffer | 204 | 6 | 1 | +44.71 | True | False |
+| 2026.11.30 | D_combined | 288 | 4 | 3 | -71.30 | False | False |
+| 2026.12.01 | D_combined | 288 | 5 | 0 | +0.00 | False | False |
+| 2026.12.02 | D_combined | 288 | 7 | 2 | -28.57 | False | False |
+| 2026.12.03 | D_combined | 288 | 1 | 0 | +0.00 | False | False |
+| 2026.12.04 | D_combined | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.05 | D_combined | 288 | 3 | 0 | +0.00 | False | False |
+| 2026.12.06 | D_combined | 288 | 0 | 0 | +0.00 | False | False |
+| 2026.12.07 | D_combined | 288 | 6 | 2 | -21.47 | True | False |
+| 2026.12.08 | D_combined | 288 | 2 | 0 | +0.00 | False | False |
+| 2026.12.09 | D_combined | 288 | 3 | 0 | +0.00 | False | False |
+| 2026.12.10 | D_combined | 288 | 8 | 1 | -15.40 | False | False |
+| 2026.12.11 | D_combined | 204 | 6 | 1 | +50.29 | True | False |
+
+## Interpretation and limits
+
+These are development diagnostics, not a holdout or evidence of a durable edge. No P3 fast reclaim, structure-shift gate, P4 partials, breakeven or trailing changes were added. A lower spread/SL ratio from a wider stop is not proof of improved entries.
+
+Native reports and linked-position CSVs agree on trade counts and net P/L. Signal budgets equal 0.25% of mark-to-market equity; size floors to the broker volume step, with minimum-volume overshoots rejected. Planned stop risk is not a guaranteed loss cap after gaps, fees or slippage. Zero-fill PF, expectancy and excursions are undefined.
+
+Per-day entry halts reset at the first tick of each new NY date. The native three-fill counter resets through the original NY-date range synchronization. The 16:00 cutoff is executed on the first available tick at/after the scheduled entry-date cutoff. Lifecycle rows sample observed M5 bars; their reset/cutoff timestamps are observed timestamps, not invented ticks. The broker-date interval also supplies a partial November 29 NY warm-up evening and ends December 11 at17:00 NY; all twelve requested entry sessions are covered.
+
+MAE is signed adverse liquidation-price movement (negative or zero), MFE is positive or zero, both divided by actual initial entry-to-stop price risk. Exit fills are included, so stop slippage can push MAE below −1R. Realized R uses linked-deal net P/L including attributed commission/swap/fees divided by modeled initial cash stop loss. Native PF uses native report accounting.
+
+Raw broker filling flags are stored in specs.csv; actual request filling modes are observed only in filled runs. Entry and stop-fill slippage in points, per-direction P/L/win rate, streaks, daily observations and budget sequences are in result.json and trades.json. The zero-fill diagnostic does not establish execution quality. A strategy never entering may have gate telemetry only.
+
+The December 11 10:25 long is audited by timestamp in each result.json. Its availability can change with earlier daily winners or the daily fill cap, so this batch does not force that counterfactual trade or infer regime-filter value from one signal.
+
+Reproduce: `python tools/run_ny4h_multiday.py --checks-only`, then `python tools/run_ny4h_multiday.py`; analyze: `python tools/audit_ny4h_multiday.py`. New invocations use new isolated directories and do not overwrite the original baseline. No terminal account caches are exported and no live/demo orders are sent.
+

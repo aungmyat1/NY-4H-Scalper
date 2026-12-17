@@ -1,0 +1,77 @@
+{
+  "baseline_source_sha256": "0893aefb8b5873b385f148e451705ff590006997c9fe230e9430d327da861937",
+  "baseline_helper_sha256": "5c27bc9c5da5c0acdefe6bbc49f38d09c2f8533dc3fbf7f5d9c62c0ef9ddc06f",
+  "source_changes": [
+    {
+      "anchor": "#property version   \"1.10\"",
+      "replacement": "#property version   \"1.11\""
+    },
+    {
+      "anchor": "#include \"BacktestControls.mqh\"",
+      "replacement": "#include \"FillBacktestControls.mqh\""
+    },
+    {
+      "anchor": "CTrade              g_trade;",
+      "replacement": "#include \"FillTelemetry.mqh\"\nCTrade              g_trade;"
+    },
+    {
+      "anchor": "   if(!BTValidConfiguration() || InpP12ATRBuffer<0 || InpP12RangeSlopeMax<0 || InpP12RangeATRExpansionMax<1)",
+      "replacement": "   if(!BTValidConfiguration() || InpNYTimeMode!=NY_TIME_MANUAL_SHIFT || InpManualNYShiftHours!=InpBTDayNYShiftHours || InpP12ATRBuffer<0 || InpP12RangeSlopeMax<0 || InpP12RangeATRExpansionMax<1)"
+    },
+    {
+      "anchor": "   return(INIT_SUCCEEDED);",
+      "replacement": "   if(!FTInit()) return INIT_FAILED;\n   return(INIT_SUCCEEDED);"
+    },
+    {
+      "anchor": "   PrintFormat(\"P12_SUMMARY regime_blocks=%d risk_blocks=%d\",g_p12RegimeBlocks,g_p12RiskBlocks);",
+      "replacement": "   FTDeinit(InpMagicNumber);\n   PrintFormat(\"P12_SUMMARY regime_blocks=%d risk_blocks=%d\",g_p12RegimeBlocks,g_p12RiskBlocks);"
+    },
+    {
+      "anchor": "   BTCloseAtWindowEnd(g_trade,InpMagicNumber);",
+      "replacement": "   FTOnTick(InpMagicNumber);\n   BTCloseAtWindowEnd(g_trade,InpMagicNumber);"
+    },
+    {
+      "anchor": "      g_highState = BO_IDLE;\n      if(canTrade)",
+      "replacement": "      g_highState = BO_IDLE;\n      FTSetup(-1,canTrade,CountMyPositions(),g_dailyTradeCount);\n      if(canTrade)"
+    },
+    {
+      "anchor": "      g_lowState = BO_IDLE;\n      if(canTrade)",
+      "replacement": "      g_lowState = BO_IDLE;\n      FTSetup(1,canTrade,CountMyPositions(),g_dailyTradeCount);\n      if(canTrade)"
+    },
+    {
+      "anchor": "   if(!BTCanEnter(InpMagicNumber)) return;",
+      "replacement": "   FTAttempt(dir);\n   if(!BTCanEnter(InpMagicNumber)) { FTBlock(\"SESSION_OR_HALT\",dir); return; }"
+    },
+    {
+      "anchor": "         g_p12RegimeBlocks++;",
+      "replacement": "         g_p12RegimeBlocks++; FTBlock(\"REGIME\",dir);"
+    },
+    {
+      "anchor": "         PrintFormat(\"Skipped %s: spread %.1f%% of SL exceeds %.1f%% limit.\",",
+      "replacement": "         FTBlock(\"SPREAD\",dir);\n         PrintFormat(\"Skipped %s: spread %.1f%% of SL exceeds %.1f%% limit.\","
+    },
+    {
+      "anchor": "   if(lots<=0 || !BTCheckMargin(dir>0,lots,entryPrice)) return;",
+      "replacement": "   if(lots<=0) { FTBlock(\"RISK\",dir); return; }\n   if(!BTCheckMargin(dir>0,lots,entryPrice)) { FTBlock(\"MARGIN\",dir); return; }"
+    },
+    {
+      "anchor": "        { g_p12RiskBlocks++; PrintFormat(\"P12_BLOCK actual-side risk %.8f exceeds budget %.8f\",-modeled,budget); return; }",
+      "replacement": "        { g_p12RiskBlocks++; FTBlock(\"RISK\",dir); PrintFormat(\"P12_BLOCK actual-side risk %.8f exceeds budget %.8f\",-modeled,budget); return; }"
+    },
+    {
+      "anchor": "   bool sent = false;",
+      "replacement": "   FTPrepare(dir,entryPrice,normSL,normTP,lots,ask-bid);\n   bool sent = false;"
+    },
+    {
+      "anchor": "   if(filled)\n     {",
+      "replacement": "   FTResult(g_trade,filled,InpMagicNumber);\n   if(filled)\n     {"
+    }
+  ],
+  "scope": "Measurement hooks plus explicit per-NY-day session envelope; no P1/P2 formula or trigger/target changes",
+  "final_source_sha256": "8ba6eecca8a8b10f325b2665e7af87cdf7d09eb2222872c4e0b2003a59ff800a",
+  "final_diff": "SOURCE_DIFF.patch",
+  "measurement_extensions": "Signal equity/budget/min-lot/spread audit and M5 lifecycle snapshots, tick excursions; explicit daily halt reason; no P1/P2 formula change",
+  "cutoff_gap_policy": "First available tick at or after the position entry NY-date16:00 cutoff, including next date if a gap spans midnight",
+  "initial_instrumentation_source_sha256": "db84ef68563ead8bd6060a2a479bf5d6c275f9d672d0ca6bc22ed46ccd350d46",
+  "source_changes_note": "Initial anchored edits only; SOURCE_DIFF.patch is the complete final source/control comparison including later telemetry and cutoff-gap instrumentation."
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Asia/Rangoon",
+  "scope": "Only ny4h_fakeout declarative record updated; no EA/preset changes",
+  "tests": "29/29 database tests passed",
+  "databases": [
+    {
+      "database": "E:\\4NY Sclap\\strategy_db\\strategies.db",
+      "backup": "E:\\4NY Sclap\\strategy_db\\strategies.before-standardized-20261215T043849521990Z.db",
+      "source_sha256": "955d0038f5c0528d320d442f52237a9f3be8a284856db7c03cd6efca701aed0b",
+      "profiles_changed": 1,
+      "registered_strategies": 5,
+      "profiles": 4,
+      "label": "workspace",
+      "other_three_profiles_unchanged": true,
+      "legacy_tables_preserved": 21,
+      "legacy_rows_preserved": 378,
+      "prior_audit_rows_preserved": 28,
+      "audit_rows_added": 1
+    },
+    {
+      "database": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\StrategyDatabase\\strategies.db",
+      "backup": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\StrategyDatabase\\strategies.before-standardized-20261215T043850153795Z.db",
+      "source_sha256": "955d0038f5c0528d320d442f52237a9f3be8a284856db7c03cd6efca701aed0b",
+      "profiles_changed": 1,
+      "registered_strategies": 5,
+      "profiles": 4,
+      "label": "demo_1144985_copy",
+      "other_three_profiles_unchanged": true,
+      "legacy_tables_preserved": 21,
+      "legacy_rows_preserved": 378,
+      "prior_audit_rows_preserved": 28,
+      "audit_rows_added": 1
+    }
+  ],
+  "source_attribution": "User-supplied Uncensored Trader screenshot/video interpretation; original media not independently inspected",
+  "execution_status": "V2 EA still uses its earlier08:00-12:00 rulebook; database record is not an executable migration",
+  "source_and_terminal_ny_view_match": true,
+  "targeted_repeat_changes": 0
+}

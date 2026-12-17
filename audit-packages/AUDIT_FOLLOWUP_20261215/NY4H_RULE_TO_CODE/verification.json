@@ -1,0 +1,46 @@
+[
+  {
+    "arm": "A_control",
+    "fills": 17,
+    "source_hash": true,
+    "binary_hash": true,
+    "preset_hash": true,
+    "config_hash_LF_normalized": true,
+    "entries_in_window": true,
+    "initial_risk_within_request_budget": true,
+    "signals_budget_formula": true
+  },
+  {
+    "arm": "B_regime",
+    "fills": 10,
+    "source_hash": true,
+    "binary_hash": true,
+    "preset_hash": true,
+    "config_hash_LF_normalized": true,
+    "entries_in_window": true,
+    "initial_risk_within_request_budget": true,
+    "signals_budget_formula": true
+  },
+  {
+    "arm": "C_buffer",
+    "fills": 16,
+    "source_hash": true,
+    "binary_hash": true,
+    "preset_hash": true,
+    "config_hash_LF_normalized": true,
+    "entries_in_window": true,
+    "initial_risk_within_request_budget": true,
+    "signals_budget_formula": true
+  },
+  {
+    "arm": "D_combined",
+    "fills": 9,
+    "source_hash": true,
+    "binary_hash": true,
+    "preset_hash": true,
+    "config_hash_LF_normalized": true,
+    "entries_in_window": true,
+    "initial_risk_within_request_budget": true,
+    "signals_budget_formula": true
+  }
+]

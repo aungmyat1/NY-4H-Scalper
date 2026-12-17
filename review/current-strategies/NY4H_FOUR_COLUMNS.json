@@ -1,0 +1,19 @@
+{
+  "strategy_id": "ny4h_fakeout",
+  "version": "F4H_WICK_RECLAIM_1.02",
+  "status": "DRAFT_UNVALIDATED",
+  "entry_window": "NY weekdays only;00:00-04:00 reference range built from four completed H1 bars; entries04:00<=NY<16:00; manual server-to-NY shift-7; no H1 trend gate",
+  "trigger": "After the first completed NY00:00-04:00 range (high/low including wicks), M5 price penetration above range high or below range low arms a breakout. A wick is sufficient; no outside candle close is required. Track the sweep extreme.",
+  "confirmation": "Price returns to the range and an M5 candle closes strictly between range low and high: upper sweep confirms SELL, lower sweep confirms BUY. The same sweep candle may confirm, or a later candle. A candle sweeping both boundaries is skipped because OHLC cannot establish direction.",
+  "trade_management": "Risk0.25% current equity; reject minimum-lot risk above budget orUSD35; floor volume and recheck final normalized requested-volume stop loss. SL beyond tracked extreme including confirmation wick by at least one trade tick; round outward. Optional ATR/spread buffer OFF by default; when enabled use the greater of optional buffer and one tick. TP2R from final SL;16NY close; max3 counted fills/day; one matching position. Winner halt OFF; initial-attach-balance2% equity entry halt ON. No partial/BE/trailing.",
+  "limitations": [
+    "UNVALIDATED user-supplied replacement; historical P12/legacy results do not validate this version.",
+    "InpNyUtcOffsetHours is a server-to-NY shift, not a NY UTC offset; -7 assumes broker UTC+2 and NY UTC-5. No automatic DST handling.",
+    "H1 range uses four completed bars with opens within the window; fractional-hour broker offsets are not validated.",
+    "Equity halt resets its flag each NY day but remains measured from initial attach balance, not daily starting equity.",
+    "Winner threshold uses accumulated exit-deal profit/swap/commission, not full-position net costs; entry charges/fees are not fully attributed.",
+    "Filled count accepts PLACED without a nonzero deal and excludes DONE_PARTIAL. No explicit margin/OrderCheck or symbol filling-policy selection.",
+    "Cutoff checks current NY hour; a gap across midnight can defer closing an old position. No tester-only initialization guard in supplied code.",
+    "Final requested-volume risk is rechecked; fallback volume specifications and other previously documented engineering limitations remain unvalidated."
+  ]
+}

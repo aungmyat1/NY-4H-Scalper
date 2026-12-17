@@ -1,0 +1,7 @@
+ny_time,direction,control_final_phase,control_reason,control_net_usd,control_exit_reason,combined_final_phase,combined_reason,combined_net_usd,combined_exit_reason
+2026.12.11 06:25:00,SELL,FILLED,retcode=10009 deal=34 filling=ORDER_FILLING_IOC,49.26000000,TAKE_PROFIT_2R,FILLED,retcode=10009 deal=18 filling=ORDER_FILLING_IOC,50.29000000,TAKE_PROFIT_2R
+2026.12.11 07:15:00,SELL,BLOCK_NATIVE,position_open,,,BLOCK_NATIVE,position_open,,
+2026.12.11 10:25:00,BUY,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,
+2026.12.11 10:35:00,BUY,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,
+2026.12.11 12:15:00,SELL,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,
+2026.12.11 13:05:00,SELL,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,,BLOCK_SESSION_OR_HALT,daily_net_winner_halt,,

@@ -1,0 +1,15 @@
+{
+  "compilation": {
+    "H4RangeReclaim_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 876 ms elapsed, cpu='X64 Regular'"
+    },
+    "PivotReactionContinuation_v1_00": {
+      "passed": true,
+      "detail": "Result: 0 errors, 0 warnings, 976 ms elapsed, cpu='X64 Regular'"
+    }
+  },
+  "backtest_run": false,
+  "active_database_modified": false,
+  "status": "CANDIDATE_COMPILE_ONLY"
+}

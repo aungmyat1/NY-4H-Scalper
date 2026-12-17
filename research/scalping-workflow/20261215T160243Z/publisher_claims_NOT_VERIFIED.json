@@ -1,0 +1,24 @@
+[
+  {
+    "source_id": "S16",
+    "kind": "VENDOR_REPORTED_NOT_REPRODUCED",
+    "symbol": "EURUSD",
+    "period": "December2025-January2026",
+    "deposit_usd": 100,
+    "trades": 95,
+    "net_usd": 45.22,
+    "pf": 1.99,
+    "warning": "Marketing-page figures only; no raw report/trade export or code independently verified. Excluded from our results."
+  },
+  {
+    "source_id": "S13",
+    "kind": "UNSUPPORTED_WIN_RATE_CLAIM",
+    "claim": "69-79% winning trades advertised",
+    "warning": "No auditable sample or trade export; not admitted as evidence."
+  },
+  {
+    "source_id": "S06",
+    "kind": "THIRD_PARTY_VERIFICATION_NOT_REPRODUCED",
+    "warning": "Different close-outside/session/holding interpretation. No public raw tick/trade bundle used; no performance figures imported."
+  }
+]

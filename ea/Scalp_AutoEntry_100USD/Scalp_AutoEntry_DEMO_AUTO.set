@@ -1,0 +1,45 @@
+; Demo auto-entry basket preset - armed; multi-symbol scanner source required
+; Scanner writes to the TERMINAL MQL5\Files folder -> InpCsvCommonFolder=false
+; Risk cap 2.00 USD is derived from measured scanner SL distances,
+; not a round number: a 1.00 cap rejects every real row on this basket.
+InpCsvBaseName=Scalp_Scanner_Signals.csv
+InpCsvCommonFolder=false
+InpCsvPollSec=2
+InpSymbolFilter=EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD
+InpStrategyFilter=
+InpAllowedStatus=PRIME,GOOD
+InpMinScore=70
+InpMaxSignalAgeSec=0
+InpFunnelLogCsv=true
+InpMaxSignalRetries=3
+InpRetryMaxAgeSec=90
+InpWatermarkFutureTolSec=60
+InpFunnelTestOnInit=false
+InpAccountBaselineUsd=100.0
+InpRiskPercent=0.50
+InpMaxMarginPct=30.0
+InpMaxMinLotRiskPct=5.0
+InpStrictMaxRiskUsd=2.00
+InpMaxDailyLossUsd=3.00
+InpMaxDailyTrades=2
+InpDailyLossEaOnly=true
+InpMagicNumber=1144985
+InpSlippagePoints=15
+InpMaxSpreadPoints=60
+InpMaxOpenPositions=1
+InpMaxPositionsPerSymbol=1
+InpCountPendingOrders=true
+InpAllowAutoTrading=true
+InpEnablePartial1R=true
+InpUsePartialAt1R=false
+InpPartialClosePct=50.0
+InpEnableBreakeven1R=true
+InpBreakevenBufferPts=20
+InpEnableRunnerAtrTrail=true
+InpClearTpOnTrailArm=false
+InpTrailAtrPeriod=14
+InpTrailAtrMult=1.6
+InpTrailStepPoints=20
+InpTrailMinDeltaAtr=0.25
+InpTrailMinDeltaTicks=5
+InpAutoSymbolProfile=true

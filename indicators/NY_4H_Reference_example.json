@@ -1,0 +1,33 @@
+{
+  "status": "LOCKED",
+  "range_high": 45089.42,
+  "range_low": 44503.8,
+  "range_mid": 44796.61,
+  "range_width": 585.6199999999953,
+  "range_start_ny": "2026-12-18T00:00:00-05:00",
+  "range_end_ny": "2026-12-18T23:59:59-05:00",
+  "lines": [
+    {
+      "name": "4H_HIGH",
+      "price": 45089.42,
+      "start_ny": "2026-12-18T00:00:00-05:00",
+      "end_ny": "2026-12-18T23:59:59-05:00",
+      "symbol": "BTCUSD",
+      "trading_date": "2026-12-18",
+      "tz": "America/New_York",
+      "source_tf": "4H",
+      "locked_at_ny": "2026-12-18T04:00:00-05:00"
+    },
+    {
+      "name": "4H_LOW",
+      "price": 44503.8,
+      "start_ny": "2026-12-18T00:00:00-05:00",
+      "end_ny": "2026-12-18T23:59:59-05:00",
+      "symbol": "BTCUSD",
+      "trading_date": "2026-12-18",
+      "tz": "America/New_York",
+      "source_tf": "4H",
+      "locked_at_ny": "2026-12-18T04:00:00-05:00"
+    }
+  ]
+}

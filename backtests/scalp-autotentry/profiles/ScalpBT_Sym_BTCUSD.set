@@ -1,0 +1,49 @@
+; created on 2026.12.17 23:53:30 as a version of 'Scalp_AutoEntry_100USD_EA.ex5' set
+; this file contains input parameters for Scalp_AutoEntry_100USD_EA.ex5
+; to use it in the strategy tester, click Load Version in the context menu of the Inputs tab
+;
+; === Signal Source (Scalp_MultiSymbol_Scanner CSV) ===
+InpCsvBaseName=Scalp_Scanner_Signals.csv
+InpCsvCommonFolder=true||false||0||true||N
+InpCsvPollSec=1||2||1||20||N
+InpSymbolFilter=BTCUSD
+InpStrategyFilter=
+InpAllowedStatus=PRIME,GOOD
+InpMinScore=70||70||1||700||N
+InpMaxSignalAgeSec=0||0||1||10||N
+InpFunnelLogCsv=true||false||0||true||N
+InpMaxSignalRetries=0||3||1||30||N
+InpRetryMaxAgeSec=0||90||1||900||N
+InpWatermarkFutureTolSec=60||60||1||600||N
+InpFunnelTestOnInit=false||false||0||true||N
+; === Account & Risk (baseline $100 @ 1:100) ===
+InpAccountBaselineUsd=100.0||100.0||10.000000||1000.000000||N
+InpRiskPercent=0.50||0.5||0.050000||5.000000||N
+InpMaxMarginPct=30.0||30.0||3.000000||300.000000||N
+InpMaxMinLotRiskPct=5.0||35.0||3.500000||350.000000||N
+InpStrictMaxRiskUsd=3.00||0.0||0.000000||0.000000||N
+InpMaxDailyLossUsd=3.00||3.0||0.300000||30.000000||N
+InpMaxDailyTrades=4||4||1||40||N
+InpDailyLossEaOnly=true||false||0||true||N
+; === Execution Guards ===
+InpMagicNumber=1144985||1144985||1||11449850||N
+InpSlippagePoints=15||15||1||150||N
+InpMaxSpreadPoints=2500||0||1||10||N
+InpMaxOpenPositions=2||2||1||20||N
+InpMaxPositionsPerSymbol=1||1||1||10||N
+InpCountPendingOrders=true||false||0||true||N
+InpAllowAutoTrading=true||false||0||true||N
+; === Trade Management (1:1 Partial & Breakeven) ===
+InpEnablePartial1R=true||false||0||true||N
+InpUsePartialAt1R=false||false||0||true||N
+InpPartialClosePct=50.0||50.0||5.000000||500.000000||N
+InpEnableBreakeven1R=true||false||0||true||N
+InpBreakevenBufferPts=100||5||1||50||N
+; === Runner ATR Trailing (Post-1:1 BE) ===
+InpEnableRunnerAtrTrail=true||false||0||true||N
+InpClearTpOnTrailArm=false||false||0||true||N
+InpTrailMinDeltaAtr=0.25||0.25||0.000000||2.500000||N
+InpTrailMinDeltaTicks=5||5||0||50||N
+InpTrailAtrPeriod=14||14||1||140||N
+InpTrailAtrMult=2.00||1.25||0.125000||12.500000||N
+InpTrailStepPoints=100||5||1||50||N

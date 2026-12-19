@@ -1,0 +1,611 @@
+CS	0	23:56:25.734	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:56:25.734	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+CS	0	23:56:25.735	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:56:25.738	Startup	cloud network mode is off
+CS	0	23:56:25.738	Startup	initialization finished
+CS	0	23:56:25.778	127.0.0.1	login (build 6410)
+CS	0	23:56:25.789	Network	38288 bytes of account info loaded
+CS	0	23:56:25.789	Network	1478 bytes of tester parameters loaded
+CS	0	23:56:25.789	Network	21188 bytes of input parameters loaded
+CS	0	23:56:25.793	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:56:25.793	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+CS	0	23:56:25.796	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:56:25.796	Tester	successfully initialized
+CS	0	23:56:25.796	Network	85 Kb of total initialization data received
+CS	0	23:56:25.796	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:56:25.804	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	23:56:25.805	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	23:56:27.274	History	XAUUSD-VIP: load 5.01 Mb of history data to synchronize in 0:00:01.465
+CS	0	23:56:27.274	History	XAUUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+CS	0	23:56:27.274	Ticks	XAUUSD-VIP: ticks synchronization started
+CS	0	23:56:29.391	Ticks	XAUUSD-VIP: load 3.23 Mb of tick data to synchronize in 0:00:02.125
+CS	0	23:56:29.391	Ticks	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:56:29.500	History	XAUUSD-VIP,M5: history cache allocated for 138122 bars and contains 137916 bars from 2025.01.02 01:00 to 2026.12.10 23:55
+CS	0	23:56:29.500	History	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+CS	0	23:56:29.597	Tester	XAUUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:56:29.597	Tester	XAUUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:56:29.597	Tester	  TestCalcFailure=0
+CS	0	23:56:29.597	Tester	  TestQuoteStale=false
+CS	0	23:56:29.597	Tester	  InpAllowedLogin=1144985
+CS	0	23:56:29.597	Tester	  InpDryRun=false
+CS	0	23:56:29.597	Tester	  InpEnableManagement=true
+CS	0	23:56:29.597	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:56:29.597	Tester	  InpMagicFilter=0
+CS	0	23:56:29.597	Tester	  InpAdoptExisting=false
+CS	0	23:56:29.597	Tester	  InpRiskUSD=10
+CS	0	23:56:29.597	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:56:29.597	Tester	  InpAllowFallbackSL=false
+CS	0	23:56:29.597	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:56:29.597	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:56:29.597	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:56:29.597	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:56:29.597	Tester	  InpOverwriteExisting=false
+CS	0	23:56:29.597	Tester	  InpTargetMode=3
+CS	0	23:56:29.597	Tester	  InpTargetExtraCash=2.0
+CS	0	23:56:29.597	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:56:29.597	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:56:29.597	Tester	  InpEnableTrailAfterTP1=false
+CS	0	23:56:29.597	Tester	  InpPartialPctAtTP1=0
+CS	0	23:56:29.597	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:56:29.597	Tester	  InpAtrPeriod=14
+CS	0	23:56:29.597	Tester	  InpTrailAtrMult=1.5
+CS	0	23:56:29.597	Tester	  InpTrailFallbackPts=150
+CS	0	23:56:29.597	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:56:29.597	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:56:29.597	Tester	  InpRetrySeconds=3
+CS	0	23:56:29.597	Tester	  TestScenario=0
+CS	0	23:56:29.597	Tester	  TestSide=-1
+CS	0	23:56:29.597	Tester	  TestMaxPositions=20
+CS	0	23:56:29.597	Tester	  TestHoldSeconds=1800
+CS	0	23:56:29.597	Tester	  TestExpectedExtraCash=2
+CS	0	23:56:29.597	Tester	  TestRequireLatch=false
+CS	0	23:56:29.597	Tester	  TestRequireTrail=false
+CS	0	23:56:29.597	Tester	  TestRequirePartial=false
+CS	0	23:56:29.597	Tester	  TestSeedWithSL=false
+CS	0	23:56:29.597	Tester	  TestSeedSLDistance=100.0
+CS	0	23:56:29.597	Tester	  TestDuplicateCallbacks=false
+CS	0	23:56:29.597	Tester	  TestReinitializeOnce=false
+CS	0	23:56:29.620	v202 (XAUUSD-VIP,M5)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+CS	0	23:56:29.666	Ticks	XAUUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:56:30.274	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CS	2	23:56:30.275	Trades	2026.12.11 01:00:06   failed market sell 0.1 XAUUSD-VIP [Market closed]
+CS	0	23:56:30.275	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [market closed]
+CS	0	23:56:30.277	Trade	2026.12.11 01:05:06   market sell 0.1 XAUUSD-VIP (3688.25 / 3688.58)
+CS	0	23:56:30.277	Trades	2026.12.11 01:05:06   deal #2 sell 0.1 XAUUSD-VIP at 3688.25 done (based on order #2)
+CS	0	23:56:30.277	Trade	2026.12.11 01:05:06   deal performed [#2 sell 0.1 XAUUSD-VIP at 3688.25]
+CS	0	23:56:30.277	Trade	2026.12.11 01:05:06   order performed sell 0.1 at 3688.25 [#2 sell 0.1 XAUUSD-VIP at 3688.25]
+CS	0	23:56:30.277	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.25]
+CS	0	23:56:30.278	Trade	2026.12.11 01:05:06   position modified [#2 sell 0.1 XAUUSD-VIP 3688.25 sl: 3689.24 tp: 3687.06]
+CS	0	23:56:30.278	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: modify position #2 XAUUSD-VIP (sl: 3689.24, tp: 3687.06) [done]
+CS	0	23:56:30.286	Trade	2026.12.11 01:06:19   take profit triggered #2 sell 0.1 XAUUSD-VIP 3688.25 sl: 3689.24 tp: 3687.06 [#3 buy 0.1 XAUUSD-VIP at 3687.06]
+CS	0	23:56:30.286	Trades	2026.12.11 01:06:19   deal #3 buy 0.1 XAUUSD-VIP at 3686.94 done (based on order #3)
+CS	0	23:56:30.286	Trade	2026.12.11 01:06:19   deal performed [#3 buy 0.1 XAUUSD-VIP at 3686.94]
+CS	0	23:56:30.286	Trade	2026.12.11 01:06:19   order performed buy 0.1 at 3686.94 [#3 buy 0.1 XAUUSD-VIP at 3687.06]
+CS	0	23:56:30.286	Trade	2026.12.11 01:07:19   market sell 0.1 XAUUSD-VIP (3688.10 / 3688.43)
+CS	0	23:56:30.286	Trades	2026.12.11 01:07:19   deal #4 sell 0.1 XAUUSD-VIP at 3688.10 done (based on order #4)
+CS	0	23:56:30.286	Trade	2026.12.11 01:07:19   deal performed [#4 sell 0.1 XAUUSD-VIP at 3688.10]
+CS	0	23:56:30.286	Trade	2026.12.11 01:07:19   order performed sell 0.1 at 3688.10 [#4 sell 0.1 XAUUSD-VIP at 3688.10]
+CS	0	23:56:30.286	v202 (XAUUSD-VIP,M5)	2026.12.11 01:07:19   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.10]
+CS	0	23:56:30.286	Trade	2026.12.11 01:07:19   position modified [#4 sell 0.1 XAUUSD-VIP 3688.10 sl: 3689.09 tp: 3686.91]
+CS	0	23:56:30.286	v202 (XAUUSD-VIP,M5)	2026.12.11 01:07:19   CTrade::OrderSend: modify position #4 XAUUSD-VIP (sl: 3689.09, tp: 3686.91) [done]
+CS	0	23:56:30.288	Trade	2026.12.11 01:07:24   stop loss triggered #4 sell 0.1 XAUUSD-VIP 3688.10 sl: 3689.09 tp: 3686.91 [#5 buy 0.1 XAUUSD-VIP at 3689.09]
+CS	0	23:56:30.288	Trades	2026.12.11 01:07:24   deal #5 buy 0.1 XAUUSD-VIP at 3689.24 done (based on order #5)
+CS	0	23:56:30.288	Trade	2026.12.11 01:07:24   deal performed [#5 buy 0.1 XAUUSD-VIP at 3689.24]
+CS	0	23:56:30.288	Trade	2026.12.11 01:07:24   order performed buy 0.1 at 3689.24 [#5 buy 0.1 XAUUSD-VIP at 3689.09]
+CS	0	23:56:30.288	Trade	2026.12.11 01:08:24   market sell 0.1 XAUUSD-VIP (3689.56 / 3689.89)
+CS	0	23:56:30.288	Trades	2026.12.11 01:08:24   deal #6 sell 0.1 XAUUSD-VIP at 3689.56 done (based on order #6)
+CS	0	23:56:30.288	Trade	2026.12.11 01:08:24   deal performed [#6 sell 0.1 XAUUSD-VIP at 3689.56]
+CS	0	23:56:30.288	Trade	2026.12.11 01:08:24   order performed sell 0.1 at 3689.56 [#6 sell 0.1 XAUUSD-VIP at 3689.56]
+CS	0	23:56:30.288	v202 (XAUUSD-VIP,M5)	2026.12.11 01:08:24   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3689.56]
+CS	0	23:56:30.288	Trade	2026.12.11 01:08:24   position modified [#6 sell 0.1 XAUUSD-VIP 3689.56 sl: 3690.55 tp: 3688.37]
+CS	0	23:56:30.288	v202 (XAUUSD-VIP,M5)	2026.12.11 01:08:24   CTrade::OrderSend: modify position #6 XAUUSD-VIP (sl: 3690.55, tp: 3688.37) [done]
+CS	0	23:56:30.299	Trade	2026.12.11 01:09:59   take profit triggered #6 sell 0.1 XAUUSD-VIP 3689.56 sl: 3690.55 tp: 3688.37 [#7 buy 0.1 XAUUSD-VIP at 3688.37]
+CS	0	23:56:30.299	Trades	2026.12.11 01:09:59   deal #7 buy 0.1 XAUUSD-VIP at 3688.35 done (based on order #7)
+CS	0	23:56:30.299	Trade	2026.12.11 01:09:59   deal performed [#7 buy 0.1 XAUUSD-VIP at 3688.35]
+CS	0	23:56:30.299	Trade	2026.12.11 01:09:59   order performed buy 0.1 at 3688.35 [#7 buy 0.1 XAUUSD-VIP at 3688.37]
+CS	0	23:56:30.300	Trade	2026.12.11 01:10:59   market sell 0.1 XAUUSD-VIP (3688.83 / 3689.15)
+CS	0	23:56:30.300	Trades	2026.12.11 01:10:59   deal #8 sell 0.1 XAUUSD-VIP at 3688.83 done (based on order #8)
+CS	0	23:56:30.300	Trade	2026.12.11 01:10:59   deal performed [#8 sell 0.1 XAUUSD-VIP at 3688.83]
+CS	0	23:56:30.300	Trade	2026.12.11 01:10:59   order performed sell 0.1 at 3688.83 [#8 sell 0.1 XAUUSD-VIP at 3688.83]
+CS	0	23:56:30.300	v202 (XAUUSD-VIP,M5)	2026.12.11 01:10:59   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.83]
+CS	0	23:56:30.300	Trade	2026.12.11 01:10:59   position modified [#8 sell 0.1 XAUUSD-VIP 3688.83 sl: 3689.82 tp: 3687.64]
+CS	0	23:56:30.300	v202 (XAUUSD-VIP,M5)	2026.12.11 01:10:59   CTrade::OrderSend: modify position #8 XAUUSD-VIP (sl: 3689.82, tp: 3687.64) [done]
+CS	0	23:56:30.310	Trade	2026.12.11 01:11:55   stop loss triggered #8 sell 0.1 XAUUSD-VIP 3688.83 sl: 3689.82 tp: 3687.64 [#9 buy 0.1 XAUUSD-VIP at 3689.82]
+CS	0	23:56:30.310	Trades	2026.12.11 01:11:55   deal #9 buy 0.1 XAUUSD-VIP at 3689.92 done (based on order #9)
+CS	0	23:56:30.310	Trade	2026.12.11 01:11:55   deal performed [#9 buy 0.1 XAUUSD-VIP at 3689.92]
+CS	0	23:56:30.310	Trade	2026.12.11 01:11:55   order performed buy 0.1 at 3689.92 [#9 buy 0.1 XAUUSD-VIP at 3689.82]
+CS	0	23:56:30.310	Trade	2026.12.11 01:12:55   market sell 0.1 XAUUSD-VIP (3689.01 / 3689.33)
+CS	0	23:56:30.310	Trades	2026.12.11 01:12:55   deal #10 sell 0.1 XAUUSD-VIP at 3689.01 done (based on order #10)
+CS	0	23:56:30.310	Trade	2026.12.11 01:12:55   deal performed [#10 sell 0.1 XAUUSD-VIP at 3689.01]
+CS	0	23:56:30.310	Trade	2026.12.11 01:12:55   order performed sell 0.1 at 3689.01 [#10 sell 0.1 XAUUSD-VIP at 3689.01]
+CS	0	23:56:30.310	v202 (XAUUSD-VIP,M5)	2026.12.11 01:12:55   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3689.01]
+CS	0	23:56:30.311	Trade	2026.12.11 01:12:55   position modified [#10 sell 0.1 XAUUSD-VIP 3689.01 sl: 3690.00 tp: 3687.82]
+CS	0	23:56:30.311	v202 (XAUUSD-VIP,M5)	2026.12.11 01:12:55   CTrade::OrderSend: modify position #10 XAUUSD-VIP (sl: 3690.00, tp: 3687.82) [done]
+CS	0	23:56:30.316	Trade	2026.12.11 01:13:22   take profit triggered #10 sell 0.1 XAUUSD-VIP 3689.01 sl: 3690.00 tp: 3687.82 [#11 buy 0.1 XAUUSD-VIP at 3687.82]
+CS	0	23:56:30.316	Trades	2026.12.11 01:13:22   deal #11 buy 0.1 XAUUSD-VIP at 3687.63 done (based on order #11)
+CS	0	23:56:30.316	Trade	2026.12.11 01:13:22   deal performed [#11 buy 0.1 XAUUSD-VIP at 3687.63]
+CS	0	23:56:30.316	Trade	2026.12.11 01:13:22   order performed buy 0.1 at 3687.63 [#11 buy 0.1 XAUUSD-VIP at 3687.82]
+CS	0	23:56:30.316	Trade	2026.12.11 01:14:22   market sell 0.1 XAUUSD-VIP (3687.75 / 3688.07)
+CS	0	23:56:30.316	Trades	2026.12.11 01:14:22   deal #12 sell 0.1 XAUUSD-VIP at 3687.75 done (based on order #12)
+CS	0	23:56:30.316	Trade	2026.12.11 01:14:22   deal performed [#12 sell 0.1 XAUUSD-VIP at 3687.75]
+CS	0	23:56:30.316	Trade	2026.12.11 01:14:22   order performed sell 0.1 at 3687.75 [#12 sell 0.1 XAUUSD-VIP at 3687.75]
+CS	0	23:56:30.316	v202 (XAUUSD-VIP,M5)	2026.12.11 01:14:22   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3687.75]
+CS	0	23:56:30.316	Trade	2026.12.11 01:14:22   position modified [#12 sell 0.1 XAUUSD-VIP 3687.75 sl: 3688.74 tp: 3686.56]
+CS	0	23:56:30.316	v202 (XAUUSD-VIP,M5)	2026.12.11 01:14:22   CTrade::OrderSend: modify position #12 XAUUSD-VIP (sl: 3688.74, tp: 3686.56) [done]
+CS	0	23:56:30.321	Trade	2026.12.11 01:14:57   take profit triggered #12 sell 0.1 XAUUSD-VIP 3687.75 sl: 3688.74 tp: 3686.56 [#13 buy 0.1 XAUUSD-VIP at 3686.56]
+CS	0	23:56:30.321	Trades	2026.12.11 01:14:57   deal #13 buy 0.1 XAUUSD-VIP at 3686.41 done (based on order #13)
+CS	0	23:56:30.321	Trade	2026.12.11 01:14:57   deal performed [#13 buy 0.1 XAUUSD-VIP at 3686.41]
+CS	0	23:56:30.321	Trade	2026.12.11 01:14:57   order performed buy 0.1 at 3686.41 [#13 buy 0.1 XAUUSD-VIP at 3686.56]
+CS	0	23:56:30.322	Trade	2026.12.11 01:15:57   market sell 0.1 XAUUSD-VIP (3683.35 / 3683.67)
+CS	0	23:56:30.322	Trades	2026.12.11 01:15:57   deal #14 sell 0.1 XAUUSD-VIP at 3683.35 done (based on order #14)
+CS	0	23:56:30.322	Trade	2026.12.11 01:15:57   deal performed [#14 sell 0.1 XAUUSD-VIP at 3683.35]
+CS	0	23:56:30.322	Trade	2026.12.11 01:15:57   order performed sell 0.1 at 3683.35 [#14 sell 0.1 XAUUSD-VIP at 3683.35]
+CS	0	23:56:30.322	v202 (XAUUSD-VIP,M5)	2026.12.11 01:15:57   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.35]
+CS	0	23:56:30.322	Trade	2026.12.11 01:15:57   position modified [#14 sell 0.1 XAUUSD-VIP 3683.35 sl: 3684.34 tp: 3682.16]
+CS	0	23:56:30.322	v202 (XAUUSD-VIP,M5)	2026.12.11 01:15:57   CTrade::OrderSend: modify position #14 XAUUSD-VIP (sl: 3684.34, tp: 3682.16) [done]
+CS	0	23:56:30.337	Trade	2026.12.11 01:17:02   stop loss triggered #14 sell 0.1 XAUUSD-VIP 3683.35 sl: 3684.34 tp: 3682.16 [#15 buy 0.1 XAUUSD-VIP at 3684.34]
+CS	0	23:56:30.337	Trades	2026.12.11 01:17:02   deal #15 buy 0.1 XAUUSD-VIP at 3684.40 done (based on order #15)
+CS	0	23:56:30.337	Trade	2026.12.11 01:17:02   deal performed [#15 buy 0.1 XAUUSD-VIP at 3684.40]
+CS	0	23:56:30.337	Trade	2026.12.11 01:17:02   order performed buy 0.1 at 3684.40 [#15 buy 0.1 XAUUSD-VIP at 3684.34]
+CS	0	23:56:30.337	Trade	2026.12.11 01:18:02   market sell 0.1 XAUUSD-VIP (3683.53 / 3683.86)
+CS	0	23:56:30.337	Trades	2026.12.11 01:18:02   deal #16 sell 0.1 XAUUSD-VIP at 3683.53 done (based on order #16)
+CS	0	23:56:30.337	Trade	2026.12.11 01:18:02   deal performed [#16 sell 0.1 XAUUSD-VIP at 3683.53]
+CS	0	23:56:30.337	Trade	2026.12.11 01:18:02   order performed sell 0.1 at 3683.53 [#16 sell 0.1 XAUUSD-VIP at 3683.53]
+CS	0	23:56:30.337	v202 (XAUUSD-VIP,M5)	2026.12.11 01:18:02   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.53]
+CS	0	23:56:30.337	Trade	2026.12.11 01:18:02   position modified [#16 sell 0.1 XAUUSD-VIP 3683.53 sl: 3684.52 tp: 3682.34]
+CS	0	23:56:30.337	v202 (XAUUSD-VIP,M5)	2026.12.11 01:18:02   CTrade::OrderSend: modify position #16 XAUUSD-VIP (sl: 3684.52, tp: 3682.34) [done]
+CS	0	23:56:30.340	Trade	2026.12.11 01:18:14   stop loss triggered #16 sell 0.1 XAUUSD-VIP 3683.53 sl: 3684.52 tp: 3682.34 [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:30.340	Trades	2026.12.11 01:18:14   deal #17 buy 0.1 XAUUSD-VIP at 3684.52 done (based on order #17)
+CS	0	23:56:30.340	Trade	2026.12.11 01:18:14   deal performed [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:30.340	Trade	2026.12.11 01:18:14   order performed buy 0.1 at 3684.52 [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:30.341	Trade	2026.12.11 01:19:14   market sell 0.1 XAUUSD-VIP (3684.69 / 3685.02)
+CS	0	23:56:30.341	Trades	2026.12.11 01:19:14   deal #18 sell 0.1 XAUUSD-VIP at 3684.69 done (based on order #18)
+CS	0	23:56:30.341	Trade	2026.12.11 01:19:14   deal performed [#18 sell 0.1 XAUUSD-VIP at 3684.69]
+CS	0	23:56:30.341	Trade	2026.12.11 01:19:14   order performed sell 0.1 at 3684.69 [#18 sell 0.1 XAUUSD-VIP at 3684.69]
+CS	0	23:56:30.341	v202 (XAUUSD-VIP,M5)	2026.12.11 01:19:14   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3684.69]
+CS	0	23:56:30.341	Trade	2026.12.11 01:19:14   position modified [#18 sell 0.1 XAUUSD-VIP 3684.69 sl: 3685.68 tp: 3683.50]
+CS	0	23:56:30.341	v202 (XAUUSD-VIP,M5)	2026.12.11 01:19:14   CTrade::OrderSend: modify position #18 XAUUSD-VIP (sl: 3685.68, tp: 3683.50) [done]
+CS	0	23:56:30.357	Trade	2026.12.11 01:20:13   take profit triggered #18 sell 0.1 XAUUSD-VIP 3684.69 sl: 3685.68 tp: 3683.50 [#19 buy 0.1 XAUUSD-VIP at 3683.50]
+CS	0	23:56:30.357	Trades	2026.12.11 01:20:13   deal #19 buy 0.1 XAUUSD-VIP at 3683.37 done (based on order #19)
+CS	0	23:56:30.357	Trade	2026.12.11 01:20:13   deal performed [#19 buy 0.1 XAUUSD-VIP at 3683.37]
+CS	0	23:56:30.357	Trade	2026.12.11 01:20:13   order performed buy 0.1 at 3683.37 [#19 buy 0.1 XAUUSD-VIP at 3683.50]
+CS	0	23:56:30.358	Trade	2026.12.11 01:21:13   market sell 0.1 XAUUSD-VIP (3681.95 / 3682.27)
+CS	0	23:56:30.358	Trades	2026.12.11 01:21:13   deal #20 sell 0.1 XAUUSD-VIP at 3681.95 done (based on order #20)
+CS	0	23:56:30.358	Trade	2026.12.11 01:21:13   deal performed [#20 sell 0.1 XAUUSD-VIP at 3681.95]
+CS	0	23:56:30.358	Trade	2026.12.11 01:21:13   order performed sell 0.1 at 3681.95 [#20 sell 0.1 XAUUSD-VIP at 3681.95]
+CS	0	23:56:30.358	v202 (XAUUSD-VIP,M5)	2026.12.11 01:21:13   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3681.95]
+CS	0	23:56:30.359	Trade	2026.12.11 01:21:13   position modified [#20 sell 0.1 XAUUSD-VIP 3681.95 sl: 3682.94 tp: 3680.76]
+CS	0	23:56:30.359	v202 (XAUUSD-VIP,M5)	2026.12.11 01:21:13   CTrade::OrderSend: modify position #20 XAUUSD-VIP (sl: 3682.94, tp: 3680.76) [done]
+CS	0	23:56:30.362	Trade	2026.12.11 01:21:35   stop loss triggered #20 sell 0.1 XAUUSD-VIP 3681.95 sl: 3682.94 tp: 3680.76 [#21 buy 0.1 XAUUSD-VIP at 3682.94]
+CS	0	23:56:30.362	Trades	2026.12.11 01:21:35   deal #21 buy 0.1 XAUUSD-VIP at 3682.99 done (based on order #21)
+CS	0	23:56:30.362	Trade	2026.12.11 01:21:35   deal performed [#21 buy 0.1 XAUUSD-VIP at 3682.99]
+CS	0	23:56:30.362	Trade	2026.12.11 01:21:35   order performed buy 0.1 at 3682.99 [#21 buy 0.1 XAUUSD-VIP at 3682.94]
+CS	0	23:56:30.362	Trade	2026.12.11 01:22:35   market sell 0.1 XAUUSD-VIP (3683.60 / 3683.93)
+CS	0	23:56:30.362	Trades	2026.12.11 01:22:35   deal #22 sell 0.1 XAUUSD-VIP at 3683.60 done (based on order #22)
+CS	0	23:56:30.362	Trade	2026.12.11 01:22:35   deal performed [#22 sell 0.1 XAUUSD-VIP at 3683.60]
+CS	0	23:56:30.362	Trade	2026.12.11 01:22:35   order performed sell 0.1 at 3683.60 [#22 sell 0.1 XAUUSD-VIP at 3683.60]
+CS	0	23:56:30.362	v202 (XAUUSD-VIP,M5)	2026.12.11 01:22:35   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.60]
+CS	0	23:56:30.362	Trade	2026.12.11 01:22:35   position modified [#22 sell 0.1 XAUUSD-VIP 3683.60 sl: 3684.59 tp: 3682.41]
+CS	0	23:56:30.362	v202 (XAUUSD-VIP,M5)	2026.12.11 01:22:35   CTrade::OrderSend: modify position #22 XAUUSD-VIP (sl: 3684.59, tp: 3682.41) [done]
+CS	0	23:56:30.366	Trade	2026.12.11 01:22:57   stop loss triggered #22 sell 0.1 XAUUSD-VIP 3683.60 sl: 3684.59 tp: 3682.41 [#23 buy 0.1 XAUUSD-VIP at 3684.59]
+CS	0	23:56:30.366	Trades	2026.12.11 01:22:57   deal #23 buy 0.1 XAUUSD-VIP at 3684.61 done (based on order #23)
+CS	0	23:56:30.366	Trade	2026.12.11 01:22:57   deal performed [#23 buy 0.1 XAUUSD-VIP at 3684.61]
+CS	0	23:56:30.366	Trade	2026.12.11 01:22:57   order performed buy 0.1 at 3684.61 [#23 buy 0.1 XAUUSD-VIP at 3684.59]
+CS	0	23:56:30.366	Trade	2026.12.11 01:23:57   market sell 0.1 XAUUSD-VIP (3686.00 / 3686.33)
+CS	0	23:56:30.366	Trades	2026.12.11 01:23:57   deal #24 sell 0.1 XAUUSD-VIP at 3686.00 done (based on order #24)
+CS	0	23:56:30.366	Trade	2026.12.11 01:23:57   deal performed [#24 sell 0.1 XAUUSD-VIP at 3686.00]
+CS	0	23:56:30.366	Trade	2026.12.11 01:23:57   order performed sell 0.1 at 3686.00 [#24 sell 0.1 XAUUSD-VIP at 3686.00]
+CS	0	23:56:30.366	v202 (XAUUSD-VIP,M5)	2026.12.11 01:23:57   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3686.00]
+CS	0	23:56:30.366	Trade	2026.12.11 01:23:57   position modified [#24 sell 0.1 XAUUSD-VIP 3686.00 sl: 3686.99 tp: 3684.81]
+CS	0	23:56:30.366	v202 (XAUUSD-VIP,M5)	2026.12.11 01:23:57   CTrade::OrderSend: modify position #24 XAUUSD-VIP (sl: 3686.99, tp: 3684.81) [done]
+CS	0	23:56:30.371	Trade	2026.12.11 01:24:18   take profit triggered #24 sell 0.1 XAUUSD-VIP 3686.00 sl: 3686.99 tp: 3684.81 [#25 buy 0.1 XAUUSD-VIP at 3684.81]
+CS	0	23:56:30.371	Trades	2026.12.11 01:24:18   deal #25 buy 0.1 XAUUSD-VIP at 3684.80 done (based on order #25)
+CS	0	23:56:30.371	Trade	2026.12.11 01:24:18   deal performed [#25 buy 0.1 XAUUSD-VIP at 3684.80]
+CS	0	23:56:30.371	Trade	2026.12.11 01:24:18   order performed buy 0.1 at 3684.80 [#25 buy 0.1 XAUUSD-VIP at 3684.81]
+CS	0	23:56:30.372	Trade	2026.12.11 01:25:18   market sell 0.1 XAUUSD-VIP (3683.89 / 3684.22)
+CS	0	23:56:30.372	Trades	2026.12.11 01:25:18   deal #26 sell 0.1 XAUUSD-VIP at 3683.89 done (based on order #26)
+CS	0	23:56:30.372	Trade	2026.12.11 01:25:18   deal performed [#26 sell 0.1 XAUUSD-VIP at 3683.89]
+CS	0	23:56:30.372	Trade	2026.12.11 01:25:18   order performed sell 0.1 at 3683.89 [#26 sell 0.1 XAUUSD-VIP at 3683.89]
+CS	0	23:56:30.372	v202 (XAUUSD-VIP,M5)	2026.12.11 01:25:18   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.89]
+CS	0	23:56:30.372	Trade	2026.12.11 01:25:18   position modified [#26 sell 0.1 XAUUSD-VIP 3683.89 sl: 3684.88 tp: 3682.70]
+CS	0	23:56:30.372	v202 (XAUUSD-VIP,M5)	2026.12.11 01:25:18   CTrade::OrderSend: modify position #26 XAUUSD-VIP (sl: 3684.88, tp: 3682.70) [done]
+CS	0	23:56:30.381	Trade	2026.12.11 01:26:08   stop loss triggered #26 sell 0.1 XAUUSD-VIP 3683.89 sl: 3684.88 tp: 3682.70 [#27 buy 0.1 XAUUSD-VIP at 3684.88]
+CS	0	23:56:30.381	Trades	2026.12.11 01:26:08   deal #27 buy 0.1 XAUUSD-VIP at 3685.04 done (based on order #27)
+CS	0	23:56:30.381	Trade	2026.12.11 01:26:08   deal performed [#27 buy 0.1 XAUUSD-VIP at 3685.04]
+CS	0	23:56:30.381	Trade	2026.12.11 01:26:08   order performed buy 0.1 at 3685.04 [#27 buy 0.1 XAUUSD-VIP at 3684.88]
+CS	0	23:56:30.382	Trade	2026.12.11 01:27:08   market sell 0.1 XAUUSD-VIP (3684.75 / 3685.08)
+CS	0	23:56:30.382	Trades	2026.12.11 01:27:08   deal #28 sell 0.1 XAUUSD-VIP at 3684.75 done (based on order #28)
+CS	0	23:56:30.382	Trade	2026.12.11 01:27:08   deal performed [#28 sell 0.1 XAUUSD-VIP at 3684.75]
+CS	0	23:56:30.382	Trade	2026.12.11 01:27:08   order performed sell 0.1 at 3684.75 [#28 sell 0.1 XAUUSD-VIP at 3684.75]
+CS	0	23:56:30.382	v202 (XAUUSD-VIP,M5)	2026.12.11 01:27:08   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3684.75]
+CS	0	23:56:30.383	Trade	2026.12.11 01:27:08   position modified [#28 sell 0.1 XAUUSD-VIP 3684.75 sl: 3685.74 tp: 3683.56]
+CS	0	23:56:30.383	v202 (XAUUSD-VIP,M5)	2026.12.11 01:27:08   CTrade::OrderSend: modify position #28 XAUUSD-VIP (sl: 3685.74, tp: 3683.56) [done]
+CS	0	23:56:30.389	Trade	2026.12.11 01:27:38   take profit triggered #28 sell 0.1 XAUUSD-VIP 3684.75 sl: 3685.74 tp: 3683.56 [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:30.389	Trades	2026.12.11 01:27:38   deal #29 buy 0.1 XAUUSD-VIP at 3683.56 done (based on order #29)
+CS	0	23:56:30.389	Trade	2026.12.11 01:27:38   deal performed [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:30.389	Trade	2026.12.11 01:27:38   order performed buy 0.1 at 3683.56 [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:30.390	Trade	2026.12.11 01:28:38   market sell 0.1 XAUUSD-VIP (3682.71 / 3683.04)
+CS	0	23:56:30.390	Trades	2026.12.11 01:28:38   deal #30 sell 0.1 XAUUSD-VIP at 3682.71 done (based on order #30)
+CS	0	23:56:30.390	Trade	2026.12.11 01:28:38   deal performed [#30 sell 0.1 XAUUSD-VIP at 3682.71]
+CS	0	23:56:30.390	Trade	2026.12.11 01:28:38   order performed sell 0.1 at 3682.71 [#30 sell 0.1 XAUUSD-VIP at 3682.71]
+CS	0	23:56:30.390	v202 (XAUUSD-VIP,M5)	2026.12.11 01:28:38   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3682.71]
+CS	0	23:56:30.390	Trade	2026.12.11 01:28:38   position modified [#30 sell 0.1 XAUUSD-VIP 3682.71 sl: 3683.70 tp: 3681.52]
+CS	0	23:56:30.390	v202 (XAUUSD-VIP,M5)	2026.12.11 01:28:38   CTrade::OrderSend: modify position #30 XAUUSD-VIP (sl: 3683.70, tp: 3681.52) [done]
+CS	0	23:56:30.391	Trade	2026.12.11 01:28:43   stop loss triggered #30 sell 0.1 XAUUSD-VIP 3682.71 sl: 3683.70 tp: 3681.52 [#31 buy 0.1 XAUUSD-VIP at 3683.70]
+CS	0	23:56:30.391	Trades	2026.12.11 01:28:43   deal #31 buy 0.1 XAUUSD-VIP at 3683.73 done (based on order #31)
+CS	0	23:56:30.391	Trade	2026.12.11 01:28:43   deal performed [#31 buy 0.1 XAUUSD-VIP at 3683.73]
+CS	0	23:56:30.391	Trade	2026.12.11 01:28:43   order performed buy 0.1 at 3683.73 [#31 buy 0.1 XAUUSD-VIP at 3683.70]
+CS	0	23:56:30.393	Trade	2026.12.11 01:29:43   market sell 0.1 XAUUSD-VIP (3682.66 / 3682.98)
+CS	0	23:56:30.393	Trades	2026.12.11 01:29:43   deal #32 sell 0.1 XAUUSD-VIP at 3682.66 done (based on order #32)
+CS	0	23:56:30.393	Trade	2026.12.11 01:29:43   deal performed [#32 sell 0.1 XAUUSD-VIP at 3682.66]
+CS	0	23:56:30.393	Trade	2026.12.11 01:29:43   order performed sell 0.1 at 3682.66 [#32 sell 0.1 XAUUSD-VIP at 3682.66]
+CS	0	23:56:30.393	v202 (XAUUSD-VIP,M5)	2026.12.11 01:29:43   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3682.66]
+CS	0	23:56:30.393	Trade	2026.12.11 01:29:43   position modified [#32 sell 0.1 XAUUSD-VIP 3682.66 sl: 3683.65 tp: 3681.47]
+CS	0	23:56:30.393	v202 (XAUUSD-VIP,M5)	2026.12.11 01:29:43   CTrade::OrderSend: modify position #32 XAUUSD-VIP (sl: 3683.65, tp: 3681.47) [done]
+CS	0	23:56:30.411	Trade	2026.12.11 01:31:21   take profit triggered #32 sell 0.1 XAUUSD-VIP 3682.66 sl: 3683.65 tp: 3681.47 [#33 buy 0.1 XAUUSD-VIP at 3681.47]
+CS	0	23:56:30.411	Trades	2026.12.11 01:31:21   deal #33 buy 0.1 XAUUSD-VIP at 3681.46 done (based on order #33)
+CS	0	23:56:30.411	Trade	2026.12.11 01:31:21   deal performed [#33 buy 0.1 XAUUSD-VIP at 3681.46]
+CS	0	23:56:30.411	Trade	2026.12.11 01:31:21   order performed buy 0.1 at 3681.46 [#33 buy 0.1 XAUUSD-VIP at 3681.47]
+CS	0	23:56:30.412	Trade	2026.12.11 01:32:21   market sell 0.1 XAUUSD-VIP (3678.06 / 3678.34)
+CS	0	23:56:30.412	Trades	2026.12.11 01:32:21   deal #34 sell 0.1 XAUUSD-VIP at 3678.06 done (based on order #34)
+CS	0	23:56:30.412	Trade	2026.12.11 01:32:21   deal performed [#34 sell 0.1 XAUUSD-VIP at 3678.06]
+CS	0	23:56:30.412	Trade	2026.12.11 01:32:21   order performed sell 0.1 at 3678.06 [#34 sell 0.1 XAUUSD-VIP at 3678.06]
+CS	0	23:56:30.412	v202 (XAUUSD-VIP,M5)	2026.12.11 01:32:21   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3678.06]
+CS	0	23:56:30.412	Trade	2026.12.11 01:32:21   position modified [#34 sell 0.1 XAUUSD-VIP 3678.06 sl: 3679.05 tp: 3676.87]
+CS	0	23:56:30.412	v202 (XAUUSD-VIP,M5)	2026.12.11 01:32:21   CTrade::OrderSend: modify position #34 XAUUSD-VIP (sl: 3679.05, tp: 3676.87) [done]
+CS	0	23:56:30.417	Trade	2026.12.11 01:32:41   stop loss triggered #34 sell 0.1 XAUUSD-VIP 3678.06 sl: 3679.05 tp: 3676.87 [#35 buy 0.1 XAUUSD-VIP at 3679.05]
+CS	0	23:56:30.417	Trades	2026.12.11 01:32:41   deal #35 buy 0.1 XAUUSD-VIP at 3679.36 done (based on order #35)
+CS	0	23:56:30.417	Trade	2026.12.11 01:32:41   deal performed [#35 buy 0.1 XAUUSD-VIP at 3679.36]
+CS	0	23:56:30.417	Trade	2026.12.11 01:32:41   order performed buy 0.1 at 3679.36 [#35 buy 0.1 XAUUSD-VIP at 3679.05]
+CS	0	23:56:30.417	Trade	2026.12.11 01:33:41   market sell 0.1 XAUUSD-VIP (3676.96 / 3677.24)
+CS	0	23:56:30.417	Trades	2026.12.11 01:33:41   deal #36 sell 0.1 XAUUSD-VIP at 3676.96 done (based on order #36)
+CS	0	23:56:30.417	Trade	2026.12.11 01:33:41   deal performed [#36 sell 0.1 XAUUSD-VIP at 3676.96]
+CS	0	23:56:30.417	Trade	2026.12.11 01:33:41   order performed sell 0.1 at 3676.96 [#36 sell 0.1 XAUUSD-VIP at 3676.96]
+CS	0	23:56:30.417	v202 (XAUUSD-VIP,M5)	2026.12.11 01:33:41   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3676.96]
+CS	0	23:56:30.418	Trade	2026.12.11 01:33:41   position modified [#36 sell 0.1 XAUUSD-VIP 3676.96 sl: 3677.95 tp: 3675.77]
+CS	0	23:56:30.418	v202 (XAUUSD-VIP,M5)	2026.12.11 01:33:41   CTrade::OrderSend: modify position #36 XAUUSD-VIP (sl: 3677.95, tp: 3675.77) [done]
+CS	0	23:56:30.418	Trade	2026.12.11 01:33:44   take profit triggered #36 sell 0.1 XAUUSD-VIP 3676.96 sl: 3677.95 tp: 3675.77 [#37 buy 0.1 XAUUSD-VIP at 3675.77]
+CS	0	23:56:30.420	Trades	2026.12.11 01:33:44   deal #37 buy 0.1 XAUUSD-VIP at 3675.64 done (based on order #37)
+CS	0	23:56:30.420	Trade	2026.12.11 01:33:44   deal performed [#37 buy 0.1 XAUUSD-VIP at 3675.64]
+CS	0	23:56:30.420	Trade	2026.12.11 01:33:44   order performed buy 0.1 at 3675.64 [#37 buy 0.1 XAUUSD-VIP at 3675.77]
+CS	0	23:56:30.420	Trade	2026.12.11 01:34:44   market sell 0.1 XAUUSD-VIP (3675.90 / 3676.17)
+CS	0	23:56:30.420	Trades	2026.12.11 01:34:44   deal #38 sell 0.1 XAUUSD-VIP at 3675.90 done (based on order #38)
+CS	0	23:56:30.420	Trade	2026.12.11 01:34:44   deal performed [#38 sell 0.1 XAUUSD-VIP at 3675.90]
+CS	0	23:56:30.420	Trade	2026.12.11 01:34:44   order performed sell 0.1 at 3675.90 [#38 sell 0.1 XAUUSD-VIP at 3675.90]
+CS	0	23:56:30.420	v202 (XAUUSD-VIP,M5)	2026.12.11 01:34:44   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3675.90]
+CS	0	23:56:30.420	Trade	2026.12.11 01:34:44   position modified [#38 sell 0.1 XAUUSD-VIP 3675.90 sl: 3676.89 tp: 3674.71]
+CS	0	23:56:30.420	v202 (XAUUSD-VIP,M5)	2026.12.11 01:34:44   CTrade::OrderSend: modify position #38 XAUUSD-VIP (sl: 3676.89, tp: 3674.71) [done]
+CS	0	23:56:30.421	Trade	2026.12.11 01:34:49   stop loss triggered #38 sell 0.1 XAUUSD-VIP 3675.90 sl: 3676.89 tp: 3674.71 [#39 buy 0.1 XAUUSD-VIP at 3676.89]
+CS	0	23:56:30.421	Trades	2026.12.11 01:34:49   deal #39 buy 0.1 XAUUSD-VIP at 3676.93 done (based on order #39)
+CS	0	23:56:30.421	Trade	2026.12.11 01:34:49   deal performed [#39 buy 0.1 XAUUSD-VIP at 3676.93]
+CS	0	23:56:30.421	Trade	2026.12.11 01:34:49   order performed buy 0.1 at 3676.93 [#39 buy 0.1 XAUUSD-VIP at 3676.89]
+CS	0	23:56:30.422	Trade	2026.12.11 01:35:49   market sell 0.1 XAUUSD-VIP (3677.88 / 3678.15)
+CS	0	23:56:30.422	Trades	2026.12.11 01:35:49   deal #40 sell 0.1 XAUUSD-VIP at 3677.88 done (based on order #40)
+CS	0	23:56:30.422	Trade	2026.12.11 01:35:49   deal performed [#40 sell 0.1 XAUUSD-VIP at 3677.88]
+CS	0	23:56:30.422	Trade	2026.12.11 01:35:49   order performed sell 0.1 at 3677.88 [#40 sell 0.1 XAUUSD-VIP at 3677.88]
+CS	0	23:56:30.422	v202 (XAUUSD-VIP,M5)	2026.12.11 01:35:49   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3677.88]
+CS	0	23:56:30.422	Trade	2026.12.11 01:35:49   position modified [#40 sell 0.1 XAUUSD-VIP 3677.88 sl: 3678.87 tp: 3676.69]
+CS	0	23:56:30.422	v202 (XAUUSD-VIP,M5)	2026.12.11 01:35:49   CTrade::OrderSend: modify position #40 XAUUSD-VIP (sl: 3678.87, tp: 3676.69) [done]
+CS	0	23:56:30.425	Trade	2026.12.11 01:35:59   stop loss triggered #40 sell 0.1 XAUUSD-VIP 3677.88 sl: 3678.87 tp: 3676.69 [#41 buy 0.1 XAUUSD-VIP at 3678.87]
+CS	0	23:56:30.425	Trades	2026.12.11 01:35:59   deal #41 buy 0.1 XAUUSD-VIP at 3679.42 done (based on order #41)
+CS	0	23:56:30.425	Trade	2026.12.11 01:35:59   deal performed [#41 buy 0.1 XAUUSD-VIP at 3679.42]
+CS	0	23:56:30.425	Trade	2026.12.11 01:35:59   order performed buy 0.1 at 3679.42 [#41 buy 0.1 XAUUSD-VIP at 3678.87]
+CS	0	23:56:30.783	v202 (XAUUSD-VIP,M5)	2026.12.11 23:56:59   MST_TEST_RESULT checks=5774 failures=0 seeds=20 protected=20 latches=0 trails=0 partials=0
+CS	0	23:56:30.783	Tester	final balance 9991.10 USD
+CS	0	23:56:30.783	Tester	OnTester result 1
+CS	0	23:56:30.789	Tester	XAUUSD-VIP,M5: 801729 ticks, 276 bars generated. Environment synchronized in 0:00:03.601. Test passed in 0:00:01.410 (including ticks preprocessing 0:00:00.047).
+CS	0	23:56:30.789	Tester	XAUUSD-VIP,M5: total time from login to stop testing 0:00:05.011 (including 0:00:03.601 for history data synchronization)
+CS	0	23:56:30.789	Tester	273 Mb memory used including 7 Mb of history data, 64 Mb of tick data
+CS	0	23:56:30.789	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T172557236162Z_scalper_xauusd_m5_sell\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:56:30.792	Tester	test Experts\MSTValidation\v202.ex5 on XAUUSD-VIP,M5 thread finished
+CS	0	23:56:30.887	127.0.0.1	tester forced to close
+CS	0	23:56:30.887	127.0.0.1	prepare for shutdown
+CS	0	23:56:30.887	127.0.0.1	stop immediately
+CS	0	23:56:30.887	127.0.0.1	shutdown finished
+CS	0	23:56:31.194	Server	MetaTester 5 stopped
+CS	0	23:56:47.628	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:56:47.629	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+CS	0	23:56:47.631	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:56:47.637	Startup	cloud network mode is off
+CS	0	23:56:47.637	Startup	initialization finished
+CS	0	23:56:47.942	127.0.0.1	login (build 6410)
+CS	0	23:56:47.957	Network	38288 bytes of account info loaded
+CS	0	23:56:47.957	Network	1478 bytes of tester parameters loaded
+CS	0	23:56:47.957	Network	21188 bytes of input parameters loaded
+CS	0	23:56:47.961	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:56:47.962	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+CS	0	23:56:47.964	Tester	1198 Mb available, 14 blocks set for ticks generating
+CS	0	23:56:47.964	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:56:47.965	Tester	successfully initialized
+CS	0	23:56:47.965	Network	85 Kb of total initialization data received
+CS	0	23:56:47.965	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:56:47.979	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	23:56:47.980	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	23:56:47.984	History	XAUUSD-VIP: load 35 bytes of history data to synchronize in 0:00:00.002
+CS	0	23:56:47.984	History	XAUUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+CS	0	23:56:47.984	Ticks	XAUUSD-VIP: ticks synchronization started
+CS	0	23:56:49.122	Ticks	XAUUSD-VIP: load 42 bytes of tick data to synchronize in 0:00:01.141
+CS	0	23:56:49.122	Ticks	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:56:49.230	History	XAUUSD-VIP,M5: history cache allocated for 138122 bars and contains 137916 bars from 2025.01.02 01:00 to 2026.12.10 23:55
+CS	0	23:56:49.230	History	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+CS	0	23:56:49.341	Tester	XAUUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:56:49.342	Tester	XAUUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:56:49.342	Tester	  TestCalcFailure=0
+CS	0	23:56:49.342	Tester	  TestQuoteStale=false
+CS	0	23:56:49.342	Tester	  InpAllowedLogin=1144985
+CS	0	23:56:49.342	Tester	  InpDryRun=false
+CS	0	23:56:49.342	Tester	  InpEnableManagement=true
+CS	0	23:56:49.342	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:56:49.342	Tester	  InpMagicFilter=0
+CS	0	23:56:49.342	Tester	  InpAdoptExisting=false
+CS	0	23:56:49.342	Tester	  InpRiskUSD=10
+CS	0	23:56:49.342	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:56:49.342	Tester	  InpAllowFallbackSL=false
+CS	0	23:56:49.342	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:56:49.342	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:56:49.342	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:56:49.342	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:56:49.342	Tester	  InpOverwriteExisting=false
+CS	0	23:56:49.342	Tester	  InpTargetMode=3
+CS	0	23:56:49.342	Tester	  InpTargetExtraCash=2.0
+CS	0	23:56:49.342	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:56:49.342	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:56:49.342	Tester	  InpEnableTrailAfterTP1=false
+CS	0	23:56:49.342	Tester	  InpPartialPctAtTP1=0
+CS	0	23:56:49.342	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:56:49.342	Tester	  InpAtrPeriod=14
+CS	0	23:56:49.342	Tester	  InpTrailAtrMult=1.5
+CS	0	23:56:49.342	Tester	  InpTrailFallbackPts=150
+CS	0	23:56:49.342	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:56:49.342	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:56:49.342	Tester	  InpRetrySeconds=3
+CS	0	23:56:49.342	Tester	  TestScenario=0
+CS	0	23:56:49.342	Tester	  TestSide=-1
+CS	0	23:56:49.342	Tester	  TestMaxPositions=20
+CS	0	23:56:49.342	Tester	  TestHoldSeconds=1800
+CS	0	23:56:49.342	Tester	  TestExpectedExtraCash=2
+CS	0	23:56:49.342	Tester	  TestRequireLatch=false
+CS	0	23:56:49.342	Tester	  TestRequireTrail=false
+CS	0	23:56:49.342	Tester	  TestRequirePartial=false
+CS	0	23:56:49.342	Tester	  TestSeedWithSL=false
+CS	0	23:56:49.342	Tester	  TestSeedSLDistance=100.0
+CS	0	23:56:49.342	Tester	  TestDuplicateCallbacks=false
+CS	0	23:56:49.342	Tester	  TestReinitializeOnce=false
+CS	0	23:56:49.364	v202 (XAUUSD-VIP,M5)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+CS	0	23:56:49.410	Ticks	XAUUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:56:49.974	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CS	2	23:56:49.974	Trades	2026.12.11 01:00:06   failed market sell 0.1 XAUUSD-VIP [Market closed]
+CS	0	23:56:49.974	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [market closed]
+CS	0	23:56:49.976	Trade	2026.12.11 01:05:06   market sell 0.1 XAUUSD-VIP (3688.25 / 3688.58)
+CS	0	23:56:49.976	Trades	2026.12.11 01:05:06   deal #2 sell 0.1 XAUUSD-VIP at 3688.25 done (based on order #2)
+CS	0	23:56:49.976	Trade	2026.12.11 01:05:06   deal performed [#2 sell 0.1 XAUUSD-VIP at 3688.25]
+CS	0	23:56:49.976	Trade	2026.12.11 01:05:06   order performed sell 0.1 at 3688.25 [#2 sell 0.1 XAUUSD-VIP at 3688.25]
+CS	0	23:56:49.976	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.25]
+CS	0	23:56:49.976	Trade	2026.12.11 01:05:06   position modified [#2 sell 0.1 XAUUSD-VIP 3688.25 sl: 3689.24 tp: 3687.06]
+CS	0	23:56:49.976	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: modify position #2 XAUUSD-VIP (sl: 3689.24, tp: 3687.06) [done]
+CS	0	23:56:49.986	Trade	2026.12.11 01:06:19   take profit triggered #2 sell 0.1 XAUUSD-VIP 3688.25 sl: 3689.24 tp: 3687.06 [#3 buy 0.1 XAUUSD-VIP at 3687.06]
+CS	0	23:56:49.986	Trades	2026.12.11 01:06:19   deal #3 buy 0.1 XAUUSD-VIP at 3686.94 done (based on order #3)
+CS	0	23:56:49.986	Trade	2026.12.11 01:06:19   deal performed [#3 buy 0.1 XAUUSD-VIP at 3686.94]
+CS	0	23:56:49.986	Trade	2026.12.11 01:06:19   order performed buy 0.1 at 3686.94 [#3 buy 0.1 XAUUSD-VIP at 3687.06]
+CS	0	23:56:49.986	Trade	2026.12.11 01:07:19   market sell 0.1 XAUUSD-VIP (3688.10 / 3688.43)
+CS	0	23:56:49.986	Trades	2026.12.11 01:07:19   deal #4 sell 0.1 XAUUSD-VIP at 3688.10 done (based on order #4)
+CS	0	23:56:49.986	Trade	2026.12.11 01:07:19   deal performed [#4 sell 0.1 XAUUSD-VIP at 3688.10]
+CS	0	23:56:49.986	Trade	2026.12.11 01:07:19   order performed sell 0.1 at 3688.10 [#4 sell 0.1 XAUUSD-VIP at 3688.10]
+CS	0	23:56:49.986	v202 (XAUUSD-VIP,M5)	2026.12.11 01:07:19   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.10]
+CS	0	23:56:49.986	Trade	2026.12.11 01:07:19   position modified [#4 sell 0.1 XAUUSD-VIP 3688.10 sl: 3689.09 tp: 3686.91]
+CS	0	23:56:49.986	v202 (XAUUSD-VIP,M5)	2026.12.11 01:07:19   CTrade::OrderSend: modify position #4 XAUUSD-VIP (sl: 3689.09, tp: 3686.91) [done]
+CS	0	23:56:49.987	Trade	2026.12.11 01:07:24   stop loss triggered #4 sell 0.1 XAUUSD-VIP 3688.10 sl: 3689.09 tp: 3686.91 [#5 buy 0.1 XAUUSD-VIP at 3689.09]
+CS	0	23:56:49.987	Trades	2026.12.11 01:07:24   deal #5 buy 0.1 XAUUSD-VIP at 3689.24 done (based on order #5)
+CS	0	23:56:49.987	Trade	2026.12.11 01:07:24   deal performed [#5 buy 0.1 XAUUSD-VIP at 3689.24]
+CS	0	23:56:49.987	Trade	2026.12.11 01:07:24   order performed buy 0.1 at 3689.24 [#5 buy 0.1 XAUUSD-VIP at 3689.09]
+CS	0	23:56:49.987	Trade	2026.12.11 01:08:24   market sell 0.1 XAUUSD-VIP (3689.56 / 3689.89)
+CS	0	23:56:49.987	Trades	2026.12.11 01:08:24   deal #6 sell 0.1 XAUUSD-VIP at 3689.56 done (based on order #6)
+CS	0	23:56:49.987	Trade	2026.12.11 01:08:24   deal performed [#6 sell 0.1 XAUUSD-VIP at 3689.56]
+CS	0	23:56:49.987	Trade	2026.12.11 01:08:24   order performed sell 0.1 at 3689.56 [#6 sell 0.1 XAUUSD-VIP at 3689.56]
+CS	0	23:56:49.987	v202 (XAUUSD-VIP,M5)	2026.12.11 01:08:24   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3689.56]
+CS	0	23:56:49.991	Trade	2026.12.11 01:08:24   position modified [#6 sell 0.1 XAUUSD-VIP 3689.56 sl: 3690.55 tp: 3688.37]
+CS	0	23:56:49.991	v202 (XAUUSD-VIP,M5)	2026.12.11 01:08:24   CTrade::OrderSend: modify position #6 XAUUSD-VIP (sl: 3690.55, tp: 3688.37) [done]
+CS	0	23:56:50.002	Trade	2026.12.11 01:09:59   take profit triggered #6 sell 0.1 XAUUSD-VIP 3689.56 sl: 3690.55 tp: 3688.37 [#7 buy 0.1 XAUUSD-VIP at 3688.37]
+CS	0	23:56:50.002	Trades	2026.12.11 01:09:59   deal #7 buy 0.1 XAUUSD-VIP at 3688.35 done (based on order #7)
+CS	0	23:56:50.002	Trade	2026.12.11 01:09:59   deal performed [#7 buy 0.1 XAUUSD-VIP at 3688.35]
+CS	0	23:56:50.002	Trade	2026.12.11 01:09:59   order performed buy 0.1 at 3688.35 [#7 buy 0.1 XAUUSD-VIP at 3688.37]
+CS	0	23:56:50.002	Trade	2026.12.11 01:10:59   market sell 0.1 XAUUSD-VIP (3688.83 / 3689.15)
+CS	0	23:56:50.002	Trades	2026.12.11 01:10:59   deal #8 sell 0.1 XAUUSD-VIP at 3688.83 done (based on order #8)
+CS	0	23:56:50.002	Trade	2026.12.11 01:10:59   deal performed [#8 sell 0.1 XAUUSD-VIP at 3688.83]
+CS	0	23:56:50.002	Trade	2026.12.11 01:10:59   order performed sell 0.1 at 3688.83 [#8 sell 0.1 XAUUSD-VIP at 3688.83]
+CS	0	23:56:50.002	v202 (XAUUSD-VIP,M5)	2026.12.11 01:10:59   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3688.83]
+CS	0	23:56:50.002	Trade	2026.12.11 01:10:59   position modified [#8 sell 0.1 XAUUSD-VIP 3688.83 sl: 3689.82 tp: 3687.64]
+CS	0	23:56:50.002	v202 (XAUUSD-VIP,M5)	2026.12.11 01:10:59   CTrade::OrderSend: modify position #8 XAUUSD-VIP (sl: 3689.82, tp: 3687.64) [done]
+CS	0	23:56:50.008	Trade	2026.12.11 01:11:55   stop loss triggered #8 sell 0.1 XAUUSD-VIP 3688.83 sl: 3689.82 tp: 3687.64 [#9 buy 0.1 XAUUSD-VIP at 3689.82]
+CS	0	23:56:50.008	Trades	2026.12.11 01:11:55   deal #9 buy 0.1 XAUUSD-VIP at 3689.92 done (based on order #9)
+CS	0	23:56:50.008	Trade	2026.12.11 01:11:55   deal performed [#9 buy 0.1 XAUUSD-VIP at 3689.92]
+CS	0	23:56:50.008	Trade	2026.12.11 01:11:55   order performed buy 0.1 at 3689.92 [#9 buy 0.1 XAUUSD-VIP at 3689.82]
+CS	0	23:56:50.008	Trade	2026.12.11 01:12:55   market sell 0.1 XAUUSD-VIP (3689.01 / 3689.33)
+CS	0	23:56:50.008	Trades	2026.12.11 01:12:55   deal #10 sell 0.1 XAUUSD-VIP at 3689.01 done (based on order #10)
+CS	0	23:56:50.008	Trade	2026.12.11 01:12:55   deal performed [#10 sell 0.1 XAUUSD-VIP at 3689.01]
+CS	0	23:56:50.008	Trade	2026.12.11 01:12:55   order performed sell 0.1 at 3689.01 [#10 sell 0.1 XAUUSD-VIP at 3689.01]
+CS	0	23:56:50.008	v202 (XAUUSD-VIP,M5)	2026.12.11 01:12:55   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3689.01]
+CS	0	23:56:50.009	Trade	2026.12.11 01:12:55   position modified [#10 sell 0.1 XAUUSD-VIP 3689.01 sl: 3690.00 tp: 3687.82]
+CS	0	23:56:50.009	v202 (XAUUSD-VIP,M5)	2026.12.11 01:12:55   CTrade::OrderSend: modify position #10 XAUUSD-VIP (sl: 3690.00, tp: 3687.82) [done]
+CS	0	23:56:50.012	Trade	2026.12.11 01:13:22   take profit triggered #10 sell 0.1 XAUUSD-VIP 3689.01 sl: 3690.00 tp: 3687.82 [#11 buy 0.1 XAUUSD-VIP at 3687.82]
+CS	0	23:56:50.012	Trades	2026.12.11 01:13:22   deal #11 buy 0.1 XAUUSD-VIP at 3687.63 done (based on order #11)
+CS	0	23:56:50.012	Trade	2026.12.11 01:13:22   deal performed [#11 buy 0.1 XAUUSD-VIP at 3687.63]
+CS	0	23:56:50.012	Trade	2026.12.11 01:13:22   order performed buy 0.1 at 3687.63 [#11 buy 0.1 XAUUSD-VIP at 3687.82]
+CS	0	23:56:50.013	Trade	2026.12.11 01:14:22   market sell 0.1 XAUUSD-VIP (3687.75 / 3688.07)
+CS	0	23:56:50.013	Trades	2026.12.11 01:14:22   deal #12 sell 0.1 XAUUSD-VIP at 3687.75 done (based on order #12)
+CS	0	23:56:50.013	Trade	2026.12.11 01:14:22   deal performed [#12 sell 0.1 XAUUSD-VIP at 3687.75]
+CS	0	23:56:50.013	Trade	2026.12.11 01:14:22   order performed sell 0.1 at 3687.75 [#12 sell 0.1 XAUUSD-VIP at 3687.75]
+CS	0	23:56:50.013	v202 (XAUUSD-VIP,M5)	2026.12.11 01:14:22   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3687.75]
+CS	0	23:56:50.013	Trade	2026.12.11 01:14:22   position modified [#12 sell 0.1 XAUUSD-VIP 3687.75 sl: 3688.74 tp: 3686.56]
+CS	0	23:56:50.013	v202 (XAUUSD-VIP,M5)	2026.12.11 01:14:22   CTrade::OrderSend: modify position #12 XAUUSD-VIP (sl: 3688.74, tp: 3686.56) [done]
+CS	0	23:56:50.018	Trade	2026.12.11 01:14:57   take profit triggered #12 sell 0.1 XAUUSD-VIP 3687.75 sl: 3688.74 tp: 3686.56 [#13 buy 0.1 XAUUSD-VIP at 3686.56]
+CS	0	23:56:50.018	Trades	2026.12.11 01:14:57   deal #13 buy 0.1 XAUUSD-VIP at 3686.41 done (based on order #13)
+CS	0	23:56:50.018	Trade	2026.12.11 01:14:57   deal performed [#13 buy 0.1 XAUUSD-VIP at 3686.41]
+CS	0	23:56:50.018	Trade	2026.12.11 01:14:57   order performed buy 0.1 at 3686.41 [#13 buy 0.1 XAUUSD-VIP at 3686.56]
+CS	0	23:56:50.019	Trade	2026.12.11 01:15:57   market sell 0.1 XAUUSD-VIP (3683.35 / 3683.67)
+CS	0	23:56:50.019	Trades	2026.12.11 01:15:57   deal #14 sell 0.1 XAUUSD-VIP at 3683.35 done (based on order #14)
+CS	0	23:56:50.019	Trade	2026.12.11 01:15:57   deal performed [#14 sell 0.1 XAUUSD-VIP at 3683.35]
+CS	0	23:56:50.019	Trade	2026.12.11 01:15:57   order performed sell 0.1 at 3683.35 [#14 sell 0.1 XAUUSD-VIP at 3683.35]
+CS	0	23:56:50.019	v202 (XAUUSD-VIP,M5)	2026.12.11 01:15:57   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.35]
+CS	0	23:56:50.019	Trade	2026.12.11 01:15:57   position modified [#14 sell 0.1 XAUUSD-VIP 3683.35 sl: 3684.34 tp: 3682.16]
+CS	0	23:56:50.019	v202 (XAUUSD-VIP,M5)	2026.12.11 01:15:57   CTrade::OrderSend: modify position #14 XAUUSD-VIP (sl: 3684.34, tp: 3682.16) [done]
+CS	0	23:56:50.032	Trade	2026.12.11 01:17:02   stop loss triggered #14 sell 0.1 XAUUSD-VIP 3683.35 sl: 3684.34 tp: 3682.16 [#15 buy 0.1 XAUUSD-VIP at 3684.34]
+CS	0	23:56:50.032	Trades	2026.12.11 01:17:02   deal #15 buy 0.1 XAUUSD-VIP at 3684.40 done (based on order #15)
+CS	0	23:56:50.032	Trade	2026.12.11 01:17:02   deal performed [#15 buy 0.1 XAUUSD-VIP at 3684.40]
+CS	0	23:56:50.032	Trade	2026.12.11 01:17:02   order performed buy 0.1 at 3684.40 [#15 buy 0.1 XAUUSD-VIP at 3684.34]
+CS	0	23:56:50.033	Trade	2026.12.11 01:18:02   market sell 0.1 XAUUSD-VIP (3683.53 / 3683.86)
+CS	0	23:56:50.033	Trades	2026.12.11 01:18:02   deal #16 sell 0.1 XAUUSD-VIP at 3683.53 done (based on order #16)
+CS	0	23:56:50.033	Trade	2026.12.11 01:18:02   deal performed [#16 sell 0.1 XAUUSD-VIP at 3683.53]
+CS	0	23:56:50.033	Trade	2026.12.11 01:18:02   order performed sell 0.1 at 3683.53 [#16 sell 0.1 XAUUSD-VIP at 3683.53]
+CS	0	23:56:50.033	v202 (XAUUSD-VIP,M5)	2026.12.11 01:18:02   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.53]
+CS	0	23:56:50.033	Trade	2026.12.11 01:18:02   position modified [#16 sell 0.1 XAUUSD-VIP 3683.53 sl: 3684.52 tp: 3682.34]
+CS	0	23:56:50.033	v202 (XAUUSD-VIP,M5)	2026.12.11 01:18:02   CTrade::OrderSend: modify position #16 XAUUSD-VIP (sl: 3684.52, tp: 3682.34) [done]
+CS	0	23:56:50.036	Trade	2026.12.11 01:18:14   stop loss triggered #16 sell 0.1 XAUUSD-VIP 3683.53 sl: 3684.52 tp: 3682.34 [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:50.036	Trades	2026.12.11 01:18:14   deal #17 buy 0.1 XAUUSD-VIP at 3684.52 done (based on order #17)
+CS	0	23:56:50.036	Trade	2026.12.11 01:18:14   deal performed [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:50.036	Trade	2026.12.11 01:18:14   order performed buy 0.1 at 3684.52 [#17 buy 0.1 XAUUSD-VIP at 3684.52]
+CS	0	23:56:50.036	Trade	2026.12.11 01:19:14   market sell 0.1 XAUUSD-VIP (3684.69 / 3685.02)
+CS	0	23:56:50.036	Trades	2026.12.11 01:19:14   deal #18 sell 0.1 XAUUSD-VIP at 3684.69 done (based on order #18)
+CS	0	23:56:50.036	Trade	2026.12.11 01:19:14   deal performed [#18 sell 0.1 XAUUSD-VIP at 3684.69]
+CS	0	23:56:50.036	Trade	2026.12.11 01:19:14   order performed sell 0.1 at 3684.69 [#18 sell 0.1 XAUUSD-VIP at 3684.69]
+CS	0	23:56:50.036	v202 (XAUUSD-VIP,M5)	2026.12.11 01:19:14   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3684.69]
+CS	0	23:56:50.036	Trade	2026.12.11 01:19:14   position modified [#18 sell 0.1 XAUUSD-VIP 3684.69 sl: 3685.68 tp: 3683.50]
+CS	0	23:56:50.036	v202 (XAUUSD-VIP,M5)	2026.12.11 01:19:14   CTrade::OrderSend: modify position #18 XAUUSD-VIP (sl: 3685.68, tp: 3683.50) [done]
+CS	0	23:56:50.046	Trade	2026.12.11 01:20:13   take profit triggered #18 sell 0.1 XAUUSD-VIP 3684.69 sl: 3685.68 tp: 3683.50 [#19 buy 0.1 XAUUSD-VIP at 3683.50]
+CS	0	23:56:50.046	Trades	2026.12.11 01:20:13   deal #19 buy 0.1 XAUUSD-VIP at 3683.37 done (based on order #19)
+CS	0	23:56:50.046	Trade	2026.12.11 01:20:13   deal performed [#19 buy 0.1 XAUUSD-VIP at 3683.37]
+CS	0	23:56:50.046	Trade	2026.12.11 01:20:13   order performed buy 0.1 at 3683.37 [#19 buy 0.1 XAUUSD-VIP at 3683.50]
+CS	0	23:56:50.046	Trade	2026.12.11 01:21:13   market sell 0.1 XAUUSD-VIP (3681.95 / 3682.27)
+CS	0	23:56:50.046	Trades	2026.12.11 01:21:13   deal #20 sell 0.1 XAUUSD-VIP at 3681.95 done (based on order #20)
+CS	0	23:56:50.046	Trade	2026.12.11 01:21:13   deal performed [#20 sell 0.1 XAUUSD-VIP at 3681.95]
+CS	0	23:56:50.046	Trade	2026.12.11 01:21:13   order performed sell 0.1 at 3681.95 [#20 sell 0.1 XAUUSD-VIP at 3681.95]
+CS	0	23:56:50.046	v202 (XAUUSD-VIP,M5)	2026.12.11 01:21:13   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3681.95]
+CS	0	23:56:50.046	Trade	2026.12.11 01:21:13   position modified [#20 sell 0.1 XAUUSD-VIP 3681.95 sl: 3682.94 tp: 3680.76]
+CS	0	23:56:50.046	v202 (XAUUSD-VIP,M5)	2026.12.11 01:21:13   CTrade::OrderSend: modify position #20 XAUUSD-VIP (sl: 3682.94, tp: 3680.76) [done]
+CS	0	23:56:50.050	Trade	2026.12.11 01:21:35   stop loss triggered #20 sell 0.1 XAUUSD-VIP 3681.95 sl: 3682.94 tp: 3680.76 [#21 buy 0.1 XAUUSD-VIP at 3682.94]
+CS	0	23:56:50.050	Trades	2026.12.11 01:21:35   deal #21 buy 0.1 XAUUSD-VIP at 3682.99 done (based on order #21)
+CS	0	23:56:50.050	Trade	2026.12.11 01:21:35   deal performed [#21 buy 0.1 XAUUSD-VIP at 3682.99]
+CS	0	23:56:50.050	Trade	2026.12.11 01:21:35   order performed buy 0.1 at 3682.99 [#21 buy 0.1 XAUUSD-VIP at 3682.94]
+CS	0	23:56:50.050	Trade	2026.12.11 01:22:35   market sell 0.1 XAUUSD-VIP (3683.60 / 3683.93)
+CS	0	23:56:50.050	Trades	2026.12.11 01:22:35   deal #22 sell 0.1 XAUUSD-VIP at 3683.60 done (based on order #22)
+CS	0	23:56:50.050	Trade	2026.12.11 01:22:35   deal performed [#22 sell 0.1 XAUUSD-VIP at 3683.60]
+CS	0	23:56:50.050	Trade	2026.12.11 01:22:35   order performed sell 0.1 at 3683.60 [#22 sell 0.1 XAUUSD-VIP at 3683.60]
+CS	0	23:56:50.050	v202 (XAUUSD-VIP,M5)	2026.12.11 01:22:35   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.60]
+CS	0	23:56:50.050	Trade	2026.12.11 01:22:35   position modified [#22 sell 0.1 XAUUSD-VIP 3683.60 sl: 3684.59 tp: 3682.41]
+CS	0	23:56:50.051	v202 (XAUUSD-VIP,M5)	2026.12.11 01:22:35   CTrade::OrderSend: modify position #22 XAUUSD-VIP (sl: 3684.59, tp: 3682.41) [done]
+CS	0	23:56:50.053	Trade	2026.12.11 01:22:57   stop loss triggered #22 sell 0.1 XAUUSD-VIP 3683.60 sl: 3684.59 tp: 3682.41 [#23 buy 0.1 XAUUSD-VIP at 3684.59]
+CS	0	23:56:50.053	Trades	2026.12.11 01:22:57   deal #23 buy 0.1 XAUUSD-VIP at 3684.61 done (based on order #23)
+CS	0	23:56:50.053	Trade	2026.12.11 01:22:57   deal performed [#23 buy 0.1 XAUUSD-VIP at 3684.61]
+CS	0	23:56:50.053	Trade	2026.12.11 01:22:57   order performed buy 0.1 at 3684.61 [#23 buy 0.1 XAUUSD-VIP at 3684.59]
+CS	0	23:56:50.053	Trade	2026.12.11 01:23:57   market sell 0.1 XAUUSD-VIP (3686.00 / 3686.33)
+CS	0	23:56:50.053	Trades	2026.12.11 01:23:57   deal #24 sell 0.1 XAUUSD-VIP at 3686.00 done (based on order #24)
+CS	0	23:56:50.053	Trade	2026.12.11 01:23:57   deal performed [#24 sell 0.1 XAUUSD-VIP at 3686.00]
+CS	0	23:56:50.053	Trade	2026.12.11 01:23:57   order performed sell 0.1 at 3686.00 [#24 sell 0.1 XAUUSD-VIP at 3686.00]
+CS	0	23:56:50.053	v202 (XAUUSD-VIP,M5)	2026.12.11 01:23:57   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3686.00]
+CS	0	23:56:50.053	Trade	2026.12.11 01:23:57   position modified [#24 sell 0.1 XAUUSD-VIP 3686.00 sl: 3686.99 tp: 3684.81]
+CS	0	23:56:50.053	v202 (XAUUSD-VIP,M5)	2026.12.11 01:23:57   CTrade::OrderSend: modify position #24 XAUUSD-VIP (sl: 3686.99, tp: 3684.81) [done]
+CS	0	23:56:50.056	Trade	2026.12.11 01:24:18   take profit triggered #24 sell 0.1 XAUUSD-VIP 3686.00 sl: 3686.99 tp: 3684.81 [#25 buy 0.1 XAUUSD-VIP at 3684.81]
+CS	0	23:56:50.056	Trades	2026.12.11 01:24:18   deal #25 buy 0.1 XAUUSD-VIP at 3684.80 done (based on order #25)
+CS	0	23:56:50.056	Trade	2026.12.11 01:24:18   deal performed [#25 buy 0.1 XAUUSD-VIP at 3684.80]
+CS	0	23:56:50.056	Trade	2026.12.11 01:24:18   order performed buy 0.1 at 3684.80 [#25 buy 0.1 XAUUSD-VIP at 3684.81]
+CS	0	23:56:50.057	Trade	2026.12.11 01:25:18   market sell 0.1 XAUUSD-VIP (3683.89 / 3684.22)
+CS	0	23:56:50.057	Trades	2026.12.11 01:25:18   deal #26 sell 0.1 XAUUSD-VIP at 3683.89 done (based on order #26)
+CS	0	23:56:50.057	Trade	2026.12.11 01:25:18   deal performed [#26 sell 0.1 XAUUSD-VIP at 3683.89]
+CS	0	23:56:50.057	Trade	2026.12.11 01:25:18   order performed sell 0.1 at 3683.89 [#26 sell 0.1 XAUUSD-VIP at 3683.89]
+CS	0	23:56:50.057	v202 (XAUUSD-VIP,M5)	2026.12.11 01:25:18   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3683.89]
+CS	0	23:56:50.057	Trade	2026.12.11 01:25:18   position modified [#26 sell 0.1 XAUUSD-VIP 3683.89 sl: 3684.88 tp: 3682.70]
+CS	0	23:56:50.057	v202 (XAUUSD-VIP,M5)	2026.12.11 01:25:18   CTrade::OrderSend: modify position #26 XAUUSD-VIP (sl: 3684.88, tp: 3682.70) [done]
+CS	0	23:56:50.065	Trade	2026.12.11 01:26:08   stop loss triggered #26 sell 0.1 XAUUSD-VIP 3683.89 sl: 3684.88 tp: 3682.70 [#27 buy 0.1 XAUUSD-VIP at 3684.88]
+CS	0	23:56:50.065	Trades	2026.12.11 01:26:08   deal #27 buy 0.1 XAUUSD-VIP at 3685.04 done (based on order #27)
+CS	0	23:56:50.065	Trade	2026.12.11 01:26:08   deal performed [#27 buy 0.1 XAUUSD-VIP at 3685.04]
+CS	0	23:56:50.065	Trade	2026.12.11 01:26:08   order performed buy 0.1 at 3685.04 [#27 buy 0.1 XAUUSD-VIP at 3684.88]
+CS	0	23:56:50.066	Trade	2026.12.11 01:27:08   market sell 0.1 XAUUSD-VIP (3684.75 / 3685.08)
+CS	0	23:56:50.066	Trades	2026.12.11 01:27:08   deal #28 sell 0.1 XAUUSD-VIP at 3684.75 done (based on order #28)
+CS	0	23:56:50.066	Trade	2026.12.11 01:27:08   deal performed [#28 sell 0.1 XAUUSD-VIP at 3684.75]
+CS	0	23:56:50.066	Trade	2026.12.11 01:27:08   order performed sell 0.1 at 3684.75 [#28 sell 0.1 XAUUSD-VIP at 3684.75]
+CS	0	23:56:50.066	v202 (XAUUSD-VIP,M5)	2026.12.11 01:27:08   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3684.75]
+CS	0	23:56:50.067	Trade	2026.12.11 01:27:08   position modified [#28 sell 0.1 XAUUSD-VIP 3684.75 sl: 3685.74 tp: 3683.56]
+CS	0	23:56:50.067	v202 (XAUUSD-VIP,M5)	2026.12.11 01:27:08   CTrade::OrderSend: modify position #28 XAUUSD-VIP (sl: 3685.74, tp: 3683.56) [done]
+CS	0	23:56:50.073	Trade	2026.12.11 01:27:38   take profit triggered #28 sell 0.1 XAUUSD-VIP 3684.75 sl: 3685.74 tp: 3683.56 [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:50.073	Trades	2026.12.11 01:27:38   deal #29 buy 0.1 XAUUSD-VIP at 3683.56 done (based on order #29)
+CS	0	23:56:50.073	Trade	2026.12.11 01:27:38   deal performed [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:50.073	Trade	2026.12.11 01:27:38   order performed buy 0.1 at 3683.56 [#29 buy 0.1 XAUUSD-VIP at 3683.56]
+CS	0	23:56:50.073	Trade	2026.12.11 01:28:38   market sell 0.1 XAUUSD-VIP (3682.71 / 3683.04)
+CS	0	23:56:50.073	Trades	2026.12.11 01:28:38   deal #30 sell 0.1 XAUUSD-VIP at 3682.71 done (based on order #30)
+CS	0	23:56:50.073	Trade	2026.12.11 01:28:38   deal performed [#30 sell 0.1 XAUUSD-VIP at 3682.71]
+CS	0	23:56:50.073	Trade	2026.12.11 01:28:38   order performed sell 0.1 at 3682.71 [#30 sell 0.1 XAUUSD-VIP at 3682.71]
+CS	0	23:56:50.073	v202 (XAUUSD-VIP,M5)	2026.12.11 01:28:38   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3682.71]
+CS	0	23:56:50.073	Trade	2026.12.11 01:28:38   position modified [#30 sell 0.1 XAUUSD-VIP 3682.71 sl: 3683.70 tp: 3681.52]
+CS	0	23:56:50.073	v202 (XAUUSD-VIP,M5)	2026.12.11 01:28:38   CTrade::OrderSend: modify position #30 XAUUSD-VIP (sl: 3683.70, tp: 3681.52) [done]
+CS	0	23:56:50.074	Trade	2026.12.11 01:28:43   stop loss triggered #30 sell 0.1 XAUUSD-VIP 3682.71 sl: 3683.70 tp: 3681.52 [#31 buy 0.1 XAUUSD-VIP at 3683.70]
+CS	0	23:56:50.074	Trades	2026.12.11 01:28:43   deal #31 buy 0.1 XAUUSD-VIP at 3683.73 done (based on order #31)
+CS	0	23:56:50.074	Trade	2026.12.11 01:28:43   deal performed [#31 buy 0.1 XAUUSD-VIP at 3683.73]
+CS	0	23:56:50.074	Trade	2026.12.11 01:28:43   order performed buy 0.1 at 3683.73 [#31 buy 0.1 XAUUSD-VIP at 3683.70]
+CS	0	23:56:50.075	Trade	2026.12.11 01:29:43   market sell 0.1 XAUUSD-VIP (3682.66 / 3682.98)
+CS	0	23:56:50.075	Trades	2026.12.11 01:29:43   deal #32 sell 0.1 XAUUSD-VIP at 3682.66 done (based on order #32)
+CS	0	23:56:50.075	Trade	2026.12.11 01:29:43   deal performed [#32 sell 0.1 XAUUSD-VIP at 3682.66]
+CS	0	23:56:50.075	Trade	2026.12.11 01:29:43   order performed sell 0.1 at 3682.66 [#32 sell 0.1 XAUUSD-VIP at 3682.66]
+CS	0	23:56:50.075	v202 (XAUUSD-VIP,M5)	2026.12.11 01:29:43   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3682.66]
+CS	0	23:56:50.075	Trade	2026.12.11 01:29:43   position modified [#32 sell 0.1 XAUUSD-VIP 3682.66 sl: 3683.65 tp: 3681.47]
+CS	0	23:56:50.075	v202 (XAUUSD-VIP,M5)	2026.12.11 01:29:43   CTrade::OrderSend: modify position #32 XAUUSD-VIP (sl: 3683.65, tp: 3681.47) [done]
+CS	0	23:56:50.093	Trade	2026.12.11 01:31:21   take profit triggered #32 sell 0.1 XAUUSD-VIP 3682.66 sl: 3683.65 tp: 3681.47 [#33 buy 0.1 XAUUSD-VIP at 3681.47]
+CS	0	23:56:50.093	Trades	2026.12.11 01:31:21   deal #33 buy 0.1 XAUUSD-VIP at 3681.46 done (based on order #33)
+CS	0	23:56:50.093	Trade	2026.12.11 01:31:21   deal performed [#33 buy 0.1 XAUUSD-VIP at 3681.46]
+CS	0	23:56:50.093	Trade	2026.12.11 01:31:21   order performed buy 0.1 at 3681.46 [#33 buy 0.1 XAUUSD-VIP at 3681.47]
+CS	0	23:56:50.094	Trade	2026.12.11 01:32:21   market sell 0.1 XAUUSD-VIP (3678.06 / 3678.34)
+CS	0	23:56:50.094	Trades	2026.12.11 01:32:21   deal #34 sell 0.1 XAUUSD-VIP at 3678.06 done (based on order #34)
+CS	0	23:56:50.094	Trade	2026.12.11 01:32:21   deal performed [#34 sell 0.1 XAUUSD-VIP at 3678.06]
+CS	0	23:56:50.094	Trade	2026.12.11 01:32:21   order performed sell 0.1 at 3678.06 [#34 sell 0.1 XAUUSD-VIP at 3678.06]
+CS	0	23:56:50.094	v202 (XAUUSD-VIP,M5)	2026.12.11 01:32:21   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3678.06]
+CS	0	23:56:50.094	Trade	2026.12.11 01:32:21   position modified [#34 sell 0.1 XAUUSD-VIP 3678.06 sl: 3679.05 tp: 3676.87]
+CS	0	23:56:50.094	v202 (XAUUSD-VIP,M5)	2026.12.11 01:32:21   CTrade::OrderSend: modify position #34 XAUUSD-VIP (sl: 3679.05, tp: 3676.87) [done]
+CS	0	23:56:50.101	Trade	2026.12.11 01:32:41   stop loss triggered #34 sell 0.1 XAUUSD-VIP 3678.06 sl: 3679.05 tp: 3676.87 [#35 buy 0.1 XAUUSD-VIP at 3679.05]
+CS	0	23:56:50.101	Trades	2026.12.11 01:32:41   deal #35 buy 0.1 XAUUSD-VIP at 3679.36 done (based on order #35)
+CS	0	23:56:50.101	Trade	2026.12.11 01:32:41   deal performed [#35 buy 0.1 XAUUSD-VIP at 3679.36]
+CS	0	23:56:50.101	Trade	2026.12.11 01:32:41   order performed buy 0.1 at 3679.36 [#35 buy 0.1 XAUUSD-VIP at 3679.05]
+CS	0	23:56:50.101	Trade	2026.12.11 01:33:41   market sell 0.1 XAUUSD-VIP (3676.96 / 3677.24)
+CS	0	23:56:50.101	Trades	2026.12.11 01:33:41   deal #36 sell 0.1 XAUUSD-VIP at 3676.96 done (based on order #36)
+CS	0	23:56:50.101	Trade	2026.12.11 01:33:41   deal performed [#36 sell 0.1 XAUUSD-VIP at 3676.96]
+CS	0	23:56:50.101	Trade	2026.12.11 01:33:41   order performed sell 0.1 at 3676.96 [#36 sell 0.1 XAUUSD-VIP at 3676.96]
+CS	0	23:56:50.101	v202 (XAUUSD-VIP,M5)	2026.12.11 01:33:41   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3676.96]
+CS	0	23:56:50.102	Trade	2026.12.11 01:33:41   position modified [#36 sell 0.1 XAUUSD-VIP 3676.96 sl: 3677.95 tp: 3675.77]
+CS	0	23:56:50.102	v202 (XAUUSD-VIP,M5)	2026.12.11 01:33:41   CTrade::OrderSend: modify position #36 XAUUSD-VIP (sl: 3677.95, tp: 3675.77) [done]
+CS	0	23:56:50.103	Trade	2026.12.11 01:33:44   take profit triggered #36 sell 0.1 XAUUSD-VIP 3676.96 sl: 3677.95 tp: 3675.77 [#37 buy 0.1 XAUUSD-VIP at 3675.77]
+CS	0	23:56:50.103	Trades	2026.12.11 01:33:44   deal #37 buy 0.1 XAUUSD-VIP at 3675.64 done (based on order #37)
+CS	0	23:56:50.103	Trade	2026.12.11 01:33:44   deal performed [#37 buy 0.1 XAUUSD-VIP at 3675.64]
+CS	0	23:56:50.103	Trade	2026.12.11 01:33:44   order performed buy 0.1 at 3675.64 [#37 buy 0.1 XAUUSD-VIP at 3675.77]
+CS	0	23:56:50.103	Trade	2026.12.11 01:34:44   market sell 0.1 XAUUSD-VIP (3675.90 / 3676.17)
+CS	0	23:56:50.104	Trades	2026.12.11 01:34:44   deal #38 sell 0.1 XAUUSD-VIP at 3675.90 done (based on order #38)
+CS	0	23:56:50.104	Trade	2026.12.11 01:34:44   deal performed [#38 sell 0.1 XAUUSD-VIP at 3675.90]
+CS	0	23:56:50.104	Trade	2026.12.11 01:34:44   order performed sell 0.1 at 3675.90 [#38 sell 0.1 XAUUSD-VIP at 3675.90]
+CS	0	23:56:50.104	v202 (XAUUSD-VIP,M5)	2026.12.11 01:34:44   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3675.90]
+CS	0	23:56:50.104	Trade	2026.12.11 01:34:44   position modified [#38 sell 0.1 XAUUSD-VIP 3675.90 sl: 3676.89 tp: 3674.71]
+CS	0	23:56:50.104	v202 (XAUUSD-VIP,M5)	2026.12.11 01:34:44   CTrade::OrderSend: modify position #38 XAUUSD-VIP (sl: 3676.89, tp: 3674.71) [done]
+CS	0	23:56:50.105	Trade	2026.12.11 01:34:49   stop loss triggered #38 sell 0.1 XAUUSD-VIP 3675.90 sl: 3676.89 tp: 3674.71 [#39 buy 0.1 XAUUSD-VIP at 3676.89]
+CS	0	23:56:50.105	Trades	2026.12.11 01:34:49   deal #39 buy 0.1 XAUUSD-VIP at 3676.93 done (based on order #39)
+CS	0	23:56:50.105	Trade	2026.12.11 01:34:49   deal performed [#39 buy 0.1 XAUUSD-VIP at 3676.93]
+CS	0	23:56:50.105	Trade	2026.12.11 01:34:49   order performed buy 0.1 at 3676.93 [#39 buy 0.1 XAUUSD-VIP at 3676.89]
+CS	0	23:56:50.105	Trade	2026.12.11 01:35:49   market sell 0.1 XAUUSD-VIP (3677.88 / 3678.15)
+CS	0	23:56:50.105	Trades	2026.12.11 01:35:49   deal #40 sell 0.1 XAUUSD-VIP at 3677.88 done (based on order #40)
+CS	0	23:56:50.105	Trade	2026.12.11 01:35:49   deal performed [#40 sell 0.1 XAUUSD-VIP at 3677.88]
+CS	0	23:56:50.105	Trade	2026.12.11 01:35:49   order performed sell 0.1 at 3677.88 [#40 sell 0.1 XAUUSD-VIP at 3677.88]
+CS	0	23:56:50.105	v202 (XAUUSD-VIP,M5)	2026.12.11 01:35:49   CTrade::OrderSend: market sell 0.10 XAUUSD-VIP [done at 3677.88]
+CS	0	23:56:50.105	Trade	2026.12.11 01:35:49   position modified [#40 sell 0.1 XAUUSD-VIP 3677.88 sl: 3678.87 tp: 3676.69]
+CS	0	23:56:50.105	v202 (XAUUSD-VIP,M5)	2026.12.11 01:35:49   CTrade::OrderSend: modify position #40 XAUUSD-VIP (sl: 3678.87, tp: 3676.69) [done]
+CS	0	23:56:50.108	Trade	2026.12.11 01:35:59   stop loss triggered #40 sell 0.1 XAUUSD-VIP 3677.88 sl: 3678.87 tp: 3676.69 [#41 buy 0.1 XAUUSD-VIP at 3678.87]
+CS	0	23:56:50.108	Trades	2026.12.11 01:35:59   deal #41 buy 0.1 XAUUSD-VIP at 3679.42 done (based on order #41)
+CS	0	23:56:50.108	Trade	2026.12.11 01:35:59   deal performed [#41 buy 0.1 XAUUSD-VIP at 3679.42]
+CS	0	23:56:50.108	Trade	2026.12.11 01:35:59   order performed buy 0.1 at 3679.42 [#41 buy 0.1 XAUUSD-VIP at 3678.87]
+CS	0	23:56:50.450	v202 (XAUUSD-VIP,M5)	2026.12.11 23:56:59   MST_TEST_RESULT checks=5774 failures=0 seeds=20 protected=20 latches=0 trails=0 partials=0
+CS	0	23:56:50.450	Tester	final balance 9991.10 USD
+CS	0	23:56:50.450	Tester	OnTester result 1
+CS	0	23:56:50.455	Tester	XAUUSD-VIP,M5: 801729 ticks, 276 bars generated. Environment synchronized in 0:00:01.163. Test passed in 0:00:01.351 (including ticks preprocessing 0:00:00.047).
+CS	0	23:56:50.455	Tester	XAUUSD-VIP,M5: total time from login to stop testing 0:00:02.514 (including 0:00:01.163 for history data synchronization)
+CS	0	23:56:50.455	Tester	271 Mb memory used including 7 Mb of history data, 64 Mb of tick data
+CS	0	23:56:50.455	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T172557236162Z_scalper_xauusd_m5_sell\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:56:50.456	Tester	test Experts\MSTValidation\v202.ex5 on XAUUSD-VIP,M5 thread finished
+CS	0	23:56:50.542	127.0.0.1	tester forced to close
+CS	0	23:56:50.543	127.0.0.1	prepare for shutdown
+CS	0	23:56:50.543	127.0.0.1	stop immediately
+CS	0	23:56:50.543	127.0.0.1	shutdown finished
+CS	0	23:56:50.761	Server	MetaTester 5 stopped

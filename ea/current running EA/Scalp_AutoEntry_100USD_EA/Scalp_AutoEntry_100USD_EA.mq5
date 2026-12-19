@@ -16,6 +16,7 @@
 #property strict
 
 #include <Trade\Trade.mqh>
+#include "TradeMgmt_Core.mqh"
 
 //--- Signal source: Scalp_MultiSymbol_Scanner CSV (MQL5\Files)
 input group "=== Signal Source (Scalp_MultiSymbol_Scanner CSV) ==="
@@ -69,7 +70,22 @@ input double InpTrailMinDeltaAtr   = 0.25;    // Min SL improvement as an ATR fr
 input int    InpTrailMinDeltaTicks = 5;       // Min SL improvement in tick sizes (ratchet guard)
 input bool   InpAutoSymbolProfile  = true;    // Auto-scale spread cap, BE buffer and trail step per symbol
 
+input group "=== External Ladder Management (Opt-In) ==="
+input bool            InpUseExternalLadder  = false;                   // false = keep 50%@1:1 + BE + 1.25xATR (internal path)
+input ENUM_TM_PROFILE InpExternalProfile    = TM_PROFILE_30_30_40_ATR; // Active profile when the external ladder is enabled
+input ENUM_TIMEFRAMES InpExtAtrTf           = PERIOD_M5;               // External ATR timeframe
+input int             InpExtAtrPeriod       = 14;                      // External ATR period
+input double          InpExtBeBufferPts     = 20.0;                    // External BE buffer (points)
+input double          InpExtMinDeltaFrac    = 0.15;                    // External ratchet min delta (x ATR)
+input bool            InpExtTrailNewBarOnly = true;                    // Ratchet SL on closed ATR bars only
+input bool            InpExtEnableAtrTrail  = true;                    // false = ladder partials + BE only (no ATR ratchet)
+
 CTrade   g_trade;
+
+//--- External ladder module state (inert unless InpUseExternalLadder=true)
+CTradeMgmtCore g_tm;
+bool           g_tm_ready = false;
+string         g_tm_basket[];
 
 //--- Daily counters
 datetime g_lastDayStart    = 0;
@@ -953,6 +969,48 @@ bool PassesAccountGuards(const string sym, const double entryPrice, const double
   }
 
 //+------------------------------------------------------------------+
+//| Resolve POSITION_IDENTIFIER for a just-filled order.             |
+//| TradeMgmt_Core keys its GlobalVariables on POSITION_IDENTIFIER,  |
+//| which is stable across partial closes (ticket is not).           |
+//+------------------------------------------------------------------+
+ulong ResolvePositionIdFromOrder(const ulong order_ticket, const string sym)
+  {
+   if(order_ticket > 0 && PositionSelectByTicket(order_ticket))
+      return (ulong)PositionGetInteger(POSITION_IDENTIFIER);
+
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong pos_ticket = PositionGetTicket(i);
+      if(pos_ticket == 0)
+         continue;
+      if(PositionGetString(POSITION_SYMBOL) == sym &&
+         (ulong)PositionGetInteger(POSITION_MAGIC) == InpMagicNumber)
+         return (ulong)PositionGetInteger(POSITION_IDENTIFIER);
+     }
+   return 0;
+  }
+
+//+------------------------------------------------------------------+
+//| Seed the external ladder's R_DIST from the planned entry and the |
+//| initial SL. Must run before any ratchet, so R is never measured  |
+//| against an already-trailed stop.                                 |
+//+------------------------------------------------------------------+
+void SeedExternalLadderRisk(const string sym, const double plannedEntry,
+                            const double initialSl, const double lotVol)
+  {
+   if(!g_tm_ready)
+      return;
+
+   ulong pos_id = ResolvePositionIdFromOrder(g_trade.ResultOrder(), sym);
+   if(pos_id == 0)
+     {
+      PrintFormat("[TM] Seed skipped: no POSITION_IDENTIFIER for %s (order=%I64u)", sym, g_trade.ResultOrder());
+      return;
+     }
+   g_tm.SeedPositionRisk(pos_id, plannedEntry, initialSl, lotVol);
+  }
+
+//+------------------------------------------------------------------+
 //| Place one market order with SL/TP                                |
 //+------------------------------------------------------------------+
 bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn,
@@ -1088,6 +1146,7 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
    if(ok)
      {
       g_dailyTrades++;
+      SeedExternalLadderRisk(sym, entry, slPrice, lot);
       double riskMoney = LossPerLot(sym, ordType, entry, slPrice) * lot;
       double slipPts   = (dir > 0) ? (g_trade.ResultPrice() - ask) / point
                                    : (bid - g_trade.ResultPrice()) / point;
@@ -1660,6 +1719,39 @@ int OnInit()
    g_trade.SetDeviationInPoints(InpSlippagePoints);
    g_trade.SetMarginMode();
 
+   //--- External ladder module: opt-in, default OFF so the internal
+   //--- 50%@1:1 + BE + 1.25xATR path stays the control.
+   g_tm_ready = false;
+   ArrayResize(g_tm_basket, 0);
+   if(InpUseExternalLadder)
+     {
+      STM_Config tm_cfg;
+      ZeroMemory(tm_cfg);
+      tm_cfg.magic              = InpMagicNumber;
+      tm_cfg.profile            = InpExternalProfile;
+      tm_cfg.atr_tf             = InpExtAtrTf;
+      tm_cfg.atr_period         = InpExtAtrPeriod;
+      tm_cfg.be_buffer_points   = InpExtBeBufferPts;
+      tm_cfg.min_delta_atr_frac = InpExtMinDeltaFrac;
+      tm_cfg.trail_on_new_bar   = InpExtTrailNewBarOnly;
+      tm_cfg.clear_tp_on_ladder = InpClearTpOnTrailArm;
+      tm_cfg.enable_atr_trail   = InpExtEnableAtrTrail;
+      tm_cfg.allow_manual_zero  = false;
+
+      g_tm_ready = g_tm.Init(g_trade, tm_cfg, _Symbol);
+      if(!g_tm_ready)
+         PrintFormat("[TM] Init failed for magic=%I64u - falling back to internal 1:1 manager.", InpMagicNumber);
+      else
+        {
+         ArrayResize(g_tm_basket, 1);
+         g_tm_basket[0] = _Symbol;
+         PrintFormat("[TM] External ladder ACTIVE | profile=%s atr=%s(%d) clearTp=%s trailNewBarOnly=%s atrTrail=%s",
+                     EnumToString(InpExternalProfile), EnumToString(InpExtAtrTf), InpExtAtrPeriod,
+                     (InpClearTpOnTrailArm ? "YES" : "NO"), (InpExtTrailNewBarOnly ? "YES" : "NO"),
+                     (InpExtEnableAtrTrail ? "YES" : "NO"));
+        }
+     }
+
    PrintFormat("Scalp_AutoEntry ready | magic=%I64u armed=%s risk=%.2f%% watermark=%s",
                InpMagicNumber, (InpAllowAutoTrading ? "YES" : "NO"), InpRiskPercent,
                (g_csvWatermark > 0 ? TimeToString(g_csvWatermark, TIME_DATE | TIME_SECONDS) : "none"));
@@ -1705,6 +1797,63 @@ void OnDeinit(const int reason)
    SaveWatermark(g_csvWatermark);
    ReleaseRunnerAtrHandles();
    ArrayResize(g_pending, 0);
+
+   if(g_tm_ready)
+     {
+      g_tm.Deinit();
+      g_tm_ready = false;
+     }
+   ArrayResize(g_tm_basket, 0);
+  }
+
+//+------------------------------------------------------------------+
+//| Trade transaction: clean up ladder GlobalVariables as soon as a  |
+//| position closes, without waiting on the tick throttle.           |
+//+------------------------------------------------------------------+
+void OnTradeTransaction(const MqlTradeTransaction &trans,
+                        const MqlTradeRequest &request,
+                        const MqlTradeResult &result)
+  {
+   if(!g_tm_ready)
+      return;
+   if(trans.type == TRADE_TRANSACTION_DEAL_ADD)
+      g_tm.CleanupClosedPositions(_Symbol, 0);
+  }
+
+//+------------------------------------------------------------------+
+//| Strategy Tester scoring hook for the management A/B.             |
+//|                                                                  |
+//| Returns a Recovery-Factor-anchored fitness score and emits one   |
+//| structured line so an offline parser can attribute the run to a  |
+//| specific management arm. Only meaningful under the Strategy      |
+//| Tester; live terminals never call it.                            |
+//+------------------------------------------------------------------+
+double OnTester()
+  {
+   const double net_profit = TesterStatistics(STAT_PROFIT);
+   const double max_dd     = TesterStatistics(STAT_EQUITY_DD);
+   const double trades     = TesterStatistics(STAT_TRADES);
+   const double pf         = TesterStatistics(STAT_PROFIT_FACTOR);
+
+   //--- Too few trades or no drawdown means the score is not comparable.
+   if(trades < 5.0 || max_dd <= 0.0)
+      return -1.0e9;
+
+   const double recovery_factor = net_profit / max_dd;
+   const double pf_clamped      = MathMin(pf, 5.0);
+
+   //--- Recovery Factor weighted by profit factor; net losses score on RF alone.
+   double score = (net_profit >= 0.0)
+                  ? (recovery_factor * (0.70 + 0.30 * (pf_clamped / 2.0)))
+                  : recovery_factor;
+
+   PrintFormat("[AB_TESTER] arm=%s ladder=%d atr_trail=%d net=%.2f max_dd=%.2f pf=%.2f trades=%.0f score=%.4f",
+               InpUseExternalLadder ? (InpExtEnableAtrTrail ? "VAR_B_TRAIL" : "VAR_A_NO_TRAIL") : "BASELINE",
+               InpUseExternalLadder ? 1 : 0,
+               InpExtEnableAtrTrail ? 1 : 0,
+               net_profit, max_dd, pf, trades, score);
+
+   return score;
   }
 
 //+------------------------------------------------------------------+
@@ -1712,8 +1861,18 @@ void OnDeinit(const int reason)
 //+------------------------------------------------------------------+
 void OnTick()
   {
-   //--- manage 1:1 partial / breakeven on every tick, before any bar gate
-   ManageOpenPositions1R();
+   //--- Single-owner rule: exactly one state machine may mutate SL or
+   //--- volume on this EA's tickets.
+   if(InpUseExternalLadder && g_tm_ready)
+     {
+      g_tm.ManageBasket(g_tm_basket);
+      g_tm.CleanupClosedPositions(_Symbol, 15);
+     }
+   else
+     {
+      //--- manage 1:1 partial / breakeven on every tick, before any bar gate
+      ManageOpenPositions1R();
+     }
 
    PollScannerCsv();
   }

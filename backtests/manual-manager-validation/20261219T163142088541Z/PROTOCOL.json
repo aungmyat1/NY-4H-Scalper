@@ -1,0 +1,267 @@
+{
+  "classification": "FUNCTIONAL_FIXTURE_VALIDATION_NOT_STRATEGY_PROFITABILITY",
+  "symbol": "BTCUSD",
+  "period": "H4",
+  "from_broker": "2026.12.11",
+  "to_broker_exclusive": "2026.12.12",
+  "model": 4,
+  "deposit_usd": 10000,
+  "leverage": "1:100",
+  "execution_delay_ms": 0,
+  "native_fees": "broker tester settings; no extra synthetic fee/spread stress in this suite",
+  "fixture_volume": 0.1,
+  "sources": {
+    "v201": {
+      "MST2_Policy.mqh": "024ef0f5c2e093a8b6c01a5022006d895a7d94c30203c2df8996e62d3624cf64",
+      "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+      "Manager.mq5": "5e1e941dbc352afa44efae72b9cedc6f41abac8d001489e9217fc522def9dcd5",
+      "HarnessBody.mqh": "f99e6166874e0653c7b5f2e0737208e1207572647af308dcb1f0af07caeeef65",
+      "Validation.mq5": "db6dc6e4695542c476bb36ce414aa3a29cf565e28ff1875677f4c3daacc6223f",
+      "compile.log": "5902c818df64d0347e46b98c7be02588397f8c072cc8417cb0c5c31082ef2ddc",
+      "Validation.ex5": "2cd69ebafb47e5a5f0edd492894a7b455c994a735417f785c0ad80fc3fce068b"
+    },
+    "v202": {
+      "MST2_Policy.mqh": "77550edfc6d7d9dc0cbef86966e4917ee306a485dd5e99a547ca3d36129c4c16",
+      "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+      "Manager.mq5": "966175010a4eb13a23aa8fbde4f8ac0a152c22ed60f31f14e7400751fa698f9f",
+      "HarnessBody.mqh": "f99e6166874e0653c7b5f2e0737208e1207572647af308dcb1f0af07caeeef65",
+      "Validation.mq5": "db6dc6e4695542c476bb36ce414aa3a29cf565e28ff1875677f4c3daacc6223f",
+      "compile.log": "f551a5dee14ea1cfe85b9b325e660ba4c44badb379022e35d56a0d9d22e3d249",
+      "Validation.ex5": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936"
+    }
+  },
+  "cases": [
+    [
+      "v202_hard_buy",
+      "v202",
+      {
+        "TestSide": 1
+      }
+    ],
+    [
+      "v202_hard_sell",
+      "v202",
+      {
+        "TestSide": -1
+      }
+    ],
+    [
+      "v201_runner_buy",
+      "v201",
+      {
+        "TestSide": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "TestDuplicateCallbacks": true
+      }
+    ],
+    [
+      "v201_runner_sell",
+      "v201",
+      {
+        "TestSide": -1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "TestDuplicateCallbacks": true
+      }
+    ],
+    [
+      "v202_runner_buy",
+      "v202",
+      {
+        "TestSide": 1,
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "TestDuplicateCallbacks": true
+      }
+    ],
+    [
+      "v202_runner_sell",
+      "v202",
+      {
+        "TestSide": -1,
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true
+      }
+    ],
+    [
+      "v202_preview",
+      "v202",
+      {
+        "TestScenario": 1,
+        "InpDryRun": true,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_disabled",
+      "v202",
+      {
+        "TestScenario": 2,
+        "InpEnableManagement": false,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_foreign_magic",
+      "v202",
+      {
+        "TestScenario": 3,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_existing_excluded",
+      "v202",
+      {
+        "TestScenario": 4,
+        "InpAdoptExisting": false,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_existing_adopted",
+      "v202",
+      {
+        "TestScenario": 4,
+        "InpAdoptExisting": true
+      }
+    ],
+    [
+      "v202_lock_excluded",
+      "v202",
+      {
+        "TestScenario": 5
+      }
+    ],
+    [
+      "v202_invalid_modes",
+      "v202",
+      {
+        "TestScenario": 6,
+        "InpEnableTrailAfterTP1": true,
+        "InpTargetMode": 3
+      }
+    ],
+    [
+      "v202_math_fail_closed",
+      "v202",
+      {
+        "TestScenario": 8,
+        "TestCalcFailure": 1,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_existing_sl_fallback",
+      "v202",
+      {
+        "TestScenario": 0,
+        "TestCalcFailure": 1,
+        "TestSeedWithSL": true,
+        "TestExpectedExtraCash": 0,
+        "TestMaxPositions": 1
+      }
+    ],
+    [
+      "v202_partial_runner",
+      "v202",
+      {
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "InpPartialPctAtTP1": 50,
+        "TestRequireLatch": true,
+        "TestRequirePartial": true,
+        "__period": "M5"
+      }
+    ],
+    [
+      "v202_runner_m5",
+      "v202",
+      {
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "TestRequireTrail": true,
+        "__period": "M5"
+      }
+    ],
+    [
+      "v202_reinitialize",
+      "v202",
+      {
+        "TestReinitializeOnce": true,
+        "TestMaxPositions": 2
+      }
+    ],
+    [
+      "v202_stale_quote",
+      "v202",
+      {
+        "TestScenario": 9,
+        "TestQuoteStale": true,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 60
+      }
+    ],
+    [
+      "v202_delay_250ms",
+      "v202",
+      {
+        "TestMaxPositions": 5,
+        "__delay": 250
+      }
+    ]
+  ],
+  "scope": "Production manager source unchanged. Event names renamed by wrapper. Tester-only OrderCalcProfit and quote hooks support explicit error injection. Reinitialization fixture resets volatile caches and retains GVs; not an OS crash test.",
+  "terminal_isolation": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_VALIDATION_20261219T163142088541Z",
+  "live_terminal_modified": false,
+  "dataset_files": {
+    "bases/VTMarkets-Demo/symbols/selected-1144985.dat": {
+      "bytes": 1470058,
+      "sha256": "dd2d11edd80577291578446999f5bc841546a25cb90b2fe6f09a8bd26dda4074"
+    },
+    "bases/VTMarkets-Demo/symbols/selected-1424366.dat": {
+      "bytes": 18210,
+      "sha256": "55124131df42fa1650d69ce7c43b883faf15b2e9bb5d81291ceaf75bdaf726e0"
+    },
+    "bases/VTMarkets-Demo/symbols/symbols-1144985.dat": {
+      "bytes": 667648,
+      "sha256": "88d0dba498debc05c667d01217a3526ccc35db6242f7a6225db87a10bb92a156"
+    },
+    "bases/VTMarkets-Demo/symbols/symbols-1424366.dat": {
+      "bytes": 671744,
+      "sha256": "ed586f7b5f4baa3b799310f4e4d0bffec7957305f5cab88385d821da0629ab79"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202611.tkc": {
+      "bytes": 91191494,
+      "sha256": "5e1994b6577fe3dbadbbdf9c630698b2be0d1fd664ee46d029cfb95a9fd8f678"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202612.tkc": {
+      "bytes": 85685828,
+      "sha256": "ff977b24ed843e514d4424a3cf191c6769665e607fc5563e008f8200084b6ab3"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "daef5a15748f374cada4d5bad8dcadbcff10b5fa5a49f36f4e9f71fbb4390610"
+    },
+    "bases/VTMarkets-Demo/history/BTCUSD/2024.hcc": {
+      "bytes": 26284041,
+      "sha256": "4f70cf7a9edeb17d6eb3ec217652fe968f6e89902322b02e619bbe3c5a4e28ea"
+    },
+    "bases/VTMarkets-Demo/history/BTCUSD/2025.hcc": {
+      "bytes": 30716124,
+      "sha256": "ca083a033ed4399affbe6423490ee5b2ad42f0c4acd2e1c3e5fde2333f21a26c"
+    },
+    "bases/VTMarkets-Demo/history/BTCUSD/2026.hcc": {
+      "bytes": 29866134,
+      "sha256": "87e8af129d937075a740c65f6b140460381d4103e88c3c0555dfa70990efb7b4"
+    }
+  }
+}

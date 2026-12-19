@@ -1,0 +1,148 @@
+[
+  {
+    "source": "ea/NY_4H_Range_5M_Reentry_EA.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1731 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_NY_4H_Range_5M_Reentry_EA.mq5.compile.log"
+  },
+  {
+    "source": "ea/PivotEmaRsiScalper_v148.mq5",
+    "result": "Result: 0 errors, 0 warnings, 2840 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_PivotEmaRsiScalper_v148.mq5.compile.log"
+  },
+  {
+    "source": "ea/BTCUSD_Scalp_Bias_EA.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1139 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_BTCUSD_Scalp_Bias_EA.mq5.compile.log"
+  },
+  {
+    "source": "ea/TCG_BackBurner_BTC_M5_Research.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1272 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_TCG_BackBurner_BTC_M5_Research.mq5.compile.log"
+  },
+  {
+    "source": "ea/First4H_RangeReclaim_EA.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1263 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_First4H_RangeReclaim_EA.mq5.compile.log"
+  },
+  {
+    "source": "ea/First4H_RangeReclaim_Checks.mq5",
+    "result": "Result: 0 errors, 0 warnings, 838 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_First4H_RangeReclaim_Checks.mq5.compile.log"
+  },
+  {
+    "source": "indicators/NY4H_M5_RangeSetupMonitor.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1372 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_NY4H_M5_RangeSetupMonitor.mq5.compile.log"
+  },
+  {
+    "source": "indicators/Scalp_MultiSymbol_Scanner.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1896 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_Scalp_MultiSymbol_Scanner.mq5.compile.log"
+  },
+  {
+    "source": "indicators/NY_0004_HighLow_Auto.mq5",
+    "result": "Result: 0 errors, 0 warnings, 982 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_NY_0004_HighLow_Auto.mq5.compile.log"
+  },
+  {
+    "source": "indicators/NY_4H_Reference_Strict.mq5",
+    "result": "Result: 0 errors, 1 warnings, 1422 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_NY_4H_Reference_Strict.mq5.compile.log"
+  },
+  {
+    "source": "indicators/NY4H_M5_RangeSetupMonitor/AddNY4HMultiScanner.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1061 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_NY4H_M5_RangeSetupMonitor_AddNY4HMultiScanner.mq5.compile.log"
+  },
+  {
+    "source": "manual_trade_manager/P1144985_ManualManager_v131_TrailGap1R/P1144985_ManualManager_v131_TrailGap1R.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1462 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "manual_trade_manager_P1144985_ManualManager_v131_TrailGap1R_P1144985_ManualManager_v131_TrailGap1R.mq5.compile.log"
+  },
+  {
+    "source": "manual_trade_manager/P1144985_ManualManager_v132_Presets/P1144985_ManualManager_v132_Presets.mq5",
+    "result": "Result: 0 errors, 0 warnings, 2669 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "manual_trade_manager_P1144985_ManualManager_v132_Presets_P1144985_ManualManager_v132_Presets.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/NY4H_M5_RangeVisual/NY4H_M5_RangeVisual.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1203 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_NY4H_M5_RangeVisual_NY4H_M5_RangeVisual.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/BTC_Scalp_Readiness_Sample/BTC_Scalp_Readiness_Sample.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1015 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_BTC_Scalp_Readiness_Sample_BTC_Scalp_Readiness_Sample.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/Pivot_Points_Scalp_Pro/Pivot_Points_Scalp_Pro.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1226 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_Pivot_Points_Scalp_Pro_Pivot_Points_Scalp_Pro.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/Scalp_1R_Room_Check/Scalp_1R_Room_Check.mq5",
+    "result": "Result: 0 errors, 0 warnings, 2066 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_Scalp_1R_Room_Check_Scalp_1R_Room_Check.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/SuperScalp_Pro_Mode1_Signals/SuperScalp_Pro_Mode1_Signals.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1051 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_SuperScalp_Pro_Mode1_Signals_SuperScalp_Pro_Mode1_Signals.mq5.compile.log"
+  },
+  {
+    "source": "indicators/current running indicator/D1_H4_M15_RangeOverlay/D1_H4_M15_RangeOverlay.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1172 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "indicators_current_running_indicator_D1_H4_M15_RangeOverlay_D1_H4_M15_RangeOverlay.mq5.compile.log"
+  },
+  {
+    "source": "ea/families_v1/H4RangeReclaim_v1_00.mq5",
+    "result": "Result: 0 errors, 0 warnings, 2456 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_families_v1_H4RangeReclaim_v1_00.mq5.compile.log"
+  },
+  {
+    "source": "ea/families_v1/PivotReactionContinuation_v1_00.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1907 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_families_v1_PivotReactionContinuation_v1_00.mq5.compile.log"
+  },
+  {
+    "source": "ea/H4RangeReclaim_v1_10/H4RangeReclaim_v1_10.mq5",
+    "result": "Result: 0 errors, 0 warnings, 1405 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_H4RangeReclaim_v1_10_H4RangeReclaim_v1_10.mq5.compile.log"
+  },
+  {
+    "source": "ea/families_v1/H4RangeReclaim_v1_10.mq5",
+    "result": "Result: 1 errors, 0 warnings",
+    "first_errors": [
+      "C:\\Users\\aungp\\AppData\\Local\\Temp\\mt5-source-audit-97wql_qi\\ea\\families_v1\\H4RangeReclaim_v1_10.mq5(3,10) : error 106: file 'C:\\Users\\aungp\\AppData\\Local\\Temp\\mt5-source-audit-97wql_qi\\ea\\families_v1\\Shared_NY_Risk_Execution_v1_10.mqh' not found"
+    ],
+    "log": "ea_families_v1_H4RangeReclaim_v1_10.mq5.compile.log"
+  },
+  {
+    "source": "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5",
+    "result": "Result: 0 errors, 0 warnings, 2129 ms elapsed, cpu='X64 Regular'",
+    "first_errors": [],
+    "log": "ea_Scalp_AutoEntry_100USD_Scalp_AutoEntry_100USD_EA.mq5.compile.log"
+  }
+]

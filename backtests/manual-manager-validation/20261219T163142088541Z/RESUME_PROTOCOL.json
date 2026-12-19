@@ -1,0 +1,110 @@
+[
+  {
+    "case": "v202_foreign_magic",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_foreign_magic",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "f7ef1a87fd73fca9b7e6acb44d12eca8fdeb1dae59659b0dd6af9a1de0ec28ed",
+    "config_sha256": "7e164da6234e7480a76d5fb389fd12beb14b6284352113e926a2654b56620e3e",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_existing_excluded",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_existing_excluded",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "9116f887699551f9baa4e979f85137844ed488795da1e2ac80409c71f71f1879",
+    "config_sha256": "15f66ad28847b6a320eabbc0be04473e3544f554f8a0d337288d41603f032ad3",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_existing_adopted",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_existing_adopted",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "666d44023599190be59af9fe8b8179503fc404fdaae31c5809aaa882d709ebc4",
+    "config_sha256": "e75291cbf4b304a01503faca6b1eeab702856a9eadc31ef737e9f98eca103953",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_lock_excluded",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_lock_excluded",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "a48e1b3b91ce3405035fdee6e03dd0cb2e83578745d13a2f2e446ac00e4a8553",
+    "config_sha256": "aafd903caff3cbada44d2fbced50608126c9588e8a5c0472fa55423ef253e0bc",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_invalid_modes",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_invalid_modes",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "3f2074d255344f52a9f8289b05a667ba5da74dceaec0aae5caa994db0c5a568e",
+    "config_sha256": "73e27c7e6d9781558550f2dd993f76abb956bb0c11482ab0e5477b605da1d209",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_math_fail_closed",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_math_fail_closed",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "8b2f45084f47cceafd4366db448c1af77551f74aea6408e65e3f9113c34f261c",
+    "config_sha256": "d11db3867e9cace2d6384fc289a77af312d2a2b3c69d492bb13215345b0bf87d",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_existing_sl_fallback",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_existing_sl_fallback",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "f083b06855ed973fd28a833e2fb157e1823219c8a903fee7b4b0ead2556cbaaa",
+    "config_sha256": "9c9c94453cbcd6c34ea746fd6f0acdf07ea32ea812f11a786136633d55d87bc9",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_partial_runner",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_partial_runner",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "3de774de0370a44584933e3b15e660e5370f97a3b06ca0c12dca81db8bf17731",
+    "config_sha256": "9adc0f793823aca430b48bf9841a70f6ae9e1e5ec1ddc8dc34f529d96f31848b",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_runner_m5",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_runner_m5",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "a1c66c06aa2fc2f931f3b3b647be865309be43c0e1dfff570e8a2c3fd1e761ca",
+    "config_sha256": "02b4d6179903e1bc91c88910b98c69492ca4da819314a34d06744091db08a965",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_reinitialize",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_reinitialize",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "b5b5e82dfa480e6337eb4c0206ed8f36f852087276450479291732a662ce82aa",
+    "config_sha256": "3aaec3836ea9a0d0784d4be170d32100664b9a8c05c38cfd4278cec3c45e5f69",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_stale_quote",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_stale_quote",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "200dc29c67dc45f2059dbdef890109d78c849f5f71a5e89f2154399e663a83a0",
+    "config_sha256": "aaabc07c68f6839870cc2c8c56ec7dcee4128839f2c6e5f280447821b48cc71e",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "v202_delay_250ms",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T163517209432Z_v202_delay_250ms",
+    "source_binary_sha256": "d35b64f3f524e6c937744ef18fda61457910e73810b61a94f6fbdd72e89e3936",
+    "preset_sha256": "bf5a5fd00664389891b463c03dfc08e9b8db96cfbd682fa4b84867dd340b8e96",
+    "config_sha256": "c7dc12c7329d5ec6b8888e6252bf242b87a23aad766357bd636d1947957cdb45",
+    "runtime_reused": false,
+    "runtime_removed": true
+  }
+]

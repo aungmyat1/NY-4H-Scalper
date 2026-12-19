@@ -1,0 +1,29 @@
+CN	0	23:54:04.797	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_xauusd_m5_fallback\MQL5 folder
+OS	0	23:54:04.797	Terminal	453 files updated
+LH	0	23:54:05.134	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_xauusd_m5_fallback\test.ini"
+PH	0	23:54:05.385	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+OJ	0	23:54:05.386	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+IF	0	23:54:05.386	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_xauusd_m5_fallback
+IG	0	23:54:05.386	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_xauusd_m5_fallback\test.ini
+CD	3	23:54:05.391	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+CP	3	23:54:05.391	Compiler	Please update your MetaEditor to the latest version
+NJ	0	23:54:10.521	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+HH	0	23:54:11.280	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+RP	0	23:54:11.280	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 19:23:22
+NR	0	23:54:12.088	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 2 positions, 0 orders, 1407 symbols, 0 spreads
+MO	0	23:54:12.088	Network	'1144985': trading has been enabled, demo account - hedging mode
+CP	0	23:54:12.088	Network	'1144985': balance management has been disabled - demo account
+OI	0	23:54:13.781	Tester	automatic testing started
+CN	0	23:54:14.283	AutoTesting	XAUUSD-VIP: preliminary downloading of M1 history started
+NI	0	23:54:14.390	AutoTesting	XAUUSD-VIP: preliminary downloading of M1 history completed in 0:00:00.593
+PJ	1	23:54:15.733	Network	'1144985': connection to VTMarkets-Demo lost
+QL	0	23:54:16.729	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+EO	0	23:54:16.729	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 19:24:10
+NN	0	23:54:17.186	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 2 positions, 0 orders, 1407 symbols, 0 spreads
+MS	0	23:54:17.186	Network	'1144985': trading has been enabled, demo account - hedging mode
+CG	0	23:54:17.186	Network	'1144985': balance management has been disabled - demo account
+GI	0	23:54:22.050	Tester	last test passed with result "successfully finished" in 0:00:01.137
+CO	0	23:54:24.697	Terminal	exit with code 0
+JH	0	23:54:24.723	Network	'1144985': disconnected from VTMarkets-Demo
+NM	0	23:54:25.169	Terminal	stopped with 0
+PI	0	23:54:25.289	Terminal	shutdown with 0

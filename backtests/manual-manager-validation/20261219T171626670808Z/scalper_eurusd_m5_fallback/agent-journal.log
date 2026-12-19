@@ -1,0 +1,96 @@
+CS	0	23:53:21.709	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:53:21.709	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+CS	0	23:53:21.710	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:53:21.712	Startup	cloud network mode is off
+CS	0	23:53:21.712	Startup	initialization finished
+CS	0	23:53:21.812	127.0.0.1	login (build 6410)
+CS	0	23:53:21.823	Network	38288 bytes of account info loaded
+CS	0	23:53:21.823	Network	1478 bytes of tester parameters loaded
+CS	0	23:53:21.823	Network	21188 bytes of input parameters loaded
+CS	0	23:53:21.825	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:53:21.825	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+CS	0	23:53:21.827	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:53:21.827	Tester	successfully initialized
+CS	0	23:53:21.827	Network	85 Kb of total initialization data received
+CS	0	23:53:21.827	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:53:21.833	Symbols	EURUSD-VIP: symbol to be synchronized
+CS	0	23:53:21.834	Symbols	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	23:53:23.508	History	EURUSD-VIP: load 3.41 Mb of history data to synchronize in 0:00:01.672
+CS	0	23:53:23.508	History	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+CS	0	23:53:23.508	Ticks	EURUSD-VIP: ticks synchronization started
+CS	0	23:53:24.532	Ticks	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:01.031
+CS	0	23:53:24.532	Ticks	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:53:24.606	History	EURUSD-VIP,M5: history cache allocated for 145347 bars and contains 145141 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+CS	0	23:53:24.606	History	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+CS	0	23:53:24.625	Tester	EURUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:53:24.625	Tester	EURUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:53:24.625	Tester	  TestCalcFailure=1
+CS	0	23:53:24.625	Tester	  TestQuoteStale=false
+CS	0	23:53:24.625	Tester	  InpAllowedLogin=1144985
+CS	0	23:53:24.625	Tester	  InpDryRun=false
+CS	0	23:53:24.625	Tester	  InpEnableManagement=true
+CS	0	23:53:24.625	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:53:24.625	Tester	  InpMagicFilter=0
+CS	0	23:53:24.625	Tester	  InpAdoptExisting=false
+CS	0	23:53:24.625	Tester	  InpRiskUSD=10
+CS	0	23:53:24.625	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:53:24.625	Tester	  InpAllowFallbackSL=false
+CS	0	23:53:24.625	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:53:24.625	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:53:24.625	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:53:24.625	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:53:24.625	Tester	  InpOverwriteExisting=false
+CS	0	23:53:24.625	Tester	  InpTargetMode=3
+CS	0	23:53:24.625	Tester	  InpTargetExtraCash=2.0
+CS	0	23:53:24.625	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:53:24.625	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:53:24.625	Tester	  InpEnableTrailAfterTP1=false
+CS	0	23:53:24.625	Tester	  InpPartialPctAtTP1=0
+CS	0	23:53:24.625	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:53:24.625	Tester	  InpAtrPeriod=14
+CS	0	23:53:24.625	Tester	  InpTrailAtrMult=1.5
+CS	0	23:53:24.625	Tester	  InpTrailFallbackPts=150
+CS	0	23:53:24.625	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:53:24.625	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:53:24.625	Tester	  InpRetrySeconds=3
+CS	0	23:53:24.625	Tester	  TestScenario=0
+CS	0	23:53:24.625	Tester	  TestSide=1
+CS	0	23:53:24.625	Tester	  TestMaxPositions=1
+CS	0	23:53:24.625	Tester	  TestHoldSeconds=300
+CS	0	23:53:24.625	Tester	  TestExpectedExtraCash=0
+CS	0	23:53:24.625	Tester	  TestRequireLatch=false
+CS	0	23:53:24.625	Tester	  TestRequireTrail=false
+CS	0	23:53:24.625	Tester	  TestRequirePartial=false
+CS	0	23:53:24.625	Tester	  TestSeedWithSL=true
+CS	0	23:53:24.625	Tester	  TestSeedSLDistance=0.01
+CS	0	23:53:24.625	Tester	  TestDuplicateCallbacks=false
+CS	0	23:53:24.625	Tester	  TestReinitializeOnce=false
+CS	0	23:53:24.643	v202 (EURUSD-VIP,M5)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0000100000 point=0.0000100000
+CS	0	23:53:24.650	Ticks	EURUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:53:24.676	v202 (EURUSD-VIP,M5)	2026.12.11 00:01:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CS	0	23:53:24.677	Trade	2026.12.11 00:01:00   market buy 0.1 EURUSD-VIP sl: 1.06653 (1.07618 / 1.07653)
+CS	0	23:53:24.677	Trades	2026.12.11 00:01:00   deal #2 buy 0.1 EURUSD-VIP at 1.07653 done (based on order #2)
+CS	0	23:53:24.677	Trade	2026.12.11 00:01:00   deal performed [#2 buy 0.1 EURUSD-VIP at 1.07653]
+CS	0	23:53:24.677	Trade	2026.12.11 00:01:00   order performed buy 0.1 at 1.07653 [#2 buy 0.1 EURUSD-VIP at 1.07653]
+CS	0	23:53:24.677	v202 (EURUSD-VIP,M5)	2026.12.11 00:01:00   CTrade::OrderSend: market buy 0.10 EURUSD-VIP sl: 1.06653 [done at 1.07653]
+CS	0	23:53:24.677	v202 (EURUSD-VIP,M5)	2026.12.11 00:01:00   MST2 #2: 1R + cash conversion unavailable; using original-SL 1R only (extra cash NOT included)
+CS	0	23:53:24.677	Trade	2026.12.11 00:01:00   position modified [#2 buy 0.1 EURUSD-VIP 1.07653 sl: 1.06653 tp: 1.08653]
+CS	0	23:53:24.677	v202 (EURUSD-VIP,M5)	2026.12.11 00:01:00   CTrade::OrderSend: modify position #2 EURUSD-VIP (sl: 1.06653, tp: 1.08653) [done]
+CS	0	23:53:24.677	Trade	2026.12.11 00:06:00   market sell 0.1 EURUSD-VIP, close #2 (1.07621 / 1.07651)
+CS	0	23:53:24.677	Trades	2026.12.11 00:06:00   deal #3 sell 0.1 EURUSD-VIP at 1.07621 done (based on order #3)
+CS	0	23:53:24.677	Trade	2026.12.11 00:06:00   deal performed [#3 sell 0.1 EURUSD-VIP at 1.07621]
+CS	0	23:53:24.677	Trade	2026.12.11 00:06:00   order performed sell 0.1 at 1.07621 [#3 sell 0.1 EURUSD-VIP at 1.07621]
+CS	0	23:53:24.677	v202 (EURUSD-VIP,M5)	2026.12.11 00:06:00   CTrade::OrderSend: market sell 0.10 position #2 EURUSD-VIP [done at 1.07621]
+CS	0	23:53:24.711	v202 (EURUSD-VIP,M5)	2026.12.11 23:56:57   MST_TEST_RESULT checks=22 failures=0 seeds=1 protected=1 latches=0 trails=0 partials=0
+CS	0	23:53:24.711	Tester	final balance 9996.80 USD
+CS	0	23:53:24.711	Tester	OnTester result 1
+CS	0	23:53:24.715	Tester	EURUSD-VIP,M5: 174028 ticks, 288 bars generated. Environment synchronized in 0:00:02.713. Test passed in 0:00:00.189.
+CS	0	23:53:24.715	Tester	EURUSD-VIP,M5: total time from login to stop testing 0:00:02.902 (including 0:00:02.713 for history data synchronization)
+CS	0	23:53:24.715	Tester	167 Mb memory used including 8 Mb of history data, 64 Mb of tick data
+CS	0	23:53:24.715	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_eurusd_m5_fallback\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:53:24.715	Tester	test Experts\MSTValidation\v202.ex5 on EURUSD-VIP,M5 thread finished
+CS	0	23:53:24.784	127.0.0.1	tester forced to close
+CS	0	23:53:24.784	127.0.0.1	prepare for shutdown
+CS	0	23:53:24.784	127.0.0.1	stop immediately
+CS	0	23:53:24.784	127.0.0.1	shutdown finished
+CS	0	23:53:25.017	Server	MetaTester 5 stopped

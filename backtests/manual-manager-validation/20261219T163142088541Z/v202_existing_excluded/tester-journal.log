@@ -1,0 +1,109 @@
+RL	0	23:05:38.429	Tester	Cloud servers switched off
+DP	0	23:05:40.826	Tester	Local network farm switched off
+PE	0	23:05:40.826	Tester	"MSTValidation\v202.ex5" X64
+OQ	0	23:05:41.926	Tester	BTCUSD: history check started
+ND	0	23:05:42.048	Tester	BTCUSD: preliminary downloading of M1 history started
+GP	0	23:05:42.159	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.469
+MS	0	23:05:43.063	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+RN	0	23:05:43.063	Tester	BTCUSD: preliminary downloading of history ticks completed
+MG	0	23:05:43.063	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+KM	0	23:05:43.063	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+PL	0	23:05:43.063	Tester	BTCUSD: preliminary downloading of history ticks completed
+GH	0	23:05:43.063	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+MP	0	23:05:43.123	Core 01	agent process started on 127.0.0.1:3000
+FG	0	23:05:43.123	Core 01	connecting to 127.0.0.1:3000
+OR	0	23:05:43.645	Core 01	connected
+CH	0	23:05:43.660	Core 01	authorized (agent build 6410)
+PP	0	23:05:43.675	Tester	BTCUSD,H4 (VTMarkets-Demo): testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+NS	0	23:05:43.683	Core 01	common synchronization completed
+MK	0	23:05:43.879	Core 01	BTCUSD: history for 2025 year synchronized
+RS	0	23:05:43.963	Core 01	BTCUSD: history for 2026 year synchronized
+QE	0	23:05:43.963	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+NO	0	23:05:43.964	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.266
+MJ	0	23:05:45.023	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+JD	0	23:05:45.707	Core 01	MetaTester 5 started on 127.0.0.1:3000
+LN	0	23:05:45.707	Core 01	cloud network mode is off
+KJ	0	23:05:45.707	Core 01	initialization finished
+JG	0	23:05:45.707	Core 01	login (build 6410)
+PL	0	23:05:45.707	Core 01	38288 bytes of account info loaded
+QH	0	23:05:45.707	Core 01	1478 bytes of tester parameters loaded
+EL	0	23:05:45.707	Core 01	20676 bytes of input parameters loaded
+LI	0	23:05:45.707	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+HR	0	23:05:45.707	Core 01	expert file added: Experts\MSTValidation\v202.ex5. 76552 bytes loaded
+GL	0	23:05:45.707	Core 01	initial deposit 10000.00 USD, leverage 1:100
+RG	0	23:05:45.707	Core 01	successfully initialized
+EM	0	23:05:45.707	Core 01	85 Kb of total initialization data received
+LK	0	23:05:45.707	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+PQ	0	23:05:45.707	Core 01	BTCUSD: symbol to be synchronized
+FE	0	23:05:45.707	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+MM	0	23:05:45.707	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.317
+PM	0	23:05:45.707	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+IK	0	23:05:45.707	Core 01	BTCUSD: ticks synchronization started
+CP	0	23:05:45.707	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:01.094
+OG	0	23:05:45.707	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+RJ	0	23:05:45.707	Core 01	BTCUSD,H4: history cache allocated for 4191 bars and contains 4186 bars from 2025.01.01 00:00 to 2026.12.10 20:00
+ME	0	23:05:45.707	Core 01	BTCUSD,H4: history begins from 2025.01.01 00:00
+NL	0	23:05:45.707	Core 01	BTCUSD,H4 (VTMarkets-Demo): generating based on real ticks
+IS	0	23:05:45.707	Core 01	BTCUSD,H4: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+QN	0	23:05:45.707	Core 01	  TestCalcFailure=0
+HF	0	23:05:45.707	Core 01	  TestQuoteStale=false
+RK	0	23:05:45.707	Core 01	  InpAllowedLogin=1144985
+HL	0	23:05:45.707	Core 01	  InpDryRun=false
+CE	0	23:05:45.707	Core 01	  InpEnableManagement=true
+PP	0	23:05:45.707	Core 01	  InpOnlyCurrentSymbol=true
+FJ	0	23:05:45.707	Core 01	  InpMagicFilter=0
+QH	0	23:05:45.707	Core 01	  InpAdoptExisting=false
+IM	0	23:05:45.707	Core 01	  InpRiskUSD=10
+MI	0	23:05:45.707	Core 01	  InpFailClosedOnCalcError=true
+HM	0	23:05:45.707	Core 01	  InpAllowFallbackSL=false
+NF	0	23:05:45.707	Core 01	  InpFallbackSL_USD=5.0
+FH	0	23:05:45.707	Core 01	  InpCommissionPerLotRT=6.0
+MM	0	23:05:45.707	Core 01	  InpIncludeSpreadInTP=true
+JD	0	23:05:45.707	Core 01	  InpMaxSpreadPtsForTP=60
+JL	0	23:05:45.707	Core 01	  InpOverwriteExisting=false
+NF	0	23:05:45.707	Core 01	  InpTargetMode=3
+QQ	0	23:05:45.707	Core 01	  InpTargetExtraCash=2.0
+GQ	0	23:05:45.707	Core 01	  InpApplyOneRToExistingPlans=true
+QH	0	23:05:45.707	Core 01	  InpUseExistingSLForTPFallback=true
+NN	0	23:05:45.707	Core 01	  InpEnableTrailAfterTP1=false
+OI	0	23:05:45.707	Core 01	  InpPartialPctAtTP1=0
+GQ	0	23:05:45.707	Core 01	  InpConfirmTicksForTP1=2
+PJ	0	23:05:45.707	Core 01	  InpAtrPeriod=14
+RN	0	23:05:45.707	Core 01	  InpTrailAtrMult=1.5
+NP	0	23:05:45.707	Core 01	  InpTrailFallbackPts=150
+LJ	0	23:05:45.707	Core 01	  InpTrailMinDeltaPts=20
+PL	0	23:05:45.707	Core 01	  InpMaxQuoteAgeSec=10
+CD	0	23:05:45.707	Core 01	  InpRetrySeconds=3
+DF	0	23:05:45.707	Core 01	  TestScenario=4
+LM	0	23:05:45.707	Core 01	  TestSide=1
+RK	0	23:05:45.707	Core 01	  TestMaxPositions=20
+NN	0	23:05:45.707	Core 01	  TestHoldSeconds=60
+QP	0	23:05:45.707	Core 01	  TestExpectedExtraCash=2
+PJ	0	23:05:45.707	Core 01	  TestRequireLatch=false
+HL	0	23:05:45.707	Core 01	  TestRequireTrail=false
+OG	0	23:05:45.707	Core 01	  TestRequirePartial=false
+OO	0	23:05:45.707	Core 01	  TestSeedWithSL=false
+RQ	0	23:05:45.707	Core 01	  TestDuplicateCallbacks=false
+IH	0	23:05:45.707	Core 01	  TestReinitializeOnce=false
+RL	0	23:05:45.707	Core 01	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+JH	0	23:05:45.707	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+HM	0	23:05:45.707	Core 01	2026.12.11 00:00:00   market buy 0.1 BTCUSD (47352.29 / 47369.23)
+PH	0	23:05:45.707	Core 01	2026.12.11 00:00:00   deal #2 buy 0.1 BTCUSD at 47369.23 done (based on order #2)
+RJ	0	23:05:45.707	Core 01	2026.12.11 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 47369.23]
+LL	0	23:05:45.707	Core 01	2026.12.11 00:00:00   order performed buy 0.1 at 47369.23 [#2 buy 0.1 BTCUSD at 47369.23]
+HN	0	23:05:45.707	Core 01	2026.12.11 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47369.23]
+KQ	0	23:05:45.707	Core 01	2026.12.11 00:00:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+FS	0	23:05:45.707	Core 01	2026.12.11 00:01:00   market sell 0.1 BTCUSD, close #2 (47386.17 / 47403.20)
+OM	0	23:05:45.707	Core 01	2026.12.11 00:01:00   deal #3 sell 0.1 BTCUSD at 47386.17 done (based on order #3)
+DL	0	23:05:45.707	Core 01	2026.12.11 00:01:00   deal performed [#3 sell 0.1 BTCUSD at 47386.17]
+RE	0	23:05:45.707	Core 01	2026.12.11 00:01:00   order performed sell 0.1 at 47386.17 [#3 sell 0.1 BTCUSD at 47386.17]
+OJ	0	23:05:45.707	Core 01	2026.12.11 00:01:00   CTrade::OrderSend: market sell 0.10 position #2 BTCUSD [done at 47386.17]
+ME	0	23:05:45.707	Core 01	2026.12.11 23:59:58   MST_TEST_RESULT checks=399 failures=0 seeds=1 protected=0 latches=0 trails=0 partials=0
+NI	0	23:05:45.707	Core 01	final balance 10001.70 USD
+QO	0	23:05:45.707	Core 01	OnTester result 1
+PF	0	23:05:45.707	Core 01	BTCUSD,H4: 651328 ticks, 6 bars generated. Environment synchronized in 0:00:01.434. Test passed in 0:00:00.614 (including ticks preprocessing 0:00:00.015).
+NQ	0	23:05:45.707	Core 01	BTCUSD,H4: total time from login to stop testing 0:00:02.048 (including 0:00:01.434 for history data synchronization)
+OQ	0	23:05:45.707	Core 01	239 Mb memory used including 0.47 Mb of history data, 64 Mb of tick data
+CN	0	23:05:45.707	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_existing_excluded\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+PM	0	23:05:46.769	Tester	automatic testing finished
+DD	0	23:05:46.769	Core 01	connection closed

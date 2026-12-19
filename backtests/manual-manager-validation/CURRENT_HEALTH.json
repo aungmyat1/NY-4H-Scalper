@@ -1,0 +1,13 @@
+{
+  "account_mode": "demo",
+  "terminal_pid": 3448,
+  "terminal_connected": true,
+  "manager_last_init_log_local": "2026-12-20 02:34:35",
+  "manager_mode": "virtual TP1 runner",
+  "target_mode": "MST_TARGET_RULES_OR_ONE_R",
+  "evidence": "Terminal journal accepted a new manual BTCUSD position SL modification at 02:45:36; position readback confirms an SL.",
+  "heartbeat_supported": false,
+  "continuous_per_tick_execution_proven": false,
+  "live_settings_changed_by_this_review": false,
+  "observed_at_utc": "2026-12-19T20:18:08.702346+00:00"
+}

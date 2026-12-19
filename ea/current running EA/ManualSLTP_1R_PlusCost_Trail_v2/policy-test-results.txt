@@ -1,0 +1,1 @@
+PASS: 12534 policy invariant checks (.NET harness; not an MT5 runtime test).

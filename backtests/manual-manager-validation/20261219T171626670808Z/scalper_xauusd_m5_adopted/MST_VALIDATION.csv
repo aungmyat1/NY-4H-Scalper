@@ -1,0 +1,6 @@
+server_time,phase,ticket,position_id,sl,tp,detail
+1796950860,FIXTURE_ENTRY,2,2,0.0,0.0,BUY
+1796950860,MANAGER_INIT,2,2,0.0,0.0,0
+1796950860,PROTECTED,2,2,0.0,0.0,initial protection observed
+1796950860,LEVELS,2,2,3684.33,3686.51,broker position readback
+1796950866,FIXTURE_EXIT,2,2,3684.33,3686.51,position closed by tester broker

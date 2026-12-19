@@ -1,0 +1,113 @@
+PL	0	23:53:14.671	Tester	Cloud servers switched off
+RP	0	23:53:19.481	Tester	Local network farm switched off
+CE	0	23:53:19.482	Tester	"MSTValidation\v202.ex5" X64
+GN	0	23:53:20.343	Tester	EURUSD-VIP: history check started
+MD	0	23:53:20.456	Tester	EURUSD-VIP: preliminary downloading of M1 history started
+ML	0	23:53:20.724	Tester	EURUSD-VIP: preliminary downloading of M1 history completed in 0:00:00.579
+NM	0	23:53:21.169	Tester	EURUSD-VIP: preliminary downloading of history ticks started, it may take quite a long time
+IS	0	23:53:21.169	Tester	EURUSD-VIP: preliminary downloading of history ticks completed
+MG	0	23:53:21.169	Tester	EURUSD-VIP: ticks data begins from 2025.01.02 00:00
+DQ	0	23:53:21.169	Tester	EURUSD-VIP: preliminary downloading of history ticks started, it may take quite a long time
+OL	0	23:53:21.169	Tester	EURUSD-VIP: preliminary downloading of history ticks completed
+OS	0	23:53:21.169	Tester	EURUSD-VIP: ticks data begins from 2025.01.02 00:00
+PD	0	23:53:21.282	Core 01	agent process started on 127.0.0.1:3000
+GR	0	23:53:21.282	Core 01	connecting to 127.0.0.1:3000
+QE	0	23:53:21.802	Core 01	connected
+FD	0	23:53:21.815	Core 01	authorized (agent build 6410)
+KS	0	23:53:21.816	Tester	EURUSD-VIP,M5 (VTMarkets-Demo): testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+FN	0	23:53:21.828	Core 01	common synchronization completed
+OI	0	23:53:23.415	Core 01	EURUSD-VIP: history for 2025 year synchronized
+OF	0	23:53:23.474	Core 01	EURUSD-VIP: history for 2026 year synchronized
+IS	0	23:53:23.474	Core 01	EURUSD-VIP: history synchronization completed [3494 Kb]
+KJ	0	23:53:23.475	Core 01	EURUSD-VIP: 3.41 Mb of history processed in 0:00:01.641
+IO	0	23:53:24.518	Core 01	EURUSD-VIP: ticks synchronization completed [619 Kb]
+DM	0	23:53:24.716	Core 01	MetaTester 5 started on 127.0.0.1:3000
+RG	0	23:53:24.716	Core 01	cloud network mode is off
+ME	0	23:53:24.716	Core 01	initialization finished
+DL	0	23:53:24.716	Core 01	login (build 6410)
+NK	0	23:53:24.716	Core 01	38288 bytes of account info loaded
+KO	0	23:53:24.716	Core 01	1478 bytes of tester parameters loaded
+FK	0	23:53:24.716	Core 01	21188 bytes of input parameters loaded
+RN	0	23:53:24.716	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+KI	0	23:53:24.716	Core 01	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+IG	0	23:53:24.716	Core 01	initial deposit 10000.00 USD, leverage 1:100
+PN	0	23:53:24.716	Core 01	successfully initialized
+CD	0	23:53:24.716	Core 01	85 Kb of total initialization data received
+RP	0	23:53:24.716	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+QE	0	23:53:24.716	Core 01	EURUSD-VIP: symbol to be synchronized
+DR	0	23:53:24.716	Core 01	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+MI	0	23:53:24.716	Core 01	EURUSD-VIP: load 3.41 Mb of history data to synchronize in 0:00:01.672
+GI	0	23:53:24.716	Core 01	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+JM	0	23:53:24.716	Core 01	EURUSD-VIP: ticks synchronization started
+FG	0	23:53:24.716	Core 01	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:01.031
+RF	0	23:53:24.716	Core 01	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+ES	0	23:53:24.716	Core 01	EURUSD-VIP,M5: history cache allocated for 145347 bars and contains 145141 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+MG	0	23:53:24.716	Core 01	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+OO	0	23:53:24.716	Core 01	EURUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+LH	0	23:53:24.716	Core 01	EURUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+HJ	0	23:53:24.716	Core 01	  TestCalcFailure=1
+FS	0	23:53:24.716	Core 01	  TestQuoteStale=false
+LH	0	23:53:24.716	Core 01	  InpAllowedLogin=1144985
+JS	0	23:53:24.716	Core 01	  InpDryRun=false
+IF	0	23:53:24.716	Core 01	  InpEnableManagement=true
+NE	0	23:53:24.716	Core 01	  InpOnlyCurrentSymbol=true
+LN	0	23:53:24.716	Core 01	  InpMagicFilter=0
+OE	0	23:53:24.716	Core 01	  InpAdoptExisting=false
+GR	0	23:53:24.716	Core 01	  InpRiskUSD=10
+OL	0	23:53:24.716	Core 01	  InpFailClosedOnCalcError=true
+RI	0	23:53:24.716	Core 01	  InpAllowFallbackSL=false
+LS	0	23:53:24.716	Core 01	  InpFallbackSL_USD=5.0
+HK	0	23:53:24.716	Core 01	  InpCommissionPerLotRT=6.0
+CQ	0	23:53:24.716	Core 01	  InpIncludeSpreadInTP=true
+DI	0	23:53:24.716	Core 01	  InpMaxSpreadPtsForTP=60
+PO	0	23:53:24.716	Core 01	  InpOverwriteExisting=false
+DS	0	23:53:24.716	Core 01	  InpTargetMode=3
+KD	0	23:53:24.716	Core 01	  InpTargetExtraCash=2.0
+EL	0	23:53:24.716	Core 01	  InpApplyOneRToExistingPlans=true
+KE	0	23:53:24.716	Core 01	  InpUseExistingSLForTPFallback=true
+PS	0	23:53:24.716	Core 01	  InpEnableTrailAfterTP1=false
+MF	0	23:53:24.716	Core 01	  InpPartialPctAtTP1=0
+ER	0	23:53:24.716	Core 01	  InpConfirmTicksForTP1=2
+JO	0	23:53:24.716	Core 01	  InpAtrPeriod=14
+LK	0	23:53:24.716	Core 01	  InpTrailAtrMult=1.5
+LM	0	23:53:24.716	Core 01	  InpTrailFallbackPts=150
+RG	0	23:53:24.716	Core 01	  InpTrailMinDeltaPts=20
+NO	0	23:53:24.716	Core 01	  InpMaxQuoteAgeSec=10
+IS	0	23:53:24.716	Core 01	  InpRetrySeconds=3
+RE	0	23:53:24.716	Core 01	  TestScenario=0
+FQ	0	23:53:24.716	Core 01	  TestSide=1
+IL	0	23:53:24.716	Core 01	  TestMaxPositions=1
+II	0	23:53:24.716	Core 01	  TestHoldSeconds=300
+MM	0	23:53:24.716	Core 01	  TestExpectedExtraCash=0
+RG	0	23:53:24.716	Core 01	  TestRequireLatch=false
+JO	0	23:53:24.716	Core 01	  TestRequireTrail=false
+QP	0	23:53:24.716	Core 01	  TestRequirePartial=false
+PD	0	23:53:24.716	Core 01	  TestSeedWithSL=true
+NR	0	23:53:24.716	Core 01	  TestSeedSLDistance=0.01
+HE	0	23:53:24.716	Core 01	  TestDuplicateCallbacks=false
+GO	0	23:53:24.716	Core 01	  TestReinitializeOnce=false
+PI	0	23:53:24.716	Core 01	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0000100000 point=0.0000100000
+OK	0	23:53:24.716	Core 01	EURUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+LS	0	23:53:24.716	Core 01	2026.12.11 00:01:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CJ	0	23:53:24.716	Core 01	2026.12.11 00:01:00   market buy 0.1 EURUSD-VIP sl: 1.06653 (1.07618 / 1.07653)
+PM	0	23:53:24.716	Core 01	2026.12.11 00:01:00   deal #2 buy 0.1 EURUSD-VIP at 1.07653 done (based on order #2)
+HP	0	23:53:24.716	Core 01	2026.12.11 00:01:00   deal performed [#2 buy 0.1 EURUSD-VIP at 1.07653]
+PM	0	23:53:24.716	Core 01	2026.12.11 00:01:00   order performed buy 0.1 at 1.07653 [#2 buy 0.1 EURUSD-VIP at 1.07653]
+LL	0	23:53:24.716	Core 01	2026.12.11 00:01:00   CTrade::OrderSend: market buy 0.10 EURUSD-VIP sl: 1.06653 [done at 1.07653]
+KM	0	23:53:24.716	Core 01	2026.12.11 00:01:00   MST2 #2: 1R + cash conversion unavailable; using original-SL 1R only (extra cash NOT included)
+RS	0	23:53:24.716	Core 01	2026.12.11 00:01:00   position modified [#2 buy 0.1 EURUSD-VIP 1.07653 sl: 1.06653 tp: 1.08653]
+PS	0	23:53:24.716	Core 01	2026.12.11 00:01:00   CTrade::OrderSend: modify position #2 EURUSD-VIP (sl: 1.06653, tp: 1.08653) [done]
+IQ	0	23:53:24.716	Core 01	2026.12.11 00:06:00   market sell 0.1 EURUSD-VIP, close #2 (1.07621 / 1.07651)
+JJ	0	23:53:24.716	Core 01	2026.12.11 00:06:00   deal #3 sell 0.1 EURUSD-VIP at 1.07621 done (based on order #3)
+OG	0	23:53:24.716	Core 01	2026.12.11 00:06:00   deal performed [#3 sell 0.1 EURUSD-VIP at 1.07621]
+JF	0	23:53:24.716	Core 01	2026.12.11 00:06:00   order performed sell 0.1 at 1.07621 [#3 sell 0.1 EURUSD-VIP at 1.07621]
+RJ	0	23:53:24.716	Core 01	2026.12.11 00:06:00   CTrade::OrderSend: market sell 0.10 position #2 EURUSD-VIP [done at 1.07621]
+OJ	0	23:53:24.716	Core 01	2026.12.11 23:56:57   MST_TEST_RESULT checks=22 failures=0 seeds=1 protected=1 latches=0 trails=0 partials=0
+PF	0	23:53:24.716	Core 01	final balance 9996.80 USD
+QS	0	23:53:24.716	Core 01	OnTester result 1
+PP	0	23:53:24.716	Core 01	EURUSD-VIP,M5: 174028 ticks, 288 bars generated. Environment synchronized in 0:00:02.713. Test passed in 0:00:00.189.
+OG	0	23:53:24.716	Core 01	EURUSD-VIP,M5: total time from login to stop testing 0:00:02.902 (including 0:00:02.713 for history data synchronization)
+PK	0	23:53:24.716	Core 01	167 Mb memory used including 8 Mb of history data, 64 Mb of tick data
+ES	0	23:53:24.716	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_eurusd_m5_fallback\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+FE	0	23:53:24.784	Tester	automatic testing finished
+FL	0	23:53:24.784	Core 01	connection closed

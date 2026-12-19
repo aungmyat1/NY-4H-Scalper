@@ -1,0 +1,337 @@
+QL	0	23:50:37.540	Tester	Cloud servers switched off
+RP	0	23:50:42.213	Tester	Local network farm switched off
+GE	0	23:50:42.214	Tester	"MSTValidation\v202.ex5" X64
+IN	0	23:50:43.213	Tester	EURUSD-VIP: history check started
+PD	0	23:50:43.314	Tester	EURUSD-VIP: preliminary downloading of M1 history started
+PL	0	23:50:43.429	Tester	EURUSD-VIP: preliminary downloading of M1 history completed in 0:00:00.422
+IM	0	23:50:43.895	Tester	EURUSD-VIP: preliminary downloading of history ticks started, it may take quite a long time
+NS	0	23:50:43.895	Tester	EURUSD-VIP: preliminary downloading of history ticks completed
+JG	0	23:50:43.895	Tester	EURUSD-VIP: ticks data begins from 2025.01.02 00:00
+OQ	0	23:50:43.895	Tester	EURUSD-VIP: preliminary downloading of history ticks started, it may take quite a long time
+DL	0	23:50:43.895	Tester	EURUSD-VIP: preliminary downloading of history ticks completed
+DS	0	23:50:43.895	Tester	EURUSD-VIP: ticks data begins from 2025.01.02 00:00
+LD	0	23:50:43.975	Core 01	agent process started on 127.0.0.1:3000
+CR	0	23:50:43.975	Core 01	connecting to 127.0.0.1:3000
+GE	0	23:50:45.504	Core 01	connected
+OD	0	23:50:45.525	Core 01	authorized (agent build 6410)
+GS	0	23:50:45.534	Tester	EURUSD-VIP,M5 (VTMarkets-Demo): testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+JN	0	23:50:45.546	Core 01	common synchronization completed
+DI	0	23:50:46.368	Core 01	EURUSD-VIP: history for 2025 year synchronized
+RF	0	23:50:46.444	Core 01	EURUSD-VIP: history for 2026 year synchronized
+HS	0	23:50:46.444	Core 01	EURUSD-VIP: history synchronization completed [3494 Kb]
+FJ	0	23:50:46.445	Core 01	EURUSD-VIP: 3.41 Mb of history processed in 0:00:00.875
+CO	0	23:50:48.517	Core 01	EURUSD-VIP: ticks synchronization completed [619 Kb]
+GM	0	23:50:49.915	Core 01	MetaTester 5 started on 127.0.0.1:3000
+MG	0	23:50:49.915	Core 01	cloud network mode is off
+RE	0	23:50:49.915	Core 01	initialization finished
+GL	0	23:50:49.915	Core 01	login (build 6410)
+QK	0	23:50:49.915	Core 01	38288 bytes of account info loaded
+PO	0	23:50:49.915	Core 01	1478 bytes of tester parameters loaded
+IK	0	23:50:49.915	Core 01	21188 bytes of input parameters loaded
+MN	0	23:50:49.915	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+PI	0	23:50:49.915	Core 01	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+FG	0	23:50:49.915	Core 01	initial deposit 10000.00 USD, leverage 1:100
+KN	0	23:50:49.915	Core 01	successfully initialized
+HD	0	23:50:49.915	Core 01	85 Kb of total initialization data received
+MP	0	23:50:49.915	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+NE	0	23:50:49.915	Core 01	EURUSD-VIP: symbol to be synchronized
+GR	0	23:50:49.915	Core 01	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CI	0	23:50:49.915	Core 01	EURUSD-VIP: load 3.41 Mb of history data to synchronize in 0:00:00.940
+DI	0	23:50:49.915	Core 01	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+EM	0	23:50:49.915	Core 01	EURUSD-VIP: ticks synchronization started
+HG	0	23:50:49.915	Core 01	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:02.031
+MF	0	23:50:49.915	Core 01	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+JS	0	23:50:49.915	Core 01	EURUSD-VIP,M5: history cache allocated for 145347 bars and contains 145141 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+RG	0	23:50:49.915	Core 01	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+LO	0	23:50:49.915	Core 01	EURUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+OH	0	23:50:49.915	Core 01	EURUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+DJ	0	23:50:49.915	Core 01	  TestCalcFailure=0
+IS	0	23:50:49.915	Core 01	  TestQuoteStale=false
+OH	0	23:50:49.915	Core 01	  InpAllowedLogin=1144985
+ES	0	23:50:49.915	Core 01	  InpDryRun=false
+FF	0	23:50:49.915	Core 01	  InpEnableManagement=true
+QE	0	23:50:49.915	Core 01	  InpOnlyCurrentSymbol=true
+ON	0	23:50:49.915	Core 01	  InpMagicFilter=0
+LE	0	23:50:49.915	Core 01	  InpAdoptExisting=false
+DR	0	23:50:49.915	Core 01	  InpRiskUSD=10
+LL	0	23:50:49.915	Core 01	  InpFailClosedOnCalcError=true
+MI	0	23:50:49.915	Core 01	  InpAllowFallbackSL=false
+OS	0	23:50:49.915	Core 01	  InpFallbackSL_USD=5.0
+CK	0	23:50:49.915	Core 01	  InpCommissionPerLotRT=6.0
+HQ	0	23:50:49.915	Core 01	  InpIncludeSpreadInTP=true
+GI	0	23:50:49.915	Core 01	  InpMaxSpreadPtsForTP=60
+KO	0	23:50:49.915	Core 01	  InpOverwriteExisting=false
+GS	0	23:50:49.915	Core 01	  InpTargetMode=3
+PD	0	23:50:49.915	Core 01	  InpTargetExtraCash=2.0
+JL	0	23:50:49.915	Core 01	  InpApplyOneRToExistingPlans=true
+PE	0	23:50:49.915	Core 01	  InpUseExistingSLForTPFallback=true
+KS	0	23:50:49.915	Core 01	  InpEnableTrailAfterTP1=false
+RF	0	23:50:49.915	Core 01	  InpPartialPctAtTP1=0
+JR	0	23:50:49.915	Core 01	  InpConfirmTicksForTP1=2
+EO	0	23:50:49.915	Core 01	  InpAtrPeriod=14
+OK	0	23:50:49.915	Core 01	  InpTrailAtrMult=1.5
+OM	0	23:50:49.915	Core 01	  InpTrailFallbackPts=150
+MG	0	23:50:49.915	Core 01	  InpTrailMinDeltaPts=20
+QO	0	23:50:49.915	Core 01	  InpMaxQuoteAgeSec=10
+FS	0	23:50:49.915	Core 01	  InpRetrySeconds=3
+ME	0	23:50:49.915	Core 01	  TestScenario=0
+NS	0	23:50:49.915	Core 01	  TestSide=-1
+QN	0	23:50:49.915	Core 01	  TestMaxPositions=20
+HK	0	23:50:49.915	Core 01	  TestHoldSeconds=1800
+NM	0	23:50:49.915	Core 01	  TestExpectedExtraCash=2
+CD	0	23:50:49.915	Core 01	  TestRequireLatch=false
+KO	0	23:50:49.915	Core 01	  TestRequireTrail=false
+DQ	0	23:50:49.915	Core 01	  TestRequirePartial=false
+LJ	0	23:50:49.915	Core 01	  TestSeedWithSL=false
+IN	0	23:50:49.915	Core 01	  TestSeedSLDistance=100.0
+QE	0	23:50:49.915	Core 01	  TestDuplicateCallbacks=false
+JL	0	23:50:49.915	Core 01	  TestReinitializeOnce=false
+QH	0	23:50:49.915	Core 01	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0000100000 point=0.0000100000
+FK	0	23:50:49.915	Core 01	EURUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+IS	0	23:50:49.915	Core 01	2026.12.11 00:01:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+RE	0	23:50:49.915	Core 01	2026.12.11 00:01:00   market sell 0.1 EURUSD-VIP (1.07618 / 1.07653)
+NS	0	23:50:49.915	Core 01	2026.12.11 00:01:00   deal #2 sell 0.1 EURUSD-VIP at 1.07618 done (based on order #2)
+DN	0	23:50:49.915	Core 01	2026.12.11 00:01:00   deal performed [#2 sell 0.1 EURUSD-VIP at 1.07618]
+CM	0	23:50:49.915	Core 01	2026.12.11 00:01:00   order performed sell 0.1 at 1.07618 [#2 sell 0.1 EURUSD-VIP at 1.07618]
+FS	0	23:50:49.915	Core 01	2026.12.11 00:01:00   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07618]
+OH	0	23:50:49.915	Core 01	2026.12.11 00:01:00   position modified [#2 sell 0.1 EURUSD-VIP 1.07618 sl: 1.07717 tp: 1.07499]
+ND	0	23:50:49.915	Core 01	2026.12.11 00:01:00   CTrade::OrderSend: modify position #2 EURUSD-VIP (sl: 1.07717, tp: 1.07499) [done]
+OJ	0	23:50:49.915	Core 01	2026.12.11 00:31:00   market buy 0.1 EURUSD-VIP, close #2 (1.07614 / 1.07690)
+EI	0	23:50:49.915	Core 01	2026.12.11 00:31:00   deal #3 buy 0.1 EURUSD-VIP at 1.07690 done (based on order #3)
+ND	0	23:50:49.915	Core 01	2026.12.11 00:31:00   deal performed [#3 buy 0.1 EURUSD-VIP at 1.07690]
+CR	0	23:50:49.915	Core 01	2026.12.11 00:31:00   order performed buy 0.1 at 1.07690 [#3 buy 0.1 EURUSD-VIP at 1.07690]
+MQ	0	23:50:49.915	Core 01	2026.12.11 00:31:00   CTrade::OrderSend: market buy 0.10 position #2 EURUSD-VIP [done at 1.07690]
+NS	0	23:50:49.915	Core 01	2026.12.11 00:32:25   market sell 0.1 EURUSD-VIP (1.07614 / 1.07690)
+CM	0	23:50:49.915	Core 01	2026.12.11 00:32:25   deal #4 sell 0.1 EURUSD-VIP at 1.07614 done (based on order #4)
+OD	0	23:50:49.915	Core 01	2026.12.11 00:32:25   deal performed [#4 sell 0.1 EURUSD-VIP at 1.07614]
+DG	0	23:50:49.915	Core 01	2026.12.11 00:32:25   order performed sell 0.1 at 1.07614 [#4 sell 0.1 EURUSD-VIP at 1.07614]
+KI	0	23:50:49.915	Core 01	2026.12.11 00:32:25   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07614]
+LF	0	23:50:49.915	Core 01	2026.12.11 00:32:25   position modified [#4 sell 0.1 EURUSD-VIP 1.07614 sl: 1.07713 tp: 1.07495]
+EJ	0	23:50:49.915	Core 01	2026.12.11 00:32:25   CTrade::OrderSend: modify position #4 EURUSD-VIP (sl: 1.07713, tp: 1.07495) [done]
+PD	0	23:50:49.915	Core 01	2026.12.11 01:02:25   market buy 0.1 EURUSD-VIP, close #4 (1.07625 / 1.07639)
+JO	0	23:50:49.915	Core 01	2026.12.11 01:02:25   deal #5 buy 0.1 EURUSD-VIP at 1.07639 done (based on order #5)
+KN	0	23:50:49.915	Core 01	2026.12.11 01:02:25   deal performed [#5 buy 0.1 EURUSD-VIP at 1.07639]
+CL	0	23:50:49.915	Core 01	2026.12.11 01:02:25   order performed buy 0.1 at 1.07639 [#5 buy 0.1 EURUSD-VIP at 1.07639]
+LK	0	23:50:49.915	Core 01	2026.12.11 01:02:25   CTrade::OrderSend: market buy 0.10 position #4 EURUSD-VIP [done at 1.07639]
+II	0	23:50:49.915	Core 01	2026.12.11 01:03:28   market sell 0.1 EURUSD-VIP (1.07615 / 1.07629)
+RG	0	23:50:49.915	Core 01	2026.12.11 01:03:28   deal #6 sell 0.1 EURUSD-VIP at 1.07615 done (based on order #6)
+DJ	0	23:50:49.915	Core 01	2026.12.11 01:03:28   deal performed [#6 sell 0.1 EURUSD-VIP at 1.07615]
+PQ	0	23:50:49.915	Core 01	2026.12.11 01:03:28   order performed sell 0.1 at 1.07615 [#6 sell 0.1 EURUSD-VIP at 1.07615]
+JO	0	23:50:49.915	Core 01	2026.12.11 01:03:28   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07615]
+CL	0	23:50:49.915	Core 01	2026.12.11 01:03:28   position modified [#6 sell 0.1 EURUSD-VIP 1.07615 sl: 1.07714 tp: 1.07496]
+MP	0	23:50:49.915	Core 01	2026.12.11 01:03:28   CTrade::OrderSend: modify position #6 EURUSD-VIP (sl: 1.07714, tp: 1.07496) [done]
+MN	0	23:50:49.915	Core 01	2026.12.11 01:33:31   market buy 0.1 EURUSD-VIP, close #6 (1.07638 / 1.07651)
+QE	0	23:50:49.915	Core 01	2026.12.11 01:33:31   deal #7 buy 0.1 EURUSD-VIP at 1.07651 done (based on order #7)
+FH	0	23:50:49.915	Core 01	2026.12.11 01:33:31   deal performed [#7 buy 0.1 EURUSD-VIP at 1.07651]
+HF	0	23:50:49.915	Core 01	2026.12.11 01:33:31   order performed buy 0.1 at 1.07651 [#7 buy 0.1 EURUSD-VIP at 1.07651]
+EE	0	23:50:49.915	Core 01	2026.12.11 01:33:31   CTrade::OrderSend: market buy 0.10 position #6 EURUSD-VIP [done at 1.07651]
+NG	0	23:50:49.915	Core 01	2026.12.11 01:34:34   market sell 0.1 EURUSD-VIP (1.07635 / 1.07649)
+GQ	0	23:50:49.915	Core 01	2026.12.11 01:34:34   deal #8 sell 0.1 EURUSD-VIP at 1.07635 done (based on order #8)
+GP	0	23:50:49.915	Core 01	2026.12.11 01:34:34   deal performed [#8 sell 0.1 EURUSD-VIP at 1.07635]
+MK	0	23:50:49.915	Core 01	2026.12.11 01:34:34   order performed sell 0.1 at 1.07635 [#8 sell 0.1 EURUSD-VIP at 1.07635]
+OE	0	23:50:49.915	Core 01	2026.12.11 01:34:34   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07635]
+QJ	0	23:50:49.915	Core 01	2026.12.11 01:34:34   position modified [#8 sell 0.1 EURUSD-VIP 1.07635 sl: 1.07734 tp: 1.07516]
+IF	0	23:50:49.915	Core 01	2026.12.11 01:34:34   CTrade::OrderSend: modify position #8 EURUSD-VIP (sl: 1.07734, tp: 1.07516) [done]
+QH	0	23:50:49.915	Core 01	2026.12.11 02:04:35   market buy 0.1 EURUSD-VIP, close #8 (1.07682 / 1.07695)
+HK	0	23:50:49.915	Core 01	2026.12.11 02:04:35   deal #9 buy 0.1 EURUSD-VIP at 1.07695 done (based on order #9)
+IR	0	23:50:49.915	Core 01	2026.12.11 02:04:35   deal performed [#9 buy 0.1 EURUSD-VIP at 1.07695]
+KP	0	23:50:49.915	Core 01	2026.12.11 02:04:35   order performed buy 0.1 at 1.07695 [#9 buy 0.1 EURUSD-VIP at 1.07695]
+JO	0	23:50:49.915	Core 01	2026.12.11 02:04:35   CTrade::OrderSend: market buy 0.10 position #8 EURUSD-VIP [done at 1.07695]
+HM	0	23:50:49.915	Core 01	2026.12.11 02:05:35   market sell 0.1 EURUSD-VIP (1.07681 / 1.07695)
+NK	0	23:50:49.915	Core 01	2026.12.11 02:05:35   deal #10 sell 0.1 EURUSD-VIP at 1.07681 done (based on order #10)
+QD	0	23:50:49.915	Core 01	2026.12.11 02:05:35   deal performed [#10 sell 0.1 EURUSD-VIP at 1.07681]
+LF	0	23:50:49.915	Core 01	2026.12.11 02:05:35   order performed sell 0.1 at 1.07681 [#10 sell 0.1 EURUSD-VIP at 1.07681]
+NJ	0	23:50:49.915	Core 01	2026.12.11 02:05:35   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07681]
+OR	0	23:50:49.915	Core 01	2026.12.11 02:05:35   position modified [#10 sell 0.1 EURUSD-VIP 1.07681 sl: 1.07780 tp: 1.07562]
+LO	0	23:50:49.915	Core 01	2026.12.11 02:05:35   CTrade::OrderSend: modify position #10 EURUSD-VIP (sl: 1.07780, tp: 1.07562) [done]
+JP	0	23:50:49.915	Core 01	2026.12.11 02:35:35   market buy 0.1 EURUSD-VIP, close #10 (1.07688 / 1.07701)
+LN	0	23:50:49.915	Core 01	2026.12.11 02:35:35   deal #11 buy 0.1 EURUSD-VIP at 1.07701 done (based on order #11)
+RM	0	23:50:49.915	Core 01	2026.12.11 02:35:35   deal performed [#11 buy 0.1 EURUSD-VIP at 1.07701]
+RH	0	23:50:49.915	Core 01	2026.12.11 02:35:35   order performed buy 0.1 at 1.07701 [#11 buy 0.1 EURUSD-VIP at 1.07701]
+MI	0	23:50:49.915	Core 01	2026.12.11 02:35:35   CTrade::OrderSend: market buy 0.10 position #10 EURUSD-VIP [done at 1.07701]
+DI	0	23:50:49.915	Core 01	2026.12.11 02:36:37   market sell 0.1 EURUSD-VIP (1.07690 / 1.07703)
+DG	0	23:50:49.915	Core 01	2026.12.11 02:36:37   deal #12 sell 0.1 EURUSD-VIP at 1.07690 done (based on order #12)
+II	0	23:50:49.915	Core 01	2026.12.11 02:36:37   deal performed [#12 sell 0.1 EURUSD-VIP at 1.07690]
+DR	0	23:50:49.915	Core 01	2026.12.11 02:36:37   order performed sell 0.1 at 1.07690 [#12 sell 0.1 EURUSD-VIP at 1.07690]
+DO	0	23:50:49.915	Core 01	2026.12.11 02:36:37   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07690]
+RO	0	23:50:49.915	Core 01	2026.12.11 02:36:37   position modified [#12 sell 0.1 EURUSD-VIP 1.07690 sl: 1.07789 tp: 1.07571]
+MS	0	23:50:49.915	Core 01	2026.12.11 02:36:37   CTrade::OrderSend: modify position #12 EURUSD-VIP (sl: 1.07789, tp: 1.07571) [done]
+EL	0	23:50:49.915	Core 01	2026.12.11 03:06:37   market buy 0.1 EURUSD-VIP, close #12 (1.07728 / 1.07742)
+HR	0	23:50:49.915	Core 01	2026.12.11 03:06:37   deal #13 buy 0.1 EURUSD-VIP at 1.07742 done (based on order #13)
+DH	0	23:50:49.915	Core 01	2026.12.11 03:06:37   deal performed [#13 buy 0.1 EURUSD-VIP at 1.07742]
+ID	0	23:50:49.915	Core 01	2026.12.11 03:06:37   order performed buy 0.1 at 1.07742 [#13 buy 0.1 EURUSD-VIP at 1.07742]
+GE	0	23:50:49.915	Core 01	2026.12.11 03:06:37   CTrade::OrderSend: market buy 0.10 position #12 EURUSD-VIP [done at 1.07742]
+PF	0	23:50:49.915	Core 01	2026.12.11 03:07:37   market sell 0.1 EURUSD-VIP (1.07725 / 1.07738)
+HP	0	23:50:49.915	Core 01	2026.12.11 03:07:37   deal #14 sell 0.1 EURUSD-VIP at 1.07725 done (based on order #14)
+GM	0	23:50:49.915	Core 01	2026.12.11 03:07:37   deal performed [#14 sell 0.1 EURUSD-VIP at 1.07725]
+OO	0	23:50:49.915	Core 01	2026.12.11 03:07:37   order performed sell 0.1 at 1.07725 [#14 sell 0.1 EURUSD-VIP at 1.07725]
+HS	0	23:50:49.915	Core 01	2026.12.11 03:07:37   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07725]
+IK	0	23:50:49.915	Core 01	2026.12.11 03:07:37   position modified [#14 sell 0.1 EURUSD-VIP 1.07725 sl: 1.07824 tp: 1.07606]
+OD	0	23:50:49.915	Core 01	2026.12.11 03:07:37   CTrade::OrderSend: modify position #14 EURUSD-VIP (sl: 1.07824, tp: 1.07606) [done]
+LI	0	23:50:49.915	Core 01	2026.12.11 03:37:38   market buy 0.1 EURUSD-VIP, close #14 (1.07734 / 1.07747)
+HI	0	23:50:49.915	Core 01	2026.12.11 03:37:38   deal #15 buy 0.1 EURUSD-VIP at 1.07747 done (based on order #15)
+JD	0	23:50:49.915	Core 01	2026.12.11 03:37:38   deal performed [#15 buy 0.1 EURUSD-VIP at 1.07747]
+HQ	0	23:50:49.915	Core 01	2026.12.11 03:37:38   order performed buy 0.1 at 1.07747 [#15 buy 0.1 EURUSD-VIP at 1.07747]
+ER	0	23:50:49.915	Core 01	2026.12.11 03:37:38   CTrade::OrderSend: market buy 0.10 position #14 EURUSD-VIP [done at 1.07747]
+RR	0	23:50:49.915	Core 01	2026.12.11 03:38:39   market sell 0.1 EURUSD-VIP (1.07743 / 1.07756)
+RL	0	23:50:49.915	Core 01	2026.12.11 03:38:39   deal #16 sell 0.1 EURUSD-VIP at 1.07743 done (based on order #16)
+OF	0	23:50:49.915	Core 01	2026.12.11 03:38:39   deal performed [#16 sell 0.1 EURUSD-VIP at 1.07743]
+GK	0	23:50:49.915	Core 01	2026.12.11 03:38:39   order performed sell 0.1 at 1.07743 [#16 sell 0.1 EURUSD-VIP at 1.07743]
+RH	0	23:50:49.915	Core 01	2026.12.11 03:38:39   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07743]
+QD	0	23:50:49.915	Core 01	2026.12.11 03:38:39   position modified [#16 sell 0.1 EURUSD-VIP 1.07743 sl: 1.07842 tp: 1.07624]
+GH	0	23:50:49.915	Core 01	2026.12.11 03:38:39   CTrade::OrderSend: modify position #16 EURUSD-VIP (sl: 1.07842, tp: 1.07624) [done]
+LE	0	23:50:49.915	Core 01	2026.12.11 04:08:39   market buy 0.1 EURUSD-VIP, close #16 (1.07751 / 1.07766)
+GM	0	23:50:49.915	Core 01	2026.12.11 04:08:39   deal #17 buy 0.1 EURUSD-VIP at 1.07766 done (based on order #17)
+GS	0	23:50:49.915	Core 01	2026.12.11 04:08:39   deal performed [#17 buy 0.1 EURUSD-VIP at 1.07766]
+HM	0	23:50:49.915	Core 01	2026.12.11 04:08:39   order performed buy 0.1 at 1.07766 [#17 buy 0.1 EURUSD-VIP at 1.07766]
+DN	0	23:50:49.915	Core 01	2026.12.11 04:08:39   CTrade::OrderSend: market buy 0.10 position #16 EURUSD-VIP [done at 1.07766]
+EO	0	23:50:49.915	Core 01	2026.12.11 04:09:39   market sell 0.1 EURUSD-VIP (1.07742 / 1.07757)
+FI	0	23:50:49.915	Core 01	2026.12.11 04:09:39   deal #18 sell 0.1 EURUSD-VIP at 1.07742 done (based on order #18)
+QJ	0	23:50:49.915	Core 01	2026.12.11 04:09:39   deal performed [#18 sell 0.1 EURUSD-VIP at 1.07742]
+JP	0	23:50:49.915	Core 01	2026.12.11 04:09:39   order performed sell 0.1 at 1.07742 [#18 sell 0.1 EURUSD-VIP at 1.07742]
+FL	0	23:50:49.915	Core 01	2026.12.11 04:09:39   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07742]
+KP	0	23:50:49.915	Core 01	2026.12.11 04:09:39   position modified [#18 sell 0.1 EURUSD-VIP 1.07742 sl: 1.07841 tp: 1.07623]
+FM	0	23:50:49.915	Core 01	2026.12.11 04:09:39   CTrade::OrderSend: modify position #18 EURUSD-VIP (sl: 1.07841, tp: 1.07623) [done]
+MR	0	23:50:49.915	Core 01	2026.12.11 04:39:39   market buy 0.1 EURUSD-VIP, close #18 (1.07733 / 1.07747)
+PP	0	23:50:49.915	Core 01	2026.12.11 04:39:39   deal #19 buy 0.1 EURUSD-VIP at 1.07747 done (based on order #19)
+FO	0	23:50:49.915	Core 01	2026.12.11 04:39:39   deal performed [#19 buy 0.1 EURUSD-VIP at 1.07747]
+DJ	0	23:50:49.915	Core 01	2026.12.11 04:39:39   order performed buy 0.1 at 1.07747 [#19 buy 0.1 EURUSD-VIP at 1.07747]
+IK	0	23:50:49.915	Core 01	2026.12.11 04:39:39   CTrade::OrderSend: market buy 0.10 position #18 EURUSD-VIP [done at 1.07747]
+OK	0	23:50:49.915	Core 01	2026.12.11 04:40:39   market sell 0.1 EURUSD-VIP (1.07738 / 1.07751)
+NE	0	23:50:49.915	Core 01	2026.12.11 04:40:39   deal #20 sell 0.1 EURUSD-VIP at 1.07738 done (based on order #20)
+PO	0	23:50:49.915	Core 01	2026.12.11 04:40:39   deal performed [#20 sell 0.1 EURUSD-VIP at 1.07738]
+LL	0	23:50:49.915	Core 01	2026.12.11 04:40:39   order performed sell 0.1 at 1.07738 [#20 sell 0.1 EURUSD-VIP at 1.07738]
+NQ	0	23:50:49.915	Core 01	2026.12.11 04:40:39   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07738]
+FM	0	23:50:49.915	Core 01	2026.12.11 04:40:39   position modified [#20 sell 0.1 EURUSD-VIP 1.07738 sl: 1.07837 tp: 1.07619]
+HQ	0	23:50:49.915	Core 01	2026.12.11 04:40:39   CTrade::OrderSend: modify position #20 EURUSD-VIP (sl: 1.07837, tp: 1.07619) [done]
+RN	0	23:50:49.915	Core 01	2026.12.11 05:10:39   market buy 0.1 EURUSD-VIP, close #20 (1.07728 / 1.07741)
+LD	0	23:50:49.915	Core 01	2026.12.11 05:10:39   deal #21 buy 0.1 EURUSD-VIP at 1.07741 done (based on order #21)
+OJ	0	23:50:49.915	Core 01	2026.12.11 05:10:39   deal performed [#21 buy 0.1 EURUSD-VIP at 1.07741]
+KF	0	23:50:49.915	Core 01	2026.12.11 05:10:39   order performed buy 0.1 at 1.07741 [#21 buy 0.1 EURUSD-VIP at 1.07741]
+LG	0	23:50:49.915	Core 01	2026.12.11 05:10:39   CTrade::OrderSend: market buy 0.10 position #20 EURUSD-VIP [done at 1.07741]
+OP	0	23:50:49.915	Core 01	2026.12.11 05:11:40   market sell 0.1 EURUSD-VIP (1.07728 / 1.07742)
+LN	0	23:50:49.915	Core 01	2026.12.11 05:11:40   deal #22 sell 0.1 EURUSD-VIP at 1.07728 done (based on order #22)
+PS	0	23:50:49.915	Core 01	2026.12.11 05:11:40   deal performed [#22 sell 0.1 EURUSD-VIP at 1.07728]
+KI	0	23:50:49.915	Core 01	2026.12.11 05:11:40   order performed sell 0.1 at 1.07728 [#22 sell 0.1 EURUSD-VIP at 1.07728]
+LE	0	23:50:49.915	Core 01	2026.12.11 05:11:40   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07728]
+FI	0	23:50:49.915	Core 01	2026.12.11 05:11:40   position modified [#22 sell 0.1 EURUSD-VIP 1.07728 sl: 1.07827 tp: 1.07609]
+GJ	0	23:50:49.915	Core 01	2026.12.11 05:11:40   CTrade::OrderSend: modify position #22 EURUSD-VIP (sl: 1.07827, tp: 1.07609) [done]
+GK	0	23:50:49.915	Core 01	2026.12.11 05:41:40   market buy 0.1 EURUSD-VIP, close #22 (1.07678 / 1.07692)
+GK	0	23:50:49.915	Core 01	2026.12.11 05:41:40   deal #23 buy 0.1 EURUSD-VIP at 1.07692 done (based on order #23)
+FF	0	23:50:49.915	Core 01	2026.12.11 05:41:40   deal performed [#23 buy 0.1 EURUSD-VIP at 1.07692]
+KS	0	23:50:49.915	Core 01	2026.12.11 05:41:40   order performed buy 0.1 at 1.07692 [#23 buy 0.1 EURUSD-VIP at 1.07692]
+IL	0	23:50:49.915	Core 01	2026.12.11 05:41:40   CTrade::OrderSend: market buy 0.10 position #22 EURUSD-VIP [done at 1.07692]
+NL	0	23:50:49.915	Core 01	2026.12.11 05:42:40   market sell 0.1 EURUSD-VIP (1.07679 / 1.07692)
+EJ	0	23:50:49.915	Core 01	2026.12.11 05:42:40   deal #24 sell 0.1 EURUSD-VIP at 1.07679 done (based on order #24)
+CD	0	23:50:49.915	Core 01	2026.12.11 05:42:40   deal performed [#24 sell 0.1 EURUSD-VIP at 1.07679]
+CE	0	23:50:49.915	Core 01	2026.12.11 05:42:40   order performed sell 0.1 at 1.07679 [#24 sell 0.1 EURUSD-VIP at 1.07679]
+EJ	0	23:50:49.915	Core 01	2026.12.11 05:42:40   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07679]
+JR	0	23:50:49.915	Core 01	2026.12.11 05:42:40   position modified [#24 sell 0.1 EURUSD-VIP 1.07679 sl: 1.07778 tp: 1.07560]
+HN	0	23:50:49.915	Core 01	2026.12.11 05:42:40   CTrade::OrderSend: modify position #24 EURUSD-VIP (sl: 1.07778, tp: 1.07560) [done]
+QG	0	23:50:49.915	Core 01	2026.12.11 06:12:40   market buy 0.1 EURUSD-VIP, close #24 (1.07662 / 1.07676)
+FO	0	23:50:49.915	Core 01	2026.12.11 06:12:40   deal #25 buy 0.1 EURUSD-VIP at 1.07676 done (based on order #25)
+EM	0	23:50:49.915	Core 01	2026.12.11 06:12:40   deal performed [#25 buy 0.1 EURUSD-VIP at 1.07676]
+FO	0	23:50:49.915	Core 01	2026.12.11 06:12:40   order performed buy 0.1 at 1.07676 [#25 buy 0.1 EURUSD-VIP at 1.07676]
+JH	0	23:50:49.915	Core 01	2026.12.11 06:12:40   CTrade::OrderSend: market buy 0.10 position #24 EURUSD-VIP [done at 1.07676]
+HI	0	23:50:49.915	Core 01	2026.12.11 06:13:43   market sell 0.1 EURUSD-VIP (1.07647 / 1.07662)
+FG	0	23:50:49.915	Core 01	2026.12.11 06:13:43   deal #26 sell 0.1 EURUSD-VIP at 1.07647 done (based on order #26)
+FH	0	23:50:49.915	Core 01	2026.12.11 06:13:43   deal performed [#26 sell 0.1 EURUSD-VIP at 1.07647]
+QR	0	23:50:49.915	Core 01	2026.12.11 06:13:43   order performed sell 0.1 at 1.07647 [#26 sell 0.1 EURUSD-VIP at 1.07647]
+FN	0	23:50:49.915	Core 01	2026.12.11 06:13:43   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07647]
+HN	0	23:50:49.915	Core 01	2026.12.11 06:13:43   position modified [#26 sell 0.1 EURUSD-VIP 1.07647 sl: 1.07746 tp: 1.07528]
+MS	0	23:50:49.915	Core 01	2026.12.11 06:13:43   CTrade::OrderSend: modify position #26 EURUSD-VIP (sl: 1.07746, tp: 1.07528) [done]
+OL	0	23:50:49.915	Core 01	2026.12.11 06:43:45   market buy 0.1 EURUSD-VIP, close #26 (1.07685 / 1.07698)
+MR	0	23:50:49.915	Core 01	2026.12.11 06:43:45   deal #27 buy 0.1 EURUSD-VIP at 1.07698 done (based on order #27)
+LI	0	23:50:49.915	Core 01	2026.12.11 06:43:45   deal performed [#27 buy 0.1 EURUSD-VIP at 1.07698]
+KD	0	23:50:49.915	Core 01	2026.12.11 06:43:45   order performed buy 0.1 at 1.07698 [#27 buy 0.1 EURUSD-VIP at 1.07698]
+OE	0	23:50:49.915	Core 01	2026.12.11 06:43:45   CTrade::OrderSend: market buy 0.10 position #26 EURUSD-VIP [done at 1.07698]
+FE	0	23:50:49.915	Core 01	2026.12.11 06:44:45   market sell 0.1 EURUSD-VIP (1.07685 / 1.07699)
+DS	0	23:50:49.915	Core 01	2026.12.11 06:44:45   deal #28 sell 0.1 EURUSD-VIP at 1.07685 done (based on order #28)
+RM	0	23:50:49.915	Core 01	2026.12.11 06:44:45   deal performed [#28 sell 0.1 EURUSD-VIP at 1.07685]
+ON	0	23:50:49.915	Core 01	2026.12.11 06:44:45   order performed sell 0.1 at 1.07685 [#28 sell 0.1 EURUSD-VIP at 1.07685]
+DS	0	23:50:49.915	Core 01	2026.12.11 06:44:45   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07685]
+PK	0	23:50:49.915	Core 01	2026.12.11 06:44:45   position modified [#28 sell 0.1 EURUSD-VIP 1.07685 sl: 1.07784 tp: 1.07566]
+OG	0	23:50:49.915	Core 01	2026.12.11 06:44:45   CTrade::OrderSend: modify position #28 EURUSD-VIP (sl: 1.07784, tp: 1.07566) [done]
+IH	0	23:50:49.915	Core 01	2026.12.11 07:14:45   market buy 0.1 EURUSD-VIP, close #28 (1.07730 / 1.07744)
+DF	0	23:50:49.915	Core 01	2026.12.11 07:14:45   deal #29 buy 0.1 EURUSD-VIP at 1.07744 done (based on order #29)
+OD	0	23:50:49.915	Core 01	2026.12.11 07:14:45   deal performed [#29 buy 0.1 EURUSD-VIP at 1.07744]
+PP	0	23:50:49.915	Core 01	2026.12.11 07:14:45   order performed buy 0.1 at 1.07744 [#29 buy 0.1 EURUSD-VIP at 1.07744]
+LQ	0	23:50:49.915	Core 01	2026.12.11 07:14:45   CTrade::OrderSend: market buy 0.10 position #28 EURUSD-VIP [done at 1.07744]
+OR	0	23:50:49.915	Core 01	2026.12.11 07:15:46   market sell 0.1 EURUSD-VIP (1.07738 / 1.07752)
+KL	0	23:50:49.915	Core 01	2026.12.11 07:15:46   deal #30 sell 0.1 EURUSD-VIP at 1.07738 done (based on order #30)
+RQ	0	23:50:49.915	Core 01	2026.12.11 07:15:46   deal performed [#30 sell 0.1 EURUSD-VIP at 1.07738]
+NK	0	23:50:49.915	Core 01	2026.12.11 07:15:46   order performed sell 0.1 at 1.07738 [#30 sell 0.1 EURUSD-VIP at 1.07738]
+KG	0	23:50:49.915	Core 01	2026.12.11 07:15:46   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07738]
+DG	0	23:50:49.915	Core 01	2026.12.11 07:15:46   position modified [#30 sell 0.1 EURUSD-VIP 1.07738 sl: 1.07837 tp: 1.07619]
+JH	0	23:50:49.915	Core 01	2026.12.11 07:15:46   CTrade::OrderSend: modify position #30 EURUSD-VIP (sl: 1.07837, tp: 1.07619) [done]
+RE	0	23:50:49.915	Core 01	2026.12.11 07:45:46   market buy 0.1 EURUSD-VIP, close #30 (1.07728 / 1.07742)
+KM	0	23:50:49.915	Core 01	2026.12.11 07:45:46   deal #31 buy 0.1 EURUSD-VIP at 1.07742 done (based on order #31)
+OP	0	23:50:49.915	Core 01	2026.12.11 07:45:46   deal performed [#31 buy 0.1 EURUSD-VIP at 1.07742]
+NM	0	23:50:49.915	Core 01	2026.12.11 07:45:46   order performed buy 0.1 at 1.07742 [#31 buy 0.1 EURUSD-VIP at 1.07742]
+LN	0	23:50:49.915	Core 01	2026.12.11 07:45:46   CTrade::OrderSend: market buy 0.10 position #30 EURUSD-VIP [done at 1.07742]
+NN	0	23:50:49.915	Core 01	2026.12.11 07:46:47   market sell 0.1 EURUSD-VIP (1.07723 / 1.07741)
+PH	0	23:50:49.915	Core 01	2026.12.11 07:46:47   deal #32 sell 0.1 EURUSD-VIP at 1.07723 done (based on order #32)
+KJ	0	23:50:49.915	Core 01	2026.12.11 07:46:47   deal performed [#32 sell 0.1 EURUSD-VIP at 1.07723]
+IG	0	23:50:49.915	Core 01	2026.12.11 07:46:47   order performed sell 0.1 at 1.07723 [#32 sell 0.1 EURUSD-VIP at 1.07723]
+PL	0	23:50:49.915	Core 01	2026.12.11 07:46:47   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07723]
+QP	0	23:50:49.915	Core 01	2026.12.11 07:46:47   position modified [#32 sell 0.1 EURUSD-VIP 1.07723 sl: 1.07822 tp: 1.07604]
+EL	0	23:50:49.915	Core 01	2026.12.11 07:46:47   CTrade::OrderSend: modify position #32 EURUSD-VIP (sl: 1.07822, tp: 1.07604) [done]
+NQ	0	23:50:49.915	Core 01	2026.12.11 08:16:47   market buy 0.1 EURUSD-VIP, close #32 (1.07771 / 1.07784)
+EQ	0	23:50:49.915	Core 01	2026.12.11 08:16:47   deal #33 buy 0.1 EURUSD-VIP at 1.07784 done (based on order #33)
+GO	0	23:50:49.915	Core 01	2026.12.11 08:16:47   deal performed [#33 buy 0.1 EURUSD-VIP at 1.07784]
+LI	0	23:50:49.915	Core 01	2026.12.11 08:16:47   order performed buy 0.1 at 1.07784 [#33 buy 0.1 EURUSD-VIP at 1.07784]
+DJ	0	23:50:49.915	Core 01	2026.12.11 08:16:47   CTrade::OrderSend: market buy 0.10 position #32 EURUSD-VIP [done at 1.07784]
+OK	0	23:50:49.915	Core 01	2026.12.11 08:17:47   market sell 0.1 EURUSD-VIP (1.07779 / 1.07797)
+DE	0	23:50:49.915	Core 01	2026.12.11 08:17:47   deal #34 sell 0.1 EURUSD-VIP at 1.07779 done (based on order #34)
+EN	0	23:50:49.915	Core 01	2026.12.11 08:17:47   deal performed [#34 sell 0.1 EURUSD-VIP at 1.07779]
+FL	0	23:50:49.915	Core 01	2026.12.11 08:17:47   order performed sell 0.1 at 1.07779 [#34 sell 0.1 EURUSD-VIP at 1.07779]
+DP	0	23:50:49.915	Core 01	2026.12.11 08:17:47   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07779]
+LL	0	23:50:49.915	Core 01	2026.12.11 08:17:47   position modified [#34 sell 0.1 EURUSD-VIP 1.07779 sl: 1.07878 tp: 1.07660]
+MQ	0	23:50:49.915	Core 01	2026.12.11 08:17:47   CTrade::OrderSend: modify position #34 EURUSD-VIP (sl: 1.07878, tp: 1.07660) [done]
+JN	0	23:50:49.915	Core 01	2026.12.11 08:47:47   market buy 0.1 EURUSD-VIP, close #34 (1.07756 / 1.07769)
+PD	0	23:50:49.915	Core 01	2026.12.11 08:47:47   deal #35 buy 0.1 EURUSD-VIP at 1.07769 done (based on order #35)
+PK	0	23:50:49.915	Core 01	2026.12.11 08:47:47   deal performed [#35 buy 0.1 EURUSD-VIP at 1.07769]
+FF	0	23:50:49.915	Core 01	2026.12.11 08:47:47   order performed buy 0.1 at 1.07769 [#35 buy 0.1 EURUSD-VIP at 1.07769]
+KG	0	23:50:49.915	Core 01	2026.12.11 08:47:47   CTrade::OrderSend: market buy 0.10 position #34 EURUSD-VIP [done at 1.07769]
+LG	0	23:50:49.915	Core 01	2026.12.11 08:48:48   market sell 0.1 EURUSD-VIP (1.07748 / 1.07762)
+QQ	0	23:50:49.915	Core 01	2026.12.11 08:48:48   deal #36 sell 0.1 EURUSD-VIP at 1.07748 done (based on order #36)
+RS	0	23:50:49.915	Core 01	2026.12.11 08:48:48   deal performed [#36 sell 0.1 EURUSD-VIP at 1.07748]
+OH	0	23:50:49.915	Core 01	2026.12.11 08:48:48   order performed sell 0.1 at 1.07748 [#36 sell 0.1 EURUSD-VIP at 1.07748]
+QE	0	23:50:49.915	Core 01	2026.12.11 08:48:48   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07748]
+HI	0	23:50:49.915	Core 01	2026.12.11 08:48:48   position modified [#36 sell 0.1 EURUSD-VIP 1.07748 sl: 1.07847 tp: 1.07629]
+GE	0	23:50:49.915	Core 01	2026.12.11 08:48:48   CTrade::OrderSend: modify position #36 EURUSD-VIP (sl: 1.07847, tp: 1.07629) [done]
+FF	0	23:50:49.915	Core 01	2026.12.11 09:06:50   stop loss triggered #36 sell 0.1 EURUSD-VIP 1.07748 sl: 1.07847 tp: 1.07629 [#37 buy 0.1 EURUSD-VIP at 1.07847]
+GS	0	23:50:49.915	Core 01	2026.12.11 09:06:50   deal #37 buy 0.1 EURUSD-VIP at 1.07850 done (based on order #37)
+QI	0	23:50:49.915	Core 01	2026.12.11 09:06:50   deal performed [#37 buy 0.1 EURUSD-VIP at 1.07850]
+FD	0	23:50:49.915	Core 01	2026.12.11 09:06:50   order performed buy 0.1 at 1.07850 [#37 buy 0.1 EURUSD-VIP at 1.07847]
+NE	0	23:50:49.915	Core 01	2026.12.11 09:07:50   market sell 0.1 EURUSD-VIP (1.07832 / 1.07846)
+HS	0	23:50:49.915	Core 01	2026.12.11 09:07:50   deal #38 sell 0.1 EURUSD-VIP at 1.07832 done (based on order #38)
+QL	0	23:50:49.915	Core 01	2026.12.11 09:07:50   deal performed [#38 sell 0.1 EURUSD-VIP at 1.07832]
+NN	0	23:50:49.915	Core 01	2026.12.11 09:07:50   order performed sell 0.1 at 1.07832 [#38 sell 0.1 EURUSD-VIP at 1.07832]
+HR	0	23:50:49.915	Core 01	2026.12.11 09:07:50   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07832]
+KJ	0	23:50:49.915	Core 01	2026.12.11 09:07:50   position modified [#38 sell 0.1 EURUSD-VIP 1.07832 sl: 1.07931 tp: 1.07713]
+JF	0	23:50:49.915	Core 01	2026.12.11 09:07:50   CTrade::OrderSend: modify position #38 EURUSD-VIP (sl: 1.07931, tp: 1.07713) [done]
+KD	0	23:50:49.915	Core 01	2026.12.11 09:29:30   stop loss triggered #38 sell 0.1 EURUSD-VIP 1.07832 sl: 1.07931 tp: 1.07713 [#39 buy 0.1 EURUSD-VIP at 1.07931]
+GQ	0	23:50:49.915	Core 01	2026.12.11 09:29:30   deal #39 buy 0.1 EURUSD-VIP at 1.07932 done (based on order #39)
+KL	0	23:50:49.915	Core 01	2026.12.11 09:29:30   deal performed [#39 buy 0.1 EURUSD-VIP at 1.07932]
+HI	0	23:50:49.915	Core 01	2026.12.11 09:29:30   order performed buy 0.1 at 1.07932 [#39 buy 0.1 EURUSD-VIP at 1.07931]
+QJ	0	23:50:49.915	Core 01	2026.12.11 09:30:30   market sell 0.1 EURUSD-VIP (1.07933 / 1.07946)
+DD	0	23:50:49.915	Core 01	2026.12.11 09:30:30   deal #40 sell 0.1 EURUSD-VIP at 1.07933 done (based on order #40)
+LN	0	23:50:49.915	Core 01	2026.12.11 09:30:30   deal performed [#40 sell 0.1 EURUSD-VIP at 1.07933]
+CS	0	23:50:49.915	Core 01	2026.12.11 09:30:30   order performed sell 0.1 at 1.07933 [#40 sell 0.1 EURUSD-VIP at 1.07933]
+LP	0	23:50:49.915	Core 01	2026.12.11 09:30:30   CTrade::OrderSend: market sell 0.10 EURUSD-VIP [done at 1.07933]
+QO	0	23:50:49.915	Core 01	2026.12.11 09:30:30   position modified [#40 sell 0.1 EURUSD-VIP 1.07933 sl: 1.08032 tp: 1.07814]
+PP	0	23:50:49.915	Core 01	2026.12.11 09:30:30   CTrade::OrderSend: modify position #40 EURUSD-VIP (sl: 1.08032, tp: 1.07814) [done]
+QQ	0	23:50:49.915	Core 01	2026.12.11 09:41:49   stop loss triggered #40 sell 0.1 EURUSD-VIP 1.07933 sl: 1.08032 tp: 1.07814 [#41 buy 0.1 EURUSD-VIP at 1.08032]
+LL	0	23:50:49.915	Core 01	2026.12.11 09:41:49   deal #41 buy 0.1 EURUSD-VIP at 1.08033 done (based on order #41)
+MR	0	23:50:49.915	Core 01	2026.12.11 09:41:49   deal performed [#41 buy 0.1 EURUSD-VIP at 1.08033]
+EN	0	23:50:49.915	Core 01	2026.12.11 09:41:49   order performed buy 0.1 at 1.08033 [#41 buy 0.1 EURUSD-VIP at 1.08032]
+LP	0	23:50:49.915	Core 01	2026.12.11 23:56:57   MST_TEST_RESULT checks=51446 failures=0 seeds=20 protected=20 latches=0 trails=0 partials=0
+CM	0	23:50:49.915	Core 01	final balance 9925.40 USD
+JK	0	23:50:49.915	Core 01	OnTester result 1
+LE	0	23:50:49.915	Core 01	EURUSD-VIP,M5: 174028 ticks, 288 bars generated. Environment synchronized in 0:00:03.000. Test passed in 0:00:01.391 (including ticks preprocessing 0:00:00.016).
+JR	0	23:50:49.915	Core 01	EURUSD-VIP,M5: total time from login to stop testing 0:00:04.391 (including 0:00:03.000 for history data synchronization)
+FH	0	23:50:49.915	Core 01	168 Mb memory used including 8 Mb of history data, 64 Mb of tick data
+LQ	0	23:50:49.915	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_eurusd_m5_sell\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+OF	0	23:50:49.989	Tester	automatic testing finished
+GP	0	23:50:49.989	Core 01	connection closed

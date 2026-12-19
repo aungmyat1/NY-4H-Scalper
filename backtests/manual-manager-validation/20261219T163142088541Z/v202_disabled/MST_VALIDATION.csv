@@ -1,0 +1,4 @@
+server_time,phase,ticket,position_id,sl,tp,detail
+1796947200,MANAGER_INIT,0,0,0.0,0.0,0
+1796947200,FIXTURE_ENTRY,2,2,0.0,0.0,BUY
+1796947260,FIXTURE_EXIT,2,2,0.0,0.0,position closed by tester broker

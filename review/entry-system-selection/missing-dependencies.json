@@ -1,0 +1,10 @@
+[
+  {
+    "source": "ea/families_v1/H4RangeReclaim_v1_10.mq5",
+    "missing_local_include": "Shared_NY_Risk_Execution_v1_10.mqh"
+  },
+  {
+    "source": "ea/experiments/resources/ResourcePivotResearch.mqh",
+    "missing_local_include": "First4H_RangeReclaim_Core.mqh"
+  }
+]

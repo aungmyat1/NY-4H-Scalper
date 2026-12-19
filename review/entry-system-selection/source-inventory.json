@@ -1,0 +1,873 @@
+[
+  {
+    "paths": [
+      "ea/NY_4H_Range_5M_Reentry_EA.mq5"
+    ],
+    "sha256": "7b9ee3d942509d857f9430500471858c4b9a803dc1235b69b42f12a022268e08",
+    "kind": "EA wrapper",
+    "working_area": true,
+    "version": [],
+    "includes": [
+      "\"First4H_RangeReclaim_EA.mq5\"\r"
+    ],
+    "effective_entrypoint": "ea/First4H_RangeReclaim_EA.mq5"
+  },
+  {
+    "paths": [
+      "ea/PivotEmaRsiScalper_v148.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/PivotEmaRsiScalper_v148.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/PivotEmaRsiScalper_v148.mq5",
+      "review/package/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T120913164134Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T120832679069Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T120655899391Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T115728430327Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5"
+    ],
+    "sha256": "f2c5e770e235673df019a35fcd27a6ab65048ad3eadf1291f132e1a88e1d6745",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.48"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "ea/BTCUSD_Scalp_Bias_EA.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/BTCUSD_Scalp_Bias_EA.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "review/package/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T120913164134Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T120832679069Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5"
+    ],
+    "sha256": "eda79f1adc9dfcb4079cdf1c0c5830f6ad541c8aa83e9dfbb5aa69ad46a4bf76",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "3.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "ea/TCG_BackBurner_BTC_M5_Research.mq5",
+      "review/package/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T120913164134Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T120832679069Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T120655899391Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T115728430327Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5"
+    ],
+    "sha256": "b7ee6f00c751ac31f01e8036bb04aeb8c59495b9c841e86f847dd89be4bf1325",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "<Trade/Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "ea/First4H_RangeReclaim_EA.mq5",
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/First4H_RangeReclaim_EA.mq5",
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/First4H_RangeReclaim_EA.mq5",
+      "research/scalping-workflow/20261215T160243Z/backtests/source/First4H_RangeReclaim_EA.mq5"
+    ],
+    "sha256": "b53d083b5847c637d8f652f59ec0e151bad3f5a520a2c1db534f45f4276c88b6",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.02"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"First4H_RangeReclaim_Core.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "ea/First4H_RangeReclaim_Checks.mq5"
+    ],
+    "sha256": "41271d858ba91f6193916f4cb44dc18be41f6315b9c6d822589d5ac8a7757266",
+    "kind": "tester checks (no trading)",
+    "working_area": true,
+    "version": [
+      "1.02"
+    ],
+    "includes": [
+      "\"First4H_RangeReclaim_Core.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "indicators/NY4H_M5_RangeSetupMonitor.mq5",
+      "indicators/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.mq5",
+      "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.mq5"
+    ],
+    "sha256": "50d8a1eb27c30e9e24eb08dac71849ad86d4773a95a20ee262fb5ad462ce1b3f",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.11"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/Scalp_MultiSymbol_Scanner.mq5",
+      "indicators/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.mq5",
+      "indicators/current running indicator/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.mq5"
+    ],
+    "sha256": "d35362dd97320ea23dc189beae944d8bb190ca6d5adbc1757fafe41a92697075",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.24"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/NY_0004_HighLow_Auto.mq5"
+    ],
+    "sha256": "07e4c4b0cf72e9f86157c24033689b45d26c97eccf4c628e98edde0cbaa08259",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/NY_4H_Reference_Strict.mq5"
+    ],
+    "sha256": "773be43d9a59089ec938cfcb1de0152726af499abbfd1d1f8f1ff72ab52e8d87",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "scripts/AddNY4HMultiScanner.mq5",
+      "indicators/NY4H_M5_RangeSetupMonitor/AddNY4HMultiScanner.mq5"
+    ],
+    "sha256": "767b9e4cf076a6670ecba853aee194d2dcf865f0f8348764edaeee14b03b7564",
+    "kind": "script/test",
+    "working_area": true,
+    "version": [],
+    "includes": []
+  },
+  {
+    "paths": [
+      "scripts/A_UpdateNYRangeChart3.mq5"
+    ],
+    "sha256": "c189cdbfa993d0a62f85e36a96714dafb4c19061c33d7a9661311f52e0f3c6d2",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [],
+    "includes": []
+  },
+  {
+    "paths": [
+      "scripts/A_ApplyNY4HStrict.mq5"
+    ],
+    "sha256": "50f61dadec0f771fb66f432494aa4511c8644cb77daf36ca12b048c9602268ef",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [],
+    "includes": []
+  },
+  {
+    "paths": [
+      "manual_trade_manager/P1144985_ManualManager_v131_TrailGap1R/P1144985_ManualManager_v131_TrailGap1R.mq5"
+    ],
+    "sha256": "05898d5b7cb6a6dc94154bb2d81f6099e3fd121ba8d4f1ac392ea7cda1bdea06",
+    "kind": "position manager (no entries)",
+    "working_area": true,
+    "version": [
+      "1.310"
+    ],
+    "includes": [
+      "<Trade/Trade.mqh>",
+      "\"MM131_Policy.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "manual_trade_manager/P1144985_ManualManager_v132_Presets/P1144985_ManualManager_v132_Presets.mq5"
+    ],
+    "sha256": "3da1b200ae2d66e4d75cdc039a08b68a27f4747e15a5d354d4fec3059993d21f",
+    "kind": "position manager (no entries)",
+    "working_area": true,
+    "version": [
+      "1.320"
+    ],
+    "includes": [
+      "<Trade/Trade.mqh>\r",
+      "\"MM131_Policy.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/NY4H_M5_RangeVisual/NY4H_M5_RangeVisual.mq5"
+    ],
+    "sha256": "51ec3f7b8fdef4ec629a94857f7f593153aa52542150c98af550414e8d2c1b80",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/BTC_Scalp_Readiness_Sample/BTC_Scalp_Readiness_Sample.mq5"
+    ],
+    "sha256": "d51232809a0851d577fcd12aedccc1b6b806a29b20ab34b3077bc56444b5cf37",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.10"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/Pivot_Points_Scalp_Pro/Pivot_Points_Scalp_Pro.mq5"
+    ],
+    "sha256": "d7d986502521ecac1bf0271cda25b11c42b9328832dd61dca0071b217b8f13f0",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "2.02"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/Scalp_1R_Room_Check/Scalp_1R_Room_Check.mq5"
+    ],
+    "sha256": "1ce490f4c1bb89fac714c212d13eeeac769cef62dd574b117f39769803746ab1",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "2.13"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/SuperScalp_Pro_Mode1_Signals/SuperScalp_Pro_Mode1_Signals.mq5"
+    ],
+    "sha256": "e6bd2728641944d4d55c0540d04918f62a818eda2f3dd12e06e7bbbab2d07d1c",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "1.10"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "indicators/current running indicator/D1_H4_M15_RangeOverlay/D1_H4_M15_RangeOverlay.mq5"
+    ],
+    "sha256": "006c98d43529100aa0979eb49b0390c7c9e85e0abf59bb72204535ad04da52c7",
+    "kind": "indicator",
+    "working_area": true,
+    "version": [
+      "2.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/MeasuredSource.mq5",
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/MeasuredSource.mq5"
+    ],
+    "sha256": "2a22a657fafec14879092bec4a254e985335e27ca241813816289ee86ab653c6",
+    "kind": "EA",
+    "working_area": false,
+    "version": [],
+    "includes": [
+      "\"First4H_RangeReclaim_Core.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/ResourceNYResearch.mq5"
+    ],
+    "sha256": "d113fe190ab17fdc9bb8358a2be65601d3144d3a47a93b80c6d4fad784c668e5",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"MeasuredSource.mq5\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/ResourceNYResearch.mq5"
+    ],
+    "sha256": "5997ac5a28850afa79f9e747c32fe50b009aff524a52c369060667516fd4f158",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"MeasuredSource.mq5\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/compile-attempt1/MeasuredSource.mq5"
+    ],
+    "sha256": "7052185914da2908b1b47e0385d7815b82ae44092f3d2e223d2a7d15e47739cb",
+    "kind": "EA",
+    "working_area": false,
+    "version": [],
+    "includes": [
+      "\"First4H_RangeReclaim_Core.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/backtests/source/MeasuredSource.mq5"
+    ],
+    "sha256": "b3ccc1f0122adef6ad198928d8d2b7ed8d8aa5f2162993ccfa0a42fd7d83c12a",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.02"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"First4H_RangeReclaim_Core.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "research/scalping-workflow/20261215T160243Z/backtests/source/ResourceNYResearch.mq5"
+    ],
+    "sha256": "119091c0361ff5fc6a15d975aa1d6bf66b41e46d7a862d0b96be10a0325b65b3",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"MeasuredSource.mq5\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillSessionChecks.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillSessionChecks.mq5"
+    ],
+    "sha256": "52599174ea81b5eb30d7ce37d191f48986d7df5e095e75480480e2f1d9c5a395",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"FillSessionMath.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/NY4H_P12_ExecutionTelemetry.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5"
+    ],
+    "sha256": "8ba6eecca8a8b10f325b2665e7af87cdf7d09eb2222872c4e0b2003a59ff800a",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.11"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"FillBacktestControls.mqh\"\r",
+      "\"NY4H_P12_Rules.mqh\"\r",
+      "\"FillTelemetry.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/BrokerSpecProbe.mq5"
+    ],
+    "sha256": "c1cfe94d2a31470a7cc36b23fe941814c549345740de032afae716eba4c5818e",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [],
+    "includes": []
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/NY_4H_Range_5M_Reentry_EA.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/NY_4H_Range_5M_Reentry_EA.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "review/ny4h-replacement/20261215T140631Z/NY_4H_Range_5M_Reentry_EA.mq5",
+      "review/package/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T120913164134Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T120832679069Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T120655899391Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T115728430327Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5"
+    ],
+    "sha256": "07560536b483cfebe22dee60cf02538740b64399bbb00b34541387049ae2f8cb",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/TCG_BackBurner_BTC_M5_Research.mq5",
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5"
+    ],
+    "sha256": "f172693762f7a2cc03313bb7bb6825f9e70c5f56610902f2bff6e3bd096815e9",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.01"
+    ],
+    "includes": [
+      "<Trade/Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/NY4H_P12_Checks.mq5"
+    ],
+    "sha256": "11eebcb5d7571f15e95c05322fdb2ebd30477272001d3c2489e799fcc5b519bb",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"NY4H_P12_Rules.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/NY4H_P12_Research.mq5",
+      "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/NY4H_P12_Research.mq5"
+    ],
+    "sha256": "0893aefb8b5873b385f148e451705ff590006997c9fe230e9430d327da861937",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.10"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r",
+      "\"NY4H_P12_Rules.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/BTCUSD_Scalp_Bias_EA.original.mq5",
+      "ea/originals/BTCUSD_Scalp_Bias_EA.original.mq5"
+    ],
+    "sha256": "7996b0c606d950657c81df68b35edc0cea1827ff91a2f6a39d724209f209c171",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "3.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/NY_4H_Range_5M_Reentry_EA.original.mq5",
+      "ea/originals/NY_4H_Range_5M_Reentry_EA.original.mq5"
+    ],
+    "sha256": "ed936f69cfc65747ea0801b87a2671e0bcee26e034e2f44154f14f83021dafe9",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/PivotEmaRsiScalper_v148.original.mq5",
+      "ea/originals/PivotEmaRsiScalper_v148.original.mq5"
+    ],
+    "sha256": "7e39f235ca1194b292a1fe04df91b4994327d837e79f1774e23de766675a1d31",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.48"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>"
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/BTCBias_Rulebook_V2.mq5"
+    ],
+    "sha256": "a0c9c863ad9b872d0e4d5bc4f745791e6f246084b21b0ea13fbcc0064661e1ee",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [
+      "2.00"
+    ],
+    "includes": [
+      "\"UpgradeEngine.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/BackBurner_Rulebook_V2.mq5"
+    ],
+    "sha256": "5a0223bd5c0cd3cb59f6ecbc6db07f8b9e0026fa6a893886ba1fd27ca3ec1000",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [
+      "2.00"
+    ],
+    "includes": [
+      "\"UpgradeEngine.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/NY4H_Rulebook_V2.mq5"
+    ],
+    "sha256": "2ddb8ec28a6aafefc41171c2fffcc4527bb9b45ec435aeb10ade1434d13c6753",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [
+      "2.00"
+    ],
+    "includes": [
+      "\"UpgradeEngine.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/Pivot_Rulebook_V2.mq5"
+    ],
+    "sha256": "bbfeaae73e594b5d7d3d5e29dd6534724550495fb09692644922f329d4095480",
+    "kind": "script/test",
+    "working_area": false,
+    "version": [
+      "2.00"
+    ],
+    "includes": [
+      "\"UpgradeEngine.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/RulebookChecks.mq5"
+    ],
+    "sha256": "42b556a2b10c4815d468fd869886113480f0de53941b03b9c6f3794cf7497567",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"RulebookMath.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/chart-view/ExportChartBars.mq5"
+    ],
+    "sha256": "a5e16bd06ac08b1df89a8b72219b50a8fe03a4f28c17d907eb1a1c0fcacabbab",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/chart-view/ExportChartContext.mq5"
+    ],
+    "sha256": "68689d7b5ee646b9c732e5ed3f73f8286015310f50efecd6dcecf544e3fe1d37",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": []
+  },
+  {
+    "paths": [
+      "review/families-v1/pre-polish/H4RangeReclaim_v1_00.mq5"
+    ],
+    "sha256": "49ba45bf38954ebf35fd8c4cdbcd7154778d03ee250f87553b1a141435e9a1cb",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "review/families-v1/pre-polish/PivotReactionContinuation_v1_00.mq5"
+    ],
+    "sha256": "ac5e79be8af4841d3b3d05c83fdcf03fb74106caaa3980dae040318122bc3ff9",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/polished-families/20261215T181838233888Z/source/H4RangeReclaim_v1_00.mq5",
+      "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4RangeReclaim_v1_00.mq5",
+      "backtests/polished-families/20261215T181453050429Z/source/H4RangeReclaim_v1_00.mq5",
+      "ea/families_v1/H4RangeReclaim_v1_00.mq5"
+    ],
+    "sha256": "3c0f2ecf9cbf9b0825ce134aef132a9bfdd74eaba99f32acb759b7df4d013591",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/polished-families/20261215T181838233888Z/source/PivotReactionContinuation_v1_00.mq5",
+      "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PivotReactionContinuation_v1_00.mq5",
+      "backtests/polished-families/20261215T181453050429Z/source/PivotReactionContinuation_v1_00.mq5",
+      "ea/families_v1/PivotReactionContinuation_v1_00.mq5"
+    ],
+    "sha256": "81481fa2703e542f0f06fe35304f5d282fefc7b10d324a392c5c588f3cb66d34",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/polished-families/20261215T181838233888Z/h1-neutral-experiment/H4RangeReclaim_H1Neutral.mq5"
+    ],
+    "sha256": "bfec231519b6f87e583e85599afc1fe08cd4e1b8c5bb8c0f983aafc37a664b1e",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/H4RangeReclaim_v1_10.mq5",
+      "ea/H4RangeReclaim_v1_10/H4RangeReclaim_v1_10.mq5"
+    ],
+    "sha256": "a26b16f8e0f2e9c53871b0b7522daf2675f93c243cd4f26331e7c12aa2151f33",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.10"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution_v1_10.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/source/H1DirectionAudit.mq5"
+    ],
+    "sha256": "cf4e27b5d87bb1cba417c06daa45e8a8e7bd9a1e2cadf29b72f5b75955bcb771",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/NY4H_P12_Checks.mq5"
+    ],
+    "sha256": "34b96df4e6b4413b6f6f02e31f65b8e81c825bf9cc1a6ae4e7eb25f610b8a5dd",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "\"NY4H_P12_Rules.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/20261214T120655899391Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T115728430327Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5"
+    ],
+    "sha256": "833eb5538f1d65758dfe57c3e3936ba442ff33100dc825b215472d544a4012a3",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "3.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/20261214T113144391440Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T113101032658Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T112555629030Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+      "backtests/prepared/20261214T112528261633Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5"
+    ],
+    "sha256": "e918e343b88705aee9606aac7874ea5122d7be9193dd5b6c27df080c1ff2889c",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "3.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/20261214T113144391440Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T113101032658Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T112555629030Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T112528261633Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+      "backtests/prepared/20261214T112213705780Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5"
+    ],
+    "sha256": "ff623a771c73fdb4bddd2e615311167a48aa201040e18487ab2e44bfe92e8731",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/20261214T113144391440Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T113101032658Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T112555629030Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T112528261633Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+      "backtests/prepared/20261214T112213705780Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5"
+    ],
+    "sha256": "143c494022262c31b68e859a30fe03a1fe96f1a4fcb922b5d8cd511ef469948d",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.48"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "backtests/prepared/20261214T113144391440Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+      "backtests/prepared/20261214T113101032658Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5"
+    ],
+    "sha256": "9a0821c2e6e2c64beb2528a6fb18678c4e707c2e90c594e7cb1236ec28b541eb",
+    "kind": "EA",
+    "working_area": false,
+    "version": [
+      "1.00"
+    ],
+    "includes": [
+      "<Trade/Trade.mqh>\r",
+      "\"BacktestControls.mqh\"\r"
+    ]
+  },
+  {
+    "paths": [
+      "ea/families_v1/H4RangeReclaim_v1_10.mq5"
+    ],
+    "sha256": "f4666ea487f5a9ea370792543d5664acf60029e040100abd8474a165b420231b",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.10"
+    ],
+    "includes": [
+      "\"Shared_NY_Risk_Execution_v1_10.mqh\""
+    ]
+  },
+  {
+    "paths": [
+      "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5",
+      "ea/current running EA/Scalp_AutoEntry_100USD_EA/Scalp_AutoEntry_100USD_EA.mq5"
+    ],
+    "sha256": "e08833ce31aef1a07a477f973a0dd7b28adbbc456bae05d0e0c9bac20e41a12d",
+    "kind": "EA",
+    "working_area": true,
+    "version": [
+      "1.10"
+    ],
+    "includes": [
+      "<Trade\\Trade.mqh>\r"
+    ]
+  }
+]

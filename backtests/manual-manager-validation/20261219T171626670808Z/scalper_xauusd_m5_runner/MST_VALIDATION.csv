@@ -1,0 +1,91 @@
+server_time,phase,ticket,position_id,sl,tp,detail
+1796950806,MANAGER_INIT,0,0,0.0,0.0,0
+1796951106,FIXTURE_ENTRY,2,2,0.0,0.0,BUY
+1796951106,PROTECTED,2,2,0.0,0.0,initial protection observed
+1796951106,LEVELS,2,2,3687.59,0.0,broker position readback
+1796951140,FIXTURE_EXIT,2,2,3687.59,0.0,position closed by tester broker
+1796951200,FIXTURE_ENTRY,4,4,0.0,0.0,BUY
+1796951200,PROTECTED,4,4,0.0,0.0,initial protection observed
+1796951200,LEVELS,4,4,3686.15,0.0,broker position readback
+1796951244,TP1_LATCH,4,4,3686.15,0.0,manager confirmed milestone
+1796951697,FIXTURE_EXIT,4,4,3686.15,0.0,position closed by tester broker
+1796951757,FIXTURE_ENTRY,6,6,0.0,0.0,BUY
+1796951757,PROTECTED,6,6,0.0,0.0,initial protection observed
+1796951757,LEVELS,6,6,3682.68,0.0,broker position readback
+1796951763,FIXTURE_EXIT,6,6,3682.68,0.0,position closed by tester broker
+1796951823,FIXTURE_ENTRY,8,8,0.0,0.0,BUY
+1796951823,PROTECTED,8,8,0.0,0.0,initial protection observed
+1796951823,LEVELS,8,8,3683.42,0.0,broker position readback
+1796952008,FIXTURE_EXIT,8,8,3683.42,0.0,position closed by tester broker
+1796952068,FIXTURE_ENTRY,10,10,0.0,0.0,BUY
+1796952068,PROTECTED,10,10,0.0,0.0,initial protection observed
+1796952068,LEVELS,10,10,3681.6,0.0,broker position readback
+1796952073,FIXTURE_EXIT,10,10,3681.6,0.0,position closed by tester broker
+1796952133,FIXTURE_ENTRY,12,12,0.0,0.0,BUY
+1796952133,PROTECTED,12,12,0.0,0.0,initial protection observed
+1796952133,LEVELS,12,12,3681.38,0.0,broker position readback
+1796952158,TP1_LATCH,12,12,3681.38,0.0,manager confirmed milestone
+1796952679,FIXTURE_EXIT,12,12,3681.38,0.0,position closed by tester broker
+1796952739,FIXTURE_ENTRY,14,14,0.0,0.0,BUY
+1796952739,PROTECTED,14,14,0.0,0.0,initial protection observed
+1796952739,LEVELS,14,14,3677.96,0.0,broker position readback
+1796952739,FIXTURE_EXIT,14,14,3677.96,0.0,position closed by tester broker
+1796952799,FIXTURE_ENTRY,16,16,0.0,0.0,BUY
+1796952799,PROTECTED,16,16,0.0,0.0,initial protection observed
+1796952799,LEVELS,16,16,3673.7,0.0,broker position readback
+1796952818,TP1_LATCH,16,16,3673.7,0.0,manager confirmed milestone
+1796952961,LEVELS,16,16,3673.99,0.0,broker position readback
+1796953030,LEVELS,16,16,3674.22,0.0,broker position readback
+1796953364,FIXTURE_EXIT,16,16,3674.22,0.0,position closed by tester broker
+1796953424,FIXTURE_ENTRY,18,18,0.0,0.0,BUY
+1796953424,PROTECTED,18,18,0.0,0.0,initial protection observed
+1796953424,LEVELS,18,18,3672.9,0.0,broker position readback
+1796953427,FIXTURE_EXIT,18,18,3672.9,0.0,position closed by tester broker
+1796953487,FIXTURE_ENTRY,20,20,0.0,0.0,BUY
+1796953487,PROTECTED,20,20,0.0,0.0,initial protection observed
+1796953487,LEVELS,20,20,3672.17,0.0,broker position readback
+1796953500,FIXTURE_EXIT,20,20,3672.17,0.0,position closed by tester broker
+1796953560,FIXTURE_ENTRY,22,22,0.0,0.0,BUY
+1796953560,PROTECTED,22,22,0.0,0.0,initial protection observed
+1796953560,LEVELS,22,22,3670.73,0.0,broker position readback
+1796953595,FIXTURE_EXIT,22,22,3670.73,0.0,position closed by tester broker
+1796953655,FIXTURE_ENTRY,24,24,0.0,0.0,BUY
+1796953655,PROTECTED,24,24,0.0,0.0,initial protection observed
+1796953655,LEVELS,24,24,3670.64,0.0,broker position readback
+1796953659,FIXTURE_EXIT,24,24,3670.64,0.0,position closed by tester broker
+1796953719,FIXTURE_ENTRY,26,26,0.0,0.0,BUY
+1796953719,PROTECTED,26,26,0.0,0.0,initial protection observed
+1796953719,LEVELS,26,26,3667.27,0.0,broker position readback
+1796953762,FIXTURE_EXIT,26,26,3667.27,0.0,position closed by tester broker
+1796953822,FIXTURE_ENTRY,28,28,0.0,0.0,BUY
+1796953822,PROTECTED,28,28,0.0,0.0,initial protection observed
+1796953822,LEVELS,28,28,3665.66,0.0,broker position readback
+1796953827,FIXTURE_EXIT,28,28,3665.66,0.0,position closed by tester broker
+1796953887,FIXTURE_ENTRY,30,30,0.0,0.0,BUY
+1796953887,PROTECTED,30,30,0.0,0.0,initial protection observed
+1796953887,LEVELS,30,30,3670.12,0.0,broker position readback
+1796953891,FIXTURE_EXIT,30,30,3670.12,0.0,position closed by tester broker
+1796953951,FIXTURE_ENTRY,32,32,0.0,0.0,BUY
+1796953951,PROTECTED,32,32,0.0,0.0,initial protection observed
+1796953951,LEVELS,32,32,3669.27,0.0,broker position readback
+1796953979,TP1_LATCH,32,32,3669.27,0.0,manager confirmed milestone
+1796954020,FIXTURE_EXIT,32,32,3669.27,0.0,position closed by tester broker
+1796954080,FIXTURE_ENTRY,34,34,0.0,0.0,BUY
+1796954080,PROTECTED,34,34,0.0,0.0,initial protection observed
+1796954080,LEVELS,34,34,3669.19,0.0,broker position readback
+1796954114,FIXTURE_EXIT,34,34,3669.19,0.0,position closed by tester broker
+1796954174,FIXTURE_ENTRY,36,36,0.0,0.0,BUY
+1796954174,PROTECTED,36,36,0.0,0.0,initial protection observed
+1796954174,LEVELS,36,36,3665.19,0.0,broker position readback
+1796954207,FIXTURE_EXIT,36,36,3665.19,0.0,position closed by tester broker
+1796954267,FIXTURE_ENTRY,38,38,0.0,0.0,BUY
+1796954267,PROTECTED,38,38,0.0,0.0,initial protection observed
+1796954267,LEVELS,38,38,3664.51,0.0,broker position readback
+1796954274,FIXTURE_EXIT,38,38,3664.51,0.0,position closed by tester broker
+1796954334,FIXTURE_ENTRY,40,40,0.0,0.0,BUY
+1796954334,PROTECTED,40,40,0.0,0.0,initial protection observed
+1796954334,LEVELS,40,40,3664.09,0.0,broker position readback
+1796954410,TP1_LATCH,40,40,3664.09,0.0,manager confirmed milestone
+1796954535,LEVELS,40,40,3664.3,0.0,broker position readback
+1796954556,LEVELS,40,40,3664.53,0.0,broker position readback
+1796954754,FIXTURE_EXIT,40,40,3664.53,0.0,position closed by tester broker

@@ -1,0 +1,115 @@
+{
+  "scope": "Code and saved inputs reviewed; no validation dataset frozen and no backtest run.",
+  "files": [
+    {
+      "path": "indicators/current running indicator/NY4H_M5_RangeVisual/NY4H_M5_RangeVisual.mq5",
+      "bytes": 29671,
+      "sha256": "51ec3f7b8fdef4ec629a94857f7f593153aa52542150c98af550414e8d2c1b80"
+    },
+    {
+      "path": "indicators/current running indicator/BTC_Scalp_Readiness_Sample/BTC_Scalp_Readiness_Sample.mq5",
+      "bytes": 5374,
+      "sha256": "d51232809a0851d577fcd12aedccc1b6b806a29b20ab34b3077bc56444b5cf37"
+    },
+    {
+      "path": "indicators/current running indicator/Pivot_Points_Scalp_Pro/Pivot_Points_Scalp_Pro.mq5",
+      "bytes": 23368,
+      "sha256": "d7d986502521ecac1bf0271cda25b11c42b9328832dd61dca0071b217b8f13f0"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_1R_Room_Check/Scalp_1R_Room_Check.mq5",
+      "bytes": 92529,
+      "sha256": "1ce490f4c1bb89fac714c212d13eeeac769cef62dd574b117f39769803746ab1"
+    },
+    {
+      "path": "indicators/current running indicator/SuperScalp_Pro_Mode1_Signals/SuperScalp_Pro_Mode1_Signals.mq5",
+      "bytes": 16297,
+      "sha256": "e6bd2728641944d4d55c0540d04918f62a818eda2f3dd12e06e7bbbab2d07d1c"
+    },
+    {
+      "path": "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.mq5",
+      "bytes": 30217,
+      "sha256": "50d8a1eb27c30e9e24eb08dac71849ad86d4773a95a20ee262fb5ad462ce1b3f"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.mq5",
+      "bytes": 47066,
+      "sha256": "d35362dd97320ea23dc189beae944d8bb190ca6d5adbc1757fafe41a92697075"
+    },
+    {
+      "path": "indicators/current running indicator/D1_H4_M15_RangeOverlay/D1_H4_M15_RangeOverlay.mq5",
+      "bytes": 9374,
+      "sha256": "006c98d43529100aa0979eb49b0390c7c9e85e0abf59bb72204535ad04da52c7"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_MultiSymbol_Scanner/presets/Preset_ScalpScanner_7SYMBOL_DEMO.set",
+      "bytes": 1258,
+      "sha256": "28656d72def169bc0c4553e04c2f8ac642af27703206a6c4e02899b08f7a62b6"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_MultiSymbol_Scanner/presets/Preset_ScalpScanner_FX.set",
+      "bytes": 1219,
+      "sha256": "e6d310361814aa053b7c0ea74e92b2c2b6ad175430e94f41dbab5de259d457db"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_MultiSymbol_Scanner/presets/Preset_ScalpScanner_XAUUSD.set",
+      "bytes": 1167,
+      "sha256": "6800acf970203f89467e3370418b8ebe05dca610ce744cb33ee3e63ef2698d2d"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_MultiSymbol_Scanner/presets/SavedProfile_P1144985_live_chart08.set",
+      "bytes": 2274,
+      "sha256": "8a64ec01a9fd86191e00973c0b4b6465ddb08ef73bdd170a3834624a6a0f9ee7"
+    },
+    {
+      "path": "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/presets/SavedProfile_P1144985_live_chart08.set",
+      "bytes": 1284,
+      "sha256": "68a1e4e75bbaaf68fac95b5a0447414eec0647131081618ba9d700641ae7595b"
+    },
+    {
+      "path": "indicators/current running indicator/SuperScalp_Pro_Mode1_Signals/presets/SavedProfile_P1144985_live_chart07.set",
+      "bytes": 1570,
+      "sha256": "1eadd709b417c86d10249a864f4bddc094d95993e5ef7cd5cf3151fbdaa4d226"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_1R_Room_Check/presets/Scalp_1R_Room_Check.set",
+      "bytes": 3232,
+      "sha256": "2c378f9a5952760ac522735125594a9bc28f63fce3ceccbfea73dd4772650ed6"
+    },
+    {
+      "path": "indicators/current running indicator/Scalp_1R_Room_Check/presets/SavedProfile_P1144985_live_chart05.set",
+      "bytes": 3766,
+      "sha256": "ad0ce02b21feac7a2c3541f16d6f6dc61e3507fe0161b301b07b676b5d2ce956"
+    },
+    {
+      "path": "indicators/current running indicator/Pivot_Points_Scalp_Pro/presets/Pivot_Points_Scalp_Pro.set",
+      "bytes": 1546,
+      "sha256": "5ebfbc57349d769852de4c713075b7093bb15cccedb8f6ede86534cb2f9dbe03"
+    },
+    {
+      "path": "indicators/current running indicator/Pivot_Points_Scalp_Pro/presets/SavedProfile_P1144985_live_chart04.set",
+      "bytes": 1704,
+      "sha256": "aada37634f700858523c950bed251c9076e4d5128c75185d839974f8ee8afd63"
+    },
+    {
+      "path": "indicators/current running indicator/BTC_Scalp_Readiness_Sample/presets/BTC_Scalp_Readiness_Sample.set",
+      "bytes": 84,
+      "sha256": "310b77c8ddaa07eb8b16a5d38079a04950bbfa1fce72b167fe34da2b57c38aae"
+    },
+    {
+      "path": "indicators/current running indicator/BTC_Scalp_Readiness_Sample/presets/SavedProfile_P1144985_live_chart04.set",
+      "bytes": 338,
+      "sha256": "eb68f7f0f7e09187c7f8d1f7b573ba895816547d40e0026988d5e946d00e4060"
+    },
+    {
+      "path": "indicators/current running indicator/NY4H_M5_RangeVisual/presets/SavedProfile_P1144985_live_chart01.set",
+      "bytes": 1408,
+      "sha256": "0404912494c10ae03d889fbde4606494540383fc747b2794c28e3ecb78c68ab0"
+    },
+    {
+      "path": "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5",
+      "bytes": 68979,
+      "sha256": "e08833ce31aef1a07a477f973a0dd7b28adbbc456bae05d0e0c9bac20e41a12d"
+    }
+  ]
+}

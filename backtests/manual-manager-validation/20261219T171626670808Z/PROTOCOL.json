@@ -1,0 +1,1006 @@
+{
+  "classification": "FUNCTIONAL_FIXTURE_VALIDATION_NOT_STRATEGY_PROFITABILITY",
+  "suite": "scalper",
+  "symbol": "per-case (see cases)",
+  "period": "per-case (see cases)",
+  "from_broker": "2026.12.11",
+  "to_broker_exclusive": "2026.12.12",
+  "model": 4,
+  "deposit_usd": 10000,
+  "leverage": "1:100",
+  "execution_delay_ms": 0,
+  "native_fees": "broker tester settings; no extra synthetic fee/spread stress in this suite",
+  "fixture_volume": 0.1,
+  "sources": {
+    "v201": {
+      "MST2_Policy.mqh": "024ef0f5c2e093a8b6c01a5022006d895a7d94c30203c2df8996e62d3624cf64",
+      "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+      "Manager.mq5": "5e1e941dbc352afa44efae72b9cedc6f41abac8d001489e9217fc522def9dcd5",
+      "HarnessBody.mqh": "f6f04e3830cc5f31bfa86fbf820709e728f5e1209ff167552058264dd92ac03f",
+      "Validation.mq5": "db6dc6e4695542c476bb36ce414aa3a29cf565e28ff1875677f4c3daacc6223f",
+      "compile.log": "b4a087775bb99a185c902426e36c437419d2f8a0816eabd3f249f0eb815455b9",
+      "Validation.ex5": "cd35fd3dc26bd7ed1c6772a7f0619f2e217a2f44db7e294ff02bbb835c617fe0"
+    },
+    "v202": {
+      "MST2_Policy.mqh": "77550edfc6d7d9dc0cbef86966e4917ee306a485dd5e99a547ca3d36129c4c16",
+      "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+      "Manager.mq5": "966175010a4eb13a23aa8fbde4f8ac0a152c22ed60f31f14e7400751fa698f9f",
+      "HarnessBody.mqh": "f6f04e3830cc5f31bfa86fbf820709e728f5e1209ff167552058264dd92ac03f",
+      "Validation.mq5": "db6dc6e4695542c476bb36ce414aa3a29cf565e28ff1875677f4c3daacc6223f",
+      "compile.log": "5d7624ce0e3e4833149ad84d018655e428f229ea9be96815a6ba33f7e3f4a8fe",
+      "Validation.ex5": "b4da141b20bfad2a5983107db8616e597d932ef220315b6b05fe74f5509f66c2"
+    }
+  },
+  "cases": [
+    [
+      "scalper_eurusd_m5_hard",
+      "v202",
+      {
+        "TestSide": 1,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_xauusd_m5_hard",
+      "v202",
+      {
+        "TestSide": 1,
+        "__symbol": "XAUUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_btcusd_m5_hard",
+      "v202",
+      {
+        "TestSide": 1,
+        "__symbol": "BTCUSD",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_eurusd_m5_runner",
+      "v202",
+      {
+        "TestSide": 1,
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_xauusd_m5_runner",
+      "v202",
+      {
+        "TestSide": 1,
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "TestRequireLatch": true,
+        "__symbol": "XAUUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_eurusd_m5_sell",
+      "v202",
+      {
+        "TestSide": -1,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_xauusd_m5_sell",
+      "v202",
+      {
+        "TestSide": -1,
+        "__symbol": "XAUUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_eurusd_m5_adopted",
+      "v202",
+      {
+        "TestScenario": 4,
+        "InpAdoptExisting": true,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_xauusd_m5_adopted",
+      "v202",
+      {
+        "TestScenario": 4,
+        "InpAdoptExisting": true,
+        "TestHoldSeconds": 300,
+        "__symbol": "XAUUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_eurusd_m5_fallback",
+      "v202",
+      {
+        "TestScenario": 0,
+        "TestCalcFailure": 1,
+        "TestSeedWithSL": true,
+        "TestSeedSLDistance": 0.01,
+        "TestExpectedExtraCash": 0,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 300,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_xauusd_m5_fallback",
+      "v202",
+      {
+        "TestScenario": 0,
+        "TestCalcFailure": 1,
+        "TestSeedWithSL": true,
+        "TestSeedSLDistance": 4.0,
+        "TestExpectedExtraCash": 0,
+        "TestMaxPositions": 1,
+        "TestHoldSeconds": 300,
+        "__symbol": "XAUUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ],
+    [
+      "scalper_eurusd_m5_partial",
+      "v202",
+      {
+        "InpTargetMode": 1,
+        "InpEnableTrailAfterTP1": true,
+        "InpPartialPctAtTP1": 50,
+        "TestRequireLatch": true,
+        "TestRequirePartial": true,
+        "__symbol": "EURUSD-VIP",
+        "__period": "M5",
+        "__from": "2026.12.11",
+        "__to": "2026.12.12"
+      }
+    ]
+  ],
+  "scope": "Production manager source unchanged. Event names renamed by wrapper. Tester-only OrderCalcProfit and quote hooks support explicit error injection. Reinitialization fixture resets volatile caches and retains GVs; not an OS crash test.",
+  "terminal_isolation": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_VALIDATION_20261219T171626670808Z",
+  "live_terminal_modified": false,
+  "dataset_files": {
+    "bases/VTMarkets-Demo/symbols/selected-1144985.dat": {
+      "bytes": 1470058,
+      "sha256": "dd2d11edd80577291578446999f5bc841546a25cb90b2fe6f09a8bd26dda4074"
+    },
+    "bases/VTMarkets-Demo/symbols/selected-1424366.dat": {
+      "bytes": 18210,
+      "sha256": "55124131df42fa1650d69ce7c43b883faf15b2e9bb5d81291ceaf75bdaf726e0"
+    },
+    "bases/VTMarkets-Demo/symbols/symbols-1144985.dat": {
+      "bytes": 667648,
+      "sha256": "88d0dba498debc05c667d01217a3526ccc35db6242f7a6225db87a10bb92a156"
+    },
+    "bases/VTMarkets-Demo/symbols/symbols-1424366.dat": {
+      "bytes": 671744,
+      "sha256": "ed586f7b5f4baa3b799310f4e4d0bffec7957305f5cab88385d821da0629ab79"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202402.tkc": {
+      "bytes": 3619804,
+      "sha256": "81842b7c558df9ccbb87bbba5c4d7be989b698d8604663e4d8347cf8348e785e"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202403.tkc": {
+      "bytes": 33286443,
+      "sha256": "3f8fe054c8739eae677c4902feacff4ead3398e89a3631e3a381e96f7e1a81dc"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202404.tkc": {
+      "bytes": 26356779,
+      "sha256": "2198a162e301093e07acf8a0a4e5d1d437ac926b028d15738515c072a04d6e9a"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202405.tkc": {
+      "bytes": 18653017,
+      "sha256": "22f240d697e698a9d06651019a81aaa563922bdfd666dd94f826fc037d346f75"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202406.tkc": {
+      "bytes": 10670533,
+      "sha256": "b8ce6ae61be431c7cc533178e9a118cdf70736aaa5eccc932d860a2549ced953"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202407.tkc": {
+      "bytes": 18463010,
+      "sha256": "618c538ba9dfea14bc8ec4731d3be9754af0f2582822e4732e7de5543447e080"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202408.tkc": {
+      "bytes": 22973152,
+      "sha256": "696c3bd61ef5b57aff40c5110ce298a8e5742e738e67dd81f5ae124a46877a7a"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202409.tkc": {
+      "bytes": 13876786,
+      "sha256": "0c58c729c79efe01fdb67434be8b94b108ef8d2ee916b0c3a950c0e64d0415b3"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202410.tkc": {
+      "bytes": 17201270,
+      "sha256": "bfcb1b769a01940246e1cdf069e97491aaed0142b7710b6799c5edf92d797a6a"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202411.tkc": {
+      "bytes": 43064453,
+      "sha256": "a436c0cc8741df63f607171ff48cc21a55298bda5e3fb5765b630dcb982c01e6"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202412.tkc": {
+      "bytes": 42305006,
+      "sha256": "ac075e1f808ef2005ec67c31fc00a13656188e25003df174ba2e01b147d4c668"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202501.tkc": {
+      "bytes": 36820218,
+      "sha256": "c361d06c1875c3ccbdad065f9673ee38b9997bc4992967292886d67a83d0c2b0"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202502.tkc": {
+      "bytes": 32238648,
+      "sha256": "972ddab9c165e37fafd651cadd3c83f4f4a64480e09181c1118def04e4845d37"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202503.tkc": {
+      "bytes": 36241505,
+      "sha256": "43cc6a3c87298454145c10bb270d607e5436c2acefd927dc24d80ce2ff83af4a"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202504.tkc": {
+      "bytes": 28715689,
+      "sha256": "9bdb35a5cf6ba1543574e8f743e99d1d3181c5aef0028284d2d73d512579802b"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202505.tkc": {
+      "bytes": 34384694,
+      "sha256": "8c386a1ba9bf8d55a07191eba96e8189d6dc0a616acacac8163969fee6eeacb8"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202506.tkc": {
+      "bytes": 43280668,
+      "sha256": "efffa2cddaae2dd5d207232c0c041e63166ee92ed378a4f26ee45409c10c8605"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202507.tkc": {
+      "bytes": 33775818,
+      "sha256": "39b60e341d61e9d4c0fcc45c4e0dae7668e3a82bf62bba89254c9cb8e8411576"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202508.tkc": {
+      "bytes": 37523853,
+      "sha256": "c2d8f72822e449a456b1823da5ee3f9d981fc1c98aa02adb703211e3d2d190b7"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202509.tkc": {
+      "bytes": 26623999,
+      "sha256": "f46959322e91e91994cbe72cd3b1b575c93c29d390cec3b557023733c8af3ed0"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202510.tkc": {
+      "bytes": 43025739,
+      "sha256": "9d3449033d75839d360bd48dc77c0d48bb8a5332df6b41d642a76e2043aaf1f9"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202511.tkc": {
+      "bytes": 50865112,
+      "sha256": "2f5ba913ecf024911d853720073f3b79f47edd3feed9bdd6ade5ae7c704e4c95"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202512.tkc": {
+      "bytes": 42697162,
+      "sha256": "267d0dbc952bf6614ae0753333052d90e45bc3e4feaf3fbbf688202d3a799061"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202601.tkc": {
+      "bytes": 33824712,
+      "sha256": "815551517e25973b7a5f1db4595188a074b34d25b78ba84d9d436d2f54a17973"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202602.tkc": {
+      "bytes": 53331965,
+      "sha256": "2bcfca4e4fc70b6d660b896ff95caea7ff3b1a63de210094d1beb50286d75dcc"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202603.tkc": {
+      "bytes": 47047903,
+      "sha256": "740fd16a4594d6cf0a05a8545d5087864b686914a6d1469a412560a0dc4f728b"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202604.tkc": {
+      "bytes": 33462704,
+      "sha256": "e610ca1b457347d0fd7d4869a77cad88f59bc6b723da40f9147a4f5a4e55c41f"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202605.tkc": {
+      "bytes": 27132832,
+      "sha256": "06bb82c025429180ace6302b2c6f946515aeef86860496f3b3aed34e116408bb"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202606.tkc": {
+      "bytes": 45151531,
+      "sha256": "3ce54be93df6a1ecc38d2ca7a76add52007c5ebdf4691f23a7f2eeda59e6961d"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202607.tkc": {
+      "bytes": 28807297,
+      "sha256": "6c1d1962b18770a23540da4593ddaa4906d3ed9f39af979cfcaa610728352aa8"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202608.tkc": {
+      "bytes": 28632688,
+      "sha256": "06acd9209b996b972d00dfc1578d62d8e37b4f2502ff9fad437e5a97ddaccae0"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202609.tkc": {
+      "bytes": 31262455,
+      "sha256": "0e9ff02bbdca6262654a624ab1b5862e948a63a8b0bae7c6df4c4af299e82ad9"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202610.tkc": {
+      "bytes": 37774640,
+      "sha256": "3cf64d864b20829a7dd5336aacb42291cb71e46d1bbffe88cfa893e8ff3c608c"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202611.tkc": {
+      "bytes": 91191494,
+      "sha256": "5e1994b6577fe3dbadbbdf9c630698b2be0d1fd664ee46d029cfb95a9fd8f678"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/202612.tkc": {
+      "bytes": 103745323,
+      "sha256": "c7756c5ed1b72640f5bd852fca3db61a86ba700a6a730591632ea85c15348b59"
+    },
+    "bases/VTMarkets-Demo/ticks/BTCUSD/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "a2ae64d8cc227c64649fbc108ded6937c2c911fb977e8f871f02ecb4f3f4a908"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202412.tkc": {
+      "bytes": 30521934,
+      "sha256": "670c54b3eb9cda9c6b76b7c624e2c5753b14cf074a066b8334a0a38842321be9"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202501.tkc": {
+      "bytes": 27355910,
+      "sha256": "807396ddbd061191bdd25186d24444dd3483d0bd559872b303c8a51d9ec3bf81"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202502.tkc": {
+      "bytes": 28322260,
+      "sha256": "c79c67c9d3137e9846d79abfbe2018e8681c0ffd14177d168b11b072d2a1470c"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202503.tkc": {
+      "bytes": 30018131,
+      "sha256": "f33a96fcf45facac38c350ba34b011d9deaf0ffe74df497cb1c1cc0c627ccdd0"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202504.tkc": {
+      "bytes": 29873788,
+      "sha256": "f642834605a025b736003852cf916aa6f43d5bc16c7ba9913627a0a4df36033d"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202505.tkc": {
+      "bytes": 38190112,
+      "sha256": "c9ac00729cad3e411909093bebc4e42328a4e941e0e543584ec392d9f8713626"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202506.tkc": {
+      "bytes": 38810865,
+      "sha256": "e0c606d1366a46cc704be13376e3e016cb987487ad14842abf163b80aa107644"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202507.tkc": {
+      "bytes": 38913836,
+      "sha256": "c7347b822d71a740d89a2b69db8c0b5377d64318f6c0b80de987b629fe99ca3f"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202508.tkc": {
+      "bytes": 44194456,
+      "sha256": "1a6286170b9116a03cb6771dd53feff397b42f7d37e957d792f473616d2f26f5"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202509.tkc": {
+      "bytes": 28620627,
+      "sha256": "91daabc6653de3df21b44cc18316d6fa6d23c5994cf54a7f0169650e4c926c84"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202510.tkc": {
+      "bytes": 40855583,
+      "sha256": "03993c4cd3083f5852ca5ac8b2251ed2ea004f29f1e561ff09346486ba97cf9f"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202511.tkc": {
+      "bytes": 39310078,
+      "sha256": "5c9baa6e57961be466c127c598adc19f02cdb0d00b6cf61e42aa47987917b72f"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202512.tkc": {
+      "bytes": 29458627,
+      "sha256": "152b336c9bc65e6c8b322a90be42bf9800c2a9fae16cc05c45acb9d9285203ad"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202601.tkc": {
+      "bytes": 25969213,
+      "sha256": "c8a8e5762482b4a2f3f1208d9f7c2db0f394b3d6384222ed050700fc8c4fdc15"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202602.tkc": {
+      "bytes": 37054318,
+      "sha256": "9a181f417a78f318c73bf187e6a4fe8ec95f6a2addbe532320a1aba50ddfdb62"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202603.tkc": {
+      "bytes": 32966857,
+      "sha256": "edd5dcb7966b9a9d1b95b1936f80306f72231519c5783e3abc1a438bcdf487fb"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202604.tkc": {
+      "bytes": 25116799,
+      "sha256": "e6072473218b0972b01b8ba17243e4d952d46c2da7a8225c31691055dd53f429"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202605.tkc": {
+      "bytes": 20329489,
+      "sha256": "91850ed401065e0c283f968ca497b017ef96335493685f3091b464e10288adf1"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202606.tkc": {
+      "bytes": 32170145,
+      "sha256": "38f589f30e41ef61109dde2b10ff938b9a48cffddd250d52dec9c2d6a8d3fe9a"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202607.tkc": {
+      "bytes": 24288399,
+      "sha256": "cb0714da71838a627e919362abda398546a17c1e8b954c4547d0c723901ce0ca"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202608.tkc": {
+      "bytes": 25046453,
+      "sha256": "76f8870bb34f0c63e461aab28f7e9f1a36570bc133f3c9086ae83278a5da30f2"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202609.tkc": {
+      "bytes": 31069619,
+      "sha256": "0889ef29414dd584e51822ef679bce016828b5e809cd3e0ef578ea032d5a5fc8"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202610.tkc": {
+      "bytes": 29508286,
+      "sha256": "8c151d7b75abcc17a7496645229eabbc0c5de6946e2c063d3df4ad807ebeb9b1"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202611.tkc": {
+      "bytes": 44972422,
+      "sha256": "dabcd9e07f7054604b1f6893718768d60e912b6d680785456189bc5943424c33"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/202612.tkc": {
+      "bytes": 33245033,
+      "sha256": "76c8efd1c7c1d9068f5e3ec1d463b9cfb1fccb4a0ae265853f4bcf2d42cc2bc3"
+    },
+    "bases/VTMarkets-Demo/ticks/ETHUSD/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "6df0bea271f54b01607cc3526c85dbeb525ca2823e9a82f2f2d756ea7d8c7107"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202501.tkc": {
+      "bytes": 7473852,
+      "sha256": "47581d5f4003112f4891438497dd00b2fbe025f1be148c4b47da548b31431628"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202502.tkc": {
+      "bytes": 6488582,
+      "sha256": "f326ff6e71a2d4ae1dbd7a5bcc06bf4d4a68d912ae230c2cb80e477ec8529ca8"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202503.tkc": {
+      "bytes": 9207199,
+      "sha256": "d12d6702c2e6c0eea661e82b07d075bb3027d02d37600e18c034664ee60942dc"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202504.tkc": {
+      "bytes": 11074235,
+      "sha256": "0e8f5a3f7203af70a89ec7ae71cde5c1f2a03fd207687f4970c984c1364fd9d5"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202505.tkc": {
+      "bytes": 7167361,
+      "sha256": "1e34fa268884d38dba94f69e599b5ee9c0071f147edb3f36ac34b2442ca9d0ee"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202506.tkc": {
+      "bytes": 6027422,
+      "sha256": "24f608c1392320f57badce8ff2fceec65dee27d4bba58d10ae79eaccfd9872ae"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202507.tkc": {
+      "bytes": 6053743,
+      "sha256": "df7198c023a29dad77499ef666734addbe92fcc55d6d84b2b6a65095bf2208e5"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202508.tkc": {
+      "bytes": 5448201,
+      "sha256": "c5d8c41447744e0bf350a8e844a5a29b0fe2ccf44f18bc458f20aabfe602df12"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202509.tkc": {
+      "bytes": 5349181,
+      "sha256": "4f43a56220b2c82e48d80d8bc45d43c1ae6792193289dff053906a6dd8e3b0bd"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202510.tkc": {
+      "bytes": 7516498,
+      "sha256": "a59d9a8084fad65e35e49a791d7663d07500f4df73e26935b2bdb918640d96c2"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202511.tkc": {
+      "bytes": 11476919,
+      "sha256": "8f569a5ab350b351c6547435b9b015a742062e02acfd8f5a8c5c7089f54553ac"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202512.tkc": {
+      "bytes": 8122309,
+      "sha256": "109fcbfaf89ef134e74442e1e9b6e5e4b81ca36a2993257d98a8fd3721e7d914"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202601.tkc": {
+      "bytes": 8922826,
+      "sha256": "53dd1d2d585ebd91da2366264d4239213b60a68ea595e458c6c1ece154d2a974"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202602.tkc": {
+      "bytes": 8643293,
+      "sha256": "4e2e96e922d2d33dbdf96009c6cb4d61fed520cb2721693092ee0a5be0e7fdf1"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202603.tkc": {
+      "bytes": 13550745,
+      "sha256": "0b2d75b97fe1cdf9f5cf1c854c2f923fb80788d06334331fc38c147ac88302c8"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202604.tkc": {
+      "bytes": 10172057,
+      "sha256": "fcf3cff944340301240f6d97d7855196002f637d7468e3206ef6096396f4596b"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202605.tkc": {
+      "bytes": 9048811,
+      "sha256": "7067ea17affe0bd8d620a0a057d1e5e2ae22697ed442ce70a0508cd55560d18d"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202606.tkc": {
+      "bytes": 9311876,
+      "sha256": "d356056328183a5616f3e0312f02aea7680fdeb08ed025f15fecde01d26dd917"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202607.tkc": {
+      "bytes": 9364787,
+      "sha256": "1ee81eaea148dff4ca022e4998270186214e9367cd0e14e31639dc3c49e4a457"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202608.tkc": {
+      "bytes": 7786477,
+      "sha256": "881592b3e6c9c4c691ff7d54e78fd6078a1f50f989cfcd47745b9e70371cf053"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202609.tkc": {
+      "bytes": 8041263,
+      "sha256": "09dd3fb70f1d5368c1110e85d0f4beacc99478702d377e6af8de23f2e80c9a36"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202610.tkc": {
+      "bytes": 5967447,
+      "sha256": "1bbddc4fb8cfb3bb7a0a7981ebf546140511a35fc80777757f671d77e62ba5e7"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202611.tkc": {
+      "bytes": 9178397,
+      "sha256": "a42c3dd712ef2530eaefd7b987772cafd60d033a44f00a72e78f5a29bfede2b3"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/202612.tkc": {
+      "bytes": 11033359,
+      "sha256": "e6687c96fe3f3ef143dc8681f4ffd5aaafd6151aab7c1bf09b8c487c1454acc8"
+    },
+    "bases/VTMarkets-Demo/ticks/EURUSD-VIP/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "73de730073c551a1a3b9b3fb94f71143328a0ba035ff5beb3d62aa8781b590e7"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202402.tkc": {
+      "bytes": 3882517,
+      "sha256": "12c424716a75a9eb14b83230eea3438045e4843b2ed48a555e531fd3d9ddc904"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202403.tkc": {
+      "bytes": 10175283,
+      "sha256": "c8da096aa2d8a5618307b7215d484ed3dd83020fd0bf58995219842659e84c37"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202404.tkc": {
+      "bytes": 12422450,
+      "sha256": "6f391ae034611f77910396cc77b5c3ce9908a92631435602dc7f5e591d2b72e8"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202405.tkc": {
+      "bytes": 13242820,
+      "sha256": "e29a0dfdbb47003d95d20dbba775986143724b043796fdcd026b42e62015fb6b"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202406.tkc": {
+      "bytes": 9839714,
+      "sha256": "dc4a14650b3d38e0bbaa013f0ce56b74174005e8479b7e9aeb0fd5e9f4f39a2f"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202407.tkc": {
+      "bytes": 11491603,
+      "sha256": "e3bb0594a6f2e1b7b6690c26eb7e792c7433d5996c618e304e23f4e08e105367"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202408.tkc": {
+      "bytes": 12248733,
+      "sha256": "09c86dd629b2242ed7eaaf6ed5e914fbb6b34aebd9459c31c6057937be2db944"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202409.tkc": {
+      "bytes": 9262083,
+      "sha256": "8f6715c64acf4c8d3494702cd1b0d2670961a1a414be8732f118ca5d4b382931"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202410.tkc": {
+      "bytes": 10053017,
+      "sha256": "aebfc6bbb1aae17b0ad08e9d2081231e0cecb77b86b7eaefeb5b58d38e5a59bc"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202411.tkc": {
+      "bytes": 9318699,
+      "sha256": "b1e36d99ef85bbbb2ea68c29b653fe7eb7d3b89281e08073487455e70d593492"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202412.tkc": {
+      "bytes": 7622646,
+      "sha256": "cc7e26e90f1566d089f5982c09d73ce4f54553a3923969ec999f814d37c307bc"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202501.tkc": {
+      "bytes": 9289682,
+      "sha256": "bc6b65d6ed8c588ccec3d326639e66d3b8b03dc3ee292d71e478e9b13b6d755c"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202502.tkc": {
+      "bytes": 8053537,
+      "sha256": "d6d688619a4f8742c9b208daf98332f24c160a85136c1401d47e85f143497143"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202503.tkc": {
+      "bytes": 9997931,
+      "sha256": "a38b7aa27933f243401209d470c3d27e3b45ce52467cf2f16ea510fda54890a3"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202504.tkc": {
+      "bytes": 12418672,
+      "sha256": "a2ca793bb72b0e0017cc65ae26af40735e83a4b107550ee66ae8d3ad1a32c44d"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202505.tkc": {
+      "bytes": 7769541,
+      "sha256": "ecb6e2055b6ee0349034a01695f0a782890dcedee32f0c340d3e205a1dc2839d"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202506.tkc": {
+      "bytes": 6352973,
+      "sha256": "b18cf6e2d98afd368e84f434307eb2f115f3381e5893500a49f8f6d743f122af"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202507.tkc": {
+      "bytes": 6857716,
+      "sha256": "d14dc00e2edc5b613b822411eab4bc4f1e3c84e96c7535312f5de6e85a016b80"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202508.tkc": {
+      "bytes": 5954125,
+      "sha256": "b20ce08836c81874219134492745210faf39f5713e760a1ee30daac579998acd"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202509.tkc": {
+      "bytes": 6684941,
+      "sha256": "a64b2f013759f7976c2ffe9944302f1dd7bd8af9a3c33b0bec4a263a3ee4fb11"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202510.tkc": {
+      "bytes": 9704427,
+      "sha256": "4b7e081ec324abb58416de94cd7dd81d677235650861af8769f8c146c4b5049c"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202511.tkc": {
+      "bytes": 15293473,
+      "sha256": "9fddfde496d94ef3ef9ef69673a553d1f4a237afc2e0a8fd9660c49aec0fbdbb"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202512.tkc": {
+      "bytes": 11103857,
+      "sha256": "af691a51912d07debf796aaea042d87f0a48cecb2bf8177efdac0196dc2ecd40"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202601.tkc": {
+      "bytes": 11500211,
+      "sha256": "9d7136428386bce2c23fa9ac510185fdee0cb4aad53045c48f231200b3df4f89"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202602.tkc": {
+      "bytes": 11108295,
+      "sha256": "dfe552c210bd5f8a36ed5c078cbfd0ca82e134a2aab5b1cddacd59c132af414f"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202603.tkc": {
+      "bytes": 16838439,
+      "sha256": "5cbd97d1614b2201b3474424fa8595bb591b5aac542d91dc99491ac465a4913c"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202604.tkc": {
+      "bytes": 13358666,
+      "sha256": "1c86c61fa1c134ab3edf804628a1981b81f33608ca7b8670c322b3fdde7b1b1e"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202605.tkc": {
+      "bytes": 12231115,
+      "sha256": "424112255626d192924a28186e5dafdcc42c8cc50f37bedc6d4b90f44c6a1b10"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202606.tkc": {
+      "bytes": 12419488,
+      "sha256": "10d2ca8a48a6681aa6a29ee7ef1aef528f4bde17da3892c154f1f2024b252933"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202607.tkc": {
+      "bytes": 13043743,
+      "sha256": "5bbbfc34698faa64836642ee2cd7a3aa5d0d9ee8910546040d36618539460466"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202608.tkc": {
+      "bytes": 10773326,
+      "sha256": "186c0a8ec9d583cdd480f543a148e87ddeaa8ba6071ea04e9327cbb755538fa4"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202609.tkc": {
+      "bytes": 11698790,
+      "sha256": "2ae572619f506c49583052fa0fb6a2948828318da6a87e764a379d4ffc161921"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202610.tkc": {
+      "bytes": 8361924,
+      "sha256": "562ada963311e5f659e8006dfbb12720585fd0ce5b4695189cdcdbb5a89b6fc8"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202611.tkc": {
+      "bytes": 11783936,
+      "sha256": "792cbfca4a0d966ca5ff7988506abff9580ee6147489022bd34d72ac6cebf5de"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/202612.tkc": {
+      "bytes": 9261236,
+      "sha256": "3184a9efd8ca38ea5fdbaa5a7faee3b92d758fd0ab723c5978a382d737e69554"
+    },
+    "bases/VTMarkets-Demo/ticks/GBPUSD-VIP/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "c8566acd5939398dda351df85aa5711520b16b8ff5e0ac96c6ad4974647f5413"
+    },
+    "bases/VTMarkets-Demo/ticks/USDCHF-VIP/202612.tkc": {
+      "bytes": 2264033,
+      "sha256": "7b0fd9a5d876dc582795e66efba8ad5805791c30590037f90b76288dcdc44ea7"
+    },
+    "bases/VTMarkets-Demo/ticks/USDCHF-VIP/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "ae80a73a8b95e5f783da4db1eae2893dd95998f8518ad81cabe2d8d54808c877"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202501.tkc": {
+      "bytes": 9427601,
+      "sha256": "42a08f745399da45ad105701d079a7ba6ccaeae3689db774eedf060946dd3a00"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202502.tkc": {
+      "bytes": 9761070,
+      "sha256": "ddd9cf1b9ace1f12d2b6c8cae90a504f7483c45c03ce81f90f1679e7585e8a8c"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202503.tkc": {
+      "bytes": 14422557,
+      "sha256": "9383d6782d00b9de4e0a8bf5ba4e902d452676e6d689f51f4ebc3277222d9ac2"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202504.tkc": {
+      "bytes": 14492644,
+      "sha256": "25a43c8188e19db3b0bd4ab1138eeea27662b46cd9119423d4b79c8de78c5172"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202505.tkc": {
+      "bytes": 9158670,
+      "sha256": "1e7b33550748e86db003c397aa9e728da1a258084ad92186155aeefba685041a"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202506.tkc": {
+      "bytes": 7155182,
+      "sha256": "6b197e5b9946af779f241d77d4f9b14caa5d0e47fa33e499c70f478517013be3"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202507.tkc": {
+      "bytes": 7382798,
+      "sha256": "8026bb3d7028e133c9a60b2b1f5cc54df969bee612ac556249291f2edef1733f"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202508.tkc": {
+      "bytes": 7582953,
+      "sha256": "c5552dae39355794eb6c8e01acac4b091c13781287fe3269f67774e44c7270a2"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202509.tkc": {
+      "bytes": 7297344,
+      "sha256": "bc9b67c5b107174ae1dc0164478a973d01d6a1e5aa66596416a63c89184cf41b"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202510.tkc": {
+      "bytes": 11416972,
+      "sha256": "842ac08fccb7b1af074b407e9dcebf96211ea54c7ab2ff1676af7aaf26591229"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202511.tkc": {
+      "bytes": 16951932,
+      "sha256": "60cc56aa0918642f7e873b1ec5e903a5215670406e64c31317a3f13ee9278fc4"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202512.tkc": {
+      "bytes": 12113696,
+      "sha256": "e71ce445915d50852c446e9873e63c7e7fda027bc46ca8d6e1ca6f02dfd37de6"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202601.tkc": {
+      "bytes": 12050003,
+      "sha256": "48aefbe9105b6bbb33b2898b86682320824985c4b0f2913d3552a3bcc59f7d15"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202602.tkc": {
+      "bytes": 12409585,
+      "sha256": "9fb3b014fbaec81e1da8d7b7c849034bbb85ba9545d44306590bfa429682cb81"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202603.tkc": {
+      "bytes": 14896439,
+      "sha256": "4cec292d74f5719a6d403f405d97bf84d3f3bc0f5fbbad54f3da61246f84e03d"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202604.tkc": {
+      "bytes": 12071897,
+      "sha256": "a63c01231cf9f8744040be42373da00d77ca5c63784f87f539661b329c1ef205"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202605.tkc": {
+      "bytes": 10769844,
+      "sha256": "2fe4118afb280ec94dc2d70f4e8044df73098a200ff8fad13be9440b97db6643"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202606.tkc": {
+      "bytes": 10148655,
+      "sha256": "75ba32ba75e01a84a4bec6d3623ed64bdb6728a02a79ab2899fb91d1b768454d"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202607.tkc": {
+      "bytes": 11969510,
+      "sha256": "2ca0d84d1d278163137181ff2c25b640bbd2127d70f3829a14567bfc9f608f20"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202608.tkc": {
+      "bytes": 11401630,
+      "sha256": "0ab9cc102d6d474f76dbe26ced8ddc1c9e134d9cbc1695b8a42ce3b23be41fc9"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202609.tkc": {
+      "bytes": 14475550,
+      "sha256": "7ec9b44ee1ae08752fdd516f1cf711cb6a85f6736f398a032d413107ebe627ff"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202611.tkc": {
+      "bytes": 12379898,
+      "sha256": "5e7664d143299ae8bd4f5d54336588c71715cd9af6da35cd95490e3201e0a895"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/202612.tkc": {
+      "bytes": 6343739,
+      "sha256": "a68ec10c27d7c5f43facbe8e75c2d8542a9e29fbdf37bcc906e60fdaef92d8ca"
+    },
+    "bases/VTMarkets-Demo/ticks/USDJPY-VIP/ticks.dat": {
+      "bytes": 123312,
+      "sha256": "d3f3f50c3ba6f5402318a44b6a771b94fc74fdab05b3d1505b5ccf35d1bccbd7"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202402.tkc": {
+      "bytes": 3652864,
+      "sha256": "d4a4b1ae25c5e98e66387dbec93f5b6b3c55b755bd9e7a43b6e56f6954d62f2b"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202403.tkc": {
+      "bytes": 14101010,
+      "sha256": "ae75a20fd97d506a002a8c9e9406156f05fe5e888584c3ac6f33ec453c3a30f5"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202404.tkc": {
+      "bytes": 24127887,
+      "sha256": "32ed9eefd6600322d83d08164a62e83f378f0589310e3f0cdd1f30625e244046"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202405.tkc": {
+      "bytes": 21338251,
+      "sha256": "2b761a309fc5c409a73fa00b3554f02ac8c0ca2fd97bacc39706b93831f66b9c"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202406.tkc": {
+      "bytes": 18037589,
+      "sha256": "d4f3a168e920b7e2df9f64176dcb57927547c0c73a32686c84a0368bce8923c0"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202407.tkc": {
+      "bytes": 22266450,
+      "sha256": "ec04a1b3ff31a90f440afe5102d463d3a787d18247efd4985e689cdc3d111d51"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202408.tkc": {
+      "bytes": 20760993,
+      "sha256": "3026c0a3f07b9bac713c24fa2d9300210f7fe457c0dd5110a89baecfacbfcafb"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202409.tkc": {
+      "bytes": 15360846,
+      "sha256": "64e9caa9e5b48bab2f2c26a7e4eb6e22064d15f6609092228b7578d0b04102ef"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202410.tkc": {
+      "bytes": 17235593,
+      "sha256": "5b9f8225873b2a7f17b95614402d57ff9cf164643ce9c30ae4afcb1f0f9dd287"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202411.tkc": {
+      "bytes": 16342415,
+      "sha256": "22248ec7f6bda183504300ee2cbf089ba3738ed2a002a234e77c134a0c3b0c0c"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202412.tkc": {
+      "bytes": 12960457,
+      "sha256": "9bfd7cc26c3f36c18be19695d46f753acfb9e7de67c46ce0eb564dbf92c6afc7"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202501.tkc": {
+      "bytes": 14051804,
+      "sha256": "d1b283b97a148e33050f4cf67ce7f6e2f7790f56e513f8d49ba311eb8b9f93c2"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202502.tkc": {
+      "bytes": 14461262,
+      "sha256": "00834ce94809bd685c3283a53339d78da03227ec178d8d3fa245218b246bf535"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202503.tkc": {
+      "bytes": 15722872,
+      "sha256": "16c6c568652c769ac7022dad73f6936f0e4984220d156120c36208ffad1b7cea"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202504.tkc": {
+      "bytes": 25292977,
+      "sha256": "55f41b53b847ad475fddfcb7db1ff41c6b17d203a99cee900b0212b9103176ff"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202505.tkc": {
+      "bytes": 24251490,
+      "sha256": "5d9744498618df0efc00f98d1d818ab0abedb457e3ca0129b394b178fdbea708"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202506.tkc": {
+      "bytes": 33325830,
+      "sha256": "76b8518c38b0f54d66e8c275c5188c9a0d48822642b06bbbdee32f4a8ba5218e"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202507.tkc": {
+      "bytes": 32905142,
+      "sha256": "a7b481a53584b64555b23cebb8306f9c1eb2637d88bfb668ce0dd3524ec9648c"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202508.tkc": {
+      "bytes": 27767559,
+      "sha256": "34248d50bb4a1e549e2997602ef20e232384e83eb180778444e180039f3118bc"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202509.tkc": {
+      "bytes": 38957477,
+      "sha256": "021b2e7efdd87bc8c3967af62ab7a90f9d4968508b61e21117943b3d7078fff6"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202510.tkc": {
+      "bytes": 71440706,
+      "sha256": "9c942a5b7a9bc27d6952e08d7e76be5c65db2c82c19b49be943e921eff7d967d"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202511.tkc": {
+      "bytes": 54477811,
+      "sha256": "c6afcd6ce95450a86ab7913613f811cbde6f38862410c88633831a8eb829c5e5"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202512.tkc": {
+      "bytes": 61955587,
+      "sha256": "5ea06539bc29b9f0533fac4daeba2a67e9af72545e51419ab9fdfc1197590e3f"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202601.tkc": {
+      "bytes": 72227027,
+      "sha256": "4c48d31b5fb50cee01baeedec4ce774f9ced16e61a0a814767207592f778951a"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202602.tkc": {
+      "bytes": 67210017,
+      "sha256": "14b6841fb3b6ffb2e73e898dba1dcf99c72ca36ce5e95674e35e778f0b33c45f"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202603.tkc": {
+      "bytes": 80832897,
+      "sha256": "0f3252144b7fcd28fa38bfef8b28dc3bc914b2b57007acdd9cd227a2ebc53366"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202604.tkc": {
+      "bytes": 63555810,
+      "sha256": "0959ca11deb75e66608eb5f5650b830d7859ca0c4b0f025977b824f5f0c782fd"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202605.tkc": {
+      "bytes": 58779241,
+      "sha256": "ef59f5258c6f00674c6e306240c5179960063713d210e653b27161f5d2bf6f50"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202606.tkc": {
+      "bytes": 66372480,
+      "sha256": "01d74d9eed0ef5d2efd4ef580a51b11dfb61459962dd5d196f733b6d55d6fe2c"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202607.tkc": {
+      "bytes": 65116219,
+      "sha256": "4d2bc3b6ae8162a267ca32ef1b6916a0f44b5b1da009ff227da8b3a324015632"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202608.tkc": {
+      "bytes": 60827606,
+      "sha256": "b290e0d10adb7948d0a135cb0f23b4d42477c31ed33186282a45d40345c2be52"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202609.tkc": {
+      "bytes": 64015301,
+      "sha256": "feb3867baa4512002f6bb1c2bcd7f5edb9b67c7e515c77981d4ac5cec395cd8a"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202610.tkc": {
+      "bytes": 60417632,
+      "sha256": "8405168eea57026aa5699abcf06b32366f680e51805b6c93d4bbd3b83e0fe192"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202611.tkc": {
+      "bytes": 67382971,
+      "sha256": "ac638bc59efe0dcf3908c0c554dbe138abd28bc307a6ecf178716dc3d0b99bc2"
+    },
+    "bases/VTMarkets-Demo/ticks/XAUUSD-VIP/202612.tkc": {
+      "bytes": 57603371,
+      "sha256": "de5c6115ede512c2399bb7771195c0a05840e25d23b691537342711aad2b43bf"
+    },
+    "bases/VTMarkets-Demo/history/BTCUSD/2024.hcc": {
+      "bytes": 26284041,
+      "sha256": "4f70cf7a9edeb17d6eb3ec217652fe968f6e89902322b02e619bbe3c5a4e28ea"
+    },
+    "bases/VTMarkets-Demo/history/BTCUSD/2025.hcc": {
+      "bytes": 30716124,
+      "sha256": "ca083a033ed4399affbe6423490ee5b2ad42f0c4acd2e1c3e5fde2333f21a26c"
+    },
+    "bases/VTMarkets-Demo/history/ETHUSD/2024.hcc": {
+      "bytes": 26284641,
+      "sha256": "fc88392fa6dac23ffb10c9d4ecb620317a146c23fcab18b7451d95d9f6a8234a"
+    },
+    "bases/VTMarkets-Demo/history/ETHUSD/2025.hcc": {
+      "bytes": 30716664,
+      "sha256": "95751441f2699902e18044eb90912e5654b51ff2f0789dd59b8ea668584c93a9"
+    },
+    "bases/VTMarkets-Demo/history/EURUSD-VIP/2024.hcc": {
+      "bytes": 19364529,
+      "sha256": "803d595d130b6d11a800382b8ac954159e1f43e2298e9c1a76973b81ccfa6034"
+    },
+    "bases/VTMarkets-Demo/history/EURUSD-VIP/2025.hcc": {
+      "bytes": 22386375,
+      "sha256": "cfaee8704812f7e123ae85fa7a8478950e0931b592a78329b815adec03f53897"
+    },
+    "bases/VTMarkets-Demo/history/GBPUSD-VIP/2024.hcc": {
+      "bytes": 19362969,
+      "sha256": "4a22c871ad239e3e9278dadd2328a57a7d195bb8154fba0589c168b34e77ca75"
+    },
+    "bases/VTMarkets-Demo/history/GBPUSD-VIP/2025.hcc": {
+      "bytes": 22369815,
+      "sha256": "75bd05a376019832191e68b644704b52f2699111922725f2d7f49c7726a66063"
+    },
+    "bases/VTMarkets-Demo/history/USDCHF-VIP/2024.hcc": {
+      "bytes": 19359969,
+      "sha256": "c6ea23321775eef67352ca3550b4ce30eb581a35b61260e0186ecfe86220b580"
+    },
+    "bases/VTMarkets-Demo/history/USDCHF-VIP/2025.hcc": {
+      "bytes": 22396035,
+      "sha256": "6d795dbf00b89fdca6c4d188a6b31d06561c43211e03657f9091f96c6db816e6"
+    },
+    "bases/VTMarkets-Demo/history/USDJPY-VIP/2024.hcc": {
+      "bytes": 19360929,
+      "sha256": "6567ea82a257eee87098d32149d063a6292d8e8e762a93d532d64c12d6497b28"
+    },
+    "bases/VTMarkets-Demo/history/USDJPY-VIP/2025.hcc": {
+      "bytes": 22392855,
+      "sha256": "22f137054bc66433ed25ea79396f007b0090c7b76a2c24dfe27cd4e62a21297c"
+    },
+    "bases/VTMarkets-Demo/history/XAUUSD-VIP/2024.hcc": {
+      "bytes": 18395520,
+      "sha256": "156955163c61e7d95834e170d6a742815a65a8c7d641cc0d360512bbee2e89f4"
+    },
+    "bases/VTMarkets-Demo/history/XAUUSD-VIP/2025.hcc": {
+      "bytes": 21283386,
+      "sha256": "e729cf8b40ff2b43a23571531c8eb74e59a03969b5b57ec62b50a45724eaa731"
+    }
+  }
+}

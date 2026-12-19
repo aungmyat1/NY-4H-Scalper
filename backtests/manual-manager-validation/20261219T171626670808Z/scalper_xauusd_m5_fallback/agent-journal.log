@@ -1,0 +1,98 @@
+CS	0	23:54:16.488	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:54:16.488	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 43 / 234 Gb disk, UAC, GMT+6
+CS	0	23:54:16.489	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:54:16.491	Startup	cloud network mode is off
+CS	0	23:54:16.491	Startup	initialization finished
+CS	0	23:54:16.599	127.0.0.1	login (build 6410)
+CS	0	23:54:16.618	Network	38288 bytes of account info loaded
+CS	0	23:54:16.618	Network	1478 bytes of tester parameters loaded
+CS	0	23:54:16.618	Network	21188 bytes of input parameters loaded
+CS	0	23:54:16.620	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:54:16.621	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76898 bytes loaded
+CS	0	23:54:16.623	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:54:16.623	Tester	successfully initialized
+CS	0	23:54:16.623	Network	85 Kb of total initialization data received
+CS	0	23:54:16.623	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:54:16.628	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	23:54:16.629	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	23:54:17.467	History	XAUUSD-VIP: load 5.01 Mb of history data to synchronize in 0:00:00.836
+CS	0	23:54:17.467	History	XAUUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+CS	0	23:54:17.467	Ticks	XAUUSD-VIP: ticks synchronization started
+CS	0	23:54:19.518	Ticks	XAUUSD-VIP: load 3.23 Mb of tick data to synchronize in 0:00:02.046
+CS	0	23:54:19.518	Ticks	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:54:19.567	History	XAUUSD-VIP,M5: history cache allocated for 138122 bars and contains 137916 bars from 2025.01.02 01:00 to 2026.12.10 23:55
+CS	0	23:54:19.567	History	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+CS	0	23:54:19.678	Tester	XAUUSD-VIP,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:54:19.678	Tester	XAUUSD-VIP,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:54:19.678	Tester	  TestCalcFailure=1
+CS	0	23:54:19.678	Tester	  TestQuoteStale=false
+CS	0	23:54:19.678	Tester	  InpAllowedLogin=1144985
+CS	0	23:54:19.678	Tester	  InpDryRun=false
+CS	0	23:54:19.678	Tester	  InpEnableManagement=true
+CS	0	23:54:19.678	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:54:19.678	Tester	  InpMagicFilter=0
+CS	0	23:54:19.678	Tester	  InpAdoptExisting=false
+CS	0	23:54:19.678	Tester	  InpRiskUSD=10
+CS	0	23:54:19.678	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:54:19.678	Tester	  InpAllowFallbackSL=false
+CS	0	23:54:19.678	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:54:19.678	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:54:19.678	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:54:19.678	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:54:19.678	Tester	  InpOverwriteExisting=false
+CS	0	23:54:19.678	Tester	  InpTargetMode=3
+CS	0	23:54:19.678	Tester	  InpTargetExtraCash=2.0
+CS	0	23:54:19.678	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:54:19.678	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:54:19.678	Tester	  InpEnableTrailAfterTP1=false
+CS	0	23:54:19.678	Tester	  InpPartialPctAtTP1=0
+CS	0	23:54:19.678	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:54:19.678	Tester	  InpAtrPeriod=14
+CS	0	23:54:19.678	Tester	  InpTrailAtrMult=1.5
+CS	0	23:54:19.678	Tester	  InpTrailFallbackPts=150
+CS	0	23:54:19.678	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:54:19.678	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:54:19.678	Tester	  InpRetrySeconds=3
+CS	0	23:54:19.678	Tester	  TestScenario=0
+CS	0	23:54:19.678	Tester	  TestSide=1
+CS	0	23:54:19.678	Tester	  TestMaxPositions=1
+CS	0	23:54:19.678	Tester	  TestHoldSeconds=300
+CS	0	23:54:19.678	Tester	  TestExpectedExtraCash=0
+CS	0	23:54:19.678	Tester	  TestRequireLatch=false
+CS	0	23:54:19.678	Tester	  TestRequireTrail=false
+CS	0	23:54:19.678	Tester	  TestRequirePartial=false
+CS	0	23:54:19.678	Tester	  TestSeedWithSL=true
+CS	0	23:54:19.678	Tester	  TestSeedSLDistance=4.0
+CS	0	23:54:19.678	Tester	  TestDuplicateCallbacks=false
+CS	0	23:54:19.678	Tester	  TestReinitializeOnce=false
+CS	0	23:54:19.714	v202 (XAUUSD-VIP,M5)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+CS	0	23:54:19.771	Ticks	XAUUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:54:20.279	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CS	2	23:54:20.280	Trades	2026.12.11 01:00:06   failed market buy 0.1 XAUUSD-VIP sl: 3680.26 [Market closed]
+CS	0	23:54:20.280	v202 (XAUUSD-VIP,M5)	2026.12.11 01:00:06   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP sl: 3680.26 [market closed]
+CS	0	23:54:20.282	Trade	2026.12.11 01:05:06   market buy 0.1 XAUUSD-VIP sl: 3684.58 (3688.25 / 3688.58)
+CS	0	23:54:20.282	Trades	2026.12.11 01:05:06   deal #2 buy 0.1 XAUUSD-VIP at 3688.58 done (based on order #2)
+CS	0	23:54:20.282	Trade	2026.12.11 01:05:06   deal performed [#2 buy 0.1 XAUUSD-VIP at 3688.58]
+CS	0	23:54:20.282	Trade	2026.12.11 01:05:06   order performed buy 0.1 at 3688.58 [#2 buy 0.1 XAUUSD-VIP at 3688.58]
+CS	0	23:54:20.282	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP sl: 3684.58 [done at 3688.58]
+CS	0	23:54:20.282	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   MST2 #2: 1R + cash conversion unavailable; using original-SL 1R only (extra cash NOT included)
+CS	0	23:54:20.282	Trade	2026.12.11 01:05:06   position modified [#2 buy 0.1 XAUUSD-VIP 3688.58 sl: 3684.58 tp: 3692.58]
+CS	0	23:54:20.282	v202 (XAUUSD-VIP,M5)	2026.12.11 01:05:06   CTrade::OrderSend: modify position #2 XAUUSD-VIP (sl: 3684.58, tp: 3692.58) [done]
+CS	0	23:54:20.312	Trade	2026.12.11 01:10:06   market sell 0.1 XAUUSD-VIP, close #2 (3689.16 / 3689.49)
+CS	0	23:54:20.312	Trades	2026.12.11 01:10:06   deal #3 sell 0.1 XAUUSD-VIP at 3689.16 done (based on order #3)
+CS	0	23:54:20.312	Trade	2026.12.11 01:10:06   deal performed [#3 sell 0.1 XAUUSD-VIP at 3689.16]
+CS	0	23:54:20.312	Trade	2026.12.11 01:10:06   order performed sell 0.1 at 3689.16 [#3 sell 0.1 XAUUSD-VIP at 3689.16]
+CS	0	23:54:20.312	v202 (XAUUSD-VIP,M5)	2026.12.11 01:10:06   CTrade::OrderSend: market sell 0.10 position #2 XAUUSD-VIP [done at 3689.16]
+CS	0	23:54:20.639	v202 (XAUUSD-VIP,M5)	2026.12.11 23:56:59   MST_TEST_RESULT checks=1860 failures=0 seeds=1 protected=1 latches=0 trails=0 partials=0
+CS	0	23:54:20.639	Tester	final balance 10005.80 USD
+CS	0	23:54:20.639	Tester	OnTester result 1
+CS	0	23:54:20.647	Tester	XAUUSD-VIP,M5: 801729 ticks, 276 bars generated. Environment synchronized in 0:00:02.911. Test passed in 0:00:01.137 (including ticks preprocessing 0:00:00.046).
+CS	0	23:54:20.647	Tester	XAUUSD-VIP,M5: total time from login to stop testing 0:00:04.048 (including 0:00:02.911 for history data synchronization)
+CS	0	23:54:20.647	Tester	272 Mb memory used including 7 Mb of history data, 64 Mb of tick data
+CS	0	23:54:20.647	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T171954254340Z_scalper_xauusd_m5_fallback\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:54:20.651	Tester	test Experts\MSTValidation\v202.ex5 on XAUUSD-VIP,M5 thread finished
+CS	0	23:54:20.713	127.0.0.1	tester forced to close
+CS	0	23:54:20.714	127.0.0.1	prepare for shutdown
+CS	0	23:54:20.714	127.0.0.1	stop immediately
+CS	0	23:54:20.714	127.0.0.1	shutdown finished
+CS	0	23:54:21.038	Server	MetaTester 5 stopped

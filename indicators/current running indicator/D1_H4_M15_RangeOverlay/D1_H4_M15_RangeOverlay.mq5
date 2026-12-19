@@ -1,55 +1,81 @@
 #property strict
-#property version   "1.00"
+#property version   "2.00"
 #property indicator_chart_window
 #property indicator_buffers 0
 #property indicator_plots   0
-#property description "Visual-only D1 PDH/PDL, H4 range box, and M15 projection overlay (closed candles only)"
+#property description "Automatic two higher timeframe opening ranges; closed candles, previous D1"
 
-input string InpPrefixBase       = "RNG_";
-input int    InpH4LookbackBars   = 6;            // Closed H4 bars used for range high/low
-input int    InpM15LookbackBars  = 16;           // Closed M15 bars used for projection reference
-input int    InpProjectionBars   = 24;           // Forward bars on current chart for M15 projection
-input bool   InpShowD1           = true;
-input bool   InpShowH4Box        = true;
-input bool   InpShowMidline      = true;
-input bool   InpShowM15Proj      = true;
-input color  InpD1HighColor      = clrDodgerBlue;
-input color  InpD1LowColor       = clrCrimson;
-input color  InpH4BoxColor       = clrGold;
-input color  InpMidColor         = clrSilver;
-input color  InpM15ProjColor     = clrAqua;
+input string InpPrefixBase = "RNG_";
+input bool InpShowFirst = true;          // First higher timeframe
+input bool InpShowSecond = true;         // Second higher timeframe
+input bool InpShowBox = true;
+input bool InpShowMidline = true;
+input bool InpShowLabels = true;
+input int InpProjectionBars = 24;
+input color InpFirstColor = clrAqua;
+input color InpSecondColor = clrGold;
+input color InpMidColor = clrSilver;
 
-string g_prefix = "";
-datetime g_last_bar_time = 0;
+string g_prefix;
+ENUM_TIMEFRAMES g_first, g_second;
+bool g_has_first = false, g_has_second = false;
 
-string ObjName(const string tag)
+string ObjName(const string tag) { return g_prefix + tag; }
+void CleanupPrefixObjects() { ObjectsDeleteAll(0, g_prefix, 0, -1); }
+
+string TfName(const ENUM_TIMEFRAMES tf)
 {
-   return g_prefix + tag;
+   string name = EnumToString(tf);
+   StringReplace(name, "PERIOD_", "");
+   return name;
 }
 
-void CleanupPrefixObjects()
+// Deliberate trading-timeframe ladder: M15 -> H1 -> H4 -> D1.
+void SelectHigherTimeframes()
 {
-   int total = ObjectsTotal(0, 0, -1);
-   for(int i = total - 1; i >= 0; i--)
+   g_has_first = false; g_has_second = false;
+   ENUM_TIMEFRAMES ladder[] = {PERIOD_M1, PERIOD_M5, PERIOD_M15,
+                              PERIOD_H1, PERIOD_H4, PERIOD_D1,
+                              PERIOD_W1, PERIOD_MN1};
+   for(int i = 0; i < ArraySize(ladder); i++)
    {
-      string name = ObjectName(0, i, 0, -1);
-      if(StringFind(name, g_prefix) == 0)
-         ObjectDelete(0, name);
+      if(PeriodSeconds(ladder[i]) <= PeriodSeconds(_Period)) continue;
+      if(!g_has_first) { g_first = ladder[i]; g_has_first = true; }
+      else { g_second = ladder[i]; g_has_second = true; break; }
    }
 }
 
-void UpsertHLine(const string tag, const double price, const color clr, const ENUM_LINE_STYLE style, const int width)
+void DeleteSlot(const string slot)
+{
+   ObjectsDeleteAll(0, ObjName(slot + "_"), 0, -1);
+}
+
+void SetLabel(const string tag, const datetime at, const double price,
+              const string caption, const color clr)
 {
    string name = ObjName(tag);
-   if(ObjectFind(0, name) < 0)
-      ObjectCreate(0, name, OBJ_HLINE, 0, 0, price);
-   ObjectSetDouble(0, name, OBJPROP_PRICE, price);
+   if(ObjectFind(0, name) < 0) ObjectCreate(0, name, OBJ_TEXT, 0, at, price);
+   ObjectMove(0, name, 0, at, price);
+   ObjectSetString(0, name, OBJPROP_TEXT, caption);
    ObjectSetInteger(0, name, OBJPROP_COLOR, clr);
-   ObjectSetInteger(0, name, OBJPROP_STYLE, style);
-   ObjectSetInteger(0, name, OBJPROP_WIDTH, width);
-   ObjectSetInteger(0, name, OBJPROP_BACK, true);
+   ObjectSetInteger(0, name, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(0, name, OBJPROP_ANCHOR, ANCHOR_LEFT_LOWER);
    ObjectSetInteger(0, name, OBJPROP_SELECTABLE, false);
    ObjectSetInteger(0, name, OBJPROP_HIDDEN, true);
+}
+
+void SetStatus(const string caption)
+{
+   string name = ObjName("STATUS");
+   if(ObjectFind(0, name) < 0) ObjectCreate(0, name, OBJ_LABEL, 0, 0, 0);
+   ObjectSetInteger(0, name, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(0, name, OBJPROP_XDISTANCE, 12);
+   ObjectSetInteger(0, name, OBJPROP_YDISTANCE, 35);
+   ObjectSetInteger(0, name, OBJPROP_COLOR, clrSilver);
+   ObjectSetInteger(0, name, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(0, name, OBJPROP_SELECTABLE, false);
+   ObjectSetInteger(0, name, OBJPROP_HIDDEN, true);
+   ObjectSetString(0, name, OBJPROP_TEXT, caption);
 }
 
 void UpsertRect(const string tag, const datetime t1, const double p1, const datetime t2, const double p2, const color clr)
@@ -89,108 +115,115 @@ void UpsertTrend(const string tag, const datetime t1, const double p1, const dat
    ObjectSetInteger(0, name, OBJPROP_HIDDEN, true);
 }
 
-bool ComputeClosedRange(const string sym, const ENUM_TIMEFRAMES tf, const int start_shift, const int count,
-                        double &out_hi, double &out_lo, datetime &out_t_start, datetime &out_t_end)
+// Intraday requires a candle starting exactly at the broker D1 open.
+// Never replace a missing opening candle with a later candle or yesterday.
+bool OpeningRange(const ENUM_TIMEFRAMES tf, const datetime day,
+                  MqlRates &bar, string &state)
 {
-   if(count <= 0) return false;
    MqlRates rates[];
-   ArraySetAsSeries(rates, true);
-   int copied = CopyRates(sym, tf, start_shift, count, rates);
-   if(copied <= 0) return false;
-
-   out_hi = rates[0].high;
-   out_lo = rates[0].low;
-   out_t_end = rates[0].time;
-   out_t_start = rates[copied - 1].time;
-
-   for(int i = 1; i < copied; i++)
+   if(PeriodSeconds(tf) >= PeriodSeconds(PERIOD_D1))
    {
-      if(rates[i].high > out_hi) out_hi = rates[i].high;
-      if(rates[i].low  < out_lo) out_lo = rates[i].low;
+      // D1 uses yesterday; W1/MN1 use the previous completed period.
+      if(CopyRates(_Symbol, tf, 1, 1, rates) != 1)
+      { state = "loading previous candle"; return false; }
+      bar = rates[0];
+      state = "previous closed";
+      return true;
    }
-   return (out_hi > out_lo);
+   if(CopyRates(_Symbol, tf, day, day, rates) != 1 || rates[0].time != day)
+   { state = "opening candle unavailable/loading"; return false; }
+   datetime current_open = iTime(_Symbol, tf, 0);
+   if(current_open <= day || TimeCurrent() < day + PeriodSeconds(tf))
+   { state = "waiting for opening close"; return false; }
+   bar = rates[0];
+   state = "today opening closed";
+   return true;
+}
+
+string DrawSlot(const string slot, const ENUM_TIMEFRAMES tf,
+                const bool enabled, const color clr,
+                const datetime day, const datetime right)
+{
+   string tfname = TfName(tf);
+   if(!enabled) { DeleteSlot(slot); return tfname + " hidden"; }
+   MqlRates bar;
+   string state;
+   if(!OpeningRange(tf, day, bar, state))
+   { DeleteSlot(slot); return tfname + ": " + state; }
+
+   // Extend levels across today, but box only the source candle.
+   datetime left = day;
+   if(InpShowBox)
+   {
+      datetime boxleft = bar.time;
+      datetime boxright = day;
+      if(PeriodSeconds(tf) < PeriodSeconds(PERIOD_D1))
+         boxright = bar.time + PeriodSeconds(tf);
+      if(boxright > boxleft)
+         UpsertRect(slot + "_BOX", boxleft, bar.high, boxright, bar.low, clr);
+   }
+   UpsertTrend(slot + "_HI", left, bar.high, right, bar.high, clr, STYLE_SOLID, 1);
+   UpsertTrend(slot + "_LO", left, bar.low, right, bar.low, clr, STYLE_SOLID, 1);
+   if(InpShowMidline)
+   {
+      double mid = (bar.high + bar.low) * 0.5;
+      UpsertTrend(slot + "_EQ", left, mid, right, mid, InpMidColor, STYLE_DOT, 1);
+   }
+   if(InpShowLabels)
+   {
+      string source = PeriodSeconds(tf) >= PeriodSeconds(PERIOD_D1) ? " prev" : " open";
+      SetLabel(slot + "_HI_TEXT", right, bar.high,
+               tfname + source + " HIGH " + DoubleToString(bar.high, _Digits), clr);
+      SetLabel(slot + "_LO_TEXT", right, bar.low,
+               tfname + source + " LOW " + DoubleToString(bar.low, _Digits), clr);
+   }
+   return tfname + ": " + state;
 }
 
 void RedrawOverlay()
 {
-   string sym = _Symbol;
-   datetime chart_times[];
-   ArraySetAsSeries(chart_times, true);
-   if(CopyTime(sym, _Period, 0, 2, chart_times) < 2) return;
-
-   datetime closed_bar_time = chart_times[1];
-   int period_sec = PeriodSeconds(_Period);
-   datetime proj_end = closed_bar_time + (datetime)(MathMax(1, InpProjectionBars) * period_sec);
-
-   // 1. D1 Previous Day High / Low (closed D1 bar at shift 1)
-   if(InpShowD1)
+   datetime day = iTime(_Symbol, PERIOD_D1, 0);
+   datetime chart_open = iTime(_Symbol, _Period, 0);
+   if(day == 0 || chart_open == 0)
    {
-      MqlRates d1[];
-      ArraySetAsSeries(d1, true);
-      if(CopyRates(sym, PERIOD_D1, 1, 1, d1) == 1)
-      {
-         UpsertHLine("D1_PDH", d1[0].high, InpD1HighColor, STYLE_DASH, 1);
-         UpsertHLine("D1_PDL", d1[0].low,  InpD1LowColor,  STYLE_DASH, 1);
-      }
+      DeleteSlot("FIRST"); DeleteSlot("SECOND");
+      SetStatus("Opening ranges: loading daily/chart history");
+      return;
    }
-
-   // 2. H4 Range Box & EQ Midline (closed H4 bars starting at shift 1)
-   double h4_hi = 0.0, h4_lo = 0.0;
-   datetime h4_t1 = 0, h4_t2 = 0;
-   bool has_h4 = ComputeClosedRange(sym, PERIOD_H4, 1, MathMax(1, InpH4LookbackBars), h4_hi, h4_lo, h4_t1, h4_t2);
-   if(has_h4 && InpShowH4Box)
-   {
-      datetime box_end = MathMax(h4_t2 + PeriodSeconds(PERIOD_H4), closed_bar_time);
-      UpsertRect("H4_BOX", h4_t1, h4_hi, box_end, h4_lo, InpH4BoxColor);
-      if(InpShowMidline)
-      {
-         double mid = 0.5 * (h4_hi + h4_lo);
-         UpsertTrend("H4_EQ", h4_t1, mid, proj_end, mid, InpMidColor, STYLE_DOT, 1);
-      }
-   }
-
-   // 3. M15 Range Projection Lines (closed M15 bars starting at shift 1)
-   double m15_hi = 0.0, m15_lo = 0.0;
-   datetime m15_t1 = 0, m15_t2 = 0;
-   if(InpShowM15Proj && ComputeClosedRange(sym, PERIOD_M15, 1, MathMax(1, InpM15LookbackBars), m15_hi, m15_lo, m15_t1, m15_t2))
-   {
-      UpsertTrend("M15_PROJ_HI", closed_bar_time, m15_hi, proj_end, m15_hi, InpM15ProjColor, STYLE_SOLID, 1);
-      UpsertTrend("M15_PROJ_LO", closed_bar_time, m15_lo, proj_end, m15_lo, InpM15ProjColor, STYLE_SOLID, 1);
-   }
+   datetime right = chart_open + (datetime)((long)InpProjectionBars * PeriodSeconds(_Period));
+   string state = "Opening ranges | broker day " + TimeToString(day, TIME_DATE);
+   if(g_has_first) state += " | " + DrawSlot("FIRST", g_first, InpShowFirst, InpFirstColor, day, right);
+   if(g_has_second) state += " | " + DrawSlot("SECOND", g_second, InpShowSecond, InpSecondColor, day, right);
+   if(!g_has_first) state += " | no higher timeframe available";
+   SetStatus(state);
+   ChartRedraw();
 }
 
 int OnInit()
 {
-   g_prefix = InpPrefixBase + _Symbol + "_";
-   g_last_bar_time = 0;
+   if(InpProjectionBars < 1 || StringLen(InpPrefixBase) > 20)
+      return INIT_PARAMETERS_INCORRECT;
+   // Per-instance namespace prevents one instance removing another's objects.
+   g_prefix = InpPrefixBase + IntegerToString((long)ChartID()) + "_" +
+              IntegerToString((long)(GetTickCount64() % 1000000)) + "_";
+   while(ObjectFind(0, ObjName("STATUS")) >= 0)
+      g_prefix = InpPrefixBase + IntegerToString((long)ChartID()) + "_" +
+                 IntegerToString((long)(GetMicrosecondCount() % 1000000)) + "_";
+   SelectHigherTimeframes();
+   IndicatorSetString(INDICATOR_SHORTNAME, "Opening Ranges 2.00");
+   if(!EventSetTimer(2)) return INIT_FAILED;
    RedrawOverlay();
    return INIT_SUCCEEDED;
 }
 
-void OnDeinit(const int reason)
-{
-   CleanupPrefixObjects();
-}
+void OnTimer() { RedrawOverlay(); }
+void OnDeinit(const int reason) { EventKillTimer(); CleanupPrefixObjects(); ChartRedraw(); }
 
-int OnCalculate(const int rates_total,
-                const int prev_calculated,
-                const datetime &time[],
-                const double &open[],
-                const double &high[],
-                const double &low[],
-                const double &close[],
-                const long &tick_volume[],
-                const long &volume[],
-                const int &spread[])
+int OnCalculate(const int rates_total, const int prev_calculated,
+                const datetime &time[], const double &open[],
+                const double &high[], const double &low[], const double &close[],
+                const long &tick_volume[], const long &volume[], const int &spread[])
 {
-   if(rates_total < 2) return rates_total;
-
-   datetime latest_closed = (ArrayGetAsSeries(time)) ? time[1] : time[rates_total - 2];
-   if(prev_calculated == 0 || latest_closed != g_last_bar_time)
-   {
-      g_last_bar_time = latest_closed;
-      RedrawOverlay();
-   }
+   RedrawOverlay();
    return rates_total;
 }
-

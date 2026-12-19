@@ -1,0 +1,24 @@
+NM	0	23:06:38.066	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_invalid_modes\MQL5 folder
+PR	0	23:06:38.066	Terminal	453 files updated
+QL	0	23:06:38.507	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_invalid_modes\test.ini"
+PJ	0	23:06:38.744	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+EH	0	23:06:38.745	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 38 / 234 Gb disk, UAC, GMT+6
+QG	0	23:06:38.745	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_invalid_modes
+QG	0	23:06:38.745	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_invalid_modes\test.ini
+LH	3	23:06:38.748	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+LD	3	23:06:38.748	Compiler	Please update your MetaEditor to the latest version
+KF	0	23:06:40.733	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+GL	0	23:06:41.162	Network	'1144985': authorized on VTMarkets-Demo through AS01 (ping: 243.60 ms, build 6063)
+JL	0	23:06:41.162	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 18:36:22
+LN	0	23:06:41.763	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 3 positions, 0 orders, 1407 symbols, 0 spreads
+LS	0	23:06:41.763	Network	'1144985': trading has been enabled, demo account - hedging mode
+FD	0	23:06:41.763	Network	'1144985': balance management has been disabled - demo account
+DE	0	23:06:42.088	Tester	automatic testing started
+DE	0	23:06:42.531	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+LI	0	23:06:42.632	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.531
+HP	0	23:06:42.767	Network	'1144985': scanning network for access points
+QG	0	23:06:47.527	Tester	last test passed with result "successfully finished" in 0:00:00.432
+LI	0	23:06:49.153	Terminal	exit with code 0
+DS	0	23:06:49.156	Network	'1144985': disconnected from VTMarkets-Demo
+OD	0	23:06:49.284	Terminal	stopped with 0
+KG	0	23:06:49.397	Terminal	shutdown with 0

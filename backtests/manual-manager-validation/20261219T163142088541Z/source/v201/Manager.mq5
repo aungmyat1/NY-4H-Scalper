@@ -1,0 +1,341 @@
+#property strict
+#property version "2.01"
+#property description "Reviewed cash-risk manual manager. Demo/hedging, manual magic 0, preview by default. No entries."
+#include <Trade/Trade.mqh>
+#include "MST2_Policy.mqh"
+#include "MM131_Policy.mqh"
+
+input long InpAllowedLogin=1144985;
+input bool InpDryRun=true;
+input bool InpEnableManagement=false;
+input bool InpOnlyCurrentSymbol=true;
+input long InpMagicFilter=0;               // Manual only; other values rejected.
+input bool InpAdoptExisting=false;         // Otherwise positions open at attachment are excluded.
+input double InpRiskUSD=10.0;             // Gross price loss budget, USD account only; fees extra.
+input bool InpFailClosedOnCalcError=true;
+input bool InpAllowFallbackSL=false;
+input double InpFallbackSL_USD=5.0;
+input double InpCommissionPerLotRT=6.0;    // User-supplied estimate, not detected broker fees.
+input bool InpIncludeSpreadInTP=true;
+input int InpMaxSpreadPtsForTP=60;
+input bool InpOverwriteExisting=false;    // Allows replacing existing TP; never loosens an SL.
+input bool InpEnableTrailAfterTP1=true;
+input double InpPartialPctAtTP1=0.0;
+input int InpConfirmTicksForTP1=2;
+input int InpAtrPeriod=14;
+input double InpTrailAtrMult=1.5;
+input int InpTrailFallbackPts=150;
+input int InpTrailMinDeltaPts=20;
+input int InpMaxQuoteAgeSec=10;
+input int InpRetrySeconds=3;
+
+struct AtrEntry { string symbol; int handle; };
+CTrade trade;
+AtrEntry g_atr[];
+long g_login=0;
+string g_server,g_lock,g_prefix,g_status;
+double g_owner=0;
+uint g_policy=0;
+bool g_storage_failed=false;
+ulong g_existing[];
+
+uint Fingerprint(string text)
+{
+   uint value=17;
+   for(int i=0;i<StringLen(text);i++) value=value*31+(uint)StringGetCharacter(text,i);
+   return value;
+}
+string Key(ulong id,string field) { return g_prefix+(string)id+"_"+field; }
+bool Has(ulong id,string field) { return GlobalVariableCheck(Key(id,field)); }
+double Get(ulong id,string field) { return GlobalVariableGet(Key(id,field)); }
+bool Put(ulong id,string field,double value)
+{
+   if(GlobalVariableSet(Key(id,field),value)==0)
+   { g_storage_failed=true; Print("MST2 storage failure; all management paused"); return false; }
+   return true;
+}
+bool ContextAllowed()
+{
+   return AccountInfoInteger(ACCOUNT_LOGIN)==g_login &&
+          AccountInfoString(ACCOUNT_SERVER)==g_server &&
+          AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_DEMO &&
+          AccountInfoInteger(ACCOUNT_MARGIN_MODE)==ACCOUNT_MARGIN_MODE_RETAIL_HEDGING &&
+          AccountInfoString(ACCOUNT_CURRENCY)=="USD";
+}
+bool Authorized(ulong ticket,ulong id)
+{
+   return ContextAllowed() && PositionSelectByTicket(ticket) &&
+          (ulong)PositionGetInteger(POSITION_IDENTIFIER)==id &&
+          PositionGetInteger(POSITION_MAGIC)==0 &&
+          (!InpOnlyCurrentSymbol || PositionGetString(POSITION_SYMBOL)==_Symbol);
+}
+bool Writable(ulong ticket,ulong id)
+{
+   return !InpDryRun && InpEnableManagement && !g_storage_failed &&
+          GlobalVariableCheck(g_lock) && GlobalVariableGet(g_lock)==g_owner &&
+          Authorized(ticket,id);
+}
+void Warn(ulong id,string text)
+{
+   if(!Has(id,"WARN") || TimeCurrent()-Get(id,"WARN")>=30)
+   { PrintFormat("MST2 #%I64u: %s",id,text); Put(id,"WARN",(double)TimeCurrent()); }
+}
+bool Modify(ulong ticket,ulong id,double sl,double tp)
+{
+   if(!Writable(ticket,id)) return false;
+   if(!MathIsValidNumber(sl) || !MathIsValidNumber(tp) || sl<=0 || tp<0) return false;
+   int side=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1;
+   double currentSL=PositionGetDouble(POSITION_SL);
+   // Re-read immediately before sending: an external improvement must survive.
+   if(currentSL>0) sl=side==1?MathMax(sl,currentSL):MathMin(sl,currentSL);
+   if(Has(id,"RETRY") && TimeCurrent()-Get(id,"RETRY")<InpRetrySeconds) return false;
+   if(!Put(id,"RETRY",(double)TimeCurrent())) return false;
+   string sym=PositionGetString(POSITION_SYMBOL);
+   if(!trade.SetTypeFillingBySymbol(sym)) return false;
+   bool sent=trade.PositionModify(ticket,sl,tp);
+   uint result=trade.ResultRetcode();
+   if(!sent || (result!=TRADE_RETCODE_DONE && result!=TRADE_RETCODE_NO_CHANGES))
+   { Warn(id,"modify rejected: "+trade.ResultRetcodeDescription()); return false; }
+   return true;
+}
+bool MoneyPrice(string sym,int side,double entry,double volume,double money,
+                bool profit,double &price)
+{
+   price=0;
+   double tick=SymbolInfoDouble(sym,SYMBOL_TRADE_TICK_SIZE);
+   if(tick<=0 || volume<=0 || money<=0 || !MathIsValidNumber(money)) return false;
+   ENUM_ORDER_TYPE type=side==1?ORDER_TYPE_BUY:ORDER_TYPE_SELL;
+   double direction=profit?side:-side;
+   double low=0,high=tick,value=0;
+   bool bracket=false;
+   for(int i=0;i<60;i++)
+   {
+      double candidate=entry+direction*high;
+      if(candidate<=0 || !OrderCalcProfit(type,sym,volume,entry,candidate,value) ||
+         !MathIsValidNumber(value)) return false;
+      double magnitude=profit?value:-value;
+      if(magnitude<0) return false;
+      if(magnitude>=money) { bracket=true; break; }
+      high*=2;
+   }
+   if(!bracket) return false;
+   for(int i=0;i<64;i++)
+   {
+      double mid=(low+high)*0.5;
+      if(!OrderCalcProfit(type,sym,volume,entry,entry+direction*mid,value)) return false;
+      if((profit?value:-value)<money) low=mid; else high=mid;
+   }
+   price=entry+direction*((low+high)*0.5);
+   return price>0 && MathIsValidNumber(price);
+}
+double Clearance(string sym,double point,double tick)
+{
+   long stops=SymbolInfoInteger(sym,SYMBOL_TRADE_STOPS_LEVEL);
+   long freeze=SymbolInfoInteger(sym,SYMBOL_TRADE_FREEZE_LEVEL);
+   return (double)MathMax(stops,freeze)*point+tick;
+}
+bool BuildPlan(ulong ticket,ulong id,string sym,int side,MqlTick &quote)
+{
+   double entry=PositionGetDouble(POSITION_PRICE_OPEN),volume=PositionGetDouble(POSITION_VOLUME);
+   double currentSL=PositionGetDouble(POSITION_SL),currentTP=PositionGetDouble(POSITION_TP);
+   double tick=SymbolInfoDouble(sym,SYMBOL_TRADE_TICK_SIZE),point=SymbolInfoDouble(sym,SYMBOL_POINT);
+   if(tick<=0 || point<=0 || volume<=0 || entry<=0) return false;
+   if(currentTP>0 && !InpOverwriteExisting)
+   { Warn(id,"existing TP preserved; explicit overwrite opt-in required to adopt this plan"); return false; }
+   double sl=0;
+   if(!MoneyPrice(sym,side,entry,volume,InpRiskUSD,false,sl))
+   {
+      if(InpFailClosedOnCalcError || !InpAllowFallbackSL ||
+         !MoneyPrice(sym,side,entry,volume,InpFallbackSL_USD,false,sl))
+      { Warn(id,"cannot verify monetary stop; no modification"); return false; }
+   }
+   sl=NormalizeDouble(MST2StopRound(side,sl,tick),(int)SymbolInfoInteger(sym,SYMBOL_DIGITS));
+   // Existing protection can only be kept or tightened, even with overwrite enabled.
+   if(currentSL>0)
+      sl=!InpOverwriteExisting?currentSL:(side==1?MathMax(sl,currentSL):MathMin(sl,currentSL));
+   if((entry-sl)*side<=0) { Warn(id,"existing SL has no recoverable original loss risk"); return false; }
+   double cash=0;
+   if(!OrderCalcProfit(side==1?ORDER_TYPE_BUY:ORDER_TYPE_SELL,sym,volume,entry,sl,cash) ||
+      !MathIsValidNumber(cash) || cash>=0) return false;
+   cash=-cash;
+   double budget=InpRiskUSD;
+   if(cash>budget+0.01) { Warn(id,"stop exceeds requested price-loss budget"); return false; }
+   double tp=0;
+   if(!MoneyPrice(sym,side,entry,volume,cash+InpCommissionPerLotRT*volume,true,tp)) return false;
+   double spread=InpIncludeSpreadInTP?quote.ask-quote.bid:0;
+   if(InpMaxSpreadPtsForTP>0) spread=MathMin(spread,InpMaxSpreadPtsForTP*point);
+   tp+=side*spread;
+   tp=NormalizeDouble(MST2TargetRound(side,tp,tick),(int)SymbolInfoInteger(sym,SYMBOL_DIGITS));
+   double clear=Clearance(sym,point,tick);
+   if(!MST2StopValid(side,sl,quote.bid,quote.ask,clear))
+   { Warn(id,"cash-budget SL is inside broker clearance; refusing to widen risk"); return false; }
+   if(!InpEnableTrailAfterTP1 && (side==1?tp<=quote.ask+clear:tp>=quote.bid-clear))
+   { Warn(id,"hard TP already reached or inside broker clearance"); return false; }
+   // Durable plan precedes broker request; restarts resume these exact prices.
+   Put(id,"POLICY",g_policy); Put(id,"ENTRY",entry); Put(id,"SIDE",side);
+   Put(id,"V0",volume); Put(id,"SL",sl); Put(id,"TP1",tp); Put(id,"CASHR",cash);
+   Put(id,"CNT",0); Put(id,"QUOTE",0); Put(id,"HIT",0); Put(id,"PART",0);
+   if(!g_storage_failed) Put(id,"READY",201);
+   GlobalVariablesFlush();
+   return !g_storage_failed;
+}
+int AtrHandle(string sym)
+{
+   for(int i=0;i<ArraySize(g_atr);i++) if(g_atr[i].symbol==sym)
+   {
+      if(g_atr[i].handle==INVALID_HANDLE) g_atr[i].handle=iATR(sym,_Period,InpAtrPeriod);
+      return g_atr[i].handle;
+   }
+   int n=ArraySize(g_atr); ArrayResize(g_atr,n+1);
+   g_atr[n].symbol=sym; g_atr[n].handle=iATR(sym,_Period,InpAtrPeriod);
+   return g_atr[n].handle;
+}
+void Partial(ulong ticket,ulong id,string sym,double volume)
+{
+   if(InpPartialPctAtTP1<=0 || Get(id,"PART")!=0) return;
+   double step=SymbolInfoDouble(sym,SYMBOL_VOLUME_STEP),minv=SymbolInfoDouble(sym,SYMBOL_VOLUME_MIN);
+   if(step<=0 || minv<=0) return;
+   double amount=NormalizeDouble(MathFloor(Get(id,"V0")*InpPartialPctAtTP1/100.0/step+1e-9)*step,8);
+   if(amount<minv || volume-amount<minv)
+   { Put(id,"PART",3); Warn(id,"partial skipped: broker minimum volume"); return; }
+   if(!Writable(ticket,id) || !trade.SetTypeFillingBySymbol(sym)) return;
+   // Write-ahead attempt marker prevents a repeated reduction after a crash.
+   if(!Put(id,"PART",1)) return;
+   GlobalVariablesFlush();
+   bool sent=trade.PositionClosePartial(ticket,amount);
+   uint rc=trade.ResultRetcode();
+   Put(id,"PART",sent && (rc==TRADE_RETCODE_DONE || rc==TRADE_RETCODE_DONE_PARTIAL)?2:3);
+   GlobalVariablesFlush();
+   PrintFormat("MST2 partial attempt #%I64u ret=%u; no automatic repeat",id,rc);
+}
+void Manage(ulong ticket)
+{
+   if(!PositionSelectByTicket(ticket)) return;
+   ulong id=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+   if(!Writable(ticket,id)) return;
+   if(!InpAdoptExisting && !Has(id,"READY"))
+      for(int i=0;i<ArraySize(g_existing);i++) if(g_existing[i]==id) return;
+   string sym=PositionGetString(POSITION_SYMBOL);
+   int side=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1;
+   MqlTick q;
+   if(!SymbolInfoTick(sym,q) || q.bid<=0 || q.ask<q.bid || q.time_msc<=0 ||
+      TimeTradeServer()-q.time>InpMaxQuoteAgeSec || TimeTradeServer()<q.time) return;
+   if(!Has(id,"READY"))
+   {
+      if(Has(id,"INIT_RETRY") && TimeCurrent()-Get(id,"INIT_RETRY")<InpRetrySeconds) return;
+      if(!Put(id,"INIT_RETRY",(double)TimeCurrent()) || !BuildPlan(ticket,id,sym,side,q)) return;
+   }
+   string required[]={"POLICY","ENTRY","SIDE","V0","SL","TP1","CASHR","CNT","QUOTE","HIT","PART"};
+   for(int i=0;i<ArraySize(required);i++)
+      if(!Has(id,required[i]) || !MathIsValidNumber(Get(id,required[i])))
+      { Warn(id,"incomplete frozen plan; management paused"); return; }
+   if(Get(id,"READY")!=201 || Get(id,"SL")<=0 || Get(id,"TP1")<=0 || Get(id,"CASHR")<=0)
+   { Warn(id,"invalid frozen plan; management paused"); return; }
+   if(g_storage_failed) return;
+   if(Get(id,"POLICY")!=g_policy || Get(id,"ENTRY")!=PositionGetDouble(POSITION_PRICE_OPEN) ||
+      Get(id,"SIDE")!=side || PositionGetDouble(POSITION_VOLUME)>Get(id,"V0")+1e-8)
+   { Warn(id,"frozen plan mismatch; management paused for this position"); return; }
+   double point=SymbolInfoDouble(sym,SYMBOL_POINT),tick=SymbolInfoDouble(sym,SYMBOL_TRADE_TICK_SIZE);
+   if(point<=0 || tick<=0) return;
+   double sl=PositionGetDouble(POSITION_SL),tp=PositionGetDouble(POSITION_TP);
+   double desired=Get(id,"SL"),clear=Clearance(sym,point,tick);
+   // Establish protection before counting TP1. Never remove TP without a valid SL.
+   if(sl<=0 || MST2Tightens(side,sl,desired,tick*0.5))
+   {
+      if(!MST2StopValid(side,desired,q.bid,q.ask,clear))
+      { Warn(id,"frozen initial stop no longer executable; no replacement risk invented"); return; }
+      if(!Modify(ticket,id,desired,InpEnableTrailAfterTP1?0:Get(id,"TP1"))) return;
+      if(!Authorized(ticket,id)) return;
+      sl=PositionGetDouble(POSITION_SL); tp=PositionGetDouble(POSITION_TP);
+   }
+   if(!InpEnableTrailAfterTP1)
+   {
+      double target=Get(id,"TP1");
+      if(MathAbs(tp-target)>tick*0.5 && (side==1?target>q.ask+clear:target<q.bid-clear))
+         Modify(ticket,id,sl,target);
+      return;
+   }
+   // Runner mode uses a virtual milestone; a hard TP would defeat the latch.
+   if(tp>0) { if(!Modify(ticket,id,sl,0)) return; }
+   if(Get(id,"HIT")==0)
+   {
+      bool fresh=(double)q.time_msc>Get(id,"QUOTE");
+      bool beyond=side==1?q.bid>=Get(id,"TP1"):q.ask<=Get(id,"TP1");
+      int count=MST2Count(beyond,fresh,(int)Get(id,"CNT"));
+      if(fresh) Put(id,"QUOTE",(double)q.time_msc);
+      if(fresh || count!=(int)Get(id,"CNT")) Put(id,"CNT",count);
+      if(count<InpConfirmTicksForTP1 || g_storage_failed) return;
+      if(!Put(id,"HIT",1)) return;
+      GlobalVariablesFlush();
+      PrintFormat("MST2 TP1 latched #%I64u: %d distinct symbol quote timestamps",id,count);
+   }
+   Partial(ticket,id,sym,PositionGetDouble(POSITION_VOLUME));
+   if(!Authorized(ticket,id) || g_storage_failed) return;
+   sl=PositionGetDouble(POSITION_SL);
+   double distance=InpTrailFallbackPts*point,buf[1];
+   int handle=AtrHandle(sym);
+   if(handle!=INVALID_HANDLE && CopyBuffer(handle,0,1,1,buf)==1 && MathIsValidNumber(buf[0]) && buf[0]>0)
+      distance=buf[0]*InpTrailAtrMult;
+   distance=MathMax(distance,clear+tick);
+   double candidate=MST2TrailRound(side,(side==1?q.bid:q.ask)-side*distance,tick);
+   candidate=NormalizeDouble(candidate,(int)SymbolInfoInteger(sym,SYMBOL_DIGITS));
+   if(MST2StopValid(side,candidate,q.bid,q.ask,clear) &&
+      MST2Tightens(side,sl,candidate,MathMax(tick,InpTrailMinDeltaPts*point)))
+      Modify(ticket,id,candidate,0);
+}
+int OnInit()
+{
+   g_login=AccountInfoInteger(ACCOUNT_LOGIN); g_server=AccountInfoString(ACCOUNT_SERVER);
+   if(g_login!=InpAllowedLogin || !ContextAllowed())
+   { Print("MST2 requires authorized USD demo hedging account"); return INIT_FAILED; }
+   if(InpMagicFilter!=0 || InpRiskUSD<=0 || !MathIsValidNumber(InpRiskUSD) ||
+      InpCommissionPerLotRT<0 || !MathIsValidNumber(InpCommissionPerLotRT) ||
+      InpFallbackSL_USD<=0 || !MathIsValidNumber(InpFallbackSL_USD) ||
+      !MathIsValidNumber(InpPartialPctAtTP1) || InpPartialPctAtTP1<0 || InpPartialPctAtTP1>=100 ||
+      InpConfirmTicksForTP1<1 || InpAtrPeriod<1 || InpTrailAtrMult<=0 || !MathIsValidNumber(InpTrailAtrMult) ||
+      InpTrailFallbackPts<1 || InpTrailMinDeltaPts<0 || InpMaxSpreadPtsForTP<0 ||
+      InpMaxQuoteAgeSec<1 || InpRetrySeconds<1 ||
+      (!InpEnableTrailAfterTP1 && InpPartialPctAtTP1>0)) return INIT_PARAMETERS_INCORRECT;
+   g_prefix="MST2_"+(string)g_login+"_"+(string)Fingerprint(g_server)+"_";
+   g_lock="MM131_LOCK_"+(string)g_login; g_owner=(double)ChartID();
+   double holder=0;
+   if(MM131AcquireAccountLock(g_lock,g_owner,holder)!=1)
+   { g_lock=""; Print("MST2 blocked: remove the existing manual manager first; account lock held"); return INIT_FAILED; }
+   string policy=StringFormat("%s|%.8f|%.8f|%d|%d|%d|%.8f|%d|%.8f|%d|%d|%.8f|%d|%d|%d",
+      EnumToString(_Period),InpRiskUSD,InpCommissionPerLotRT,(int)InpIncludeSpreadInTP,
+      InpMaxSpreadPtsForTP,(int)InpEnableTrailAfterTP1,InpPartialPctAtTP1,InpAtrPeriod,
+      InpTrailAtrMult,InpTrailFallbackPts,InpTrailMinDeltaPts,InpFallbackSL_USD,
+      (int)InpFailClosedOnCalcError,(int)InpAllowFallbackSL,InpConfirmTicksForTP1);
+   g_policy=Fingerprint(policy);
+   for(int i=0;i<PositionsTotal();i++)
+   {
+      if(PositionGetTicket(i)==0) continue;
+      int n=ArraySize(g_existing); ArrayResize(g_existing,n+1);
+      g_existing[n]=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+   }
+   trade.SetAsyncMode(false); trade.SetDeviationInPoints(20);
+   g_status="MST2_STATUS_"+(string)ChartID();
+   ObjectCreate(0,g_status,OBJ_LABEL,0,0,0);
+   ObjectSetInteger(0,g_status,OBJPROP_XDISTANCE,12);
+   ObjectSetInteger(0,g_status,OBJPROP_YDISTANCE,170);
+   ObjectSetInteger(0,g_status,OBJPROP_COLOR,clrSilver);
+   ObjectSetInteger(0,g_status,OBJPROP_SELECTABLE,false);
+   ObjectSetString(0,g_status,OBJPROP_TEXT,"MST2 v2.01 | manual only | "+
+      (InpDryRun || !InpEnableManagement?"PREVIEW: no trade requests":"DEMO MANAGEMENT ENABLED"));
+   Print("MST2 v2.01 installed: manual-only; virtual TP1 in runner mode; no entry placement");
+   return INIT_SUCCEEDED;
+}
+void OnTick()
+{
+   if(InpDryRun || !InpEnableManagement) return;
+   if(!ContextAllowed() || g_storage_failed) return;
+   for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0) Manage(t); }
+}
+void OnDeinit(const int reason)
+{
+   if(g_status!="") ObjectDelete(0,g_status);
+   for(int i=0;i<ArraySize(g_atr);i++) if(g_atr[i].handle!=INVALID_HANDLE) IndicatorRelease(g_atr[i].handle);
+   if(g_lock!="" && GlobalVariableCheck(g_lock) && GlobalVariableGet(g_lock)==g_owner)
+      GlobalVariableSetOnCondition(g_lock,0,g_owner);
+   // Persistent plans are deliberately retained; no other chart's state is deleted.
+}

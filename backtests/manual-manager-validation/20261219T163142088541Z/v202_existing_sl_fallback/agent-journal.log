@@ -1,0 +1,95 @@
+CS	0	23:07:16.395	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:07:16.397	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 38 / 234 Gb disk, UAC, GMT+6
+CS	0	23:07:16.397	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:07:16.400	Startup	cloud network mode is off
+CS	0	23:07:16.400	Startup	initialization finished
+CS	0	23:07:16.839	127.0.0.1	login (build 6410)
+CS	0	23:07:16.847	Network	38288 bytes of account info loaded
+CS	0	23:07:16.847	Network	1478 bytes of tester parameters loaded
+CS	0	23:07:16.847	Network	20676 bytes of input parameters loaded
+CS	0	23:07:16.850	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:07:16.851	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76552 bytes loaded
+CS	0	23:07:16.853	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:07:16.853	Tester	successfully initialized
+CS	0	23:07:16.853	Network	85 Kb of total initialization data received
+CS	0	23:07:16.853	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:07:16.860	Symbols	BTCUSD: symbol to be synchronized
+CS	0	23:07:16.861	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	23:07:17.177	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.313
+CS	0	23:07:17.177	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	23:07:17.178	Ticks	BTCUSD: ticks synchronization started
+CS	0	23:07:17.234	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:00.047
+CS	0	23:07:17.234	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:07:17.315	History	BTCUSD,H4: history cache allocated for 4191 bars and contains 4186 bars from 2025.01.01 00:00 to 2026.12.10 20:00
+CS	0	23:07:17.315	History	BTCUSD,H4: history begins from 2025.01.01 00:00
+CS	0	23:07:17.386	Tester	BTCUSD,H4 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:07:17.386	Tester	BTCUSD,H4: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:07:17.386	Tester	  TestCalcFailure=1
+CS	0	23:07:17.386	Tester	  TestQuoteStale=false
+CS	0	23:07:17.386	Tester	  InpAllowedLogin=1144985
+CS	0	23:07:17.386	Tester	  InpDryRun=false
+CS	0	23:07:17.386	Tester	  InpEnableManagement=true
+CS	0	23:07:17.386	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:07:17.386	Tester	  InpMagicFilter=0
+CS	0	23:07:17.386	Tester	  InpAdoptExisting=false
+CS	0	23:07:17.386	Tester	  InpRiskUSD=10
+CS	0	23:07:17.386	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:07:17.386	Tester	  InpAllowFallbackSL=false
+CS	0	23:07:17.386	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:07:17.386	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:07:17.386	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:07:17.386	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:07:17.386	Tester	  InpOverwriteExisting=false
+CS	0	23:07:17.386	Tester	  InpTargetMode=3
+CS	0	23:07:17.386	Tester	  InpTargetExtraCash=2.0
+CS	0	23:07:17.386	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:07:17.386	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:07:17.386	Tester	  InpEnableTrailAfterTP1=false
+CS	0	23:07:17.386	Tester	  InpPartialPctAtTP1=0
+CS	0	23:07:17.386	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:07:17.386	Tester	  InpAtrPeriod=14
+CS	0	23:07:17.386	Tester	  InpTrailAtrMult=1.5
+CS	0	23:07:17.386	Tester	  InpTrailFallbackPts=150
+CS	0	23:07:17.386	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:07:17.386	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:07:17.386	Tester	  InpRetrySeconds=3
+CS	0	23:07:17.386	Tester	  TestScenario=0
+CS	0	23:07:17.386	Tester	  TestSide=1
+CS	0	23:07:17.386	Tester	  TestMaxPositions=1
+CS	0	23:07:17.386	Tester	  TestHoldSeconds=1800
+CS	0	23:07:17.386	Tester	  TestExpectedExtraCash=0
+CS	0	23:07:17.386	Tester	  TestRequireLatch=false
+CS	0	23:07:17.386	Tester	  TestRequireTrail=false
+CS	0	23:07:17.386	Tester	  TestRequirePartial=false
+CS	0	23:07:17.386	Tester	  TestSeedWithSL=true
+CS	0	23:07:17.386	Tester	  TestDuplicateCallbacks=false
+CS	0	23:07:17.386	Tester	  TestReinitializeOnce=false
+CS	0	23:07:17.398	v202 (BTCUSD,H4)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+CS	0	23:07:17.419	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:07:17.617	v202 (BTCUSD,H4)	2026.12.11 00:00:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+CS	0	23:07:17.618	Trade	2026.12.11 00:00:00   market buy 0.1 BTCUSD sl: 47269.23 (47352.29 / 47369.23)
+CS	0	23:07:17.618	Trades	2026.12.11 00:00:00   deal #2 buy 0.1 BTCUSD at 47369.23 done (based on order #2)
+CS	0	23:07:17.618	Trade	2026.12.11 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 47369.23]
+CS	0	23:07:17.618	Trade	2026.12.11 00:00:00   order performed buy 0.1 at 47369.23 [#2 buy 0.1 BTCUSD at 47369.23]
+CS	0	23:07:17.618	v202 (BTCUSD,H4)	2026.12.11 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 47269.23 [done at 47369.23]
+CS	0	23:07:17.618	v202 (BTCUSD,H4)	2026.12.11 00:00:00   MST2 #2: 1R + cash conversion unavailable; using original-SL 1R only (extra cash NOT included)
+CS	0	23:07:17.618	Trade	2026.12.11 00:00:00   position modified [#2 buy 0.1 BTCUSD 47369.23 sl: 47269.23 tp: 47469.23]
+CS	0	23:07:17.618	v202 (BTCUSD,H4)	2026.12.11 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 47269.23, tp: 47469.23) [done]
+CS	0	23:07:17.705	Trade	2026.12.11 00:30:00   market sell 0.1 BTCUSD, close #2 (47423.94 / 47440.91)
+CS	0	23:07:17.705	Trades	2026.12.11 00:30:00   deal #3 sell 0.1 BTCUSD at 47423.94 done (based on order #3)
+CS	0	23:07:17.705	Trade	2026.12.11 00:30:00   deal performed [#3 sell 0.1 BTCUSD at 47423.94]
+CS	0	23:07:17.705	Trade	2026.12.11 00:30:00   order performed sell 0.1 at 47423.94 [#3 sell 0.1 BTCUSD at 47423.94]
+CS	0	23:07:17.705	v202 (BTCUSD,H4)	2026.12.11 00:30:00   CTrade::OrderSend: market sell 0.10 position #2 BTCUSD [done at 47423.94]
+CS	0	23:07:17.844	v202 (BTCUSD,H4)	2026.12.11 23:59:58   MST_TEST_RESULT checks=9729 failures=0 seeds=1 protected=1 latches=0 trails=0 partials=0
+CS	0	23:07:17.844	Tester	final balance 10005.47 USD
+CS	0	23:07:17.844	Tester	OnTester result 1
+CS	0	23:07:17.847	Tester	BTCUSD,H4: 651328 ticks, 6 bars generated. Environment synchronized in 0:00:00.383. Test passed in 0:00:00.624 (including ticks preprocessing 0:00:00.016).
+CS	0	23:07:17.847	Tester	BTCUSD,H4: total time from login to stop testing 0:00:01.007 (including 0:00:00.383 for history data synchronization)
+CS	0	23:07:17.847	Tester	238 Mb memory used including 0.47 Mb of history data, 64 Mb of tick data
+CS	0	23:07:17.847	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_existing_sl_fallback\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:07:17.848	Tester	test Experts\MSTValidation\v202.ex5 on BTCUSD,H4 thread finished
+CS	0	23:07:17.907	127.0.0.1	tester forced to close
+CS	0	23:07:17.907	127.0.0.1	prepare for shutdown
+CS	0	23:07:17.907	127.0.0.1	stop immediately
+CS	0	23:07:17.907	127.0.0.1	shutdown finished
+CS	0	23:07:18.206	Server	MetaTester 5 stopped

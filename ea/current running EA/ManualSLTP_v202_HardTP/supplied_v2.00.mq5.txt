@@ -1,0 +1,358 @@
+//+------------------------------------------------------------------+
+//|                          ManualSLTP_1R_PlusCost_Trail_v2.mq5     |
+//|  Hardened manual trade manager:                                  |
+//|  - Initial SL: RiskUSD (fail-closed; optional $5 fallback)       |
+//|  - TP1: 1R + commission + capped spread                          |
+//|  - Post-TP1: 2-tick latch, optional partial, 100% ATR trail      |
+//+------------------------------------------------------------------+
+#property copyright ""
+#property version   "2.00"
+#property strict
+
+#include <Trade\Trade.mqh>
+
+input double InpRiskUSD                 = 10.0;   // Target risk in account currency (1R)
+input bool   InpFailClosedOnCalcError   = true;   // True = skip & alert on calc error; False = fallback SL
+input bool   InpAllowFallbackSL         = false;  // Only used if InpFailClosedOnCalcError = false
+input double InpFallbackSL_USD          = 5.0;    // Fallback SL ($) when explicitly allowed
+input double InpCommissionPerLotRT      = 6.0;    // Round-turn commission per 1.0 lot (USD)
+input bool   InpOnlyCurrentSymbol       = true;   // Manage only positions on this chart symbol
+input bool   InpIncludeSpreadInTP       = true;   // Include spread in TP1 calculation
+input int    InpMaxSpreadPtsForTP       = 60;     // Cap spread added to TP1 (points) to avoid spike drift
+input bool   InpOverwriteExisting       = false;  // Overwrite initial SL/TP if already set
+input long   InpMagicFilter             = -1;     // -1 = all positions, 0 = manual only
+
+//--- TP1 & Trailing Settings
+input bool   InpEnableTrailAfterTP1     = true;   // Latch & trail after TP1 is confirmed
+input double InpPartialPctAtTP1         = 0.0;    // 0.0 = keep 100% running; 50.0 = close 50% at TP1
+input int    InpConfirmTicksForTP1      = 2;      // Consecutive ticks beyond TP1 before latching
+input int    InpAtrPeriod               = 14;     // ATR period for trailing distance
+input double InpTrailAtrMult            = 1.5;    // Trail distance = ATR * mult
+input int    InpTrailFallbackPts        = 150;    // Fallback trail distance (points) if ATR N/A
+input int    InpTrailMinDeltaPts        = 20;     // Min SL improvement (points) to throttle modify
+
+struct AtrEntry
+{
+   string symbol;
+   int    handle;
+};
+
+CTrade   trade;
+AtrEntry g_atrCache[];
+long     g_login = 0;
+
+//+------------------------------------------------------------------+
+//| Namespaced GlobalVariable keys                                   |
+//+------------------------------------------------------------------+
+string Prefix() { return "MST_" + IntegerToString(g_login) + "_"; }
+string HitKey(const string sym, const ulong ticket) { return Prefix() + "HIT_" + sym + "_" + IntegerToString((long)ticket); }
+string CntKey(const string sym, const ulong ticket) { return Prefix() + "CNT_" + sym + "_" + IntegerToString((long)ticket); }
+string PxKey(const string sym, const ulong ticket)  { return Prefix() + "PX_"  + sym + "_" + IntegerToString((long)ticket); }
+
+//+------------------------------------------------------------------+
+//| Init / Deinit                                                    |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   g_login = (long)AccountInfoInteger(ACCOUNT_LOGIN);
+   trade.SetAsyncMode(false);
+   trade.SetTypeFillingBySymbol(_Symbol);
+   return(INIT_SUCCEEDED);
+}
+
+void OnDeinit(const int reason)
+{
+   for(int i = 0; i < ArraySize(g_atrCache); i++)
+   {
+      if(g_atrCache[i].handle != INVALID_HANDLE)
+         IndicatorRelease(g_atrCache[i].handle);
+   }
+   ArrayResize(g_atrCache, 0);
+}
+
+//+------------------------------------------------------------------+
+//| Get or create per-symbol ATR handle                              |
+//+------------------------------------------------------------------+
+int GetSymbolAtrHandle(const string sym)
+{
+   for(int i = 0; i < ArraySize(g_atrCache); i++)
+   {
+      if(g_atrCache[i].symbol == sym)
+         return g_atrCache[i].handle;
+   }
+
+   int handle = iATR(sym, _Period, InpAtrPeriod);
+   int n = ArraySize(g_atrCache);
+   ArrayResize(g_atrCache, n + 1);
+   g_atrCache[n].symbol = sym;
+   g_atrCache[n].handle = handle;
+   if(handle == INVALID_HANDLE)
+      PrintFormat("Warning: iATR failed for %s (err=%d)", sym, GetLastError());
+   return handle;
+}
+
+//+------------------------------------------------------------------+
+//| Fail-closed money-to-price distance calculation                  |
+//+------------------------------------------------------------------+
+bool TryMoneyToPriceDistance(const string sym, double money, double volume, double &outDist)
+{
+   outDist = 0.0;
+   if(!MathIsValidNumber(money) || !MathIsValidNumber(volume) || money <= 0.0 || volume <= 0.0)
+      return false;
+
+   double tickValue = SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_VALUE);
+   double tickSize  = SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_SIZE);
+   if(!MathIsValidNumber(tickValue) || !MathIsValidNumber(tickSize) || tickValue <= 0.0 || tickSize <= 0.0)
+      return false;
+
+   double valuePerPoint = (tickValue / tickSize) * volume;
+   if(!MathIsValidNumber(valuePerPoint) || valuePerPoint <= 0.0)
+      return false;
+
+   outDist = money / valuePerPoint;
+   return (MathIsValidNumber(outDist) && outDist > 0.0);
+}
+
+double NormalizePrice(const string sym, double price)
+{
+   double tickSize = SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_SIZE);
+   int digits      = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
+   if(tickSize <= 0.0)
+      return NormalizeDouble(price, digits);
+   return NormalizeDouble(MathRound(price / tickSize) * tickSize, digits);
+}
+
+double GetTrailDistance(const string sym, double point)
+{
+   double dist = InpTrailFallbackPts * point;
+   int handle = GetSymbolAtrHandle(sym);
+   if(handle != INVALID_HANDLE)
+   {
+      double buf[];
+      ArraySetAsSeries(buf, true);
+      if(CopyBuffer(handle, 0, 1, 1, buf) == 1 && MathIsValidNumber(buf[0]) && buf[0] > 0.0)
+         dist = buf[0] * InpTrailAtrMult;
+   }
+   long stopsPts = SymbolInfoInteger(sym, SYMBOL_TRADE_STOPS_LEVEL);
+   double minStops = (stopsPts > 0 ? (double)stopsPts : 1.0) * point * 1.2;
+   return MathMax(dist, minStops);
+}
+
+//+------------------------------------------------------------------+
+//| Clean up only this account's/symbol's stale GlobalVariables      |
+//+------------------------------------------------------------------+
+void CleanupStaleKeys()
+{
+   string pfx = Prefix();
+   int totalGV = GlobalVariablesTotal();
+   for(int i = totalGV - 1; i >= 0; i--)
+   {
+      string name = GlobalVariableName(i);
+      if(StringFind(name, pfx) != 0)
+         continue;
+
+      string rest = StringSubstr(name, StringLen(pfx));
+      int lastUnderscore = StringFind(rest, "_");
+      // Extract trailing ticket digits after final '_'
+      int pos = -1;
+      for(int k = StringLen(rest) - 1; k >= 0; k--)
+      {
+         if(StringGetCharacter(rest, k) == '_') { pos = k; break; }
+      }
+      if(pos < 0) continue;
+
+      string symPart = "";
+      int firstUnderscore = StringFind(rest, "_");
+      if(firstUnderscore >= 0 && pos > firstUnderscore + 1)
+         symPart = StringSubstr(rest, firstUnderscore + 1, pos - firstUnderscore - 1);
+
+      if(InpOnlyCurrentSymbol && symPart != "" && symPart != _Symbol)
+         continue;
+
+      ulong ticket = (ulong)StringToInteger(StringSubstr(rest, pos + 1));
+      if(ticket > 0 && !PositionSelectByTicket(ticket))
+         GlobalVariableDel(name);
+   }
+}
+
+//+------------------------------------------------------------------+
+//| OnTick                                                           |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   CleanupStaleKeys();
+
+   int total = PositionsTotal();
+   for(int i = total - 1; i >= 0; i--)
+   {
+      ulong ticket = PositionGetTicket(i);
+      if(ticket == 0 || !PositionSelectByTicket(ticket))
+         continue;
+
+      string sym = PositionGetString(POSITION_SYMBOL);
+      if(InpOnlyCurrentSymbol && sym != _Symbol)
+         continue;
+
+      long magic = PositionGetInteger(POSITION_MAGIC);
+      if(InpMagicFilter >= 0 && magic != InpMagicFilter)
+         continue;
+
+      long   type   = PositionGetInteger(POSITION_TYPE);
+      double volume = PositionGetDouble(POSITION_VOLUME);
+      double openPx = PositionGetDouble(POSITION_PRICE_OPEN);
+      double curSL  = PositionGetDouble(POSITION_SL);
+      double curTP  = PositionGetDouble(POSITION_TP);
+      double point  = SymbolInfoDouble(sym, SYMBOL_POINT);
+      double bid    = SymbolInfoDouble(sym, SYMBOL_BID);
+      double ask    = SymbolInfoDouble(sym, SYMBOL_ASK);
+
+      if(point <= 0.0 || bid <= 0.0 || ask <= 0.0)
+         continue;
+
+      //--- 1. Risk distance (fail-closed)
+      double slDist = 0.0;
+      if(!TryMoneyToPriceDistance(sym, InpRiskUSD, volume, slDist))
+      {
+         if(InpFailClosedOnCalcError || !InpAllowFallbackSL)
+         {
+            PrintFormat("FAIL-CLOSED: tick math invalid for ticket=%I64u sym=%s vol=%.2f", ticket, sym, volume);
+            continue;
+         }
+         if(!TryMoneyToPriceDistance(sym, InpFallbackSL_USD, volume, slDist))
+         {
+            PrintFormat("FAIL-CLOSED: fallback $%.2f math invalid for ticket=%I64u sym=%s", InpFallbackSL_USD, ticket, sym);
+            continue;
+         }
+         PrintFormat("WARN: using $%.2f fallback SL for ticket=%I64u sym=%s", InpFallbackSL_USD, ticket, sym);
+      }
+
+      //--- 2. TP1 = 1R + commission + capped spread
+      double commUSD = InpCommissionPerLotRT * volume;
+      double commDist = 0.0;
+      TryMoneyToPriceDistance(sym, commUSD, volume, commDist);
+
+      double spreadDist = 0.0;
+      if(InpIncludeSpreadInTP)
+      {
+         long spreadPts = SymbolInfoInteger(sym, SYMBOL_SPREAD);
+         long cappedPts = (InpMaxSpreadPtsForTP > 0) ? MathMin(spreadPts, (long)InpMaxSpreadPtsForTP) : spreadPts;
+         spreadDist = (double)MathMax((long)0, cappedPts) * point;
+      }
+
+      double tpDist = slDist + commDist + spreadDist;
+
+      long stopsLevelPts = SymbolInfoInteger(sym, SYMBOL_TRADE_STOPS_LEVEL);
+      double minDist = (stopsLevelPts > 0 ? (double)stopsLevelPts : 0.0) * point;
+      if(slDist < minDist) slDist = minDist;
+      if(tpDist < minDist) tpDist = minDist;
+
+      //--- 3. Confirm TP1 with N consecutive ticks
+      string hitKey = HitKey(sym, ticket);
+      string cntKey = CntKey(sym, ticket);
+      string pxKey  = PxKey(sym, ticket);
+
+      bool tp1Hit = GlobalVariableCheck(hitKey);
+      double tp1Target = GlobalVariableCheck(pxKey) ? GlobalVariableGet(pxKey) : 0.0;
+      if(tp1Target <= 0.0)
+         tp1Target = (type == POSITION_TYPE_BUY) ? (openPx + tpDist) : (openPx - tpDist);
+
+      if(!tp1Hit && InpEnableTrailAfterTP1)
+      {
+         bool beyond = (type == POSITION_TYPE_BUY) ? (bid >= tp1Target) : (ask <= tp1Target);
+         double cnt = GlobalVariableCheck(cntKey) ? GlobalVariableGet(cntKey) : 0.0;
+         cnt = beyond ? (cnt + 1.0) : 0.0;
+         GlobalVariableSet(cntKey, cnt);
+
+         if(cnt >= MathMax(1, InpConfirmTicksForTP1))
+         {
+            GlobalVariableSet(hitKey, 1.0);
+            GlobalVariableSet(pxKey, tp1Target);
+            tp1Hit = true;
+
+            if(InpPartialPctAtTP1 > 0.0 && InpPartialPctAtTP1 < 100.0)
+            {
+               double step = SymbolInfoDouble(sym, SYMBOL_VOLUME_STEP);
+               double minV = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
+               double closeVol = volume * (InpPartialPctAtTP1 / 100.0);
+               if(step > 0.0) closeVol = MathFloor(closeVol / step) * step;
+               if(closeVol >= minV && (volume - closeVol) >= minV)
+               {
+                  trade.SetTypeFillingBySymbol(sym);
+                  trade.PositionClosePartial(ticket, closeVol);
+               }
+            }
+            PrintFormat("TP1 latched (%d ticks) ticket=%I64u sym=%s", InpConfirmTicksForTP1, ticket, sym);
+         }
+      }
+
+      //--- 4. Post-TP1 trailing (clears hard TP so runner can extend)
+      if(tp1Hit && InpEnableTrailAfterTP1)
+      {
+         double trailDist = GetTrailDistance(sym, point);
+         double minDelta  = InpTrailMinDeltaPts * point;
+         double desiredSL = curSL;
+         bool   needModify = false;
+
+         if(type == POSITION_TYPE_BUY)
+         {
+            double candidate = NormalizePrice(sym, bid - trailDist);
+            if(candidate < bid - minDist && (curSL <= 0.0 || candidate > curSL + minDelta))
+            {
+               desiredSL = candidate;
+               needModify = true;
+            }
+         }
+         else if(type == POSITION_TYPE_SELL)
+         {
+            double candidate = NormalizePrice(sym, ask + trailDist);
+            if(candidate > ask + minDist && (curSL <= 0.0 || candidate < curSL - minDelta))
+            {
+               desiredSL = candidate;
+               needModify = true;
+            }
+         }
+
+         if(needModify || curTP != 0.0)
+         {
+            trade.SetTypeFillingBySymbol(sym);
+            double slToSend = needModify ? desiredSL : curSL;
+            if(!trade.PositionModify(ticket, slToSend, 0.0))
+               PrintFormat("Trail modify failed ticket=%I64u err=%d ret=%u", ticket, GetLastError(), trade.ResultRetcode());
+         }
+         continue;
+      }
+
+      //--- 5. Initial SL/TP placement
+      if(!InpOverwriteExisting && curSL > 0.0 && curTP > 0.0)
+         continue;
+
+      double newSL = curSL;
+      double newTP = curTP;
+
+      if(type == POSITION_TYPE_BUY)
+      {
+         if(curSL <= 0.0 || InpOverwriteExisting) newSL = NormalizePrice(sym, openPx - slDist);
+         if(curTP <= 0.0 || InpOverwriteExisting) newTP = NormalizePrice(sym, openPx + tpDist);
+         if(newSL >= bid - minDist) newSL = NormalizePrice(sym, bid - minDist - point);
+         if(newTP <= ask + minDist) newTP = NormalizePrice(sym, ask + minDist + point);
+      }
+      else if(type == POSITION_TYPE_SELL)
+      {
+         if(curSL <= 0.0 || InpOverwriteExisting) newSL = NormalizePrice(sym, openPx + slDist);
+         if(curTP <= 0.0 || InpOverwriteExisting) newTP = NormalizePrice(sym, openPx - tpDist);
+         if(newSL <= ask + minDist) newSL = NormalizePrice(sym, ask + minDist + point);
+         if(newTP >= bid - minDist) newTP = NormalizePrice(sym, bid - minDist - point);
+      }
+      else
+         continue;
+
+      if(MathAbs(newSL - curSL) > point * 0.5 || MathAbs(newTP - curTP) > point * 0.5)
+      {
+         trade.SetTypeFillingBySymbol(sym);
+         if(!trade.PositionModify(ticket, newSL, newTP))
+            PrintFormat("PositionModify failed ticket=%I64u sym=%s err=%d ret=%u",
+                        ticket, sym, GetLastError(), trade.ResultRetcode());
+      }
+   }
+}
+//+------------------------------------------------------------------+

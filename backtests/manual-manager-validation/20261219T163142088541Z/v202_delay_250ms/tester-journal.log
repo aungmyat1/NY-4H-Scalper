@@ -1,0 +1,156 @@
+EL	0	23:08:57.611	Tester	Cloud servers switched off
+HP	0	23:09:00.257	Tester	Local network farm switched off
+LE	0	23:09:00.257	Tester	"MSTValidation\v202.ex5" X64
+KQ	0	23:09:01.054	Tester	BTCUSD: history check started
+FD	0	23:09:01.258	Tester	BTCUSD: preliminary downloading of M1 history started
+KP	0	23:09:01.356	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.515
+OS	0	23:09:02.028	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+LN	0	23:09:02.028	Tester	BTCUSD: preliminary downloading of history ticks completed
+OG	0	23:09:02.028	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+QM	0	23:09:02.028	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+NL	0	23:09:02.028	Tester	BTCUSD: preliminary downloading of history ticks completed
+EH	0	23:09:02.028	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+RP	0	23:09:02.084	Core 01	agent process started on 127.0.0.1:3000
+IG	0	23:09:02.084	Core 01	connecting to 127.0.0.1:3000
+JR	0	23:09:02.603	Core 01	connected
+PH	0	23:09:02.613	Core 01	authorized (agent build 6410)
+CP	0	23:09:02.617	Tester	BTCUSD,H4 (VTMarkets-Demo): testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+RS	0	23:09:02.624	Core 01	common synchronization completed
+MK	0	23:09:02.825	Core 01	BTCUSD: history for 2025 year synchronized
+MS	0	23:09:02.909	Core 01	BTCUSD: history for 2026 year synchronized
+NE	0	23:09:02.909	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+DO	0	23:09:02.910	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.266
+FJ	0	23:09:03.978	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+MD	0	23:09:04.589	Core 01	MetaTester 5 started on 127.0.0.1:3000
+GN	0	23:09:04.589	Core 01	cloud network mode is off
+HJ	0	23:09:04.589	Core 01	initialization finished
+MG	0	23:09:04.589	Core 01	login (build 6410)
+CL	0	23:09:04.589	Core 01	38288 bytes of account info loaded
+FH	0	23:09:04.589	Core 01	1478 bytes of tester parameters loaded
+RL	0	23:09:04.589	Core 01	20676 bytes of input parameters loaded
+GI	0	23:09:04.589	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+KR	0	23:09:04.589	Core 01	expert file added: Experts\MSTValidation\v202.ex5. 76552 bytes loaded
+LL	0	23:09:04.589	Core 01	initial deposit 10000.00 USD, leverage 1:100
+EG	0	23:09:04.589	Core 01	successfully initialized
+RM	0	23:09:04.589	Core 01	85 Kb of total initialization data received
+GK	0	23:09:04.589	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+CQ	0	23:09:04.589	Core 01	BTCUSD: symbol to be synchronized
+QE	0	23:09:04.589	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+FM	0	23:09:04.589	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.331
+CM	0	23:09:04.589	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+NK	0	23:09:04.589	Core 01	BTCUSD: ticks synchronization started
+EP	0	23:09:04.589	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:01.046
+DG	0	23:09:04.589	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+EJ	0	23:09:04.589	Core 01	BTCUSD,H4: history cache allocated for 4191 bars and contains 4186 bars from 2025.01.01 00:00 to 2026.12.10 20:00
+JE	0	23:09:04.589	Core 01	BTCUSD,H4: history begins from 2025.01.01 00:00
+IL	0	23:09:04.589	Core 01	BTCUSD,H4 (VTMarkets-Demo): generating based on real ticks
+PO	0	23:09:04.589	Core 01	testing with execution delay 250 milliseconds
+PH	0	23:09:04.589	Core 01	BTCUSD,H4: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+DI	0	23:09:04.589	Core 01	  TestCalcFailure=0
+IL	0	23:09:04.589	Core 01	  TestQuoteStale=false
+GD	0	23:09:04.589	Core 01	  InpAllowedLogin=1144985
+MG	0	23:09:04.589	Core 01	  InpDryRun=false
+FR	0	23:09:04.589	Core 01	  InpEnableManagement=true
+II	0	23:09:04.589	Core 01	  InpOnlyCurrentSymbol=true
+OQ	0	23:09:04.589	Core 01	  InpMagicFilter=0
+DQ	0	23:09:04.589	Core 01	  InpAdoptExisting=false
+LF	0	23:09:04.589	Core 01	  InpRiskUSD=10
+DP	0	23:09:04.589	Core 01	  InpFailClosedOnCalcError=true
+MD	0	23:09:04.589	Core 01	  InpAllowFallbackSL=false
+GO	0	23:09:04.589	Core 01	  InpFallbackSL_USD=5.0
+KG	0	23:09:04.589	Core 01	  InpCommissionPerLotRT=6.0
+HD	0	23:09:04.589	Core 01	  InpIncludeSpreadInTP=true
+GN	0	23:09:04.589	Core 01	  InpMaxSpreadPtsForTP=60
+KK	0	23:09:04.589	Core 01	  InpOverwriteExisting=false
+GO	0	23:09:04.589	Core 01	  InpTargetMode=3
+HH	0	23:09:04.589	Core 01	  InpTargetExtraCash=2.0
+RH	0	23:09:04.589	Core 01	  InpApplyOneRToExistingPlans=true
+PQ	0	23:09:04.589	Core 01	  InpUseExistingSLForTPFallback=true
+KG	0	23:09:04.589	Core 01	  InpEnableTrailAfterTP1=false
+JR	0	23:09:04.589	Core 01	  InpPartialPctAtTP1=0
+JG	0	23:09:04.589	Core 01	  InpConfirmTicksForTP1=2
+ES	0	23:09:04.589	Core 01	  InpAtrPeriod=14
+GG	0	23:09:04.589	Core 01	  InpTrailAtrMult=1.5
+GI	0	23:09:04.589	Core 01	  InpTrailFallbackPts=150
+MP	0	23:09:04.589	Core 01	  InpTrailMinDeltaPts=20
+QK	0	23:09:04.589	Core 01	  InpMaxQuoteAgeSec=10
+NO	0	23:09:04.589	Core 01	  InpRetrySeconds=3
+MI	0	23:09:04.589	Core 01	  TestScenario=0
+IF	0	23:09:04.589	Core 01	  TestSide=1
+JQ	0	23:09:04.589	Core 01	  TestMaxPositions=5
+LG	0	23:09:04.589	Core 01	  TestHoldSeconds=1800
+JI	0	23:09:04.589	Core 01	  TestExpectedExtraCash=2
+OP	0	23:09:04.589	Core 01	  TestRequireLatch=false
+GK	0	23:09:04.589	Core 01	  TestRequireTrail=false
+PM	0	23:09:04.589	Core 01	  TestRequirePartial=false
+HF	0	23:09:04.589	Core 01	  TestSeedWithSL=false
+QO	0	23:09:04.589	Core 01	  TestDuplicateCallbacks=false
+RQ	0	23:09:04.589	Core 01	  TestReinitializeOnce=false
+IG	0	23:09:04.589	Core 01	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+QQ	0	23:09:04.589	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+RF	0	23:09:04.589	Core 01	2026.12.11 00:00:00   MST2 v2.02 installed: manual-only; mode=hard broker TP; target=MST_TARGET_ONE_R_PLUS_CASH; no entry placement
+FH	0	23:09:04.589	Core 01	2026.12.11 00:00:00   market buy 0.1 BTCUSD (47353.12 / 47370.14)
+QE	0	23:09:04.589	Core 01	2026.12.11 00:00:00   deal #2 buy 0.1 BTCUSD at 47370.14 done (based on order #2)
+KI	0	23:09:04.589	Core 01	2026.12.11 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 47370.14]
+EO	0	23:09:04.589	Core 01	2026.12.11 00:00:00   order performed buy 0.1 at 47370.14 [#2 buy 0.1 BTCUSD at 47370.14]
+IS	0	23:09:04.589	Core 01	2026.12.11 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47370.14]
+GL	0	23:09:04.589	Core 01	2026.12.11 00:00:00   position modified [#2 buy 0.1 BTCUSD 47370.14 sl: 47270.15 tp: 47489.95]
+OM	0	23:09:04.589	Core 01	2026.12.11 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 47270.15, tp: 47489.95) [done]
+PL	0	23:09:04.589	Core 01	2026.12.11 00:30:00   market sell 0.1 BTCUSD, close #2 (47426.68 / 47443.71)
+ED	0	23:09:04.589	Core 01	2026.12.11 00:30:00   deal #3 sell 0.1 BTCUSD at 47426.68 done (based on order #3)
+JE	0	23:09:04.589	Core 01	2026.12.11 00:30:00   deal performed [#3 sell 0.1 BTCUSD at 47426.68]
+GL	0	23:09:04.589	Core 01	2026.12.11 00:30:00   order performed sell 0.1 at 47426.68 [#3 sell 0.1 BTCUSD at 47426.68]
+MQ	0	23:09:04.589	Core 01	2026.12.11 00:30:00   CTrade::OrderSend: market sell 0.10 position #2 BTCUSD [done at 47426.68]
+OR	0	23:09:04.589	Core 01	2026.12.11 00:31:02   market buy 0.1 BTCUSD (47438.45 / 47455.42)
+LO	0	23:09:04.589	Core 01	2026.12.11 00:31:02   deal #4 buy 0.1 BTCUSD at 47455.42 done (based on order #4)
+DF	0	23:09:04.589	Core 01	2026.12.11 00:31:02   deal performed [#4 buy 0.1 BTCUSD at 47455.42]
+KH	0	23:09:04.589	Core 01	2026.12.11 00:31:02   order performed buy 0.1 at 47455.42 [#4 buy 0.1 BTCUSD at 47455.42]
+LI	0	23:09:04.589	Core 01	2026.12.11 00:31:02   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47455.42]
+RR	0	23:09:04.589	Core 01	2026.12.11 00:31:02   position modified [#4 buy 0.1 BTCUSD 47455.42 sl: 47355.45 tp: 47575.25]
+OS	0	23:09:04.589	Core 01	2026.12.11 00:31:02   CTrade::OrderSend: modify position #4 BTCUSD (sl: 47355.45, tp: 47575.25) [done]
+MM	0	23:09:04.589	Core 01	2026.12.11 00:35:56   stop loss triggered #4 buy 0.1 BTCUSD 47455.42 sl: 47355.45 tp: 47575.25 [#5 sell 0.1 BTCUSD at 47355.45]
+IK	0	23:09:04.589	Core 01	2026.12.11 00:35:56   deal #5 sell 0.1 BTCUSD at 47355.45 done (based on order #5)
+PF	0	23:09:04.589	Core 01	2026.12.11 00:35:56   deal performed [#5 sell 0.1 BTCUSD at 47355.45]
+QO	0	23:09:04.589	Core 01	2026.12.11 00:35:56   order performed sell 0.1 at 47355.45 [#5 sell 0.1 BTCUSD at 47355.45]
+CL	0	23:09:04.589	Core 01	2026.12.11 00:36:56   market buy 0.1 BTCUSD (47297.44 / 47314.55)
+JH	0	23:09:04.589	Core 01	2026.12.11 00:36:56   deal #6 buy 0.1 BTCUSD at 47314.55 done (based on order #6)
+HE	0	23:09:04.589	Core 01	2026.12.11 00:36:56   deal performed [#6 buy 0.1 BTCUSD at 47314.55]
+KK	0	23:09:04.589	Core 01	2026.12.11 00:36:56   order performed buy 0.1 at 47314.55 [#6 buy 0.1 BTCUSD at 47314.55]
+RN	0	23:09:04.589	Core 01	2026.12.11 00:36:56   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47314.55]
+JQ	0	23:09:04.589	Core 01	2026.12.11 00:36:56   position modified [#6 buy 0.1 BTCUSD 47314.55 sl: 47214.65 tp: 47434.45]
+KN	0	23:09:04.589	Core 01	2026.12.11 00:36:56   CTrade::OrderSend: modify position #6 BTCUSD (sl: 47214.65, tp: 47434.45) [done]
+JO	0	23:09:04.589	Core 01	2026.12.11 00:42:40   stop loss triggered #6 buy 0.1 BTCUSD 47314.55 sl: 47214.65 tp: 47434.45 [#7 sell 0.1 BTCUSD at 47214.65]
+HN	0	23:09:04.589	Core 01	2026.12.11 00:42:40   deal #7 sell 0.1 BTCUSD at 47213.39 done (based on order #7)
+GS	0	23:09:04.589	Core 01	2026.12.11 00:42:40   deal performed [#7 sell 0.1 BTCUSD at 47213.39]
+DR	0	23:09:04.589	Core 01	2026.12.11 00:42:40   order performed sell 0.1 at 47213.39 [#7 sell 0.1 BTCUSD at 47214.65]
+MO	0	23:09:04.589	Core 01	2026.12.11 00:43:40   market buy 0.1 BTCUSD (47119.58 / 47136.67)
+HE	0	23:09:04.589	Core 01	2026.12.11 00:43:40   deal #8 buy 0.1 BTCUSD at 47136.67 done (based on order #8)
+DH	0	23:09:04.589	Core 01	2026.12.11 00:43:40   deal performed [#8 buy 0.1 BTCUSD at 47136.67]
+RN	0	23:09:04.589	Core 01	2026.12.11 00:43:40   order performed buy 0.1 at 47136.67 [#8 buy 0.1 BTCUSD at 47136.67]
+HL	0	23:09:04.589	Core 01	2026.12.11 00:43:40   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47136.67]
+NL	0	23:09:04.589	Core 01	2026.12.11 00:43:40   position modified [#8 buy 0.1 BTCUSD 47136.67 sl: 47036.75 tp: 47256.55]
+RL	0	23:09:04.589	Core 01	2026.12.11 00:43:40   CTrade::OrderSend: modify position #8 BTCUSD (sl: 47036.75, tp: 47256.55) [done]
+MR	0	23:09:04.589	Core 01	2026.12.11 00:44:38   stop loss triggered #8 buy 0.1 BTCUSD 47136.67 sl: 47036.75 tp: 47256.55 [#9 sell 0.1 BTCUSD at 47036.75]
+GM	0	23:09:04.589	Core 01	2026.12.11 00:44:38   deal #9 sell 0.1 BTCUSD at 47036.03 done (based on order #9)
+FL	0	23:09:04.589	Core 01	2026.12.11 00:44:38   deal performed [#9 sell 0.1 BTCUSD at 47036.03]
+HE	0	23:09:04.589	Core 01	2026.12.11 00:44:38   order performed sell 0.1 at 47036.03 [#9 sell 0.1 BTCUSD at 47036.75]
+EJ	0	23:09:04.589	Core 01	2026.12.11 00:45:38   market buy 0.1 BTCUSD (47010.75 / 47027.82)
+MG	0	23:09:04.589	Core 01	2026.12.11 00:45:38   deal #10 buy 0.1 BTCUSD at 47027.82 done (based on order #10)
+FM	0	23:09:04.589	Core 01	2026.12.11 00:45:38   deal performed [#10 buy 0.1 BTCUSD at 47027.82]
+HS	0	23:09:04.589	Core 01	2026.12.11 00:45:38   order performed buy 0.1 at 47027.82 [#10 buy 0.1 BTCUSD at 47027.82]
+MQ	0	23:09:04.589	Core 01	2026.12.11 00:45:38   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47027.82]
+EI	0	23:09:04.589	Core 01	2026.12.11 00:45:38   position modified [#10 buy 0.1 BTCUSD 47027.82 sl: 46927.85 tp: 47147.65]
+MI	0	23:09:04.589	Core 01	2026.12.11 00:45:38   CTrade::OrderSend: modify position #10 BTCUSD (sl: 46927.85, tp: 47147.65) [done]
+KD	0	23:09:04.589	Core 01	2026.12.11 01:00:13   stop loss triggered #10 buy 0.1 BTCUSD 47027.82 sl: 46927.85 tp: 47147.65 [#11 sell 0.1 BTCUSD at 46927.85]
+NR	0	23:09:04.589	Core 01	2026.12.11 01:00:13   deal #11 sell 0.1 BTCUSD at 46926.01 done (based on order #11)
+DL	0	23:09:04.589	Core 01	2026.12.11 01:00:13   deal performed [#11 sell 0.1 BTCUSD at 46926.01]
+IE	0	23:09:04.589	Core 01	2026.12.11 01:00:13   order performed sell 0.1 at 46926.01 [#11 sell 0.1 BTCUSD at 46927.85]
+PD	0	23:09:04.589	Core 01	2026.12.11 23:59:58   MST_TEST_RESULT checks=19352 failures=0 seeds=5 protected=5 latches=0 trails=0 partials=0
+LI	0	23:09:04.589	Core 01	final balance 9965.30 USD
+LO	0	23:09:04.589	Core 01	OnTester result 1
+HE	0	23:09:04.589	Core 01	BTCUSD,H4: 651328 ticks, 6 bars generated. Environment synchronized in 0:00:01.395. Test passed in 0:00:00.582 (including ticks preprocessing 0:00:00.016).
+IP	0	23:09:04.589	Core 01	BTCUSD,H4: total time from login to stop testing 0:00:01.977 (including 0:00:01.395 for history data synchronization)
+JP	0	23:09:04.589	Core 01	239 Mb memory used including 0.47 Mb of history data, 64 Mb of tick data
+IE	0	23:09:04.589	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_delay_250ms\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+IL	0	23:09:04.636	Tester	automatic testing finished
+IG	0	23:09:04.636	Core 01	connection closed

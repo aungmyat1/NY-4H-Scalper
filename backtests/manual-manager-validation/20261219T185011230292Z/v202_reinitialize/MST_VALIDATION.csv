@@ -1,0 +1,11 @@
+server_time,phase,ticket,position_id,sl,tp,detail
+1796947200,MANAGER_INIT,0,0,0.0,0.0,0
+1796947200,FIXTURE_ENTRY,2,2,0.0,0.0,BUY
+1796947200,PROTECTED,2,2,0.0,0.0,initial protection observed
+1796947200,LEVELS,2,2,47269.25,47489.05,broker position readback
+1796947200,REINITIALIZED,2,2,47269.25,47489.05,frozen state unchanged; volatile caches reset by fixture
+1796949000,FIXTURE_EXIT,2,2,47269.25,47489.05,position closed by tester broker
+1796949061,FIXTURE_ENTRY,4,4,0.0,0.0,BUY
+1796949061,PROTECTED,4,4,0.0,0.0,initial protection observed
+1796949061,LEVELS,4,4,47354.85,47574.65,broker position readback
+1796949356,FIXTURE_EXIT,4,4,47354.85,47574.65,position closed by tester broker

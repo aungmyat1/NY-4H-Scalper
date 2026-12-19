@@ -1,0 +1,22 @@
+server_time,phase,ticket,position_id,sl,tp,detail
+1796947200,MANAGER_INIT,0,0,0.0,0.0,0
+1796947200,FIXTURE_ENTRY,2,2,0.0,0.0,BUY
+1796947200,PROTECTED,2,2,0.0,0.0,initial protection observed
+1796947200,LEVELS,2,2,47270.15,47489.95,broker position readback
+1796949000,FIXTURE_EXIT,2,2,47270.15,47489.95,position closed by tester broker
+1796949062,FIXTURE_ENTRY,4,4,0.0,0.0,BUY
+1796949062,PROTECTED,4,4,0.0,0.0,initial protection observed
+1796949062,LEVELS,4,4,47355.45,47575.25,broker position readback
+1796949356,FIXTURE_EXIT,4,4,47355.45,47575.25,position closed by tester broker
+1796949416,FIXTURE_ENTRY,6,6,0.0,0.0,BUY
+1796949416,PROTECTED,6,6,0.0,0.0,initial protection observed
+1796949416,LEVELS,6,6,47214.65,47434.45,broker position readback
+1796949760,FIXTURE_EXIT,6,6,47214.65,47434.45,position closed by tester broker
+1796949820,FIXTURE_ENTRY,8,8,0.0,0.0,BUY
+1796949820,PROTECTED,8,8,0.0,0.0,initial protection observed
+1796949820,LEVELS,8,8,47036.75,47256.55,broker position readback
+1796949878,FIXTURE_EXIT,8,8,47036.75,47256.55,position closed by tester broker
+1796949938,FIXTURE_ENTRY,10,10,0.0,0.0,BUY
+1796949938,PROTECTED,10,10,0.0,0.0,initial protection observed
+1796949938,LEVELS,10,10,46927.85,47147.65,broker position readback
+1796950813,FIXTURE_EXIT,10,10,46927.85,47147.65,position closed by tester broker

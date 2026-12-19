@@ -1,26 +1,42 @@
-# D1 / H4 / M15 Range Overlay
+# Automatic opening ranges ? v2.00
 
-Standalone visual indicator extracted from the supplied MQL5 code, unchanged.
+Visual-only overlay selecting the next two higher timeframes from:
+M1 > M5 > M15 > H1 > H4 > D1 > W1 > MN1.
 
-- D1: previous completed daily candle high and low.
-- H4: high/low of 6 completed candles, with an EQ midpoint.
-- M15: high/low of 16 completed candles, projected 24 chart bars forward.
-- No order execution. Updates on chart candle closes.
+| Chart | First range | Second range |
+|---|---|---|
+| M1 | M5 | M15 |
+| M5 | M15 | H1 |
+| M15 / M30 | H1 | H4 |
+| H1 / H2 / H3 | H4 | D1 |
+| H4 | D1 | W1 |
+| D1 | W1 | MN1 |
 
-Compiled locally with MetaEditor on 2026-12-19: **0 errors, 0 warnings**.
-Source, compiled EX5, and compile log are in this folder.
+Intraday ranges use the high/low of today's first candle opening exactly at
+the broker D1 open. They appear only after that candle closes and remain fixed
+for the day. Missing opening candles show an unavailable/loading status; a
+later candle is never substituted. Yesterday's intraday levels are removed
+at the new broker day while today's opening candle is pending.
 
-Installed source and EX5 to:
-`C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Indicators\current running indicator\D1_H4_M15_RangeOverlay\`
+D1 uses the previous completed daily candle, as requested. W1 and MN1 also
+use their previous completed candle when selected on larger charts.
 
-In MT5, refresh Navigator > Indicators, expand current running indicator > D1_H4_M15_RangeOverlay,
-and drag the indicator onto the desired chart. It has not been attached or
-visually verified in this session. AutoTrading is not required.
+Aqua = first higher timeframe; gold = second. High/low lines extend across
+today and forward by InpProjectionBars chart bars. Optional source-candle
+boxes, EQ midpoints, and timeframe/price labels are available. Status text
+explains pending ranges. Data loads retry on ticks and a two-second timer.
+Each instance owns its own objects and cleans them up when removed.
 
-Use a different InpPrefixBase for each instance on the same chart: the supplied
-code otherwise shares object names. Load D1/H4/M15 history if levels are absent.
-The supplied code can use fewer lookback candles when only partial history is
-available. The EQ line is shown only when the H4 box is enabled.
+Today follows the broker D1 candle, not local or New York time. On M15,
+the H1 range appears after one broker hour and H4 after four. On H1, the
+previous D1 range appears immediately while today's H4 waits for its close.
 
-Other custom indicators referenced by the saved P1144985_live chart profile
-are collected in [the parent folder](../README.md).
+Source and EX5 are installed in:
+`MQL5/Indicators/current running indicator/D1_H4_M15_RangeOverlay/`
+
+Refresh Navigator and remove/re-attach the indicator to load v2.00. Filename
+is retained. Old lookback inputs and fixed M15 projections are replaced by
+automatic opening-range settings. No trading calls; AutoTrading is not required.
+
+MetaEditor compilation: 0 errors, 0 warnings. Live chart rendering and broker
+history availability have not been visually verified in this session.

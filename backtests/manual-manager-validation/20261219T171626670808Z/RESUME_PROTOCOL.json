@@ -1,0 +1,20 @@
+[
+  {
+    "case": "scalper_xauusd_m5_sell",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T172557236162Z_scalper_xauusd_m5_sell",
+    "source_binary_sha256": "b4da141b20bfad2a5983107db8616e597d932ef220315b6b05fe74f5509f66c2",
+    "preset_sha256": "8661d7c7506a2cb46da7d5663ce4a315c3165e0f14b2c766a44f9fda40776953",
+    "config_sha256": "f936a21f3b4ee851511d641c4d5c78660ee421ce6d6c249a46a56e2bd1269a00",
+    "runtime_reused": false,
+    "runtime_removed": true
+  },
+  {
+    "case": "scalper_xauusd_m5_adopted",
+    "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\MST_CASE_20261219T172557236162Z_scalper_xauusd_m5_adopted",
+    "source_binary_sha256": "b4da141b20bfad2a5983107db8616e597d932ef220315b6b05fe74f5509f66c2",
+    "preset_sha256": "67479450c81905188eded8083c0e71feb506e41be7ef100f0af37c4b3bc4d50d",
+    "config_sha256": "8e98142782fb49351b798699dd510d7b59bab72e3a893b1db1bf38f3d9bbc28a",
+    "runtime_reused": false,
+    "runtime_removed": true
+  }
+]

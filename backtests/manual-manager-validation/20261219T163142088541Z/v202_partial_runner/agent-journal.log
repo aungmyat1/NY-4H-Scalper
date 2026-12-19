@@ -1,0 +1,568 @@
+CS	0	23:07:32.952	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	23:07:32.952	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 38 / 234 Gb disk, UAC, GMT+6
+CS	0	23:07:32.953	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	23:07:32.955	Startup	cloud network mode is off
+CS	0	23:07:32.955	Startup	initialization finished
+CS	0	23:07:32.971	127.0.0.1	login (build 6410)
+CS	0	23:07:32.980	Network	38288 bytes of account info loaded
+CS	0	23:07:32.980	Network	1478 bytes of tester parameters loaded
+CS	0	23:07:32.980	Network	20676 bytes of input parameters loaded
+CS	0	23:07:32.984	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	23:07:32.984	Tester	expert file added: Experts\MSTValidation\v202.ex5. 76552 bytes loaded
+CS	0	23:07:32.986	Tester	initial deposit 10000.00 USD, leverage 1:100
+CS	0	23:07:32.986	Tester	successfully initialized
+CS	0	23:07:32.986	Network	85 Kb of total initialization data received
+CS	0	23:07:32.987	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	23:07:32.995	Symbols	BTCUSD: symbol to be synchronized
+CS	0	23:07:32.996	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	23:07:33.379	History	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.381
+CS	0	23:07:33.379	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+CS	0	23:07:33.380	Ticks	BTCUSD: ticks synchronization started
+CS	0	23:07:47.542	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:14.157
+CS	0	23:07:47.542	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	23:07:47.611	History	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+CS	0	23:07:47.611	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	23:07:47.666	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	23:07:47.666	Tester	BTCUSD,M5: testing of Experts\MSTValidation\v202.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	23:07:47.666	Tester	  TestCalcFailure=0
+CS	0	23:07:47.666	Tester	  TestQuoteStale=false
+CS	0	23:07:47.666	Tester	  InpAllowedLogin=1144985
+CS	0	23:07:47.666	Tester	  InpDryRun=false
+CS	0	23:07:47.666	Tester	  InpEnableManagement=true
+CS	0	23:07:47.666	Tester	  InpOnlyCurrentSymbol=true
+CS	0	23:07:47.666	Tester	  InpMagicFilter=0
+CS	0	23:07:47.666	Tester	  InpAdoptExisting=false
+CS	0	23:07:47.666	Tester	  InpRiskUSD=10
+CS	0	23:07:47.666	Tester	  InpFailClosedOnCalcError=true
+CS	0	23:07:47.666	Tester	  InpAllowFallbackSL=false
+CS	0	23:07:47.666	Tester	  InpFallbackSL_USD=5.0
+CS	0	23:07:47.666	Tester	  InpCommissionPerLotRT=6.0
+CS	0	23:07:47.666	Tester	  InpIncludeSpreadInTP=true
+CS	0	23:07:47.666	Tester	  InpMaxSpreadPtsForTP=60
+CS	0	23:07:47.666	Tester	  InpOverwriteExisting=false
+CS	0	23:07:47.666	Tester	  InpTargetMode=1
+CS	0	23:07:47.666	Tester	  InpTargetExtraCash=2.0
+CS	0	23:07:47.666	Tester	  InpApplyOneRToExistingPlans=true
+CS	0	23:07:47.666	Tester	  InpUseExistingSLForTPFallback=true
+CS	0	23:07:47.666	Tester	  InpEnableTrailAfterTP1=true
+CS	0	23:07:47.666	Tester	  InpPartialPctAtTP1=50
+CS	0	23:07:47.666	Tester	  InpConfirmTicksForTP1=2
+CS	0	23:07:47.666	Tester	  InpAtrPeriod=14
+CS	0	23:07:47.666	Tester	  InpTrailAtrMult=1.5
+CS	0	23:07:47.666	Tester	  InpTrailFallbackPts=150
+CS	0	23:07:47.666	Tester	  InpTrailMinDeltaPts=20
+CS	0	23:07:47.666	Tester	  InpMaxQuoteAgeSec=10
+CS	0	23:07:47.666	Tester	  InpRetrySeconds=3
+CS	0	23:07:47.666	Tester	  TestScenario=0
+CS	0	23:07:47.666	Tester	  TestSide=1
+CS	0	23:07:47.666	Tester	  TestMaxPositions=20
+CS	0	23:07:47.666	Tester	  TestHoldSeconds=1800
+CS	0	23:07:47.666	Tester	  TestExpectedExtraCash=2
+CS	0	23:07:47.666	Tester	  TestRequireLatch=true
+CS	0	23:07:47.666	Tester	  TestRequireTrail=false
+CS	0	23:07:47.666	Tester	  TestRequirePartial=true
+CS	0	23:07:47.666	Tester	  TestSeedWithSL=false
+CS	0	23:07:47.666	Tester	  TestDuplicateCallbacks=false
+CS	0	23:07:47.666	Tester	  TestReinitializeOnce=false
+CS	0	23:07:47.675	v202 (BTCUSD,M5)	2026.12.11 00:00:00   MST_TEST_CONTEXT login=1144985 trade_mode=0 margin_mode=2 currency=USD tick=0.0100000000 point=0.0100000000
+CS	0	23:07:47.690	Ticks	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+CS	0	23:07:47.844	v202 (BTCUSD,M5)	2026.12.11 00:00:00   MST2 v2.02 installed: manual-only; mode=virtual TP1 runner; target=MST_TARGET_RULES_OR_ONE_R; no entry placement
+CS	0	23:07:47.845	Trade	2026.12.11 00:00:00   market buy 0.1 BTCUSD (47352.29 / 47369.23)
+CS	0	23:07:47.845	Trades	2026.12.11 00:00:00   deal #2 buy 0.1 BTCUSD at 47369.23 done (based on order #2)
+CS	0	23:07:47.845	Trade	2026.12.11 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 47369.23]
+CS	0	23:07:47.845	Trade	2026.12.11 00:00:00   order performed buy 0.1 at 47369.23 [#2 buy 0.1 BTCUSD at 47369.23]
+CS	0	23:07:47.845	v202 (BTCUSD,M5)	2026.12.11 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47369.23]
+CS	0	23:07:47.845	Trade	2026.12.11 00:00:00   position modified [#2 buy 0.1 BTCUSD 47369.23 sl: 47269.25]
+CS	0	23:07:47.845	v202 (BTCUSD,M5)	2026.12.11 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 47269.25, tp: 0.00) [done]
+CS	0	23:07:47.911	Trade	2026.12.11 00:30:00   market sell 0.1 BTCUSD, close #2 (47423.94 / 47440.91)
+CS	0	23:07:47.911	Trades	2026.12.11 00:30:00   deal #3 sell 0.1 BTCUSD at 47423.94 done (based on order #3)
+CS	0	23:07:47.911	Trade	2026.12.11 00:30:00   deal performed [#3 sell 0.1 BTCUSD at 47423.94]
+CS	0	23:07:47.911	Trade	2026.12.11 00:30:00   order performed sell 0.1 at 47423.94 [#3 sell 0.1 BTCUSD at 47423.94]
+CS	0	23:07:47.911	v202 (BTCUSD,M5)	2026.12.11 00:30:00   CTrade::OrderSend: market sell 0.10 position #2 BTCUSD [done at 47423.94]
+CS	0	23:07:47.911	Trade	2026.12.11 00:31:01   market buy 0.1 BTCUSD (47437.71 / 47454.81)
+CS	0	23:07:47.911	Trades	2026.12.11 00:31:01   deal #4 buy 0.1 BTCUSD at 47454.81 done (based on order #4)
+CS	0	23:07:47.911	Trade	2026.12.11 00:31:01   deal performed [#4 buy 0.1 BTCUSD at 47454.81]
+CS	0	23:07:47.911	Trade	2026.12.11 00:31:01   order performed buy 0.1 at 47454.81 [#4 buy 0.1 BTCUSD at 47454.81]
+CS	0	23:07:47.911	v202 (BTCUSD,M5)	2026.12.11 00:31:01   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47454.81]
+CS	0	23:07:47.911	Trade	2026.12.11 00:31:01   position modified [#4 buy 0.1 BTCUSD 47454.81 sl: 47354.85]
+CS	0	23:07:47.911	v202 (BTCUSD,M5)	2026.12.11 00:31:01   CTrade::OrderSend: modify position #4 BTCUSD (sl: 47354.85, tp: 0.00) [done]
+CS	0	23:07:47.916	Trade	2026.12.11 00:35:56   stop loss triggered #4 buy 0.1 BTCUSD 47454.81 sl: 47354.85 [#5 sell 0.1 BTCUSD at 47354.85]
+CS	0	23:07:47.916	Trades	2026.12.11 00:35:56   deal #5 sell 0.1 BTCUSD at 47353.13 done (based on order #5)
+CS	0	23:07:47.916	Trade	2026.12.11 00:35:56   deal performed [#5 sell 0.1 BTCUSD at 47353.13]
+CS	0	23:07:47.916	Trade	2026.12.11 00:35:56   order performed sell 0.1 at 47353.13 [#5 sell 0.1 BTCUSD at 47354.85]
+CS	0	23:07:47.916	Trade	2026.12.11 00:36:56   market buy 0.1 BTCUSD (47295.72 / 47312.66)
+CS	0	23:07:47.916	Trades	2026.12.11 00:36:56   deal #6 buy 0.1 BTCUSD at 47312.66 done (based on order #6)
+CS	0	23:07:47.916	Trade	2026.12.11 00:36:56   deal performed [#6 buy 0.1 BTCUSD at 47312.66]
+CS	0	23:07:47.916	Trade	2026.12.11 00:36:56   order performed buy 0.1 at 47312.66 [#6 buy 0.1 BTCUSD at 47312.66]
+CS	0	23:07:47.916	v202 (BTCUSD,M5)	2026.12.11 00:36:56   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47312.66]
+CS	0	23:07:47.916	Trade	2026.12.11 00:36:56   position modified [#6 buy 0.1 BTCUSD 47312.66 sl: 47212.75]
+CS	0	23:07:47.916	v202 (BTCUSD,M5)	2026.12.11 00:36:56   CTrade::OrderSend: modify position #6 BTCUSD (sl: 47212.75, tp: 0.00) [done]
+CS	0	23:07:47.924	Trade	2026.12.11 00:42:40   stop loss triggered #6 buy 0.1 BTCUSD 47312.66 sl: 47212.75 [#7 sell 0.1 BTCUSD at 47212.75]
+CS	0	23:07:47.924	Trades	2026.12.11 00:42:40   deal #7 sell 0.1 BTCUSD at 47208.16 done (based on order #7)
+CS	0	23:07:47.924	Trade	2026.12.11 00:42:40   deal performed [#7 sell 0.1 BTCUSD at 47208.16]
+CS	0	23:07:47.924	Trade	2026.12.11 00:42:40   order performed sell 0.1 at 47208.16 [#7 sell 0.1 BTCUSD at 47212.75]
+CS	0	23:07:47.924	Trade	2026.12.11 00:43:40   market buy 0.1 BTCUSD (47119.58 / 47136.67)
+CS	0	23:07:47.924	Trades	2026.12.11 00:43:40   deal #8 buy 0.1 BTCUSD at 47136.67 done (based on order #8)
+CS	0	23:07:47.924	Trade	2026.12.11 00:43:40   deal performed [#8 buy 0.1 BTCUSD at 47136.67]
+CS	0	23:07:47.924	Trade	2026.12.11 00:43:40   order performed buy 0.1 at 47136.67 [#8 buy 0.1 BTCUSD at 47136.67]
+CS	0	23:07:47.924	v202 (BTCUSD,M5)	2026.12.11 00:43:40   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47136.67]
+CS	0	23:07:47.924	Trade	2026.12.11 00:43:40   position modified [#8 buy 0.1 BTCUSD 47136.67 sl: 47036.75]
+CS	0	23:07:47.924	v202 (BTCUSD,M5)	2026.12.11 00:43:40   CTrade::OrderSend: modify position #8 BTCUSD (sl: 47036.75, tp: 0.00) [done]
+CS	0	23:07:47.929	Trade	2026.12.11 00:44:38   stop loss triggered #8 buy 0.1 BTCUSD 47136.67 sl: 47036.75 [#9 sell 0.1 BTCUSD at 47036.75]
+CS	0	23:07:47.929	Trades	2026.12.11 00:44:38   deal #9 sell 0.1 BTCUSD at 47036.03 done (based on order #9)
+CS	0	23:07:47.929	Trade	2026.12.11 00:44:38   deal performed [#9 sell 0.1 BTCUSD at 47036.03]
+CS	0	23:07:47.929	Trade	2026.12.11 00:44:38   order performed sell 0.1 at 47036.03 [#9 sell 0.1 BTCUSD at 47036.75]
+CS	0	23:07:47.929	Trade	2026.12.11 00:45:38   market buy 0.1 BTCUSD (47010.15 / 47027.10)
+CS	0	23:07:47.929	Trades	2026.12.11 00:45:38   deal #10 buy 0.1 BTCUSD at 47027.10 done (based on order #10)
+CS	0	23:07:47.929	Trade	2026.12.11 00:45:38   deal performed [#10 buy 0.1 BTCUSD at 47027.10]
+CS	0	23:07:47.929	Trade	2026.12.11 00:45:38   order performed buy 0.1 at 47027.10 [#10 buy 0.1 BTCUSD at 47027.10]
+CS	0	23:07:47.929	v202 (BTCUSD,M5)	2026.12.11 00:45:38   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47027.10]
+CS	0	23:07:47.929	Trade	2026.12.11 00:45:38   position modified [#10 buy 0.1 BTCUSD 47027.10 sl: 46927.15]
+CS	0	23:07:47.929	v202 (BTCUSD,M5)	2026.12.11 00:45:38   CTrade::OrderSend: modify position #10 BTCUSD (sl: 46927.15, tp: 0.00) [done]
+CS	0	23:07:47.948	v202 (BTCUSD,M5)	2026.12.11 00:50:12   MST2 TP1 latched #10: 2 distinct symbol quote timestamps
+CS	0	23:07:47.948	Trade	2026.12.11 00:50:12   market sell 0.05 BTCUSD, close #10 (47136.28 / 47153.28)
+CS	0	23:07:47.948	Trades	2026.12.11 00:50:12   deal #11 sell 0.05 BTCUSD at 47136.28 done (based on order #11)
+CS	0	23:07:47.948	Trade	2026.12.11 00:50:12   deal performed [#11 sell 0.05 BTCUSD at 47136.28]
+CS	0	23:07:47.948	Trade	2026.12.11 00:50:12   order performed sell 0.05 at 47136.28 [#11 sell 0.05 BTCUSD at 47136.28]
+CS	0	23:07:47.948	v202 (BTCUSD,M5)	2026.12.11 00:50:12   CTrade::OrderSend: market sell 0.05 position #10 BTCUSD [done at 47136.28]
+CS	0	23:07:47.948	v202 (BTCUSD,M5)	2026.12.11 00:50:12   MST2 partial attempt #10 ret=10009; no automatic repeat
+CS	0	23:07:47.949	Trade	2026.12.11 00:50:12   position modified [#10 buy 0.05 BTCUSD 47027.10 sl: 46975.93]
+CS	0	23:07:47.949	v202 (BTCUSD,M5)	2026.12.11 00:50:12   CTrade::OrderSend: modify position #10 BTCUSD (sl: 46975.93, tp: 0.00) [done]
+CS	0	23:07:47.950	Trade	2026.12.11 00:50:27   position modified [#10 buy 0.05 BTCUSD 47027.10 sl: 46976.20]
+CS	0	23:07:47.950	v202 (BTCUSD,M5)	2026.12.11 00:50:27   CTrade::OrderSend: modify position #10 BTCUSD (sl: 46976.20, tp: 0.00) [done]
+CS	0	23:07:47.962	Trade	2026.12.11 00:53:47   stop loss triggered #10 buy 0.05 BTCUSD 47027.10 sl: 46976.20 [#12 sell 0.05 BTCUSD at 46976.20]
+CS	0	23:07:47.962	Trades	2026.12.11 00:53:47   deal #12 sell 0.05 BTCUSD at 46966.76 done (based on order #12)
+CS	0	23:07:47.962	Trade	2026.12.11 00:53:47   deal performed [#12 sell 0.05 BTCUSD at 46966.76]
+CS	0	23:07:47.962	Trade	2026.12.11 00:53:47   order performed sell 0.05 at 46966.76 [#12 sell 0.05 BTCUSD at 46976.20]
+CS	0	23:07:47.962	Trade	2026.12.11 00:54:47   market buy 0.1 BTCUSD (46997.56 / 47014.51)
+CS	0	23:07:47.962	Trades	2026.12.11 00:54:47   deal #13 buy 0.1 BTCUSD at 47014.51 done (based on order #13)
+CS	0	23:07:47.962	Trade	2026.12.11 00:54:47   deal performed [#13 buy 0.1 BTCUSD at 47014.51]
+CS	0	23:07:47.962	Trade	2026.12.11 00:54:47   order performed buy 0.1 at 47014.51 [#13 buy 0.1 BTCUSD at 47014.51]
+CS	0	23:07:47.962	v202 (BTCUSD,M5)	2026.12.11 00:54:47   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47014.51]
+CS	0	23:07:47.962	Trade	2026.12.11 00:54:47   position modified [#13 buy 0.1 BTCUSD 47014.51 sl: 46914.55]
+CS	0	23:07:47.962	v202 (BTCUSD,M5)	2026.12.11 00:54:47   CTrade::OrderSend: modify position #13 BTCUSD (sl: 46914.55, tp: 0.00) [done]
+CS	0	23:07:47.978	Trade	2026.12.11 01:00:13   stop loss triggered #13 buy 0.1 BTCUSD 47014.51 sl: 46914.55 [#14 sell 0.1 BTCUSD at 46914.55]
+CS	0	23:07:47.978	Trades	2026.12.11 01:00:13   deal #14 sell 0.1 BTCUSD at 46907.73 done (based on order #14)
+CS	0	23:07:47.978	Trade	2026.12.11 01:00:13   deal performed [#14 sell 0.1 BTCUSD at 46907.73]
+CS	0	23:07:47.978	Trade	2026.12.11 01:00:13   order performed sell 0.1 at 46907.73 [#14 sell 0.1 BTCUSD at 46914.55]
+CS	0	23:07:47.978	Trade	2026.12.11 01:01:13   market buy 0.1 BTCUSD (46845.20 / 46862.28)
+CS	0	23:07:47.978	Trades	2026.12.11 01:01:13   deal #15 buy 0.1 BTCUSD at 46862.28 done (based on order #15)
+CS	0	23:07:47.978	Trade	2026.12.11 01:01:13   deal performed [#15 buy 0.1 BTCUSD at 46862.28]
+CS	0	23:07:47.978	Trade	2026.12.11 01:01:13   order performed buy 0.1 at 46862.28 [#15 buy 0.1 BTCUSD at 46862.28]
+CS	0	23:07:47.978	v202 (BTCUSD,M5)	2026.12.11 01:01:13   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46862.28]
+CS	0	23:07:47.978	Trade	2026.12.11 01:01:13   position modified [#15 buy 0.1 BTCUSD 46862.28 sl: 46762.35]
+CS	0	23:07:47.978	v202 (BTCUSD,M5)	2026.12.11 01:01:13   CTrade::OrderSend: modify position #15 BTCUSD (sl: 46762.35, tp: 0.00) [done]
+CS	0	23:07:47.986	Trade	2026.12.11 01:02:51   stop loss triggered #15 buy 0.1 BTCUSD 46862.28 sl: 46762.35 [#16 sell 0.1 BTCUSD at 46762.35]
+CS	0	23:07:47.986	Trades	2026.12.11 01:02:51   deal #16 sell 0.1 BTCUSD at 46760.19 done (based on order #16)
+CS	0	23:07:47.986	Trade	2026.12.11 01:02:51   deal performed [#16 sell 0.1 BTCUSD at 46760.19]
+CS	0	23:07:47.986	Trade	2026.12.11 01:02:51   order performed sell 0.1 at 46760.19 [#16 sell 0.1 BTCUSD at 46762.35]
+CS	0	23:07:47.986	Trade	2026.12.11 01:03:51   market buy 0.1 BTCUSD (46947.19 / 46964.29)
+CS	0	23:07:47.986	Trades	2026.12.11 01:03:51   deal #17 buy 0.1 BTCUSD at 46964.29 done (based on order #17)
+CS	0	23:07:47.986	Trade	2026.12.11 01:03:51   deal performed [#17 buy 0.1 BTCUSD at 46964.29]
+CS	0	23:07:47.986	Trade	2026.12.11 01:03:51   order performed buy 0.1 at 46964.29 [#17 buy 0.1 BTCUSD at 46964.29]
+CS	0	23:07:47.986	v202 (BTCUSD,M5)	2026.12.11 01:03:51   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46964.29]
+CS	0	23:07:47.987	Trade	2026.12.11 01:03:51   position modified [#17 buy 0.1 BTCUSD 46964.29 sl: 46864.35]
+CS	0	23:07:47.987	v202 (BTCUSD,M5)	2026.12.11 01:03:51   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46864.35, tp: 0.00) [done]
+CS	0	23:07:48.008	v202 (BTCUSD,M5)	2026.12.11 01:08:50   MST2 TP1 latched #17: 2 distinct symbol quote timestamps
+CS	0	23:07:48.008	Trade	2026.12.11 01:08:50   market sell 0.05 BTCUSD, close #17 (47076.29 / 47093.39)
+CS	0	23:07:48.008	Trades	2026.12.11 01:08:50   deal #18 sell 0.05 BTCUSD at 47076.29 done (based on order #18)
+CS	0	23:07:48.008	Trade	2026.12.11 01:08:50   deal performed [#18 sell 0.05 BTCUSD at 47076.29]
+CS	0	23:07:48.008	Trade	2026.12.11 01:08:50   order performed sell 0.05 at 47076.29 [#18 sell 0.05 BTCUSD at 47076.29]
+CS	0	23:07:48.008	v202 (BTCUSD,M5)	2026.12.11 01:08:50   CTrade::OrderSend: market sell 0.05 position #17 BTCUSD [done at 47076.29]
+CS	0	23:07:48.008	v202 (BTCUSD,M5)	2026.12.11 01:08:50   MST2 partial attempt #17 ret=10009; no automatic repeat
+CS	0	23:07:48.008	Trade	2026.12.11 01:08:50   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46887.54]
+CS	0	23:07:48.008	v202 (BTCUSD,M5)	2026.12.11 01:08:50   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46887.54, tp: 0.00) [done]
+CS	0	23:07:48.008	Trade	2026.12.11 01:09:03   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46887.77]
+CS	0	23:07:48.008	v202 (BTCUSD,M5)	2026.12.11 01:09:03   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46887.77, tp: 0.00) [done]
+CS	0	23:07:48.010	Trade	2026.12.11 01:09:07   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46888.29]
+CS	0	23:07:48.010	v202 (BTCUSD,M5)	2026.12.11 01:09:07   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46888.29, tp: 0.00) [done]
+CS	0	23:07:48.010	Trade	2026.12.11 01:09:10   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46896.44]
+CS	0	23:07:48.010	v202 (BTCUSD,M5)	2026.12.11 01:09:10   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46896.44, tp: 0.00) [done]
+CS	0	23:07:48.013	Trade	2026.12.11 01:09:43   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46899.20]
+CS	0	23:07:48.013	v202 (BTCUSD,M5)	2026.12.11 01:09:43   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46899.20, tp: 0.00) [done]
+CS	0	23:07:48.013	Trade	2026.12.11 01:09:46   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46901.19]
+CS	0	23:07:48.013	v202 (BTCUSD,M5)	2026.12.11 01:09:46   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46901.19, tp: 0.00) [done]
+CS	0	23:07:48.013	Trade	2026.12.11 01:09:49   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46904.78]
+CS	0	23:07:48.013	v202 (BTCUSD,M5)	2026.12.11 01:09:49   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46904.78, tp: 0.00) [done]
+CS	0	23:07:48.013	Trade	2026.12.11 01:09:52   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46910.87]
+CS	0	23:07:48.013	v202 (BTCUSD,M5)	2026.12.11 01:09:52   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46910.87, tp: 0.00) [done]
+CS	0	23:07:48.018	Trade	2026.12.11 01:10:51   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46911.45]
+CS	0	23:07:48.018	v202 (BTCUSD,M5)	2026.12.11 01:10:51   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46911.45, tp: 0.00) [done]
+CS	0	23:07:48.019	Trade	2026.12.11 01:11:10   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46912.34]
+CS	0	23:07:48.019	v202 (BTCUSD,M5)	2026.12.11 01:11:10   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46912.34, tp: 0.00) [done]
+CS	0	23:07:48.019	Trade	2026.12.11 01:11:13   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46926.24]
+CS	0	23:07:48.019	v202 (BTCUSD,M5)	2026.12.11 01:11:13   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46926.24, tp: 0.00) [done]
+CS	0	23:07:48.019	Trade	2026.12.11 01:11:16   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46929.11]
+CS	0	23:07:48.019	v202 (BTCUSD,M5)	2026.12.11 01:11:16   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46929.11, tp: 0.00) [done]
+CS	0	23:07:48.021	Trade	2026.12.11 01:11:19   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46933.50]
+CS	0	23:07:48.021	v202 (BTCUSD,M5)	2026.12.11 01:11:19   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46933.50, tp: 0.00) [done]
+CS	0	23:07:48.021	Trade	2026.12.11 01:11:22   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46935.51]
+CS	0	23:07:48.021	v202 (BTCUSD,M5)	2026.12.11 01:11:22   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46935.51, tp: 0.00) [done]
+CS	0	23:07:48.021	Trade	2026.12.11 01:11:25   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46936.24]
+CS	0	23:07:48.021	v202 (BTCUSD,M5)	2026.12.11 01:11:25   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46936.24, tp: 0.00) [done]
+CS	0	23:07:48.021	Trade	2026.12.11 01:11:28   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46945.04]
+CS	0	23:07:48.021	v202 (BTCUSD,M5)	2026.12.11 01:11:28   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46945.04, tp: 0.00) [done]
+CS	0	23:07:48.023	Trade	2026.12.11 01:11:56   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46946.01]
+CS	0	23:07:48.023	v202 (BTCUSD,M5)	2026.12.11 01:11:56   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46946.01, tp: 0.00) [done]
+CS	0	23:07:48.024	Trade	2026.12.11 01:11:59   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46956.82]
+CS	0	23:07:48.024	v202 (BTCUSD,M5)	2026.12.11 01:11:59   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46956.82, tp: 0.00) [done]
+CS	0	23:07:48.024	Trade	2026.12.11 01:12:02   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46960.65]
+CS	0	23:07:48.024	v202 (BTCUSD,M5)	2026.12.11 01:12:02   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46960.65, tp: 0.00) [done]
+CS	0	23:07:48.024	Trade	2026.12.11 01:12:05   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46968.08]
+CS	0	23:07:48.024	v202 (BTCUSD,M5)	2026.12.11 01:12:05   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46968.08, tp: 0.00) [done]
+CS	0	23:07:48.029	Trade	2026.12.11 01:13:26   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46968.31]
+CS	0	23:07:48.029	v202 (BTCUSD,M5)	2026.12.11 01:13:26   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46968.31, tp: 0.00) [done]
+CS	0	23:07:48.029	Trade	2026.12.11 01:13:29   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46974.81]
+CS	0	23:07:48.029	v202 (BTCUSD,M5)	2026.12.11 01:13:29   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46974.81, tp: 0.00) [done]
+CS	0	23:07:48.029	Trade	2026.12.11 01:13:32   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46978.51]
+CS	0	23:07:48.029	v202 (BTCUSD,M5)	2026.12.11 01:13:32   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46978.51, tp: 0.00) [done]
+CS	0	23:07:48.030	Trade	2026.12.11 01:13:43   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46979.89]
+CS	0	23:07:48.030	v202 (BTCUSD,M5)	2026.12.11 01:13:43   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46979.89, tp: 0.00) [done]
+CS	0	23:07:48.030	Trade	2026.12.11 01:13:48   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46980.37]
+CS	0	23:07:48.030	v202 (BTCUSD,M5)	2026.12.11 01:13:48   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46980.37, tp: 0.00) [done]
+CS	0	23:07:48.031	Trade	2026.12.11 01:13:52   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46980.58]
+CS	0	23:07:48.031	v202 (BTCUSD,M5)	2026.12.11 01:13:52   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46980.58, tp: 0.00) [done]
+CS	0	23:07:48.031	Trade	2026.12.11 01:13:55   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46981.05]
+CS	0	23:07:48.031	v202 (BTCUSD,M5)	2026.12.11 01:13:55   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46981.05, tp: 0.00) [done]
+CS	0	23:07:48.031	Trade	2026.12.11 01:13:58   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46982.20]
+CS	0	23:07:48.031	v202 (BTCUSD,M5)	2026.12.11 01:13:58   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46982.20, tp: 0.00) [done]
+CS	0	23:07:48.031	Trade	2026.12.11 01:14:01   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 46986.82]
+CS	0	23:07:48.031	v202 (BTCUSD,M5)	2026.12.11 01:14:01   CTrade::OrderSend: modify position #17 BTCUSD (sl: 46986.82, tp: 0.00) [done]
+CS	0	23:07:48.032	Trade	2026.12.11 01:14:04   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47004.32]
+CS	0	23:07:48.032	v202 (BTCUSD,M5)	2026.12.11 01:14:04   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47004.32, tp: 0.00) [done]
+CS	0	23:07:48.032	Trade	2026.12.11 01:14:07   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47004.73]
+CS	0	23:07:48.032	v202 (BTCUSD,M5)	2026.12.11 01:14:07   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47004.73, tp: 0.00) [done]
+CS	0	23:07:48.032	Trade	2026.12.11 01:14:10   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47022.61]
+CS	0	23:07:48.032	v202 (BTCUSD,M5)	2026.12.11 01:14:10   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47022.61, tp: 0.00) [done]
+CS	0	23:07:48.032	Trade	2026.12.11 01:14:13   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47042.10]
+CS	0	23:07:48.032	v202 (BTCUSD,M5)	2026.12.11 01:14:13   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47042.10, tp: 0.00) [done]
+CS	0	23:07:48.033	Trade	2026.12.11 01:14:22   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47042.30]
+CS	0	23:07:48.033	v202 (BTCUSD,M5)	2026.12.11 01:14:22   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47042.30, tp: 0.00) [done]
+CS	0	23:07:48.034	Trade	2026.12.11 01:14:39   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47045.06]
+CS	0	23:07:48.034	v202 (BTCUSD,M5)	2026.12.11 01:14:39   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47045.06, tp: 0.00) [done]
+CS	0	23:07:48.035	Trade	2026.12.11 01:14:42   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47055.40]
+CS	0	23:07:48.035	v202 (BTCUSD,M5)	2026.12.11 01:14:42   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47055.40, tp: 0.00) [done]
+CS	0	23:07:48.035	Trade	2026.12.11 01:14:47   position modified [#17 buy 0.05 BTCUSD 46964.29 sl: 47056.05]
+CS	0	23:07:48.035	v202 (BTCUSD,M5)	2026.12.11 01:14:47   CTrade::OrderSend: modify position #17 BTCUSD (sl: 47056.05, tp: 0.00) [done]
+CS	0	23:07:48.109	Trade	2026.12.11 01:33:06   stop loss triggered #17 buy 0.05 BTCUSD 46964.29 sl: 47056.05 [#19 sell 0.05 BTCUSD at 47056.05]
+CS	0	23:07:48.109	Trades	2026.12.11 01:33:06   deal #19 sell 0.05 BTCUSD at 47056.03 done (based on order #19)
+CS	0	23:07:48.109	Trade	2026.12.11 01:33:06   deal performed [#19 sell 0.05 BTCUSD at 47056.03]
+CS	0	23:07:48.109	Trade	2026.12.11 01:33:06   order performed sell 0.05 at 47056.03 [#19 sell 0.05 BTCUSD at 47056.05]
+CS	0	23:07:48.110	Trade	2026.12.11 01:34:06   market buy 0.1 BTCUSD (47080.32 / 47097.26)
+CS	0	23:07:48.110	Trades	2026.12.11 01:34:06   deal #20 buy 0.1 BTCUSD at 47097.26 done (based on order #20)
+CS	0	23:07:48.110	Trade	2026.12.11 01:34:06   deal performed [#20 buy 0.1 BTCUSD at 47097.26]
+CS	0	23:07:48.110	Trade	2026.12.11 01:34:06   order performed buy 0.1 at 47097.26 [#20 buy 0.1 BTCUSD at 47097.26]
+CS	0	23:07:48.110	v202 (BTCUSD,M5)	2026.12.11 01:34:06   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47097.26]
+CS	0	23:07:48.110	Trade	2026.12.11 01:34:06   position modified [#20 buy 0.1 BTCUSD 47097.26 sl: 46997.35]
+CS	0	23:07:48.110	v202 (BTCUSD,M5)	2026.12.11 01:34:06   CTrade::OrderSend: modify position #20 BTCUSD (sl: 46997.35, tp: 0.00) [done]
+CS	0	23:07:48.164	Trade	2026.12.11 01:45:22   stop loss triggered #20 buy 0.1 BTCUSD 47097.26 sl: 46997.35 [#21 sell 0.1 BTCUSD at 46997.35]
+CS	0	23:07:48.164	Trades	2026.12.11 01:45:22   deal #21 sell 0.1 BTCUSD at 46996.72 done (based on order #21)
+CS	0	23:07:48.164	Trade	2026.12.11 01:45:22   deal performed [#21 sell 0.1 BTCUSD at 46996.72]
+CS	0	23:07:48.164	Trade	2026.12.11 01:45:22   order performed sell 0.1 at 46996.72 [#21 sell 0.1 BTCUSD at 46997.35]
+CS	0	23:07:48.164	Trade	2026.12.11 01:46:22   market buy 0.1 BTCUSD (46995.99 / 47013.04)
+CS	0	23:07:48.164	Trades	2026.12.11 01:46:22   deal #22 buy 0.1 BTCUSD at 47013.04 done (based on order #22)
+CS	0	23:07:48.164	Trade	2026.12.11 01:46:22   deal performed [#22 buy 0.1 BTCUSD at 47013.04]
+CS	0	23:07:48.164	Trade	2026.12.11 01:46:22   order performed buy 0.1 at 47013.04 [#22 buy 0.1 BTCUSD at 47013.04]
+CS	0	23:07:48.164	v202 (BTCUSD,M5)	2026.12.11 01:46:22   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47013.04]
+CS	0	23:07:48.164	Trade	2026.12.11 01:46:22   position modified [#22 buy 0.1 BTCUSD 47013.04 sl: 46913.05]
+CS	0	23:07:48.164	v202 (BTCUSD,M5)	2026.12.11 01:46:22   CTrade::OrderSend: modify position #22 BTCUSD (sl: 46913.05, tp: 0.00) [done]
+CS	0	23:07:48.205	Trade	2026.12.11 01:55:23   stop loss triggered #22 buy 0.1 BTCUSD 47013.04 sl: 46913.05 [#23 sell 0.1 BTCUSD at 46913.05]
+CS	0	23:07:48.205	Trades	2026.12.11 01:55:23   deal #23 sell 0.1 BTCUSD at 46910.00 done (based on order #23)
+CS	0	23:07:48.205	Trade	2026.12.11 01:55:23   deal performed [#23 sell 0.1 BTCUSD at 46910.00]
+CS	0	23:07:48.205	Trade	2026.12.11 01:55:23   order performed sell 0.1 at 46910.00 [#23 sell 0.1 BTCUSD at 46913.05]
+CS	0	23:07:48.206	Trade	2026.12.11 01:56:23   market buy 0.1 BTCUSD (46878.24 / 46895.22)
+CS	0	23:07:48.206	Trades	2026.12.11 01:56:23   deal #24 buy 0.1 BTCUSD at 46895.22 done (based on order #24)
+CS	0	23:07:48.206	Trade	2026.12.11 01:56:23   deal performed [#24 buy 0.1 BTCUSD at 46895.22]
+CS	0	23:07:48.206	Trade	2026.12.11 01:56:23   order performed buy 0.1 at 46895.22 [#24 buy 0.1 BTCUSD at 46895.22]
+CS	0	23:07:48.206	v202 (BTCUSD,M5)	2026.12.11 01:56:23   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46895.22]
+CS	0	23:07:48.206	Trade	2026.12.11 01:56:23   position modified [#24 buy 0.1 BTCUSD 46895.22 sl: 46795.25]
+CS	0	23:07:48.206	v202 (BTCUSD,M5)	2026.12.11 01:56:23   CTrade::OrderSend: modify position #24 BTCUSD (sl: 46795.25, tp: 0.00) [done]
+CS	0	23:07:48.285	Trade	2026.12.11 02:13:15   stop loss triggered #24 buy 0.1 BTCUSD 46895.22 sl: 46795.25 [#25 sell 0.1 BTCUSD at 46795.25]
+CS	0	23:07:48.285	Trades	2026.12.11 02:13:15   deal #25 sell 0.1 BTCUSD at 46792.83 done (based on order #25)
+CS	0	23:07:48.285	Trade	2026.12.11 02:13:15   deal performed [#25 sell 0.1 BTCUSD at 46792.83]
+CS	0	23:07:48.285	Trade	2026.12.11 02:13:15   order performed sell 0.1 at 46792.83 [#25 sell 0.1 BTCUSD at 46795.25]
+CS	0	23:07:48.285	Trade	2026.12.11 02:14:15   market buy 0.1 BTCUSD (46943.55 / 46960.53)
+CS	0	23:07:48.285	Trades	2026.12.11 02:14:15   deal #26 buy 0.1 BTCUSD at 46960.53 done (based on order #26)
+CS	0	23:07:48.285	Trade	2026.12.11 02:14:15   deal performed [#26 buy 0.1 BTCUSD at 46960.53]
+CS	0	23:07:48.285	Trade	2026.12.11 02:14:15   order performed buy 0.1 at 46960.53 [#26 buy 0.1 BTCUSD at 46960.53]
+CS	0	23:07:48.285	v202 (BTCUSD,M5)	2026.12.11 02:14:15   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46960.53]
+CS	0	23:07:48.285	Trade	2026.12.11 02:14:15   position modified [#26 buy 0.1 BTCUSD 46960.53 sl: 46860.55]
+CS	0	23:07:48.285	v202 (BTCUSD,M5)	2026.12.11 02:14:15   CTrade::OrderSend: modify position #26 BTCUSD (sl: 46860.55, tp: 0.00) [done]
+CS	0	23:07:48.322	Trade	2026.12.11 02:21:58   stop loss triggered #26 buy 0.1 BTCUSD 46960.53 sl: 46860.55 [#27 sell 0.1 BTCUSD at 46860.55]
+CS	0	23:07:48.322	Trades	2026.12.11 02:21:58   deal #27 sell 0.1 BTCUSD at 46857.65 done (based on order #27)
+CS	0	23:07:48.322	Trade	2026.12.11 02:21:58   deal performed [#27 sell 0.1 BTCUSD at 46857.65]
+CS	0	23:07:48.322	Trade	2026.12.11 02:21:58   order performed sell 0.1 at 46857.65 [#27 sell 0.1 BTCUSD at 46860.55]
+CS	0	23:07:48.322	Trade	2026.12.11 02:22:58   market buy 0.1 BTCUSD (46818.15 / 46835.27)
+CS	0	23:07:48.322	Trades	2026.12.11 02:22:58   deal #28 buy 0.1 BTCUSD at 46835.27 done (based on order #28)
+CS	0	23:07:48.322	Trade	2026.12.11 02:22:58   deal performed [#28 buy 0.1 BTCUSD at 46835.27]
+CS	0	23:07:48.322	Trade	2026.12.11 02:22:58   order performed buy 0.1 at 46835.27 [#28 buy 0.1 BTCUSD at 46835.27]
+CS	0	23:07:48.322	v202 (BTCUSD,M5)	2026.12.11 02:22:58   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46835.27]
+CS	0	23:07:48.322	Trade	2026.12.11 02:22:58   position modified [#28 buy 0.1 BTCUSD 46835.27 sl: 46735.35]
+CS	0	23:07:48.322	v202 (BTCUSD,M5)	2026.12.11 02:22:58   CTrade::OrderSend: modify position #28 BTCUSD (sl: 46735.35, tp: 0.00) [done]
+CS	0	23:07:48.337	Trade	2026.12.11 02:26:09   stop loss triggered #28 buy 0.1 BTCUSD 46835.27 sl: 46735.35 [#29 sell 0.1 BTCUSD at 46735.35]
+CS	0	23:07:48.337	Trades	2026.12.11 02:26:09   deal #29 sell 0.1 BTCUSD at 46734.96 done (based on order #29)
+CS	0	23:07:48.337	Trade	2026.12.11 02:26:09   deal performed [#29 sell 0.1 BTCUSD at 46734.96]
+CS	0	23:07:48.337	Trade	2026.12.11 02:26:09   order performed sell 0.1 at 46734.96 [#29 sell 0.1 BTCUSD at 46735.35]
+CS	0	23:07:48.337	Trade	2026.12.11 02:27:09   market buy 0.1 BTCUSD (46783.84 / 46800.82)
+CS	0	23:07:48.337	Trades	2026.12.11 02:27:09   deal #30 buy 0.1 BTCUSD at 46800.82 done (based on order #30)
+CS	0	23:07:48.337	Trade	2026.12.11 02:27:09   deal performed [#30 buy 0.1 BTCUSD at 46800.82]
+CS	0	23:07:48.337	Trade	2026.12.11 02:27:09   order performed buy 0.1 at 46800.82 [#30 buy 0.1 BTCUSD at 46800.82]
+CS	0	23:07:48.337	v202 (BTCUSD,M5)	2026.12.11 02:27:09   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 46800.82]
+CS	0	23:07:48.337	Trade	2026.12.11 02:27:09   position modified [#30 buy 0.1 BTCUSD 46800.82 sl: 46700.85]
+CS	0	23:07:48.337	v202 (BTCUSD,M5)	2026.12.11 02:27:09   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46700.85, tp: 0.00) [done]
+CS	0	23:07:48.348	v202 (BTCUSD,M5)	2026.12.11 02:29:00   MST2 TP1 latched #30: 2 distinct symbol quote timestamps
+CS	0	23:07:48.348	Trade	2026.12.11 02:29:00   market sell 0.05 BTCUSD, close #30 (46909.91 / 46926.96)
+CS	0	23:07:48.348	Trades	2026.12.11 02:29:00   deal #31 sell 0.05 BTCUSD at 46909.91 done (based on order #31)
+CS	0	23:07:48.348	Trade	2026.12.11 02:29:00   deal performed [#31 sell 0.05 BTCUSD at 46909.91]
+CS	0	23:07:48.348	Trade	2026.12.11 02:29:00   order performed sell 0.05 at 46909.91 [#31 sell 0.05 BTCUSD at 46909.91]
+CS	0	23:07:48.348	v202 (BTCUSD,M5)	2026.12.11 02:29:00   CTrade::OrderSend: market sell 0.05 position #30 BTCUSD [done at 46909.91]
+CS	0	23:07:48.348	v202 (BTCUSD,M5)	2026.12.11 02:29:00   MST2 partial attempt #30 ret=10009; no automatic repeat
+CS	0	23:07:48.348	Trade	2026.12.11 02:29:00   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46715.20]
+CS	0	23:07:48.348	v202 (BTCUSD,M5)	2026.12.11 02:29:00   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46715.20, tp: 0.00) [done]
+CS	0	23:07:48.352	Trade	2026.12.11 02:29:38   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46715.45]
+CS	0	23:07:48.352	v202 (BTCUSD,M5)	2026.12.11 02:29:38   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46715.45, tp: 0.00) [done]
+CS	0	23:07:48.354	Trade	2026.12.11 02:30:00   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46718.45]
+CS	0	23:07:48.354	v202 (BTCUSD,M5)	2026.12.11 02:30:00   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46718.45, tp: 0.00) [done]
+CS	0	23:07:48.354	Trade	2026.12.11 02:30:03   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46726.05]
+CS	0	23:07:48.354	v202 (BTCUSD,M5)	2026.12.11 02:30:03   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46726.05, tp: 0.00) [done]
+CS	0	23:07:48.354	Trade	2026.12.11 02:30:06   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46727.75]
+CS	0	23:07:48.354	v202 (BTCUSD,M5)	2026.12.11 02:30:06   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46727.75, tp: 0.00) [done]
+CS	0	23:07:48.355	Trade	2026.12.11 02:30:09   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46767.72]
+CS	0	23:07:48.355	v202 (BTCUSD,M5)	2026.12.11 02:30:09   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46767.72, tp: 0.00) [done]
+CS	0	23:07:48.386	Trade	2026.12.11 02:37:31   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46768.02]
+CS	0	23:07:48.386	v202 (BTCUSD,M5)	2026.12.11 02:37:31   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46768.02, tp: 0.00) [done]
+CS	0	23:07:48.386	Trade	2026.12.11 02:37:34   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46771.72]
+CS	0	23:07:48.386	v202 (BTCUSD,M5)	2026.12.11 02:37:34   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46771.72, tp: 0.00) [done]
+CS	0	23:07:48.390	Trade	2026.12.11 02:38:21   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46772.94]
+CS	0	23:07:48.390	v202 (BTCUSD,M5)	2026.12.11 02:38:21   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46772.94, tp: 0.00) [done]
+CS	0	23:07:48.390	Trade	2026.12.11 02:38:24   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46774.57]
+CS	0	23:07:48.390	v202 (BTCUSD,M5)	2026.12.11 02:38:24   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46774.57, tp: 0.00) [done]
+CS	0	23:07:48.391	Trade	2026.12.11 02:38:27   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46786.36]
+CS	0	23:07:48.391	v202 (BTCUSD,M5)	2026.12.11 02:38:27   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46786.36, tp: 0.00) [done]
+CS	0	23:07:48.391	Trade	2026.12.11 02:38:30   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46801.86]
+CS	0	23:07:48.391	v202 (BTCUSD,M5)	2026.12.11 02:38:30   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46801.86, tp: 0.00) [done]
+CS	0	23:07:48.394	Trade	2026.12.11 02:39:24   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46802.08]
+CS	0	23:07:48.394	v202 (BTCUSD,M5)	2026.12.11 02:39:24   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46802.08, tp: 0.00) [done]
+CS	0	23:07:48.394	Trade	2026.12.11 02:39:27   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46816.21]
+CS	0	23:07:48.394	v202 (BTCUSD,M5)	2026.12.11 02:39:27   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46816.21, tp: 0.00) [done]
+CS	0	23:07:48.395	Trade	2026.12.11 02:39:30   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46830.68]
+CS	0	23:07:48.395	v202 (BTCUSD,M5)	2026.12.11 02:39:30   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46830.68, tp: 0.00) [done]
+CS	0	23:07:48.395	Trade	2026.12.11 02:39:33   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46831.47]
+CS	0	23:07:48.395	v202 (BTCUSD,M5)	2026.12.11 02:39:33   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46831.47, tp: 0.00) [done]
+CS	0	23:07:48.395	Trade	2026.12.11 02:39:36   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46832.33]
+CS	0	23:07:48.395	v202 (BTCUSD,M5)	2026.12.11 02:39:36   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46832.33, tp: 0.00) [done]
+CS	0	23:07:48.396	Trade	2026.12.11 02:39:46   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46836.75]
+CS	0	23:07:48.396	v202 (BTCUSD,M5)	2026.12.11 02:39:46   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46836.75, tp: 0.00) [done]
+CS	0	23:07:48.396	Trade	2026.12.11 02:39:49   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46840.00]
+CS	0	23:07:48.396	v202 (BTCUSD,M5)	2026.12.11 02:39:49   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46840.00, tp: 0.00) [done]
+CS	0	23:07:48.396	Trade	2026.12.11 02:39:52   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46849.10]
+CS	0	23:07:48.396	v202 (BTCUSD,M5)	2026.12.11 02:39:52   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46849.10, tp: 0.00) [done]
+CS	0	23:07:48.396	Trade	2026.12.11 02:39:55   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46849.64]
+CS	0	23:07:48.396	v202 (BTCUSD,M5)	2026.12.11 02:39:55   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46849.64, tp: 0.00) [done]
+CS	0	23:07:48.397	Trade	2026.12.11 02:39:58   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46849.87]
+CS	0	23:07:48.397	v202 (BTCUSD,M5)	2026.12.11 02:39:58   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46849.87, tp: 0.00) [done]
+CS	0	23:07:48.397	Trade	2026.12.11 02:40:06   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46852.26]
+CS	0	23:07:48.397	v202 (BTCUSD,M5)	2026.12.11 02:40:06   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46852.26, tp: 0.00) [done]
+CS	0	23:07:48.397	Trade	2026.12.11 02:40:09   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46878.19]
+CS	0	23:07:48.397	v202 (BTCUSD,M5)	2026.12.11 02:40:09   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46878.19, tp: 0.00) [done]
+CS	0	23:07:48.403	Trade	2026.12.11 02:41:29   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46881.35]
+CS	0	23:07:48.403	v202 (BTCUSD,M5)	2026.12.11 02:41:29   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46881.35, tp: 0.00) [done]
+CS	0	23:07:48.403	Trade	2026.12.11 02:41:32   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46903.42]
+CS	0	23:07:48.403	v202 (BTCUSD,M5)	2026.12.11 02:41:32   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46903.42, tp: 0.00) [done]
+CS	0	23:07:48.404	Trade	2026.12.11 02:41:43   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46906.39]
+CS	0	23:07:48.404	v202 (BTCUSD,M5)	2026.12.11 02:41:43   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46906.39, tp: 0.00) [done]
+CS	0	23:07:48.405	Trade	2026.12.11 02:41:46   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46919.77]
+CS	0	23:07:48.405	v202 (BTCUSD,M5)	2026.12.11 02:41:46   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46919.77, tp: 0.00) [done]
+CS	0	23:07:48.405	Trade	2026.12.11 02:41:49   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46927.43]
+CS	0	23:07:48.405	v202 (BTCUSD,M5)	2026.12.11 02:41:49   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46927.43, tp: 0.00) [done]
+CS	0	23:07:48.410	Trade	2026.12.11 02:43:07   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46927.97]
+CS	0	23:07:48.410	v202 (BTCUSD,M5)	2026.12.11 02:43:07   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46927.97, tp: 0.00) [done]
+CS	0	23:07:48.426	Trade	2026.12.11 02:47:21   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46946.88]
+CS	0	23:07:48.426	v202 (BTCUSD,M5)	2026.12.11 02:47:21   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46946.88, tp: 0.00) [done]
+CS	0	23:07:48.427	Trade	2026.12.11 02:47:24   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46956.28]
+CS	0	23:07:48.427	v202 (BTCUSD,M5)	2026.12.11 02:47:24   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46956.28, tp: 0.00) [done]
+CS	0	23:07:48.427	Trade	2026.12.11 02:47:27   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46966.95]
+CS	0	23:07:48.427	v202 (BTCUSD,M5)	2026.12.11 02:47:27   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46966.95, tp: 0.00) [done]
+CS	0	23:07:48.427	Trade	2026.12.11 02:47:30   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 46992.58]
+CS	0	23:07:48.427	v202 (BTCUSD,M5)	2026.12.11 02:47:30   CTrade::OrderSend: modify position #30 BTCUSD (sl: 46992.58, tp: 0.00) [done]
+CS	0	23:07:48.427	Trade	2026.12.11 02:47:33   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47017.91]
+CS	0	23:07:48.427	v202 (BTCUSD,M5)	2026.12.11 02:47:33   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47017.91, tp: 0.00) [done]
+CS	0	23:07:48.428	Trade	2026.12.11 02:47:36   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47018.21]
+CS	0	23:07:48.428	v202 (BTCUSD,M5)	2026.12.11 02:47:36   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47018.21, tp: 0.00) [done]
+CS	0	23:07:48.428	Trade	2026.12.11 02:47:40   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47018.41]
+CS	0	23:07:48.428	v202 (BTCUSD,M5)	2026.12.11 02:47:40   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47018.41, tp: 0.00) [done]
+CS	0	23:07:48.439	Trade	2026.12.11 02:50:19   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47026.22]
+CS	0	23:07:48.439	v202 (BTCUSD,M5)	2026.12.11 02:50:19   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47026.22, tp: 0.00) [done]
+CS	0	23:07:48.439	Trade	2026.12.11 02:50:22   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47051.89]
+CS	0	23:07:48.439	v202 (BTCUSD,M5)	2026.12.11 02:50:22   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47051.89, tp: 0.00) [done]
+CS	0	23:07:48.439	Trade	2026.12.11 02:50:25   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47057.48]
+CS	0	23:07:48.439	v202 (BTCUSD,M5)	2026.12.11 02:50:25   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47057.48, tp: 0.00) [done]
+CS	0	23:07:48.440	Trade	2026.12.11 02:50:28   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47068.44]
+CS	0	23:07:48.440	v202 (BTCUSD,M5)	2026.12.11 02:50:28   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47068.44, tp: 0.00) [done]
+CS	0	23:07:48.440	Trade	2026.12.11 02:50:33   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47082.47]
+CS	0	23:07:48.440	v202 (BTCUSD,M5)	2026.12.11 02:50:33   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47082.47, tp: 0.00) [done]
+CS	0	23:07:48.440	Trade	2026.12.11 02:50:36   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47087.61]
+CS	0	23:07:48.440	v202 (BTCUSD,M5)	2026.12.11 02:50:36   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47087.61, tp: 0.00) [done]
+CS	0	23:07:48.441	Trade	2026.12.11 02:50:39   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47095.80]
+CS	0	23:07:48.441	v202 (BTCUSD,M5)	2026.12.11 02:50:39   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47095.80, tp: 0.00) [done]
+CS	0	23:07:48.441	Trade	2026.12.11 02:50:42   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47113.50]
+CS	0	23:07:48.441	v202 (BTCUSD,M5)	2026.12.11 02:50:42   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47113.50, tp: 0.00) [done]
+CS	0	23:07:48.441	Trade	2026.12.11 02:50:45   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47120.30]
+CS	0	23:07:48.441	v202 (BTCUSD,M5)	2026.12.11 02:50:45   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47120.30, tp: 0.00) [done]
+CS	0	23:07:48.446	Trade	2026.12.11 02:52:10   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47125.18]
+CS	0	23:07:48.446	v202 (BTCUSD,M5)	2026.12.11 02:52:10   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47125.18, tp: 0.00) [done]
+CS	0	23:07:48.459	Trade	2026.12.11 02:55:36   position modified [#30 buy 0.05 BTCUSD 46800.82 sl: 47130.40]
+CS	0	23:07:48.459	v202 (BTCUSD,M5)	2026.12.11 02:55:36   CTrade::OrderSend: modify position #30 BTCUSD (sl: 47130.40, tp: 0.00) [done]
+CS	0	23:07:48.465	Trade	2026.12.11 02:57:09   market sell 0.05 BTCUSD, close #30 (47343.40 / 47360.43)
+CS	0	23:07:48.465	Trades	2026.12.11 02:57:09   deal #32 sell 0.05 BTCUSD at 47343.40 done (based on order #32)
+CS	0	23:07:48.465	Trade	2026.12.11 02:57:09   deal performed [#32 sell 0.05 BTCUSD at 47343.40]
+CS	0	23:07:48.465	Trade	2026.12.11 02:57:09   order performed sell 0.05 at 47343.40 [#32 sell 0.05 BTCUSD at 47343.40]
+CS	0	23:07:48.465	v202 (BTCUSD,M5)	2026.12.11 02:57:09   CTrade::OrderSend: market sell 0.05 position #30 BTCUSD [done at 47343.40]
+CS	0	23:07:48.465	Trade	2026.12.11 02:58:09   market buy 0.1 BTCUSD (47385.04 / 47401.98)
+CS	0	23:07:48.465	Trades	2026.12.11 02:58:09   deal #33 buy 0.1 BTCUSD at 47401.98 done (based on order #33)
+CS	0	23:07:48.465	Trade	2026.12.11 02:58:09   deal performed [#33 buy 0.1 BTCUSD at 47401.98]
+CS	0	23:07:48.465	Trade	2026.12.11 02:58:09   order performed buy 0.1 at 47401.98 [#33 buy 0.1 BTCUSD at 47401.98]
+CS	0	23:07:48.465	v202 (BTCUSD,M5)	2026.12.11 02:58:09   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47401.98]
+CS	0	23:07:48.465	Trade	2026.12.11 02:58:09   position modified [#33 buy 0.1 BTCUSD 47401.98 sl: 47302.05]
+CS	0	23:07:48.465	v202 (BTCUSD,M5)	2026.12.11 02:58:09   CTrade::OrderSend: modify position #33 BTCUSD (sl: 47302.05, tp: 0.00) [done]
+CS	0	23:07:48.497	Trade	2026.12.11 03:06:33   stop loss triggered #33 buy 0.1 BTCUSD 47401.98 sl: 47302.05 [#34 sell 0.1 BTCUSD at 47302.05]
+CS	0	23:07:48.497	Trades	2026.12.11 03:06:33   deal #34 sell 0.1 BTCUSD at 47300.14 done (based on order #34)
+CS	0	23:07:48.497	Trade	2026.12.11 03:06:33   deal performed [#34 sell 0.1 BTCUSD at 47300.14]
+CS	0	23:07:48.497	Trade	2026.12.11 03:06:33   order performed sell 0.1 at 47300.14 [#34 sell 0.1 BTCUSD at 47302.05]
+CS	0	23:07:48.497	Trade	2026.12.11 03:07:33   market buy 0.1 BTCUSD (47300.89 / 47317.85)
+CS	0	23:07:48.497	Trades	2026.12.11 03:07:33   deal #35 buy 0.1 BTCUSD at 47317.85 done (based on order #35)
+CS	0	23:07:48.497	Trade	2026.12.11 03:07:33   deal performed [#35 buy 0.1 BTCUSD at 47317.85]
+CS	0	23:07:48.497	Trade	2026.12.11 03:07:33   order performed buy 0.1 at 47317.85 [#35 buy 0.1 BTCUSD at 47317.85]
+CS	0	23:07:48.497	v202 (BTCUSD,M5)	2026.12.11 03:07:33   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47317.85]
+CS	0	23:07:48.497	Trade	2026.12.11 03:07:33   position modified [#35 buy 0.1 BTCUSD 47317.85 sl: 47217.95]
+CS	0	23:07:48.497	v202 (BTCUSD,M5)	2026.12.11 03:07:33   CTrade::OrderSend: modify position #35 BTCUSD (sl: 47217.95, tp: 0.00) [done]
+CS	0	23:07:48.546	v202 (BTCUSD,M5)	2026.12.11 03:19:23   MST2 TP1 latched #35: 2 distinct symbol quote timestamps
+CS	0	23:07:48.546	Trade	2026.12.11 03:19:23   market sell 0.05 BTCUSD, close #35 (47425.22 / 47442.20)
+CS	0	23:07:48.546	Trades	2026.12.11 03:19:23   deal #36 sell 0.05 BTCUSD at 47425.22 done (based on order #36)
+CS	0	23:07:48.546	Trade	2026.12.11 03:19:23   deal performed [#36 sell 0.05 BTCUSD at 47425.22]
+CS	0	23:07:48.546	Trade	2026.12.11 03:19:23   order performed sell 0.05 at 47425.22 [#36 sell 0.05 BTCUSD at 47425.22]
+CS	0	23:07:48.546	v202 (BTCUSD,M5)	2026.12.11 03:19:23   CTrade::OrderSend: market sell 0.05 position #35 BTCUSD [done at 47425.22]
+CS	0	23:07:48.546	v202 (BTCUSD,M5)	2026.12.11 03:19:23   MST2 partial attempt #35 ret=10009; no automatic repeat
+CS	0	23:07:48.565	Trade	2026.12.11 03:24:58   stop loss triggered #35 buy 0.05 BTCUSD 47317.85 sl: 47217.95 [#37 sell 0.05 BTCUSD at 47217.95]
+CS	0	23:07:48.565	Trades	2026.12.11 03:24:58   deal #37 sell 0.05 BTCUSD at 47215.85 done (based on order #37)
+CS	0	23:07:48.565	Trade	2026.12.11 03:24:58   deal performed [#37 sell 0.05 BTCUSD at 47215.85]
+CS	0	23:07:48.565	Trade	2026.12.11 03:24:58   order performed sell 0.05 at 47215.85 [#37 sell 0.05 BTCUSD at 47217.95]
+CS	0	23:07:48.565	Trade	2026.12.11 03:25:58   market buy 0.1 BTCUSD (47171.02 / 47188.05)
+CS	0	23:07:48.565	Trades	2026.12.11 03:25:58   deal #38 buy 0.1 BTCUSD at 47188.05 done (based on order #38)
+CS	0	23:07:48.565	Trade	2026.12.11 03:25:58   deal performed [#38 buy 0.1 BTCUSD at 47188.05]
+CS	0	23:07:48.565	Trade	2026.12.11 03:25:58   order performed buy 0.1 at 47188.05 [#38 buy 0.1 BTCUSD at 47188.05]
+CS	0	23:07:48.565	v202 (BTCUSD,M5)	2026.12.11 03:25:58   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47188.05]
+CS	0	23:07:48.565	Trade	2026.12.11 03:25:58   position modified [#38 buy 0.1 BTCUSD 47188.05 sl: 47088.15]
+CS	0	23:07:48.565	v202 (BTCUSD,M5)	2026.12.11 03:25:58   CTrade::OrderSend: modify position #38 BTCUSD (sl: 47088.15, tp: 0.00) [done]
+CS	0	23:07:48.588	v202 (BTCUSD,M5)	2026.12.11 03:32:30   MST2 TP1 latched #38: 2 distinct symbol quote timestamps
+CS	0	23:07:48.588	Trade	2026.12.11 03:32:30   market sell 0.05 BTCUSD, close #38 (47297.39 / 47314.34)
+CS	0	23:07:48.588	Trades	2026.12.11 03:32:30   deal #39 sell 0.05 BTCUSD at 47297.39 done (based on order #39)
+CS	0	23:07:48.588	Trade	2026.12.11 03:32:30   deal performed [#39 sell 0.05 BTCUSD at 47297.39]
+CS	0	23:07:48.588	Trade	2026.12.11 03:32:30   order performed sell 0.05 at 47297.39 [#39 sell 0.05 BTCUSD at 47297.39]
+CS	0	23:07:48.588	v202 (BTCUSD,M5)	2026.12.11 03:32:30   CTrade::OrderSend: market sell 0.05 position #38 BTCUSD [done at 47297.39]
+CS	0	23:07:48.588	v202 (BTCUSD,M5)	2026.12.11 03:32:30   MST2 partial attempt #38 ret=10009; no automatic repeat
+CS	0	23:07:48.633	Trade	2026.12.11 03:46:38   stop loss triggered #38 buy 0.05 BTCUSD 47188.05 sl: 47088.15 [#40 sell 0.05 BTCUSD at 47088.15]
+CS	0	23:07:48.633	Trades	2026.12.11 03:46:38   deal #40 sell 0.05 BTCUSD at 47087.87 done (based on order #40)
+CS	0	23:07:48.633	Trade	2026.12.11 03:46:38   deal performed [#40 sell 0.05 BTCUSD at 47087.87]
+CS	0	23:07:48.633	Trade	2026.12.11 03:46:38   order performed sell 0.05 at 47087.87 [#40 sell 0.05 BTCUSD at 47088.15]
+CS	0	23:07:48.633	Trade	2026.12.11 03:47:38   market buy 0.1 BTCUSD (47141.09 / 47158.07)
+CS	0	23:07:48.633	Trades	2026.12.11 03:47:38   deal #41 buy 0.1 BTCUSD at 47158.07 done (based on order #41)
+CS	0	23:07:48.633	Trade	2026.12.11 03:47:38   deal performed [#41 buy 0.1 BTCUSD at 47158.07]
+CS	0	23:07:48.633	Trade	2026.12.11 03:47:38   order performed buy 0.1 at 47158.07 [#41 buy 0.1 BTCUSD at 47158.07]
+CS	0	23:07:48.633	v202 (BTCUSD,M5)	2026.12.11 03:47:38   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47158.07]
+CS	0	23:07:48.633	Trade	2026.12.11 03:47:38   position modified [#41 buy 0.1 BTCUSD 47158.07 sl: 47058.15]
+CS	0	23:07:48.633	v202 (BTCUSD,M5)	2026.12.11 03:47:38   CTrade::OrderSend: modify position #41 BTCUSD (sl: 47058.15, tp: 0.00) [done]
+CS	0	23:07:48.646	Trade	2026.12.11 03:50:21   stop loss triggered #41 buy 0.1 BTCUSD 47158.07 sl: 47058.15 [#42 sell 0.1 BTCUSD at 47058.15]
+CS	0	23:07:48.646	Trades	2026.12.11 03:50:21   deal #42 sell 0.1 BTCUSD at 47056.19 done (based on order #42)
+CS	0	23:07:48.646	Trade	2026.12.11 03:50:21   deal performed [#42 sell 0.1 BTCUSD at 47056.19]
+CS	0	23:07:48.646	Trade	2026.12.11 03:50:21   order performed sell 0.1 at 47056.19 [#42 sell 0.1 BTCUSD at 47058.15]
+CS	0	23:07:48.646	Trade	2026.12.11 03:51:21   market buy 0.1 BTCUSD (47033.16 / 47050.26)
+CS	0	23:07:48.646	Trades	2026.12.11 03:51:21   deal #43 buy 0.1 BTCUSD at 47050.26 done (based on order #43)
+CS	0	23:07:48.646	Trade	2026.12.11 03:51:21   deal performed [#43 buy 0.1 BTCUSD at 47050.26]
+CS	0	23:07:48.646	Trade	2026.12.11 03:51:21   order performed buy 0.1 at 47050.26 [#43 buy 0.1 BTCUSD at 47050.26]
+CS	0	23:07:48.646	v202 (BTCUSD,M5)	2026.12.11 03:51:21   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47050.26]
+CS	0	23:07:48.646	Trade	2026.12.11 03:51:21   position modified [#43 buy 0.1 BTCUSD 47050.26 sl: 46950.35]
+CS	0	23:07:48.646	v202 (BTCUSD,M5)	2026.12.11 03:51:21   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46950.35, tp: 0.00) [done]
+CS	0	23:07:48.655	v202 (BTCUSD,M5)	2026.12.11 03:53:08   MST2 TP1 latched #43: 2 distinct symbol quote timestamps
+CS	0	23:07:48.655	Trade	2026.12.11 03:53:08   market sell 0.05 BTCUSD, close #43 (47160.11 / 47177.05)
+CS	0	23:07:48.655	Trades	2026.12.11 03:53:08   deal #44 sell 0.05 BTCUSD at 47160.11 done (based on order #44)
+CS	0	23:07:48.655	Trade	2026.12.11 03:53:08   deal performed [#44 sell 0.05 BTCUSD at 47160.11]
+CS	0	23:07:48.655	Trade	2026.12.11 03:53:08   order performed sell 0.05 at 47160.11 [#44 sell 0.05 BTCUSD at 47160.11]
+CS	0	23:07:48.655	v202 (BTCUSD,M5)	2026.12.11 03:53:08   CTrade::OrderSend: market sell 0.05 position #43 BTCUSD [done at 47160.11]
+CS	0	23:07:48.655	v202 (BTCUSD,M5)	2026.12.11 03:53:08   MST2 partial attempt #43 ret=10009; no automatic repeat
+CS	0	23:07:48.659	Trade	2026.12.11 03:53:47   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46951.84]
+CS	0	23:07:48.659	v202 (BTCUSD,M5)	2026.12.11 03:53:47   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46951.84, tp: 0.00) [done]
+CS	0	23:07:48.660	Trade	2026.12.11 03:54:00   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46952.38]
+CS	0	23:07:48.660	v202 (BTCUSD,M5)	2026.12.11 03:54:00   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46952.38, tp: 0.00) [done]
+CS	0	23:07:48.661	Trade	2026.12.11 03:54:03   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46953.26]
+CS	0	23:07:48.661	v202 (BTCUSD,M5)	2026.12.11 03:54:03   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46953.26, tp: 0.00) [done]
+CS	0	23:07:48.661	Trade	2026.12.11 03:54:08   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46953.52]
+CS	0	23:07:48.661	v202 (BTCUSD,M5)	2026.12.11 03:54:08   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46953.52, tp: 0.00) [done]
+CS	0	23:07:48.662	Trade	2026.12.11 03:54:15   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46954.55]
+CS	0	23:07:48.662	v202 (BTCUSD,M5)	2026.12.11 03:54:15   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46954.55, tp: 0.00) [done]
+CS	0	23:07:48.662	Trade	2026.12.11 03:54:18   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46955.31]
+CS	0	23:07:48.662	v202 (BTCUSD,M5)	2026.12.11 03:54:18   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46955.31, tp: 0.00) [done]
+CS	0	23:07:48.662	Trade	2026.12.11 03:54:21   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46960.10]
+CS	0	23:07:48.662	v202 (BTCUSD,M5)	2026.12.11 03:54:21   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46960.10, tp: 0.00) [done]
+CS	0	23:07:48.665	Trade	2026.12.11 03:55:02   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46966.09]
+CS	0	23:07:48.665	v202 (BTCUSD,M5)	2026.12.11 03:55:02   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46966.09, tp: 0.00) [done]
+CS	0	23:07:48.665	Trade	2026.12.11 03:55:05   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46968.11]
+CS	0	23:07:48.665	v202 (BTCUSD,M5)	2026.12.11 03:55:05   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46968.11, tp: 0.00) [done]
+CS	0	23:07:48.665	Trade	2026.12.11 03:55:08   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46969.68]
+CS	0	23:07:48.665	v202 (BTCUSD,M5)	2026.12.11 03:55:08   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46969.68, tp: 0.00) [done]
+CS	0	23:07:48.666	Trade	2026.12.11 03:55:11   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46993.77]
+CS	0	23:07:48.666	v202 (BTCUSD,M5)	2026.12.11 03:55:11   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46993.77, tp: 0.00) [done]
+CS	0	23:07:48.666	Trade	2026.12.11 03:55:15   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46994.14]
+CS	0	23:07:48.666	v202 (BTCUSD,M5)	2026.12.11 03:55:15   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46994.14, tp: 0.00) [done]
+CS	0	23:07:48.666	Trade	2026.12.11 03:55:18   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 46998.99]
+CS	0	23:07:48.666	v202 (BTCUSD,M5)	2026.12.11 03:55:18   CTrade::OrderSend: modify position #43 BTCUSD (sl: 46998.99, tp: 0.00) [done]
+CS	0	23:07:48.667	Trade	2026.12.11 03:55:22   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47000.87]
+CS	0	23:07:48.667	v202 (BTCUSD,M5)	2026.12.11 03:55:22   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47000.87, tp: 0.00) [done]
+CS	0	23:07:48.667	Trade	2026.12.11 03:55:25   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47020.14]
+CS	0	23:07:48.667	v202 (BTCUSD,M5)	2026.12.11 03:55:25   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47020.14, tp: 0.00) [done]
+CS	0	23:07:48.667	Trade	2026.12.11 03:55:28   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47022.40]
+CS	0	23:07:48.667	v202 (BTCUSD,M5)	2026.12.11 03:55:28   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47022.40, tp: 0.00) [done]
+CS	0	23:07:48.673	Trade	2026.12.11 03:56:57   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47022.87]
+CS	0	23:07:48.673	v202 (BTCUSD,M5)	2026.12.11 03:56:57   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47022.87, tp: 0.00) [done]
+CS	0	23:07:48.674	Trade	2026.12.11 03:57:00   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47025.88]
+CS	0	23:07:48.674	v202 (BTCUSD,M5)	2026.12.11 03:57:00   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47025.88, tp: 0.00) [done]
+CS	0	23:07:48.674	Trade	2026.12.11 03:57:06   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47029.24]
+CS	0	23:07:48.674	v202 (BTCUSD,M5)	2026.12.11 03:57:06   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47029.24, tp: 0.00) [done]
+CS	0	23:07:48.677	Trade	2026.12.11 03:57:58   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47031.70]
+CS	0	23:07:48.677	v202 (BTCUSD,M5)	2026.12.11 03:57:58   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47031.70, tp: 0.00) [done]
+CS	0	23:07:48.677	Trade	2026.12.11 03:58:01   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47040.74]
+CS	0	23:07:48.677	v202 (BTCUSD,M5)	2026.12.11 03:58:01   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47040.74, tp: 0.00) [done]
+CS	0	23:07:48.677	Trade	2026.12.11 03:58:04   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47041.67]
+CS	0	23:07:48.677	v202 (BTCUSD,M5)	2026.12.11 03:58:04   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47041.67, tp: 0.00) [done]
+CS	0	23:07:48.680	Trade	2026.12.11 03:58:31   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47045.01]
+CS	0	23:07:48.680	v202 (BTCUSD,M5)	2026.12.11 03:58:31   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47045.01, tp: 0.00) [done]
+CS	0	23:07:48.701	Trade	2026.12.11 04:02:45   position modified [#43 buy 0.05 BTCUSD 47050.26 sl: 47045.47]
+CS	0	23:07:48.701	v202 (BTCUSD,M5)	2026.12.11 04:02:45   CTrade::OrderSend: modify position #43 BTCUSD (sl: 47045.47, tp: 0.00) [done]
+CS	0	23:07:48.729	Trade	2026.12.11 04:05:57   stop loss triggered #43 buy 0.05 BTCUSD 47050.26 sl: 47045.47 [#45 sell 0.05 BTCUSD at 47045.47]
+CS	0	23:07:48.729	Trades	2026.12.11 04:05:57   deal #45 sell 0.05 BTCUSD at 47044.53 done (based on order #45)
+CS	0	23:07:48.729	Trade	2026.12.11 04:05:57   deal performed [#45 sell 0.05 BTCUSD at 47044.53]
+CS	0	23:07:48.729	Trade	2026.12.11 04:05:57   order performed sell 0.05 at 47044.53 [#45 sell 0.05 BTCUSD at 47045.47]
+CS	0	23:07:48.730	Trade	2026.12.11 04:06:57   market buy 0.1 BTCUSD (47011.07 / 47028.02)
+CS	0	23:07:48.730	Trades	2026.12.11 04:06:57   deal #46 buy 0.1 BTCUSD at 47028.02 done (based on order #46)
+CS	0	23:07:48.730	Trade	2026.12.11 04:06:57   deal performed [#46 buy 0.1 BTCUSD at 47028.02]
+CS	0	23:07:48.730	Trade	2026.12.11 04:06:57   order performed buy 0.1 at 47028.02 [#46 buy 0.1 BTCUSD at 47028.02]
+CS	0	23:07:48.730	v202 (BTCUSD,M5)	2026.12.11 04:06:57   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 47028.02]
+CS	0	23:07:48.730	Trade	2026.12.11 04:06:57   position modified [#46 buy 0.1 BTCUSD 47028.02 sl: 46928.05]
+CS	0	23:07:48.730	v202 (BTCUSD,M5)	2026.12.11 04:06:57   CTrade::OrderSend: modify position #46 BTCUSD (sl: 46928.05, tp: 0.00) [done]
+CS	0	23:07:48.743	Trade	2026.12.11 04:09:33   stop loss triggered #46 buy 0.1 BTCUSD 47028.02 sl: 46928.05 [#47 sell 0.1 BTCUSD at 46928.05]
+CS	0	23:07:48.743	Trades	2026.12.11 04:09:33   deal #47 sell 0.1 BTCUSD at 46904.98 done (based on order #47)
+CS	0	23:07:48.743	Trade	2026.12.11 04:09:33   deal performed [#47 sell 0.1 BTCUSD at 46904.98]
+CS	0	23:07:48.743	Trade	2026.12.11 04:09:33   order performed sell 0.1 at 46904.98 [#47 sell 0.1 BTCUSD at 46928.05]
+CS	0	23:07:48.830	v202 (BTCUSD,M5)	2026.12.11 23:59:58   MST_TEST_RESULT checks=110472 failures=0 seeds=20 protected=20 latches=6 trails=111 partials=6
+CS	0	23:07:48.830	Tester	final balance 9921.46 USD
+CS	0	23:07:48.830	Tester	OnTester result 1
+CS	0	23:07:48.833	Tester	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:14.559. Test passed in 0:00:01.302 (including ticks preprocessing 0:00:00.015).
+CS	0	23:07:48.833	Tester	BTCUSD,M5: total time from login to stop testing 0:00:15.861 (including 0:00:14.559 for history data synchronization)
+CS	0	23:07:48.833	Tester	254 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+CS	0	23:07:48.833	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_CASE_20261219T163517209432Z_v202_partial_runner\Tester\Agent-127.0.0.1-3000\logs\20261219.log" written
+CS	0	23:07:48.834	Tester	test Experts\MSTValidation\v202.ex5 on BTCUSD,M5 thread finished
+CS	0	23:07:48.876	127.0.0.1	tester forced to close
+CS	0	23:07:48.876	127.0.0.1	prepare for shutdown
+CS	0	23:07:48.877	127.0.0.1	stop immediately
+CS	0	23:07:48.877	127.0.0.1	shutdown finished
+CS	0	23:07:49.148	Server	MetaTester 5 stopped

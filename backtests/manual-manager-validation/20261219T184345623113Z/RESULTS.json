@@ -1,0 +1,85 @@
+[
+  {
+    "case": "v202_hard_buy",
+    "variant": "v202",
+    "checks": 66494,
+    "failures": 0,
+    "seeds": 20,
+    "protected": 20,
+    "latches": 0,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_hard_sell",
+    "variant": "v202",
+    "checks": 61153,
+    "failures": 0,
+    "seeds": 20,
+    "protected": 20,
+    "latches": 0,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_runner_buy",
+    "variant": "v202",
+    "checks": 782055,
+    "failures": 0,
+    "seeds": 20,
+    "protected": 20,
+    "latches": 5,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_runner_sell",
+    "variant": "v202",
+    "checks": 153241,
+    "failures": 0,
+    "seeds": 20,
+    "protected": 20,
+    "latches": 10,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_runner_sell_dup",
+    "variant": "v202",
+    "checks": 804569,
+    "failures": 0,
+    "seeds": 20,
+    "protected": 20,
+    "latches": 10,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_preview",
+    "variant": "v202",
+    "checks": 399,
+    "failures": 0,
+    "seeds": 1,
+    "protected": 0,
+    "latches": 0,
+    "trail_moves": 0,
+    "partials": 0,
+    "unprotected": false,
+    "initialized": true
+  },
+  {
+    "case": "v202_disabled",
+    "variant": "v202",
+    "error": "No tester summary"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "workspace": "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5",
+    "installed_snapshot": "ea/current running EA/Scalp_AutoEntry_100USD_EA/Scalp_AutoEntry_100USD_EA.mq5",
+    "identical": true,
+    "workspace_sha256": "e08833ce31aef1a07a477f973a0dd7b28adbbc456bae05d0e0c9bac20e41a12d",
+    "snapshot_sha256": "e08833ce31aef1a07a477f973a0dd7b28adbbc456bae05d0e0c9bac20e41a12d"
+  },
+  {
+    "workspace": "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.ex5",
+    "installed_snapshot": "ea/current running EA/Scalp_AutoEntry_100USD_EA/Scalp_AutoEntry_100USD_EA.ex5",
+    "identical": true,
+    "workspace_sha256": "9b20f1a05b08ab66e36d2adfd090ebdcf159ee271a17c724506c8568b428e84f",
+    "snapshot_sha256": "9b20f1a05b08ab66e36d2adfd090ebdcf159ee271a17c724506c8568b428e84f"
+  }
+]

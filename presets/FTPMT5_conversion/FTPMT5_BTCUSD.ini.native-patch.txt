@@ -1,0 +1,10 @@
+symbol=BTCUSD
+comment=FTPMT5_BTC
+act_sym_only=1
+trail_on=1
+trail_type=2
+trail_start_on=1
+trail_start=2500
+trail_start_pct=0
+be_offset=500
+be_offset_pct=0

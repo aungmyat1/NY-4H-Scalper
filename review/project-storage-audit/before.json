@@ -1,0 +1,2572 @@
+{
+  "scope": "Workspace only; .git and this report directory excluded. No MT5 terminal changes.",
+  "before_bytes": 1070769602,
+  "file_count": 1566,
+  "folders": {
+    "backtests": [
+      998536438,
+      572
+    ],
+    "audit-packages": [
+      29979908,
+      474
+    ],
+    "review": [
+      28053997,
+      101
+    ],
+    "strategy_db": [
+      8657505,
+      50
+    ],
+    "research": [
+      2013209,
+      100
+    ],
+    "ea": [
+      1815549,
+      113
+    ],
+    "indicators": [
+      1005144,
+      59
+    ],
+    "tools": [
+      401054,
+      39
+    ],
+    "manual_trade_manager": [
+      240645,
+      16
+    ],
+    "scripts": [
+      35894,
+      10
+    ],
+    "presets": [
+      20242,
+      24
+    ],
+    "REVIEWER_HANDOFF.md": [
+      4548,
+      1
+    ],
+    "README.md": [
+      1891,
+      1
+    ],
+    "REVIEW_KNOWN_ISSUES.md": [
+      1686,
+      1
+    ],
+    ".github": [
+      1259,
+      2
+    ],
+    ".gitignore": [
+      478,
+      1
+    ],
+    ".gitattributes": [
+      86,
+      1
+    ],
+    ".vscode": [
+      69,
+      1
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backtests/scalp-autotentry/agent_logs_archive/20261217.log",
+      "bytes": 482458286,
+      "tracked": true
+    },
+    {
+      "path": "backtests/scalp-autotentry/agent_logs_archive/20261218.log",
+      "bytes": 431873962,
+      "tracked": true
+    },
+    {
+      "path": "backtests/scalp-autotentry/agent_logs_archive/20261218_run2.log",
+      "bytes": 72420808,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/NY4H_RULE_REVIEW.html",
+      "bytes": 6207061,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/NY4H_BUY_SELL_DEMO.html",
+      "bytes": 4907732,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/NY4H_HISTORICAL_SAMPLE.html",
+      "bytes": 4860555,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/viewer/vendor/plotly.min.js",
+      "bytes": 4823052,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/viewer/vendor/plotly.min.js",
+      "bytes": 4823052,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z.zip",
+      "bytes": 4786051,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/viewer/data.json",
+      "bytes": 2354533,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/viewer/data.json",
+      "bytes": 2189232,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/viewer/data.js",
+      "bytes": 1486799,
+      "tracked": true
+    },
+    {
+      "path": "review/current-strategies/viewer/data.js",
+      "bytes": 1362226,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/chart-context/NY4H_chart_context.csv",
+      "bytes": 1221931,
+      "tracked": true
+    },
+    {
+      "path": "backtests/polished-families/20261215T181838233888Z.zip",
+      "bytes": 873884,
+      "tracked": true
+    },
+    {
+      "path": "strategy_db/strategies.db",
+      "bytes": 864256,
+      "tracked": false
+    },
+    {
+      "path": "review/current-strategies/strategies.db",
+      "bytes": 864256,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/EXP-NY4H-P12-FILL-01_D_combined_lifecycle.csv",
+      "bytes": 690177,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/EXP-NY4H-P12-FILL-01_A_control_lifecycle.csv",
+      "bytes": 686424,
+      "tracked": true
+    },
+    {
+      "path": "strategy_db/strategies.before-standardized-20261215T042645854901Z.db",
+      "bytes": 684032,
+      "tracked": false
+    },
+    {
+      "path": "strategy_db/strategies.before-standardized-20261215T043849521990Z.db",
+      "bytes": 684032,
+      "tracked": false
+    },
+    {
+      "path": "review/ny4h-replacement/20261215T140631Z/strategies.before.db",
+      "bytes": 684032,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/review/ny4h-first4h-20261215/strategies.snapshot.db",
+      "bytes": 684032,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/review/standardized-20261215/strategies.snapshot.db",
+      "bytes": 684032,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/database/strategies.current.snapshot.db",
+      "bytes": 684032,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_lifecycle.csv",
+      "bytes": 683291,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/B_regime/EXP-NY4H-P12-FILL-01_B_regime_lifecycle.csv",
+      "bytes": 683237,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-FILL-01_C_buffer_lifecycle.csv",
+      "bytes": 682998,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_lifecycle.csv",
+      "bytes": 679835,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_lifecycle.csv",
+      "bytes": 676379,
+      "tracked": true
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_lifecycle.csv",
+      "bytes": 676379,
+      "tracked": true
+    },
+    {
+      "path": "strategy_db/strategies.before-standardized-20261215T042414119852Z.db",
+      "bytes": 647168,
+      "tracked": false
+    },
+    {
+      "path": "review/database/strategies.snapshot.db",
+      "bytes": 647168,
+      "tracked": true
+    },
+    {
+      "path": "strategy_db/strategies.backup-20261214T120853056119Z.db",
+      "bytes": 622592,
+      "tracked": false
+    },
+    {
+      "path": "strategy_db/strategies.backup-20261214T120557989766Z.db",
+      "bytes": 610304,
+      "tracked": false
+    },
+    {
+      "path": "strategy_db/strategies.backup-20261214T115718246130Z.db",
+      "bytes": 585728,
+      "tracked": false
+    },
+    {
+      "path": "research/scalping-workflow/20261215T160243Z.zip",
+      "bytes": 556294,
+      "tracked": true
+    },
+    {
+      "path": "strategy_db/strategies.backup-20261214T115617886397Z.db",
+      "bytes": 507904,
+      "tracked": false
+    },
+    {
+      "path": "strategy_db/strategies.backup-20261214T113143851602Z.db",
+      "bytes": 495616,
+      "tracked": false
+    },
+    {
+      "path": "audit-packages/ALL_STRATEGIES_20261215T132853Z/database/tables.json",
+      "bytes": 488170,
+      "tracked": true
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "bytes_each": 4823052,
+      "sha256": "48f4036dd17d1401dc5a2e019dc5e9de750477f097b2084fcba7c9a441047f12",
+      "paths": [
+        "review/current-strategies/viewer/vendor/plotly.min.js",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/viewer/vendor/plotly.min.js"
+      ],
+      "redundant_bytes": 4823052
+    },
+    {
+      "bytes_each": 684032,
+      "sha256": "3f374dd397b14f4089c600ab0780871e0b2dd93dfac6c9a6a7edec2a38e529f6",
+      "paths": [
+        "review/ny4h-replacement/20261215T140631Z/strategies.before.db",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/review/ny4h-first4h-20261215/strategies.snapshot.db",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/database/strategies.current.snapshot.db"
+      ],
+      "redundant_bytes": 1368064
+    },
+    {
+      "bytes_each": 422105,
+      "sha256": "7a79740ad66d02da387f56b905ded8e250af3d07b0628f4382e92dfab2b7e4c4",
+      "paths": [
+        "ea/families_v1/historical_candles.js",
+        "backtests/polished-families/20261215T181453050429Z/source/historical_candles.js",
+        "backtests/polished-families/20261215T181838233888Z/source/historical_candles.js",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/historical_candles.js"
+      ],
+      "redundant_bytes": 1266315
+    },
+    {
+      "bytes_each": 77709,
+      "sha256": "f2c5e770e235673df019a35fcd27a6ab65048ad3eadf1291f132e1a88e1d6745",
+      "paths": [
+        "ea/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T115728430327Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T120655899391Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T120832679069Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T120913164134Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "review/package/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/PivotEmaRsiScalper_v148.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/PivotEmaRsiScalper_v148.mq5"
+      ],
+      "redundant_bytes": 699381
+    },
+    {
+      "bytes_each": 647168,
+      "sha256": "629005a7b0a3aabd487c5a823b3a58d9785642b855c05c201e14b0a25e7be8ca",
+      "paths": [
+        "strategy_db/strategies.before-standardized-20261215T042414119852Z.db",
+        "review/database/strategies.snapshot.db"
+      ],
+      "redundant_bytes": 647168
+    },
+    {
+      "bytes_each": 105922,
+      "sha256": "0e0b919f6b30773a7180a302fb69aa64afec1cb66a08f60e5399f9e748245e15",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/signals.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/signals.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/D_combined_signals.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/07_D_combined_SIGNALS_ONLY.txt"
+      ],
+      "redundant_bytes": 317766
+    },
+    {
+      "bytes_each": 77672,
+      "sha256": "143c494022262c31b68e859a30fe03a1fe96f1a4fcb922b5d8cd511ef469948d",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T112528261633Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T112555629030Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T113101032658Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5",
+        "backtests/prepared/20261214T113144391440Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.mq5"
+      ],
+      "redundant_bytes": 310688
+    },
+    {
+      "bytes_each": 18084,
+      "sha256": "c8241f0049ad180b473d627ebd88adda8512c75f22f6886c55ffcbf7e33695c2",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/checks/P12ChecksReport-hst.png",
+        "backtests/polished-families/20261215T181453050429Z/H4/H4_Polished-hst.png",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PIVOT_Polished-hst.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/H4_Polished-hst.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PIVOT_Polished-hst.png",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/H1Audit-hst.png",
+        "review/current-strategies/checks101/F4H101_Checks-hst.png",
+        "review/current-strategies/checks102/F4H102_Checks-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/invalid-load-report/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/checks/FillSessionChecks-hst.png",
+        "research/scalping-workflow/20261215T160243Z/backtests/USD100/ResourceNY102_USD100-hst.png"
+      ],
+      "redundant_bytes": 289344
+    },
+    {
+      "bytes_each": 255209,
+      "sha256": "2c5566f8f89239a74e8f049847bb0cdeeab4c288d7d1488ac21552e5af9e01e2",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/events.csv",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/events.csv"
+      ],
+      "redundant_bytes": 255209
+    },
+    {
+      "bytes_each": 110992,
+      "sha256": "75f8afcd5330595b00596a07d9dcaabcdd51ba585adebede5c0674cdc26a3ca9",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/signals.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/signals.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/A_control_signals.json"
+      ],
+      "redundant_bytes": 221984
+    },
+    {
+      "bytes_each": 23301,
+      "sha256": "07560536b483cfebe22dee60cf02538740b64399bbb00b34541387049ae2f8cb",
+      "paths": [
+        "backtests/prepared/20261214T115728430327Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T120655899391Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T120832679069Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T120913164134Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "review/package/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "review/ny4h-replacement/20261215T140631Z/NY_4H_Range_5M_Reentry_EA.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/NY_4H_Range_5M_Reentry_EA.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/NY_4H_Range_5M_Reentry_EA.mq5"
+      ],
+      "redundant_bytes": 209709
+    },
+    {
+      "bytes_each": 194993,
+      "sha256": "ddff2162f1f980a409a511c9f5949b466c9c57cf9763bf19f11263e063259920",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/events.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/events.json"
+      ],
+      "redundant_bytes": 194993
+    },
+    {
+      "bytes_each": 168476,
+      "sha256": "4c92b7174d7c180517b2096c86e7fa4931a853b7da50d137300c8253d3055e5c",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/FAMILY_2026121601_1795996800_206868453.csv",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/FAMILY_2026121601_1795996800_206868453.csv"
+      ],
+      "redundant_bytes": 168476
+    },
+    {
+      "bytes_each": 78358,
+      "sha256": "609fbc5d98f5fb70419c917c730f9e0c1a271ea9790616f20b8fc2bbe48c351d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.ex5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.ex5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/NY4H_P12_ExecutionTelemetry.ex5"
+      ],
+      "redundant_bytes": 156716
+    },
+    {
+      "bytes_each": 4878,
+      "sha256": "5d41bec76f05c28c846363f059d1be7511e727a4be9fd94a301c5946e0b31ec9",
+      "paths": [
+        "ea/BacktestControls.mqh",
+        "backtests/prepared/20261214T115728430327Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T115728430327Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T115728430327Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T115728430327Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "backtests/prepared/20261214T120655899391Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T120655899391Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T120655899391Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T120655899391Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "backtests/prepared/20261214T120832679069Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T120832679069Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T120832679069Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T120832679069Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "backtests/prepared/20261214T120913164134Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T120913164134Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T120913164134Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T120913164134Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "review/package/btc-scalp-bias-v300/BacktestControls.mqh",
+        "review/package/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "review/package/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "review/package/tcg-backburner-btc-m5-research/BacktestControls.mqh"
+      ],
+      "redundant_bytes": 117072
+    },
+    {
+      "bytes_each": 55786,
+      "sha256": "8fd72d387c655c55360141a351f9fba4faedfd4e7144adcb4c09b7996399e9ef",
+      "paths": [
+        "indicators/Scalp_MultiSymbol_Scanner.ex5",
+        "indicators/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.ex5",
+        "indicators/current running indicator/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.ex5"
+      ],
+      "redundant_bytes": 111572
+    },
+    {
+      "bytes_each": 107793,
+      "sha256": "31f3f0250df68aedf9b0168c2e82005ffee65f5086cd597aa2b322d96cf56c82",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/events.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/events.json"
+      ],
+      "redundant_bytes": 107793
+    },
+    {
+      "bytes_each": 16438,
+      "sha256": "eda79f1adc9dfcb4079cdf1c0c5830f6ad541c8aa83e9dfbb5aa69ad46a4bf76",
+      "paths": [
+        "ea/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T120832679069Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T120913164134Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "review/package/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/BTCUSD_Scalp_Bias_EA.mq5"
+      ],
+      "redundant_bytes": 98628
+    },
+    {
+      "bytes_each": 47066,
+      "sha256": "d35362dd97320ea23dc189beae944d8bb190ca6d5adbc1757fafe41a92697075",
+      "paths": [
+        "indicators/Scalp_MultiSymbol_Scanner.mq5",
+        "indicators/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.mq5",
+        "indicators/current running indicator/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.mq5"
+      ],
+      "redundant_bytes": 94132
+    },
+    {
+      "bytes_each": 93926,
+      "sha256": "c6eabb5f05f529eb0d72228a80e388957aab148cefec9ba5b5f13841477ad620",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/FAMILY_2026121602_1795996800_207000187.csv",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/FAMILY_2026121602_1795996800_207000187.csv"
+      ],
+      "redundant_bytes": 93926
+    },
+    {
+      "bytes_each": 45520,
+      "sha256": "efe13f65583ab9b2909533f6fa40bdc73bcd8b0d9dc89c9456944318d028a0f8",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/setup-audit.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/setup-audit.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/D_combined_setup-audit.json"
+      ],
+      "redundant_bytes": 91040
+    },
+    {
+      "bytes_each": 45518,
+      "sha256": "781c3e4f27a8ddc1c3411085f4f3fb3eeffab9197c96d04f97870abec641e522",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/setup-audit.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/setup-audit.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/A_control_setup-audit.json"
+      ],
+      "redundant_bytes": 91036
+    },
+    {
+      "bytes_each": 89766,
+      "sha256": "63baebdbe9f899e4464a99a40356202cdb46501cc7728ee4856c970b7b7d6cd3",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.ex5",
+        "review/package/pivot-ema-rsi-scalper-v148/PivotEmaRsiScalper_v148.ex5"
+      ],
+      "redundant_bytes": 89766
+    },
+    {
+      "bytes_each": 21470,
+      "sha256": "ff623a771c73fdb4bddd2e615311167a48aa201040e18487ab2e44bfe92e8731",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T112528261633Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T112555629030Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T113101032658Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5",
+        "backtests/prepared/20261214T113144391440Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.mq5"
+      ],
+      "redundant_bytes": 85880
+    },
+    {
+      "bytes_each": 28140,
+      "sha256": "8ba6eecca8a8b10f325b2665e7af87cdf7d09eb2222872c4e0b2003a59ff800a",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/NY4H_P12_ExecutionTelemetry.mq5",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry.mq5"
+      ],
+      "redundant_bytes": 84420
+    },
+    {
+      "bytes_each": 83882,
+      "sha256": "9b20f1a05b08ab66e36d2adfd090ebdcf159ee271a17c724506c8568b428e84f",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.ex5",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/Scalp_AutoEntry_100USD_EA.ex5"
+      ],
+      "redundant_bytes": 83882
+    },
+    {
+      "bytes_each": 75473,
+      "sha256": "7e39f235ca1194b292a1fe04df91b4994327d837e79f1774e23de766675a1d31",
+      "paths": [
+        "ea/originals/PivotEmaRsiScalper_v148.original.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/PivotEmaRsiScalper_v148.original.mq5"
+      ],
+      "redundant_bytes": 75473
+    },
+    {
+      "bytes_each": 68979,
+      "sha256": "e08833ce31aef1a07a477f973a0dd7b28adbbc456bae05d0e0c9bac20e41a12d",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/Scalp_AutoEntry_100USD_EA.mq5"
+      ],
+      "redundant_bytes": 68979
+    },
+    {
+      "bytes_each": 33166,
+      "sha256": "d48dbf09b1178e002e238fefb0a37fb9f6c2bd281a62ae7541713a038781fcec",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor.ex5",
+        "indicators/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.ex5",
+        "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.ex5"
+      ],
+      "redundant_bytes": 66332
+    },
+    {
+      "bytes_each": 30217,
+      "sha256": "50d8a1eb27c30e9e24eb08dac71849ad86d4773a95a20ee262fb5ad462ce1b3f",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor.mq5",
+        "indicators/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.mq5",
+        "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.mq5"
+      ],
+      "redundant_bytes": 60434
+    },
+    {
+      "bytes_each": 60116,
+      "sha256": "294b1818af458a44b7a41dcb42fb12df6eafad24aea4d57e7f164fcbe88e0b6b",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/H4RangeReclaim_v1_10.ex5",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/H4RangeReclaim_v1_10.ex5"
+      ],
+      "redundant_bytes": 60116
+    },
+    {
+      "bytes_each": 3984,
+      "sha256": "1e461dd971ee6591fbe720b40b8482de4508546c67004ab6431632ca3f904801",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T112213705780Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T112528261633Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T112528261633Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T112528261633Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T112555629030Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T112555629030Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T112555629030Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T113101032658Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T113101032658Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T113101032658Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T113101032658Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "backtests/prepared/20261214T113144391440Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "backtests/prepared/20261214T113144391440Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "backtests/prepared/20261214T113144391440Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "backtests/prepared/20261214T113144391440Z/tcg-backburner-btc-m5-research/BacktestControls.mqh"
+      ],
+      "redundant_bytes": 59760
+    },
+    {
+      "bytes_each": 8489,
+      "sha256": "c97a8c49fafb782c7638b4b12a8aa8a6f12b0d1a8c33fae52322a1638e41da06",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/btc-scalp-bias-v300/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/BacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/BacktestControls.mqh"
+      ],
+      "redundant_bytes": 59423
+    },
+    {
+      "bytes_each": 59420,
+      "sha256": "e3ed387bc8e4ae23f54af59b2f71e9b836a52dbeb52c535209edafbb58f9b931",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/report.htm",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/report.htm"
+      ],
+      "redundant_bytes": 59420
+    },
+    {
+      "bytes_each": 8481,
+      "sha256": "03bbbaff622c528c87b43a2b74704d502b6f117925f133f78090be529a01d032",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/checks/P12ChecksReport.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/checks/FillSessionChecks.png",
+        "research/scalping-workflow/20261215T160243Z/backtests/USD100/ResourceNY102_USD100.png"
+      ],
+      "redundant_bytes": 59367
+    },
+    {
+      "bytes_each": 58482,
+      "sha256": "fe49f759eb1aeaefdd93393704fa20c49f4118cc40e4107b7d4b0f71bce2cb35",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/PivotReactionContinuation_v1_00.ex5",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PivotReactionContinuation_v1_00.ex5"
+      ],
+      "redundant_bytes": 58482
+    },
+    {
+      "bytes_each": 55213,
+      "sha256": "4df05adec8d94c4c451e4bf6515fae8e45894a6300f2ec469c6cbc77d689aa26",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/comparison.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/comparison.json"
+      ],
+      "redundant_bytes": 55213
+    },
+    {
+      "bytes_each": 3384,
+      "sha256": "2de1fb32e77e68852ff81084d4613c731d0b46114ede3abc2c920acc8a78823d",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/checks/P12ChecksReport-mfemae.png",
+        "backtests/polished-families/20261215T181453050429Z/H4/H4_Polished-mfemae.png",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PIVOT_Polished-mfemae.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/H4_Polished-mfemae.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PIVOT_Polished-mfemae.png",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/H1Audit-mfemae.png",
+        "review/current-strategies/checks101/F4H101_Checks-mfemae.png",
+        "review/current-strategies/checks102/F4H102_Checks-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/invalid-load-report/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/checks/FillSessionChecks-mfemae.png",
+        "research/scalping-workflow/20261215T160243Z/backtests/USD100/ResourceNY102_USD100-mfemae.png"
+      ],
+      "redundant_bytes": 54144
+    },
+    {
+      "bytes_each": 8881,
+      "sha256": "5c1201b9f65a5b13cda6a6d1b5ed4a102871391f0c61a37b10daecb62730c8e3",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/H4_Polished.png",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PIVOT_Polished.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/H4_Polished.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PIVOT_Polished.png",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/H1Audit.png",
+        "review/current-strategies/checks101/F4H101_Checks.png",
+        "review/current-strategies/checks102/F4H102_Checks.png"
+      ],
+      "redundant_bytes": 53286
+    },
+    {
+      "bytes_each": 53266,
+      "sha256": "ab404ba3b539e59e4d3e6b77e4ebce26dbd2f642c9430eeda2c0db7588868d81",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/H4RangeReclaim_v1_00.ex5",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4RangeReclaim_v1_00.ex5"
+      ],
+      "redundant_bytes": 53266
+    },
+    {
+      "bytes_each": 49232,
+      "sha256": "6b977bd623bde5371494e2410a64ee8546e63d6469b61afa305788ada9c131f6",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.ex5",
+        "review/package/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.ex5"
+      ],
+      "redundant_bytes": 49232
+    },
+    {
+      "bytes_each": 15795,
+      "sha256": "e918e343b88705aee9606aac7874ea5122d7be9193dd5b6c27df080c1ff2889c",
+      "paths": [
+        "backtests/prepared/20261214T112528261633Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T112555629030Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T113101032658Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T113144391440Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5"
+      ],
+      "redundant_bytes": 47385
+    },
+    {
+      "bytes_each": 45200,
+      "sha256": "c267343e17f52ecb814cfcf21714153bd6b2c9b9ea9ce72c6e873e7b0f913940",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.ex5",
+        "review/package/ny-4h-range-5m-reentry/NY_4H_Range_5M_Reentry_EA.ex5"
+      ],
+      "redundant_bytes": 45200
+    },
+    {
+      "bytes_each": 44990,
+      "sha256": "ab1701da9ce1029400c5d227c046249e6d065a69abad22ad24a731995aaf8f72",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z.htm",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/invalid-load-report/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z.htm"
+      ],
+      "redundant_bytes": 44990
+    },
+    {
+      "bytes_each": 12861,
+      "sha256": "cf32d94fe352ebf03046035a7aa73e58c907ed9269eefa648181fe27d72d9fe5",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/BASELINE_PROTECTION.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/BASELINE_PROTECTION.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/BASELINE_PROTECTION.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/BASELINE_PROTECTION.json"
+      ],
+      "redundant_bytes": 38583
+    },
+    {
+      "bytes_each": 38074,
+      "sha256": "a9288d03c3cf53cbb54d1d931e4c093af137e13fa51466aeee82b8344717650f",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.ex5",
+        "review/package/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.ex5"
+      ],
+      "redundant_bytes": 38074
+    },
+    {
+      "bytes_each": 12225,
+      "sha256": "78c5e449da7ccbdd30a21a6cfc5152e50693a2224d76b954ea6b9b7a37e73dc9",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillTelemetry.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillTelemetry.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillTelemetry.mqh",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillTelemetry.mqh"
+      ],
+      "redundant_bytes": 36675
+    },
+    {
+      "bytes_each": 6052,
+      "sha256": "b7ee6f00c751ac31f01e8036bb04aeb8c59495b9c841e86f847dd89be4bf1325",
+      "paths": [
+        "ea/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T115728430327Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T120655899391Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T120832679069Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T120913164134Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "review/package/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5"
+      ],
+      "redundant_bytes": 36312
+    },
+    {
+      "bytes_each": 35574,
+      "sha256": "4df0836afe8d8aabd4dcca14b09169b9096fac52a73a7ac2074ff56ff57c7c70",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/agent-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/agent-journal.log"
+      ],
+      "redundant_bytes": 35574
+    },
+    {
+      "bytes_each": 11542,
+      "sha256": "760b649aa58ed54473d5bd01e4c451ae9295e5f22e5a23febadb541b0129b129",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/SOURCE_DIFF.patch",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/SOURCE_DIFF.patch",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/SOURCE_DIFF.patch",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/SOURCE_DIFF.patch"
+      ],
+      "redundant_bytes": 34626
+    },
+    {
+      "bytes_each": 11245,
+      "sha256": "b53d083b5847c637d8f652f59ec0e151bad3f5a520a2c1db534f45f4276c88b6",
+      "paths": [
+        "ea/First4H_RangeReclaim_EA.mq5",
+        "research/scalping-workflow/20261215T160243Z/backtests/source/First4H_RangeReclaim_EA.mq5",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/First4H_RangeReclaim_EA.mq5",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/First4H_RangeReclaim_EA.mq5"
+      ],
+      "redundant_bytes": 33735
+    },
+    {
+      "bytes_each": 31351,
+      "sha256": "3991b6a497af00be950b9f58f6306c88eea9b21d796cc2c1a0fd446efdd1f6a5",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/tester-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/tester-journal.log"
+      ],
+      "redundant_bytes": 31351
+    },
+    {
+      "bytes_each": 9796,
+      "sha256": "974c130462ce9928fdaa2e16d19a03839c706a68a905df05e0ae5c08a2e21018",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillBacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillBacktestControls.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillBacktestControls.mqh",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillBacktestControls.mqh"
+      ],
+      "redundant_bytes": 29388
+    },
+    {
+      "bytes_each": 28977,
+      "sha256": "437e907f542b5b4a40da7a7ddfd69b9c53700346522796874b0492e21e916644",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/PIVOT/result.json",
+        "backtests/polished-families/20261215T181838233888Z/PIVOT/audited_result.json"
+      ],
+      "redundant_bytes": 28977
+    },
+    {
+      "bytes_each": 1759,
+      "sha256": "83de7214a816ba732eb3b7135a0b16b89fdee8eb07510c641b4d6e57943dc59f",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/checks/P12ChecksReport-holding.png",
+        "backtests/polished-families/20261215T181453050429Z/H4/H4_Polished-holding.png",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PIVOT_Polished-holding.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/H4_Polished-holding.png",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PIVOT_Polished-holding.png",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/H1Audit-holding.png",
+        "review/current-strategies/checks101/F4H101_Checks-holding.png",
+        "review/current-strategies/checks102/F4H102_Checks-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/invalid-load-report/FirstNetWin_pivot-ema-rsi-scalper-v148_20261215T033740155413Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/FirstNetWin_tcg-backburner-btc-m5-research_20261215T033847940333Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_20261215T053347422987Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_20261215T053347422987Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_20261215T053347422987Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_20261215T053347422987Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/checks/FillSessionChecks-holding.png",
+        "research/scalping-workflow/20261215T160243Z/backtests/USD100/ResourceNY102_USD100-holding.png"
+      ],
+      "redundant_bytes": 28144
+    },
+    {
+      "bytes_each": 27174,
+      "sha256": "983160771063ecbfd75bbc01cbc81afffda2566270a9625ce4a4c81c666044a2",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PIVOT_Polished.htm",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PIVOT_Polished.htm"
+      ],
+      "redundant_bytes": 27174
+    },
+    {
+      "bytes_each": 27149,
+      "sha256": "0893aefb8b5873b385f148e451705ff590006997c9fe230e9430d327da861937",
+      "paths": [
+        "backtests/prepared/ny4h-p12-draft-20261215T050444356206Z/NY4H_P12_Research.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/NY4H_P12_Research.mq5"
+      ],
+      "redundant_bytes": 27149
+    },
+    {
+      "bytes_each": 25356,
+      "sha256": "ac2737bd4a7da41d83cf6b65c359de580487e7d01c41ac1ada016947c8aab952",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/H4_Polished.htm",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/H4_Polished.htm"
+      ],
+      "redundant_bytes": 25356
+    },
+    {
+      "bytes_each": 12385,
+      "sha256": "55864d5dbd7721c5b1a41bd9ad6e5fe9184ed76f33d3bac52bd1d946d3b05dca",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/result.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/result.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/06_A_control_RESULT_ONLY.txt"
+      ],
+      "redundant_bytes": 24770
+    },
+    {
+      "bytes_each": 11824,
+      "sha256": "a37cc8db21352bcb6e24a752e33c4c6d1e897ce523b296eacc8eb0f9cdad3eba",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/audit_ny4h_multiday.py",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/audit_ny4h_multiday.py",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/tools/audit_ny4h_multiday.py"
+      ],
+      "redundant_bytes": 23648
+    },
+    {
+      "bytes_each": 23117,
+      "sha256": "e3cc26f3fb37a26a9ee3304bca583a6201c3863b1a2bda862a4de2458c9b7d98",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/agent-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/agent-journal.log"
+      ],
+      "redundant_bytes": 23117
+    },
+    {
+      "bytes_each": 23102,
+      "sha256": "bb7553e0fd8c10681a050d6e17b8d5b044ef247abfab5a78befffd9864db7e74",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z-mfemae.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/FirstNetWin_ny-4h-range-5m-reentry_20261215T033538191188Z-mfemae.png"
+      ],
+      "redundant_bytes": 23102
+    },
+    {
+      "bytes_each": 11509,
+      "sha256": "d290635861c020ec30222121b8cd86824016323b4476b4f79abad340782dfa6d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/trades.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/trades.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/05_D_combined_TRADES_ONLY.txt"
+      ],
+      "redundant_bytes": 23018
+    },
+    {
+      "bytes_each": 11435,
+      "sha256": "551c43515e72413a9fc1b08e1e51dbdee8518190674fedd4f80e5725847a4731",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/review/ny4h-first4h-20261215/standardized_four_columns.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/exports/standardized_four_columns.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/evidence/strategy_db/exports/standardized_four_columns.json"
+      ],
+      "redundant_bytes": 22870
+    },
+    {
+      "bytes_each": 7599,
+      "sha256": "07129eb953ae43816b3df07e45a56c3f851bc3badf9c203059c14febd8f72cf2",
+      "paths": [
+        "ea/First4H_RangeReclaim_Core.mqh",
+        "research/scalping-workflow/20261215T160243Z/backtests/source/First4H_RangeReclaim_Core.mqh",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/First4H_RangeReclaim_Core.mqh",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/First4H_RangeReclaim_Core.mqh"
+      ],
+      "redundant_bytes": 22797
+    },
+    {
+      "bytes_each": 21636,
+      "sha256": "d705e486fb2fdb6e2c87b2a0eccab23fafd364f785d1c81c8935a89d6a6445c3",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/trades.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/trades.json"
+      ],
+      "redundant_bytes": 21636
+    },
+    {
+      "bytes_each": 21391,
+      "sha256": "751e2d6a6ff93e09c5dbe41e37245602661867ad50250d5ea526371974202802",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/database/schema.sql",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/database/schema.sql"
+      ],
+      "redundant_bytes": 21391
+    },
+    {
+      "bytes_each": 21173,
+      "sha256": "ed936f69cfc65747ea0801b87a2671e0bcee26e034e2f44154f14f83021dafe9",
+      "paths": [
+        "ea/originals/NY_4H_Range_5M_Reentry_EA.original.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/NY_4H_Range_5M_Reentry_EA.original.mq5"
+      ],
+      "redundant_bytes": 21173
+    },
+    {
+      "bytes_each": 20771,
+      "sha256": "155dce92c4a2dd6d45b4af831179a270e5c28c6972e2c95c4712974a7b2c8881",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z-hst.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/FirstNetWin_ny-4h-range-5m-reentry_20261215T033538191188Z-hst.png"
+      ],
+      "redundant_bytes": 20771
+    },
+    {
+      "bytes_each": 20349,
+      "sha256": "d8ac8e4cdf76698931fd8de5e4b30725db7b76fb44e8b9b0748b8cf442fa4251",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/C_buffer/trades.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/C_buffer_trades_COMPLETE.txt"
+      ],
+      "redundant_bytes": 20349
+    },
+    {
+      "bytes_each": 20228,
+      "sha256": "5fe87773618a2dde1e1413cade4bf35811564544bb64adaeb0f66419f7020bb1",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/tester-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/tester-journal.log"
+      ],
+      "redundant_bytes": 20228
+    },
+    {
+      "bytes_each": 19005,
+      "sha256": "1b214cc4eb09655499d9e893b843cd493539a728dd1a20cb2eb873419e4903e9",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/H4/result.json",
+        "backtests/polished-families/20261215T181838233888Z/H4/audited_result.json"
+      ],
+      "redundant_bytes": 19005
+    },
+    {
+      "bytes_each": 9101,
+      "sha256": "f58b0ec2976571b6e1b89ddaf5b645cec9857c3d1bca3bc414d72d175b5aaa03",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/specification.js",
+        "backtests/polished-families/20261215T181838233888Z/source/specification.js",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/specification.js"
+      ],
+      "redundant_bytes": 18202
+    },
+    {
+      "bytes_each": 9081,
+      "sha256": "bbe18ea0fa7f7d81d5876ae136bd7b817613e9beb35fd0a07aa9576e72c85ce6",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/SPECIFICATION.md",
+        "backtests/polished-families/20261215T181838233888Z/source/SPECIFICATION.md",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/SPECIFICATION.md"
+      ],
+      "redundant_bytes": 18162
+    },
+    {
+      "bytes_each": 5755,
+      "sha256": "81481fa2703e542f0f06fe35304f5d282fefc7b10d324a392c5c588f3cb66d34",
+      "paths": [
+        "ea/families_v1/PivotReactionContinuation_v1_00.mq5",
+        "backtests/polished-families/20261215T181453050429Z/source/PivotReactionContinuation_v1_00.mq5",
+        "backtests/polished-families/20261215T181838233888Z/source/PivotReactionContinuation_v1_00.mq5",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PivotReactionContinuation_v1_00.mq5"
+      ],
+      "redundant_bytes": 17265
+    },
+    {
+      "bytes_each": 16363,
+      "sha256": "888772bb7cc2eb26a0447f7a7b8caeb6df5e7bd7f454ebfb7937d758d754a18c",
+      "paths": [
+        "tools/assemble_scalping_research.py",
+        "research/scalping-workflow/20261215T160243Z/assemble_scalping_research.py"
+      ],
+      "redundant_bytes": 16363
+    },
+    {
+      "bytes_each": 16328,
+      "sha256": "833eb5538f1d65758dfe57c3e3936ba442ff33100dc825b215472d544a4012a3",
+      "paths": [
+        "backtests/prepared/20261214T115728430327Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5",
+        "backtests/prepared/20261214T120655899391Z/btc-scalp-bias-v300/BTCUSD_Scalp_Bias_EA.mq5"
+      ],
+      "redundant_bytes": 16328
+    },
+    {
+      "bytes_each": 1577,
+      "sha256": "4832430e770eb586bdb47f7496f98df62959460a05d4187a514226348789861a",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T112528261633Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T112555629030Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T113101032658Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T113144391440Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T115728430327Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T120655899391Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T120832679069Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T120913164134Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/comparison.set",
+        "review/package/pivot-ema-rsi-scalper-v148/comparison.set"
+      ],
+      "redundant_bytes": 15770
+    },
+    {
+      "bytes_each": 7668,
+      "sha256": "12c5375d522f800c48aa0ddf4f3d286d52f1db5e7071bbe5707779f6c49fdbbe",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry-compile.log",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_ExecutionTelemetry-compile.log",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/NY4H_P12_ExecutionTelemetry-compile.log"
+      ],
+      "redundant_bytes": 15336
+    },
+    {
+      "bytes_each": 7560,
+      "sha256": "ca2973e2d7472492a0b4e17c4fbff6a9be508d94eb3c488eeab2133fede2264d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillSessionChecks.ex5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks.ex5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillSessionChecks.ex5"
+      ],
+      "redundant_bytes": 15120
+    },
+    {
+      "bytes_each": 15095,
+      "sha256": "7996b0c606d950657c81df68b35edc0cea1827ff91a2f6a39d724209f209c171",
+      "paths": [
+        "ea/originals/BTCUSD_Scalp_Bias_EA.original.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/originals/BTCUSD_Scalp_Bias_EA.original.mq5"
+      ],
+      "redundant_bytes": 15095
+    },
+    {
+      "bytes_each": 14831,
+      "sha256": "54241ccb777e22399be380db81105ca5c308bab21ec87bc94214f95b79e473b1",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/Shared_NY_Risk_Execution_v1_10.mqh",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/Shared_NY_Risk_Execution_v1_10.mqh"
+      ],
+      "redundant_bytes": 14831
+    },
+    {
+      "bytes_each": 14593,
+      "sha256": "79cd2aabac020bf5e81d6539e00d6eb2a5699d18430ecb7c06642879dad69581",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/source/Shared_NY_Risk_Execution.mqh",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/source/Shared_NY_Risk_Execution.mqh"
+      ],
+      "redundant_bytes": 14593
+    },
+    {
+      "bytes_each": 14458,
+      "sha256": "41145edd5366e59ed80feaa5f6fcba13dc089e773981385f5cbd479566efb080",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/Shared_NY_Risk_Execution.mqh",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/Shared_NY_Risk_Execution.mqh"
+      ],
+      "redundant_bytes": 14458
+    },
+    {
+      "bytes_each": 6754,
+      "sha256": "597abcd584830d33306fb238452583f23dc5b317c80055c48e5b6aebf3b9cbe3",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/PivotReactionContinuation_v1_00-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/source/PivotReactionContinuation_v1_00-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PivotReactionContinuation_v1_00-compile.log"
+      ],
+      "redundant_bytes": 13508
+    },
+    {
+      "bytes_each": 6688,
+      "sha256": "6509489db066ce0ab5154ac242b456474e4e91a543e9633635f8014f9e4347fc",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/H4RangeReclaim_v1_00-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/source/H4RangeReclaim_v1_00-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4RangeReclaim_v1_00-compile.log"
+      ],
+      "redundant_bytes": 13376
+    },
+    {
+      "bytes_each": 13241,
+      "sha256": "25152021efd0b7c63a6face2b04f68a19609e7e0a6273d5a69096b9da13ecef5",
+      "paths": [
+        "tools/run_resource_ny4h.py",
+        "research/scalping-workflow/20261215T160243Z/run_resource_ny4h.py"
+      ],
+      "redundant_bytes": 13241
+    },
+    {
+      "bytes_each": 4409,
+      "sha256": "206926a7bab2ecc0ff8fd880538e12c6e5c48da4981f46bf4c619e42d853aa20",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/SOURCE_CHANGE_MAP.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/SOURCE_CHANGE_MAP.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/SOURCE_CHANGE_MAP.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/SOURCE_CHANGE_MAP.json"
+      ],
+      "redundant_bytes": 13227
+    },
+    {
+      "bytes_each": 12733,
+      "sha256": "2b17fdb79ab66716d292dca2a44fc354e82275be0c267a0faf3ce326763ab683",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/B_regime/trades.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/B_regime_trades_COMPLETE.txt"
+      ],
+      "redundant_bytes": 12733
+    },
+    {
+      "bytes_each": 2092,
+      "sha256": "f051bf47a336f81d331e20fe1ece77aed53b50d276e4da7ca740c4eb2ed5698b",
+      "paths": [
+        "backtests/prepared/20261214T113144391440Z/README.md",
+        "backtests/prepared/20261214T115728430327Z/README.md",
+        "backtests/prepared/20261214T120655899391Z/README.md",
+        "backtests/prepared/20261214T120832679069Z/README.md",
+        "backtests/prepared/20261214T120913164134Z/README.md",
+        "backtests/prepared/20261214T121035070797Z/README.md",
+        "review/package/README.md"
+      ],
+      "redundant_bytes": 12552
+    },
+    {
+      "bytes_each": 12519,
+      "sha256": "fbaba0e8f102c42b3fb47dba017cec8235773d9edc9937567cf02bc62b5455be",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/run_ny4h_multiday.py",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/run_ny4h_multiday.py"
+      ],
+      "redundant_bytes": 12519
+    },
+    {
+      "bytes_each": 6137,
+      "sha256": "bd9adde4b2bd8976aa64c38fa75b82f28deb342d321a762170a7d39ed77e4305",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/review_chart.js",
+        "backtests/polished-families/20261215T181838233888Z/source/review_chart.js",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/review_chart.js"
+      ],
+      "redundant_bytes": 12274
+    },
+    {
+      "bytes_each": 12240,
+      "sha256": "2f68dd8657a95cc8488cb2c00a25c64478a4b363d52786d30ffa693e96203727",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/C_buffer/result.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/C_buffer_result_COMPLETE.txt"
+      ],
+      "redundant_bytes": 12240
+    },
+    {
+      "bytes_each": 12030,
+      "sha256": "5496e43f572175b8bb1dc003d031989ddae9ff7374f90a36137fa28df5424e4d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/B_regime/result.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/PLAIN_TEXT_UPLOADS/B_regime_result_COMPLETE.txt"
+      ],
+      "redundant_bytes": 12030
+    },
+    {
+      "bytes_each": 6000,
+      "sha256": "2a22a657fafec14879092bec4a254e985335e27ca241813816289ee86ab653c6",
+      "paths": [
+        "ea/experiments/resources/ResourcePivotResearch.mqh",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/source/MeasuredSource.mq5",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/source/MeasuredSource.mq5"
+      ],
+      "redundant_bytes": 12000
+    },
+    {
+      "bytes_each": 11968,
+      "sha256": "0934cd89369c0af82b457f59355675509ee933adf406017d0be9c6b1d6099624",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/result.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/result.json"
+      ],
+      "redundant_bytes": 11968
+    },
+    {
+      "bytes_each": 11792,
+      "sha256": "679717a2ea7b2ea4c667d268092fa981377461c363d48c479c1ad9c3a0cdeb3a",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z-holding.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/FirstNetWin_ny-4h-range-5m-reentry_20261215T033538191188Z-holding.png"
+      ],
+      "redundant_bytes": 11792
+    },
+    {
+      "bytes_each": 11724,
+      "sha256": "29a9a7d424664775a73ce1f869db984a3b629756cd95e54edca883c7420212c8",
+      "paths": [
+        "strategy_db/schema.sql",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/schema.sql"
+      ],
+      "redundant_bytes": 11724
+    },
+    {
+      "bytes_each": 10928,
+      "sha256": "c8947aafebd8655b2643d5042d0854f2daae30bac923a395608847a7905637d4",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/assemble_polished_results.py",
+        "tools/assemble_polished_results.py"
+      ],
+      "redundant_bytes": 10928
+    },
+    {
+      "bytes_each": 10219,
+      "sha256": "fb0f9c2f2bc30f9847b7646239ed5fbfb777ee7d94c58ac636fdadd0d5b37b87",
+      "paths": [
+        "strategy_db/research_schema.sql",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/research_schema.sql"
+      ],
+      "redundant_bytes": 10219
+    },
+    {
+      "bytes_each": 10096,
+      "sha256": "c0d8a654995b04ff0a9afe84478d0045139ab65875aaa66fa38987bf4d25caa4",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor/AddNY4HMultiScanner.ex5",
+        "scripts/AddNY4HMultiScanner.ex5"
+      ],
+      "redundant_bytes": 10096
+    },
+    {
+      "bytes_each": 4779,
+      "sha256": "955d0038f5c0528d320d442f52237a9f3be8a284856db7c03cd6efca701aed0b",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/review/ny4h-first4h-20261215/standardized_strategies.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/standardized_strategies.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/evidence/strategy_db/standardized_strategies.json"
+      ],
+      "redundant_bytes": 9558
+    },
+    {
+      "bytes_each": 9392,
+      "sha256": "e893ce24bb4dc03399e46c8ddc6062d3ce223b6fbdc5a9780c405ed61407bc28",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/run_polished_families.py",
+        "tools/run_polished_families.py"
+      ],
+      "redundant_bytes": 9392
+    },
+    {
+      "bytes_each": 8971,
+      "sha256": "d05bdf254b2873b14f5b1eb4fae7047100818d055fe8af25865b19bf00327f73",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/audit_h1_direction.py",
+        "tools/audit_h1_direction.py"
+      ],
+      "redundant_bytes": 8971
+    },
+    {
+      "bytes_each": 1492,
+      "sha256": "bcb10c53d6a71b8dc56d42050ac679a3c6dec07f1d9637dad9d945af909921fa",
+      "paths": [
+        "backtests/prepared/20261214T112555629030Z/comparison_settings.json",
+        "backtests/prepared/20261214T113101032658Z/comparison_settings.json",
+        "backtests/prepared/20261214T113144391440Z/comparison_settings.json",
+        "backtests/prepared/20261214T115728430327Z/comparison_settings.json",
+        "backtests/prepared/20261214T120655899391Z/comparison_settings.json",
+        "backtests/prepared/20261214T120832679069Z/comparison_settings.json",
+        "backtests/prepared/20261214T120913164134Z/comparison_settings.json"
+      ],
+      "redundant_bytes": 8952
+    },
+    {
+      "bytes_each": 8873,
+      "sha256": "5928e4849e13097a24ff2d84346df1d82483107a6e1748bee92022aa676d3b15",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry-winner-gate-check/FirstNetWin_ny-4h-range-5m-reentry-winner-gate-check_20261215T033847940333Z.png",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/ny-4h-range-5m-reentry/FirstNetWin_ny-4h-range-5m-reentry_20261215T033538191188Z.png"
+      ],
+      "redundant_bytes": 8873
+    },
+    {
+      "bytes_each": 8836,
+      "sha256": "f172693762f7a2cc03313bb7bb6825f9e70c5f56610902f2bff6e3bd096815e9",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/TCG_BackBurner_BTC_M5_Research.mq5"
+      ],
+      "redundant_bytes": 8836
+    },
+    {
+      "bytes_each": 8583,
+      "sha256": "4bd856b1b46c96516ed786f707e38989ca4a395142ee80ee9b07cfacbf9f4ff2",
+      "paths": [
+        "ea/STRATEGY_VALIDATION.md",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/STRATEGY_VALIDATION.md"
+      ],
+      "redundant_bytes": 8583
+    },
+    {
+      "bytes_each": 8494,
+      "sha256": "37bf6034acb0c47235428104111d96110844115900928fd052bfe846828e5b8c",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/compile.log",
+        "review/package/tcg-backburner-btc-m5-research/compile.log"
+      ],
+      "redundant_bytes": 8494
+    },
+    {
+      "bytes_each": 8398,
+      "sha256": "62a9fb2c897c1d99ec4bf41f5df2ef711bb8d542cb628b30d83a9ce7eb71278a",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/compile.log",
+        "review/package/pivot-ema-rsi-scalper-v148/compile.log"
+      ],
+      "redundant_bytes": 8398
+    },
+    {
+      "bytes_each": 8374,
+      "sha256": "50c15e09ca40ad329ea0328199a6feaaa82e531301f60624c4d95812f4e881ab",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/compile.log",
+        "review/package/ny-4h-range-5m-reentry/compile.log"
+      ],
+      "redundant_bytes": 8374
+    },
+    {
+      "bytes_each": 8304,
+      "sha256": "dc1d2b6d74a26fc0e27c43132f52b101176b79e34d2a659ff740aec24e4077b1",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/compile.log",
+        "review/package/btc-scalp-bias-v300/compile.log"
+      ],
+      "redundant_bytes": 8304
+    },
+    {
+      "bytes_each": 4119,
+      "sha256": "deeb00d22dbfe1244066b20819bced5f745e1c8f53f6f1142405c93a5a3e4fcb",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/PIVOT_MANIFEST.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PIVOT_MANIFEST.json",
+        "review/families-v1/ordercheck-pre-fix/PIVOT_MANIFEST.json"
+      ],
+      "redundant_bytes": 8238
+    },
+    {
+      "bytes_each": 8123,
+      "sha256": "a3a836d87c9896d2db8e43c9580f0efe14bf4b33ed62727bb72657539f452470",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/RULEBOOK.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/evidence/ea/upgraded/RULEBOOK.md"
+      ],
+      "redundant_bytes": 8123
+    },
+    {
+      "bytes_each": 2546,
+      "sha256": "3c0f2ecf9cbf9b0825ce134aef132a9bfdd74eaba99f32acb759b7df4d013591",
+      "paths": [
+        "ea/families_v1/H4RangeReclaim_v1_00.mq5",
+        "backtests/polished-families/20261215T181453050429Z/source/H4RangeReclaim_v1_00.mq5",
+        "backtests/polished-families/20261215T181838233888Z/source/H4RangeReclaim_v1_00.mq5",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4RangeReclaim_v1_00.mq5"
+      ],
+      "redundant_bytes": 7638
+    },
+    {
+      "bytes_each": 2506,
+      "sha256": "b3169773529a65f05c6e9f65bc36acf992fc73663cd066a43171acdbe7a58176",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/README.md",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/README.md",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/README.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/README.md"
+      ],
+      "redundant_bytes": 7518
+    },
+    {
+      "bytes_each": 7292,
+      "sha256": "821976b148e5a7c45767bb7b00c156bafb9b9d7b864755c5008822a8546a4b14",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/compile.log",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/compile.log"
+      ],
+      "redundant_bytes": 7292
+    },
+    {
+      "bytes_each": 7287,
+      "sha256": "b2cb69a612580a51f394e05b8b9b03a1dd93d4791e222fb9daa7d517ada7a975",
+      "paths": [
+        "strategy_db/specs/FXA_EMA821_M5_v1_research.md",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/specs/FXA_EMA821_M5_v1_research.md"
+      ],
+      "redundant_bytes": 7287
+    },
+    {
+      "bytes_each": 7184,
+      "sha256": "26185ccba6dcac31f697a560be171211d65eadefa3a7c46ed3d8d569612505fc",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT-compile.log"
+      ],
+      "redundant_bytes": 7184
+    },
+    {
+      "bytes_each": 7118,
+      "sha256": "b17163e673b78a8fef5c2d14b9bcdb7faa88119d4e3f1748e49391f455a84206",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4-compile.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4-compile.log"
+      ],
+      "redundant_bytes": 7118
+    },
+    {
+      "bytes_each": 6955,
+      "sha256": "fbe8a7d8f4f0a133d5072c12ff1e93ca19049e65782460d73737b2b76637fe53",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/RESULTS.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/RESULTS.md"
+      ],
+      "redundant_bytes": 6955
+    },
+    {
+      "bytes_each": 674,
+      "sha256": "4928f2f2ef1b27baeeb44cef5379c65718f881612940933e436ff623905ecc62",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T112528261633Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T112555629030Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T113101032658Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T113144391440Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T115728430327Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T120655899391Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T120832679069Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T120913164134Z/ny-4h-range-5m-reentry/comparison.set",
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/comparison.set",
+        "review/package/ny-4h-range-5m-reentry/comparison.set"
+      ],
+      "redundant_bytes": 6740
+    },
+    {
+      "bytes_each": 3266,
+      "sha256": "a67dc412549d4b49f719b52e3dd1c5ac0a24166bf6c313cd796f27cfa9d0337a",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillSessionChecks-compile.log",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks-compile.log",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillSessionChecks-compile.log"
+      ],
+      "redundant_bytes": 6532
+    },
+    {
+      "bytes_each": 6123,
+      "sha256": "e4d65d3674c59209bee5fcd551b6fc173db3b9a521321c00eb2f28089922136f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/NY4H_P12_PROTOCOL.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/evidence/ea/experiments/NY4H_P12_PROTOCOL.md"
+      ],
+      "redundant_bytes": 6123
+    },
+    {
+      "bytes_each": 6088,
+      "sha256": "9a0821c2e6e2c64beb2528a6fb18678c4e707c2e90c594e7cb1236ec28b541eb",
+      "paths": [
+        "backtests/prepared/20261214T113101032658Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5",
+        "backtests/prepared/20261214T113144391440Z/tcg-backburner-btc-m5-research/TCG_BackBurner_BTC_M5_Research.mq5"
+      ],
+      "redundant_bytes": 6088
+    },
+    {
+      "bytes_each": 5911,
+      "sha256": "a26b16f8e0f2e9c53871b0b7522daf2675f93c243cd4f26331e7c12aa2151f33",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/H4RangeReclaim_v1_10.mq5",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/H4RangeReclaim_v1_10.mq5"
+      ],
+      "redundant_bytes": 5911
+    },
+    {
+      "bytes_each": 5723,
+      "sha256": "e858b757ef80e6cec877e25bef1fc0a8c9b4ce1ec0dbe3820e9a8040951ff15e",
+      "paths": [
+        "research/WORKFLOW_STANDARD.md",
+        "research/scalping-workflow/20261215T160243Z/WORKFLOW.md"
+      ],
+      "redundant_bytes": 5723
+    },
+    {
+      "bytes_each": 2825,
+      "sha256": "f8568d1c1e729516c19519c934ae46a39ced40470c749fe21c3372ec7596257c",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/H4_MANIFEST.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4_MANIFEST.json",
+        "review/families-v1/ordercheck-pre-fix/H4_MANIFEST.json"
+      ],
+      "redundant_bytes": 5650
+    },
+    {
+      "bytes_each": 2794,
+      "sha256": "a406824ee1459884d0996604741a4d4e3cdb8169c374df01d2bbff3a86b44afc",
+      "paths": [
+        "backtests/comparison_settings.json",
+        "backtests/prepared/20261214T121035070797Z/comparison_settings.json",
+        "review/package/comparison_settings.json"
+      ],
+      "redundant_bytes": 5588
+    },
+    {
+      "bytes_each": 614,
+      "sha256": "04391a4d8e291943260210929fc1b1954924ce2be83091802298939f71f99141",
+      "paths": [
+        "backtests/prepared/20261214T112528261633Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T112555629030Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T113101032658Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T113144391440Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T115728430327Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T120655899391Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T120832679069Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T120913164134Z/btc-scalp-bias-v300/comparison.set",
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/comparison.set",
+        "review/package/btc-scalp-bias-v300/comparison.set"
+      ],
+      "redundant_bytes": 5526
+    },
+    {
+      "bytes_each": 1811,
+      "sha256": "4b2e3b44465a496fe4999be156a6e1306482c3a22b3a4cb461412bf437ac3dda",
+      "paths": [
+        "audit-packages/AUDIT_FOLLOWUP_20261215/CORRECTIONS_AND_SCOPE.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/CORRECTIONS_AND_SCOPE.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/CORRECTIONS_AND_SCOPE.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/CORRECTIONS_AND_SCOPE.md"
+      ],
+      "redundant_bytes": 5433
+    },
+    {
+      "bytes_each": 5377,
+      "sha256": "84b652c5366bfe25fcb1422af725189709683f5b08dcc1c553c70e829b9c670e",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/inventory.json",
+        "review/package/inventory.json"
+      ],
+      "redundant_bytes": 5377
+    },
+    {
+      "bytes_each": 1342,
+      "sha256": "5c27bc9c5da5c0acdefe6bbc49f38d09c2f8533dc3fbf7f5d9c62c0ef9ddc06f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/NY4H_P12_Rules.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_Rules.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/NY4H_P12_Rules.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/NY4H_P12_Rules.mqh",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/NY4H_P12_Rules.mqh"
+      ],
+      "redundant_bytes": 5368
+    },
+    {
+      "bytes_each": 2611,
+      "sha256": "37b3a035507ee8f7a49943c85c4c4f8ee3992920a566ef5b0e22ca3b9f449fe9",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/source/RULE_REVIEW.html",
+        "backtests/polished-families/20261215T181838233888Z/source/RULE_REVIEW.html",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/RULE_REVIEW.html"
+      ],
+      "redundant_bytes": 5222
+    },
+    {
+      "bytes_each": 5000,
+      "sha256": "692f44b7382a11c846252c1f65ca9e835b99706a7d2cdde2ba929a5f04cfb979",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/SHA256SUMS.txt",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/SHA256SUMS.txt"
+      ],
+      "redundant_bytes": 5000
+    },
+    {
+      "bytes_each": 4815,
+      "sha256": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+      "paths": [
+        "manual_trade_manager/P1144985_ManualManager_v131_TrailGap1R/MM131_Policy.mqh",
+        "manual_trade_manager/P1144985_ManualManager_v132_Presets/MM131_Policy.mqh"
+      ],
+      "redundant_bytes": 4815
+    },
+    {
+      "bytes_each": 4732,
+      "sha256": "f9583edcb2243a624fdf0d802428fbdde993ae0771acefdb1d85cb3b7b316a00",
+      "paths": [
+        "strategy_db/specs/TCG_BACKBURNER_BTC_M5_v1_research.md",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/strategy_db/specs/TCG_BACKBURNER_BTC_M5_v1_research.md"
+      ],
+      "redundant_bytes": 4732
+    },
+    {
+      "bytes_each": 4608,
+      "sha256": "103b59fac3d5f562a5af15f65e4bcc8a12c964f78d3f3c28f9f0702d52a50093",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/RESULTS.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/evidence/backtests/first-net-win/20261215T033538191188Z/RESULTS.md"
+      ],
+      "redundant_bytes": 4608
+    },
+    {
+      "bytes_each": 4326,
+      "sha256": "49e51a91fb154b6b8653d627f7bb692ef75b0b7e81fad6c926d96b9d52bff7bc",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/comparison.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/evidence/backtests/first-net-win/20261215T033538191188Z/comparison.json"
+      ],
+      "redundant_bytes": 4326
+    },
+    {
+      "bytes_each": 1337,
+      "sha256": "41ecb3a4e71175ae3b42c417c431bea8cf6a4dcfcc1ff56d1d921c10c76273dc",
+      "paths": [
+        "ea/families_v1/SOURCES.md",
+        "backtests/polished-families/20261215T181453050429Z/source/SOURCES.md",
+        "backtests/polished-families/20261215T181838233888Z/source/SOURCES.md",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/SOURCES.md"
+      ],
+      "redundant_bytes": 4011
+    },
+    {
+      "bytes_each": 3491,
+      "sha256": "f72c0dec3e3d24986ef2512f346304caf57c0bc6fbb575985f2cb5502a48bc09",
+      "paths": [
+        "strategy_db/NY4H_CURRENT.json",
+        "review/current-strategies/NY4H_CURRENT.json"
+      ],
+      "redundant_bytes": 3491
+    },
+    {
+      "bytes_each": 473,
+      "sha256": "303e2f52d509bedacd46ad618ea7b815d657f0e6f2ceb5fa760e399ec570af79",
+      "paths": [
+        "backtests/prepared/20261214T113101032658Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T113144391440Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T115728430327Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T120655899391Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T120832679069Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T120913164134Z/tcg-backburner-btc-m5-research/comparison.set",
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/comparison.set",
+        "review/package/tcg-backburner-btc-m5-research/comparison.set"
+      ],
+      "redundant_bytes": 3311
+    },
+    {
+      "bytes_each": 1041,
+      "sha256": "52599174ea81b5eb30d7ce37d191f48986d7df5e095e75480480e2f1d9c5a395",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillSessionChecks.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks.mq5",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillSessionChecks.mq5",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionChecks.mq5"
+      ],
+      "redundant_bytes": 3123
+    },
+    {
+      "bytes_each": 3102,
+      "sha256": "4649e13f151849d13d90e0cecf96758c5ff62d02f161bd8ab63a7cb9d0668b11",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/PROTOCOL.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/PROTOCOL.json"
+      ],
+      "redundant_bytes": 3102
+    },
+    {
+      "bytes_each": 3100,
+      "sha256": "ba10ff8a8018661375e4e620d53c6d69730ad1e5d8a29dbbe19bf9795daf1e02",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/PROTOCOL.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/PROTOCOL.json"
+      ],
+      "redundant_bytes": 3100
+    },
+    {
+      "bytes_each": 3004,
+      "sha256": "c838a9a69e9a85fd3d150fe89e5ab79da504f805beecd671398f74c85305d7c0",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PROTOCOL.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PROTOCOL.json"
+      ],
+      "redundant_bytes": 3004
+    },
+    {
+      "bytes_each": 2978,
+      "sha256": "8060cfeda052b93ef271bda22b1198600433c8404835a8e79432d726b508b036",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.compile.log",
+        "indicators/current running indicator/NY4H_M5_RangeSetupMonitor/NY4H_M5_RangeSetupMonitor.compile.log"
+      ],
+      "redundant_bytes": 2978
+    },
+    {
+      "bytes_each": 2978,
+      "sha256": "21d8c5030dff08027fa3004ec6296854b59bd38b8547c3175e9fdb57b0ec4aa4",
+      "paths": [
+        "indicators/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.compile.log",
+        "indicators/current running indicator/Scalp_MultiSymbol_Scanner/Scalp_MultiSymbol_Scanner.compile.log"
+      ],
+      "redundant_bytes": 2978
+    },
+    {
+      "bytes_each": 2942,
+      "sha256": "3a75e17cd19f4087445d39e7cd131338498eb7078b6f2ec9f1a3706732f38a2d",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor/AddNY4HMultiScanner.compile.log",
+        "scripts/AddNY4HMultiScanner.compile.log"
+      ],
+      "redundant_bytes": 2942
+    },
+    {
+      "bytes_each": 2876,
+      "sha256": "6cb1a41d64690d80886ce7a585af7941e009462f9e285e0eaf6b51224e8e14b3",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/run-manifest.DRAFT.json",
+        "review/package/tcg-backburner-btc-m5-research/run-manifest.DRAFT.json"
+      ],
+      "redundant_bytes": 2876
+    },
+    {
+      "bytes_each": 2842,
+      "sha256": "9728380279a55b8292de6f79beb307ffaf4c904ede1aada7323f195aa989270d",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/run-manifest.DRAFT.json",
+        "review/package/pivot-ema-rsi-scalper-v148/run-manifest.DRAFT.json"
+      ],
+      "redundant_bytes": 2842
+    },
+    {
+      "bytes_each": 2826,
+      "sha256": "9890573e24718a17bb8ce2009f8a9f911269de5d32d992a5fccf65c062a4c536",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/run-manifest.DRAFT.json",
+        "review/package/ny-4h-range-5m-reentry/run-manifest.DRAFT.json"
+      ],
+      "redundant_bytes": 2826
+    },
+    {
+      "bytes_each": 2818,
+      "sha256": "15d03a331256fa3091d99ad5e52eb4ca7fd1a9fd1261756bb3a6cc807ce8132c",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/upgraded/PRE_TRADE_CHECKLIST.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/02_RULES/evidence/ea/upgraded/PRE_TRADE_CHECKLIST.md"
+      ],
+      "redundant_bytes": 2818
+    },
+    {
+      "bytes_each": 2801,
+      "sha256": "932917a04b44b856ae2ec4df9b690e2521db9e5ec0496c4cf32e01e045e48a35",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/run-manifest.DRAFT.json",
+        "review/package/btc-scalp-bias-v300/run-manifest.DRAFT.json"
+      ],
+      "redundant_bytes": 2801
+    },
+    {
+      "bytes_each": 2730,
+      "sha256": "aae76a7583763b7ec98df2dee07d27dfaed6d7c2a5598386e5b48476be0b0434",
+      "paths": [
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/H1_times.txt",
+        "backtests/polished-families/20261215T181838233888Z/h1-direction-audit/source/H1_times.txt"
+      ],
+      "redundant_bytes": 2730
+    },
+    {
+      "bytes_each": 2499,
+      "sha256": "0d7be7c9724b611ca41767bc2b2d9df390ca8eb4dd29300378c40a851ec6d488",
+      "paths": [
+        "strategy_db/NY4H_FOUR_COLUMNS.json",
+        "review/current-strategies/NY4H_FOUR_COLUMNS.json"
+      ],
+      "redundant_bytes": 2499
+    },
+    {
+      "bytes_each": 2463,
+      "sha256": "6151dd4cb2e2c31ac3e7b8d9c410ce3e6e49af6285dd0cb31ae365edf271a29f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/README.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/README.md"
+      ],
+      "redundant_bytes": 2463
+    },
+    {
+      "bytes_each": 2404,
+      "sha256": "d55a1a0c28d4216262b3066f4d8c42d7ca4837e54d9d61e62fa7a0959375bfe6",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/terminal-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/terminal-journal.log"
+      ],
+      "redundant_bytes": 2404
+    },
+    {
+      "bytes_each": 2275,
+      "sha256": "806e352308aa2c67559077cc732f0319efb7f78c668343d4b3f80af9b1ebfdbe",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/terminal-journal.log",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/terminal-journal.log"
+      ],
+      "redundant_bytes": 2275
+    },
+    {
+      "bytes_each": 2085,
+      "sha256": "b7723f01c0304cf67464a91055f2ed719543fef583ac775c954bf25395d7e5e9",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/PREPARED.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/PREPARED.json"
+      ],
+      "redundant_bytes": 2085
+    },
+    {
+      "bytes_each": 2082,
+      "sha256": "c5c4a9ec52139d475d0e8568565c5dacdec3c526792c8a69b426ddb22cbcb6b7",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/PREPARED.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/PREPARED.json"
+      ],
+      "redundant_bytes": 2082
+    },
+    {
+      "bytes_each": 325,
+      "sha256": "62c3f122551dcc01aa94eee3f5560eb7a03ab96c28959c05f8b8e36830b33194",
+      "paths": [
+        "ea/families_v1/PivotReactionContinuation_v1_00.set",
+        "backtests/polished-families/20261215T181453050429Z/source/PivotReactionContinuation_v1_00.set",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/inputs.set",
+        "backtests/polished-families/20261215T181838233888Z/source/PivotReactionContinuation_v1_00.set",
+        "backtests/polished-families/20261215T181838233888Z/PIVOT/inputs.set",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/PivotReactionContinuation_v1_00.set",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/inputs.set"
+      ],
+      "redundant_bytes": 1950
+    },
+    {
+      "bytes_each": 1861,
+      "sha256": "313c5c04f3b7da72e00e6b8cc93cd7d747d5e16c613a58a37d1def619ad2528c",
+      "paths": [
+        "backtests/prepared/20261214T112528261633Z/README.md",
+        "backtests/prepared/20261214T112555629030Z/README.md"
+      ],
+      "redundant_bytes": 1861
+    },
+    {
+      "bytes_each": 1637,
+      "sha256": "b7f40f537c17c62b7a87dc79b63e7e71ad7a5642384b2d4d5a1fb9e56391da7d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/inputs.set",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/first-net-win/20261215T033538191188Z/pivot-ema-rsi-scalper-v148/failed-attempts/20261215T033847940333Z/inputs.set"
+      ],
+      "redundant_bytes": 1637
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "09b4f60b3d973d6de0c9c7661427ef5ad4921e1a320c1e1e8950f330f2752f15",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_FX_L125.ini",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_Helper_FX_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_FX_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_Helper_FX_L125.ini"
+      ],
+      "redundant_bytes": 1626
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "cfcc4b11fbcb8c3c672faae9b89c7ab084cf50d2f1d242f1740c4f89d2964d0b",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_LIVEpreset_FX_3day.ini",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_Screen_FX_3day_M1OHLC.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_Screen_FX_3day_M1OHLC.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_LIVEpreset_FX_3day.ini"
+      ],
+      "redundant_bytes": 1626
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "aaa16890206548d5d425cd3001ec016692422b40f918e5275f649cba37e06121",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_Replay_XAU_1217b_L125.ini",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_XAU_1216_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_Replay_XAU_1217b_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_XAU_1216_L125.ini"
+      ],
+      "redundant_bytes": 1626
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "7aaa85f04960c3f5ed51af564af60bc6828390e030e29d2345153c9d87ee0935",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_XAU_L125.ini",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_XAU_tight_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_XAU_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_XAU_tight_L125.ini"
+      ],
+      "redundant_bytes": 1626
+    },
+    {
+      "bytes_each": 1423,
+      "sha256": "177d5a8f1fbf5b788fb208a91052702da151f133f94d7e074418952b650abf77",
+      "paths": [
+        "backtests/prepared/20261214T112213705780Z/comparison_settings.json",
+        "backtests/prepared/20261214T112528261633Z/comparison_settings.json"
+      ],
+      "redundant_bytes": 1423
+    },
+    {
+      "bytes_each": 1379,
+      "sha256": "5f77df6fea5c51148a74d2ff30ae672491a12b42c35e4f392ad3070e282ed816",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_DEMO_AUTO.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_DEMO_AUTO.set"
+      ],
+      "redundant_bytes": 1379
+    },
+    {
+      "bytes_each": 459,
+      "sha256": "fc53111f4148d9fdc1a574e74df52fbcfccc2a363f2da888fa1017ca5322c57f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/source/FillSessionMath.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionMath.mqh",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/ea/experiments/fill01/FillSessionMath.mqh",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/source/FillSessionMath.mqh"
+      ],
+      "redundant_bytes": 1377
+    },
+    {
+      "bytes_each": 1312,
+      "sha256": "952a004c745b017d347ebd604ea5ea02d061b7c376b1401931949b8e486a0305",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_XAUUSD.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_XAUUSD.set"
+      ],
+      "redundant_bytes": 1312
+    },
+    {
+      "bytes_each": 1311,
+      "sha256": "9481b50195c97b1692cb806ef9e5832fd9094cccacd1bc00ef7dd54698106cb2",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_EURUSD.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_EURUSD.set"
+      ],
+      "redundant_bytes": 1311
+    },
+    {
+      "bytes_each": 1311,
+      "sha256": "e6cda13744ecb3713cdf7a508d4aa5f918a1dd760caacc24b9433e3a1f91a9f5",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_GBPUSD.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_GBPUSD.set"
+      ],
+      "redundant_bytes": 1311
+    },
+    {
+      "bytes_each": 1311,
+      "sha256": "56f57f3a6ad07095e2af50d353dee4f45e942d0b0571bb3ceb3ad24d215c8060",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_USDJPY.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_USDJPY.set"
+      ],
+      "redundant_bytes": 1311
+    },
+    {
+      "bytes_each": 1311,
+      "sha256": "13a98f924eb612235eb2284e2374fc2a4b046068a58e9b7b173eedf607653b24",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_USDCHF.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_USDCHF.set"
+      ],
+      "redundant_bytes": 1311
+    },
+    {
+      "bytes_each": 1309,
+      "sha256": "0f1b9c7cf83b477a8a5632866050dabfc0d9d0617e9f0587a786d47aac0645f0",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_BTCUSD.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_BTCUSD.set"
+      ],
+      "redundant_bytes": 1309
+    },
+    {
+      "bytes_each": 1308,
+      "sha256": "99547c47828c316f9d40bc4a9e4af86147755dd6416e6681c64652b3e00d4b5e",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_LIVE_ETHUSD.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_LIVE_ETHUSD.set"
+      ],
+      "redundant_bytes": 1308
+    },
+    {
+      "bytes_each": 1258,
+      "sha256": "28656d72def169bc0c4553e04c2f8ac642af27703206a6c4e02899b08f7a62b6",
+      "paths": [
+        "indicators/Preset_ScalpScanner_7SYMBOL_DEMO.set",
+        "indicators/current running indicator/Scalp_MultiSymbol_Scanner/presets/Preset_ScalpScanner_7SYMBOL_DEMO.set"
+      ],
+      "redundant_bytes": 1258
+    },
+    {
+      "bytes_each": 1242,
+      "sha256": "925924bb4ac6330d4908da1eaa553462fd1ad3b03b352bdbb69438d71b632d7c",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_100USD_EA.set"
+      ],
+      "redundant_bytes": 1242
+    },
+    {
+      "bytes_each": 1183,
+      "sha256": "767b9e4cf076a6670ecba853aee194d2dcf865f0f8348764edaeee14b03b7564",
+      "paths": [
+        "indicators/NY4H_M5_RangeSetupMonitor/AddNY4HMultiScanner.mq5",
+        "scripts/AddNY4HMultiScanner.mq5"
+      ],
+      "redundant_bytes": 1183
+    },
+    {
+      "bytes_each": 1164,
+      "sha256": "df14432ea357666c0c87a941c6894319cd8e51efdae141b92431576d3b3ed6b5",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA_LIVE.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_100USD_EA_LIVE.set"
+      ],
+      "redundant_bytes": 1164
+    },
+    {
+      "bytes_each": 1161,
+      "sha256": "caa3cff2601a82bc39f441d3e8a53d99036564c1639dd41d4c4e9d31f61fd05c",
+      "paths": [
+        "ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA_7SYMBOL_DISARMED.set",
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/presets/live_reference/Scalp_AutoEntry_100USD_EA_7SYMBOL_DISARMED.set"
+      ],
+      "redundant_bytes": 1161
+    },
+    {
+      "bytes_each": 1147,
+      "sha256": "3275ff9cb653a93c1fbd2af1f03678ef3337d046cbe38d845178fb6cbd08c72a",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/comparison.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/comparison.json"
+      ],
+      "redundant_bytes": 1147
+    },
+    {
+      "bytes_each": 183,
+      "sha256": "b9dad8f64843c0cdee7312dee8668a83621efd0a3b7e4e4f9422530f3e1d5a40",
+      "paths": [
+        "ea/families_v1/H4RangeReclaim_v1_00.set",
+        "backtests/polished-families/20261215T181453050429Z/source/H4RangeReclaim_v1_00.set",
+        "backtests/polished-families/20261215T181453050429Z/H4/inputs.set",
+        "backtests/polished-families/20261215T181838233888Z/source/H4RangeReclaim_v1_00.set",
+        "backtests/polished-families/20261215T181838233888Z/H4/inputs.set",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/source/H4RangeReclaim_v1_00.set",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/inputs.set"
+      ],
+      "redundant_bytes": 1098
+    },
+    {
+      "bytes_each": 982,
+      "sha256": "980184bbb22c730083318a2877974f336a7a0acb81d87a506c7bfbd13569cf0d",
+      "paths": [
+        "presets/FTPMT5_conversion/_backup_20261219/MQL5_Files_panel_templates/BTCUSD/preset-2.ini",
+        "presets/FTPMT5_conversion/_backup_20261219/Common_Files_panel_templates/BTCUSD/preset-2.ini"
+      ],
+      "redundant_bytes": 982
+    },
+    {
+      "bytes_each": 975,
+      "sha256": "ce21bef9c238937d220edd3ee754eda44ee3ee2219df700094e52ddb52d1484e",
+      "paths": [
+        "presets/FTPMT5_conversion/_backup_20261219/MQL5_Files_panel_templates/BTCUSD/preset-1.ini",
+        "presets/FTPMT5_conversion/_backup_20261219/Common_Files_panel_templates/BTCUSD/preset-1.ini"
+      ],
+      "redundant_bytes": 975
+    },
+    {
+      "bytes_each": 928,
+      "sha256": "ac3a72ed6e9646de4bc4c751143b6eeaf925d151a3afb3dc94cc3ff6326f154f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/inputs.set",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/inputs.set"
+      ],
+      "redundant_bytes": 928
+    },
+    {
+      "bytes_each": 927,
+      "sha256": "48bda66080b47c763165102b999881f54da4184b03e6b64c82747744880e3438",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/inputs.set",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/inputs.set"
+      ],
+      "redundant_bytes": 927
+    },
+    {
+      "bytes_each": 453,
+      "sha256": "bd31a13e177a8d5253a6281b68cd84fd1e38815cd2f338f245793da877a88f94",
+      "paths": [
+        "research/scalping-workflow/20261215T160243Z/backtests/USD10000/tester.ini",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/bounce/USD10000/tester.ini",
+        "research/scalping-workflow/20261215T160243Z/pivot-backtests/retest/USD10000/tester.ini"
+      ],
+      "redundant_bytes": 906
+    },
+    {
+      "bytes_each": 448,
+      "sha256": "de0da62535102c46a9cc8b9225fb5ddfb43387260d3f5fb27fce0b796cc04f9b",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/tester.ini",
+        "backtests/polished-families/20261215T181838233888Z/PIVOT/tester.ini",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/tester.ini"
+      ],
+      "redundant_bytes": 896
+    },
+    {
+      "bytes_each": 292,
+      "sha256": "06e7de21ed65e29590c5fba1f5aad954077ac00c7dba6e0ed1547704cad7f8c3",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/EXP-NY4H-P12-DIAG-02_A_control_trades.csv",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/EXP-NY4H-P12-DIAG-02_B_regime_trades.csv",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/EXP-NY4H-P12-DIAG-02_C_buffer_trades.csv",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/EXP-NY4H-P12-DIAG-02_D_combined_trades.csv"
+      ],
+      "redundant_bytes": 876
+    },
+    {
+      "bytes_each": 434,
+      "sha256": "065b3ad14d5e665faeb9232acc7c09aa90c9cd5466a2dde2ca8bafb572d971aa",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/tester.ini",
+        "backtests/polished-families/20261215T181838233888Z/H4/tester.ini",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/tester.ini"
+      ],
+      "redundant_bytes": 868
+    },
+    {
+      "bytes_each": 835,
+      "sha256": "4819eef0575f9011fc22ccba325f4a355c78383da99229e031e873cc08c8634c",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/AUDIT_PROMPT.md",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/AUDIT_PROMPT.md"
+      ],
+      "redundant_bytes": 835
+    },
+    {
+      "bytes_each": 639,
+      "sha256": "1013b36dde9a3291121adb9f43a0d596167ae903e9b7576a93c42ff3b04f472a",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/tcg-backburner-btc-m5-research/tester.ini",
+        "review/package/tcg-backburner-btc-m5-research/tester.ini"
+      ],
+      "redundant_bytes": 639
+    },
+    {
+      "bytes_each": 620,
+      "sha256": "039dca368107109ac95a6188ff8870755e1a10cc81305face0316283dd9da670",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/pivot-ema-rsi-scalper-v148/tester.ini",
+        "review/package/pivot-ema-rsi-scalper-v148/tester.ini"
+      ],
+      "redundant_bytes": 620
+    },
+    {
+      "bytes_each": 610,
+      "sha256": "0c52795da8d9e8ad9ef287a1980a3198de9df0f75728ef6474715f9996ac92a7",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/ny-4h-range-5m-reentry/tester.ini",
+        "review/package/ny-4h-range-5m-reentry/tester.ini"
+      ],
+      "redundant_bytes": 610
+    },
+    {
+      "bytes_each": 609,
+      "sha256": "ece298be4f79e232775a17c2c4f7fb23f6817f9ed4a28d0cc72faa9562f7f1ff",
+      "paths": [
+        "manual_trade_manager/P1144985_ManualManager_v131_TrailGap1R_ATR_R_TP_adopt.set",
+        "manual_trade_manager/P1144985_ManualManager_v131_TrailGap1R/P1144985_ManualManager_v131_TrailGap1R_ATR_R_TP_adopt.set"
+      ],
+      "redundant_bytes": 609
+    },
+    {
+      "bytes_each": 596,
+      "sha256": "a99c46732f7fd8f620e65757c545369d8d7f97e3d42eeb569ae0e27ed07d41d8",
+      "paths": [
+        "backtests/prepared/20261214T121035070797Z/btc-scalp-bias-v300/tester.ini",
+        "review/package/btc-scalp-bias-v300/tester.ini"
+      ],
+      "redundant_bytes": 596
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "00bf589995eac616c6a6c68bdf1ec94cb898fdb13f4fddd2cd1e652b61ad7fa1",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_EUR_1216_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_EUR_1216_L125.ini"
+      ],
+      "redundant_bytes": 542
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "c49b0e2e06a5d335f04c50f464463c1c4b1ba686fcb5a8183854d48b68ecf4f1",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_FX.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_FX.ini"
+      ],
+      "redundant_bytes": 542
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "5eef6e654dcdc573657ca26311f8ab66b6ef5efd8c23b8a6cbee150891d7f206",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_Helper_FX_3day_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_Helper_FX_3day_L125.ini"
+      ],
+      "redundant_bytes": 542
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "79d08236e59971914c9da4d83ded6ddaf075712a77e4b5379a73c4373507929e",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_Replay_XAU_1217_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_Trail100_XAU_1217_L125.ini"
+      ],
+      "redundant_bytes": 542
+    },
+    {
+      "bytes_each": 542,
+      "sha256": "73b7592683fa9bf9a59f239df9592e4dea2bec391ffb003d1dc4e812dade4649",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_XAU.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_XAU.ini"
+      ],
+      "redundant_bytes": 542
+    },
+    {
+      "bytes_each": 535,
+      "sha256": "8b6d6c2e3ce786be112af9c47c014523a8ff2e900a48ec3c6058a98c99f51f83",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/inputs.set",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/inputs.set"
+      ],
+      "redundant_bytes": 535
+    },
+    {
+      "bytes_each": 534,
+      "sha256": "77ef8b92c9a4a1a64ebbc3ff037b2a22b8baa9b884de45e18878c8400417d36f",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_BTC_1211_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_BTC_1211_L125.ini"
+      ],
+      "redundant_bytes": 534
+    },
+    {
+      "bytes_each": 534,
+      "sha256": "abc4d223bf76b23f4c7f78fa372eb08c8cf8eaf0bb410c7489a72223d01e01f0",
+      "paths": [
+        "ea/current running EA/Scalp_AutoEntry_100USD_EA/tester_configs/ScalpBT_BTC_1216_L125.ini",
+        "backtests/scalp-autotentry/profiles/ScalpBT_BTC_1216_L125.ini"
+      ],
+      "redundant_bytes": 534
+    },
+    {
+      "bytes_each": 503,
+      "sha256": "e424c98bc81c433fbe5d212e981e52772f12210a414902ee212e277cd24d276b",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/tester-effective.ini",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/tester-effective.ini"
+      ],
+      "redundant_bytes": 503
+    },
+    {
+      "bytes_each": 501,
+      "sha256": "ee386a959043fc76d1c7e787ed723b27ec7d59fc9f5884004873f57894d3478e",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/tester-effective.ini",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/tester-effective.ini"
+      ],
+      "redundant_bytes": 501
+    },
+    {
+      "bytes_each": 495,
+      "sha256": "fcff1153711df0a1677730809f6d725a878d9fd5d297ff13231d31dcc3dba9f1",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/DEFECT_NOTICE.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/DEFECT_NOTICE.json"
+      ],
+      "redundant_bytes": 495
+    },
+    {
+      "bytes_each": 492,
+      "sha256": "22c1379acf4a373c843c373318dc0f8518c1c48838f14ede9dca0fd3665e353d",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/prepared.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/D_combined/prepared.json"
+      ],
+      "redundant_bytes": 492
+    },
+    {
+      "bytes_each": 491,
+      "sha256": "5eb66f069fd8d979904a82ff0694c7b57b8f07486cfdd0fe28d171287c360f24",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/prepared.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/03_NY4H_EXECUTED/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/A_control/prepared.json"
+      ],
+      "redundant_bytes": 491
+    },
+    {
+      "bytes_each": 482,
+      "sha256": "27f121dc778981c881021379ce279605f54c70dd8cdeade03539f6d8736f5224",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/result.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/result.json"
+      ],
+      "redundant_bytes": 482
+    },
+    {
+      "bytes_each": 472,
+      "sha256": "6bb338e780ddeeb23c2d9ea5457284015cedbff51b5b36b11d9ec6811d9a1196",
+      "paths": [
+        "ea/First4H_RangeReclaim_BTC_M5.set",
+        "research/scalping-workflow/20261215T160243Z/backtests/source/First4H_RangeReclaim_BTC_M5.set"
+      ],
+      "redundant_bytes": 472
+    },
+    {
+      "bytes_each": 455,
+      "sha256": "5093a810eb4e1af7198febf852883cbadd98e37c6195a32e254f2ba0e73989b2",
+      "paths": [
+        "ea/H4RangeReclaim_v1_10/tester.ini",
+        "backtests/polished-families/20261215T181838233888Z/upgraded-v1.10/tester.ini"
+      ],
+      "redundant_bytes": 455
+    },
+    {
+      "bytes_each": 437,
+      "sha256": "4fef4cb356983f164c3b9c7670e0c0eaa2954b130d3fb1b59efe531f263c6c47",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/result.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/result.json"
+      ],
+      "redundant_bytes": 437
+    },
+    {
+      "bytes_each": 402,
+      "sha256": "588318308be121a715c7bcb9b84468015d37799098b124e97bc6f2a327c5cdef",
+      "paths": [
+        "presets/FTPMT5_conversion/_backup_20261219/MQL5_Files_panel_templates/EURUSD-VIP/FTPMT5_EURUSD.ini",
+        "presets/FTPMT5_conversion/_backup_20261219/Common_Files_panel_templates/EURUSD-VIP/FTPMT5_EURUSD.ini"
+      ],
+      "redundant_bytes": 402
+    },
+    {
+      "bytes_each": 397,
+      "sha256": "65625f0f33488924b54273a1590dc783069b5bfa7e38d88d2bb696fadbef0901",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/PACKAGE.json",
+        "audit-packages/AUDIT_FOLLOWUP_20261215/01_TRIAGE/PACKAGE.json"
+      ],
+      "redundant_bytes": 397
+    },
+    {
+      "bytes_each": 375,
+      "sha256": "fa22ab4cf9b15719de753e3d91b2e09a916b7407dfd3e0dd4b4b3985ea30cbd8",
+      "paths": [
+        "presets/FTPMT5_conversion/_backup_20261219/MQL5_Files_panel_templates/BTCUSD/FTPMT5_BTCUSD.ini",
+        "presets/FTPMT5_conversion/_backup_20261219/Common_Files_panel_templates/BTCUSD/FTPMT5_BTCUSD.ini"
+      ],
+      "redundant_bytes": 375
+    },
+    {
+      "bytes_each": 348,
+      "sha256": "ffaa44da84b2ac08e02af092375f066d6059a979094cd09d130e017cea6e6cd5",
+      "paths": [
+        "presets/FTPMT5_conversion/_backup_20261219/MQL5_Files_panel_templates/XAUUSD-VIP/FTPMT5_XAUUSD.ini",
+        "presets/FTPMT5_conversion/_backup_20261219/Common_Files_panel_templates/XAUUSD-VIP/FTPMT5_XAUUSD.ini"
+      ],
+      "redundant_bytes": 348
+    },
+    {
+      "bytes_each": 67,
+      "sha256": "1b5b452433a178b90eded1d900dff81cc4c9c577e670d9e8abc9c7cd1c862c1c",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/A_control/trades.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/B_regime/trades.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/C_buffer/trades.json",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/D_combined/trades.json"
+      ],
+      "redundant_bytes": 201
+    },
+    {
+      "bytes_each": 81,
+      "sha256": "ee591ec46a728d31b8d3915fc6b938f6b8954b329c6d8dc287ad22ff3c3fbf7f",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/PROTOCOL.sha256",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-diag-02/20261215T053347422987Z/PROTOCOL.sha256"
+      ],
+      "redundant_bytes": 81
+    },
+    {
+      "bytes_each": 81,
+      "sha256": "fd700d9f9657e74f708aa2175aadc1000565ce17fe68c16ad84f3ee904f8c138",
+      "paths": [
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/PROTOCOL.sha256",
+        "audit-packages/ALL_STRATEGIES_20261215T132853Z/evidence/backtests/ny4h-p12-fill-01/20261215T053347422987Z/PROTOCOL.sha256"
+      ],
+      "redundant_bytes": 81
+    },
+    {
+      "bytes_each": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "paths": [
+        "backtests/polished-families/20261215T181453050429Z/H4/trades.json",
+        "backtests/polished-families/20261215T181453050429Z/H4/post_fill_violations.json",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/trades.json",
+        "backtests/polished-families/20261215T181453050429Z/PIVOT/post_fill_violations.json",
+        "backtests/polished-families/20261215T181838233888Z/H4/post_fill_violations.json",
+        "backtests/polished-families/20261215T181838233888Z/PIVOT/post_fill_violations.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/trades.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/H4/post_fill_violations.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/trades.json",
+        "backtests/polished-families/20261215T181838233888Z/defect-evidence/PIVOT/post_fill_violations.json"
+      ],
+      "redundant_bytes": 36
+    }
+  ],
+  "duplicate_redundant_bytes": 14646434
+}

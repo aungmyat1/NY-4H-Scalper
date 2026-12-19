@@ -1,0 +1,10 @@
+symbol=EURUSD-VIP
+comment=FTPMT5_EUR
+act_sym_only=1
+trail_on=1
+trail_type=2
+trail_start_on=1
+trail_start=150
+trail_start_pct=0
+be_offset=15
+be_offset_pct=0

@@ -7,6 +7,9 @@ and TCG BackBurner-inspired BTC M5. FXA EMA pullback is parked.
 Start with REVIEWER_HANDOFF.md and REVIEW_KNOWN_ISSUES.md.
 Read strategy_db/RESEARCH_WORKFLOW.md for the database workflow.
 
+For folder roles, storage inventory, and the verified log compression cleanup,
+see [project storage audit](review/project-storage-audit/README.md).
+
 ## Source review and tests
 Python3.11+; standard library only:
     python -m unittest discover -s strategy_db -p "test_*.py" -v

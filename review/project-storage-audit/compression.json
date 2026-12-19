@@ -1,0 +1,26 @@
+[
+  {
+    "original": "backtests/scalp-autotentry/agent_logs_archive/20261217.log",
+    "archive": "backtests/scalp-autotentry/agent_logs_archive/20261217.log.gz",
+    "original_bytes": 482458286,
+    "compressed_bytes": 6439799,
+    "sha256_uncompressed": "b8dad9063fcc99b3715b11aadedf6db45f9af27ac6c1ff788f519f5268b250fd",
+    "verified": true
+  },
+  {
+    "original": "backtests/scalp-autotentry/agent_logs_archive/20261218.log",
+    "archive": "backtests/scalp-autotentry/agent_logs_archive/20261218.log.gz",
+    "original_bytes": 431873962,
+    "compressed_bytes": 5831899,
+    "sha256_uncompressed": "ee4eb420bab03cf0f0bd7bbfae241b6a31f68b51c2c0325d4554dad2d51148cf",
+    "verified": true
+  },
+  {
+    "original": "backtests/scalp-autotentry/agent_logs_archive/20261218_run2.log",
+    "archive": "backtests/scalp-autotentry/agent_logs_archive/20261218_run2.log.gz",
+    "original_bytes": 72420808,
+    "compressed_bytes": 965562,
+    "sha256_uncompressed": "aed016c42884dc63945fe80f9f7cd47cce4afe7547f3bd2f17132ce076f31bf9",
+    "verified": true
+  }
+]

@@ -1,0 +1,17 @@
+; XP Forex Trade Manager MT5 6.00
+; One-chart, multi-symbol manager scope for manual positions across the 7-symbol basket.
+; SL/TP/BE/trailing distances are in symbol points. Fixed BTC settings are disabled here
+; because one shared point-distance preset is unsafe across FX, gold, BTC and ETH.
+; Configure distance inputs per symbol only after verifying each broker's point scale.
+StopLoss=0
+TakeProfit=0
+UseBreakEven=false
+BEActivation=50
+BELevel=10
+UseTrailingStop=false
+TSStart=10
+TSStep=10
+TSDistance=15
+TSEndBE=false
+StealthMode=false
+OnlyCurrentPair=false

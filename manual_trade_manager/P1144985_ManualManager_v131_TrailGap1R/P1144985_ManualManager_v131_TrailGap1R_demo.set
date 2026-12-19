@@ -1,0 +1,26 @@
+; P1144985_ManualManager_v131_TrailGap1R - recommended demo preset
+; Frozen original R = the initial stop ("1R = 1SL"), NOT 1R = margin.
+; Stage 1 breakeven at +1R with a measured cost buffer; stages 2/3 peak-anchored trail with a 1R
+; gap; no partial closes; no broker take-profit by default; 2% equity risk cap is advisory only.
+InpAllowedLogin=1144985
+InpManageAllSymbols=true
+InpTargetSymbol=BTCUSD
+InpManageExistingPositions=false
+InpAutoApplyInitialSL=true
+InpSlAtrMult=2.0
+InpAtrTimeframe=15
+InpAtrPeriod=14
+InpStopLossUSD=0.0
+InpRiskPctCap=2.0
+InpBeTriggerR=1.0
+InpBEBufferPts=0.0
+InpBEBufferMaxPctOfR=25.0
+InpEnableTrailing=true
+InpTrailStartR=1.0
+InpTrailGapR=1.0
+InpTrailAtrMult=0.0
+InpTrailMinStepR=0.25
+InpSpreadMaxPctOfR=15.0
+InpFinalTpR=0.0
+InpRetrySeconds=3
+InpDeviationPoints=80

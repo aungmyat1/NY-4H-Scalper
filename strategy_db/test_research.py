@@ -154,6 +154,29 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(conn.execute(
               "SELECT count(*) FROM strategy_audit_log WHERE action='SEED'").fetchone()[0],1)
 
+    def test_rebuild_preserves_unseeded_manual_strategy(self):
+        """A source-seed refresh must not erase unrelated manual records."""
+        path=self.root/"unseeded.db"
+        with contextlib.redirect_stdout(io.StringIO()): build_db.build(path)
+        with closing(sqlite3.connect(path)) as conn:
+            conn.execute("PRAGMA foreign_keys=ON")
+            conn.execute("""INSERT INTO strategies(id,code,name,version,status,source)
+              VALUES ('manual-research','MANUAL','Unseeded research','1','DRAFT','fixture')""")
+            conn.execute("""INSERT INTO strategy_rules(strategy_id,step_no,rule_key,rule_text)
+              VALUES ('manual-research',1,'custom','Must survive seed rebuild')""")
+            conn.execute("""INSERT INTO strategy_audit_log(actor,action,strategy_id,detail)
+              VALUES ('fixture','SEED','manual-research','Manual SEED audit must survive')""")
+            conn.commit()
+        with contextlib.redirect_stdout(io.StringIO()): build_db.build(path)
+        with closing(sqlite3.connect(path)) as conn:
+            self.assertEqual(conn.execute("""SELECT rule_text FROM strategy_rules
+              WHERE strategy_id='manual-research' AND rule_key='custom'""").fetchone()[0],
+              "Must survive seed rebuild")
+            self.assertEqual(conn.execute("""SELECT count(*) FROM strategy_lifecycle
+              WHERE strategy_id='manual-research'""").fetchone()[0],7)
+            self.assertEqual(conn.execute("""SELECT count(*) FROM strategy_audit_log
+              WHERE action='SEED' AND strategy_id='manual-research'""").fetchone()[0],1)
+
     def test_rebuild_preserves_research_history(self):
         """Clearing seed-owned tables must not delete the research ledger."""
         path=self.root/"history.db"

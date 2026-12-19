@@ -27,6 +27,10 @@ schemas and all seeds in one transaction, checks integrity and captures snapshot
 Same content yields the same version ID; changed content yields a new version.
 Mutable seed-owned definitions are refreshed from seed SQL. Update the seed when
 changing those definitions, otherwise rebuilding restores the seed definition.
+Only strategy IDs actually represented by the supplied seed files have their
+seed-owned child rows refreshed. Unseeded/manual strategies and their definitions
+survive a rebuild; seed-covered manual edits must first be promoted into seeds.
+The read-only CI regression checks both seed repeatability and unseeded preservation.
 Current source paths are local to this machine; relocating them changes snapshots.
 
 For an explicit snapshot after recording a deliberate change:

@@ -1,0 +1,20 @@
+{
+  "expected": 23,
+  "produced": 10,
+  "missing": [
+    "v202_lock_excluded",
+    "v202_invalid_modes",
+    "v202_math_fail_closed",
+    "v202_existing_sl_fallback",
+    "v202_partial_runner",
+    "v202_runner_m5",
+    "v202_reinitialize",
+    "v202_stale_quote",
+    "v202_delay_250ms",
+    "v202_preserved_sl_no_false_alarm",
+    "v202_spread_cap_mode1",
+    "v202_spread_cap_mode1_gold",
+    "v202_runner_m15"
+  ],
+  "complete": false
+}

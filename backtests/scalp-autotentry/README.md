@@ -487,3 +487,10 @@ This is a guard/lifecycle harness, not an edge measurement — the rows are synt
   `InpMaxDailyLossUsd` bucket differently from live.
 - Edge evaluation needs historical scanner logs or walk-forward windows, not a few
   hand-crafted rows.
+# Signal Bus v2 native transport probe
+
+The isolated mechanical probe at [bus-native-probe-20261220T150734727763Z](bus-native-probe-20261220T150734727763Z/RESULT.json)
+passes 15 native MT5 checks covering exclusive file handles/reopen, preview mode, actual CSV emission/parser compatibility,
+disarmed funnel attribution, magic/risk context and durable deduplication. It is not a strategy backtest or two-chart/crash test.
+Earlier probe directories preserve unsuccessful fixture-logger and cold-start runs. The production BTC registry remains disabled.
+Reproduce through `python tools/ab_reset_signals.py native-probe`; see the [bus guide](../../ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md).

@@ -10,6 +10,8 @@ Read strategy_db/RESEARCH_WORKFLOW.md for the database workflow.
 For folder roles, storage inventory, and the verified log compression cleanup,
 see [project storage audit](review/project-storage-audit/README.md).
 
+Live account observations: [account 29353600 history inspection, 2026-12-20](review/live-account-29353600-20261220.md).
+
 ## Source review and tests
 Python3.11+; standard library only:
     python -m unittest discover -s strategy_db -p "test_*.py" -v

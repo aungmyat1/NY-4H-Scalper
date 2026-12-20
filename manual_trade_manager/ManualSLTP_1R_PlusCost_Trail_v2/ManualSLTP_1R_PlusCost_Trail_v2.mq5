@@ -1,5 +1,5 @@
 #property strict
-#property version "2.02"
+#property version "2.03"
 #property description "Reviewed cash-risk manual manager. Demo/hedging, manual magic 0, preview by default. No entries."
 #include <Trade/Trade.mqh>
 #include "MST2_Policy.mqh"
@@ -43,6 +43,7 @@ input int InpTrailFallbackPts=150;
 input int InpTrailMinDeltaPts=20;
 input int InpMaxQuoteAgeSec=10;
 input int InpRetrySeconds=3;
+input int InpPruneIntervalSec=300;         // Housekeeping only; not part of the policy fingerprint.
 
 struct AtrEntry { string symbol; int handle; };
 CTrade trade;
@@ -51,14 +52,40 @@ long g_login=0;
 string g_server,g_lock,g_prefix,g_status;
 double g_owner=0;
 uint g_policy=0;
+uint g_legacy_policy=0;
 bool g_storage_failed=false;
 ulong g_existing[];
+ulong g_absent[];
 
 uint Fingerprint(string text)
 {
    uint value=17;
    for(int i=0;i<StringLen(text);i++) value=value*31+(uint)StringGetCharacter(text,i);
    return value;
+}
+//--- Policy fingerprint. Fields that cannot affect behaviour in the active mode
+//--- are excluded, so a no-op input change cannot pause a frozen plan.
+uint PolicyHash()
+{
+   string policy=StringFormat("%s|%.8f|%.8f|%d|%.8f|%s|%d|%d|%.8f|%d|%d|%.8f|%d|%d|%d",
+      EnumToString(_Period),InpRiskUSD,InpCommissionPerLotRT,(int)InpIncludeSpreadInTP,
+      InpMaxSpreadCashForTP,InpSymbolSpreadCapMap,(int)InpEnableTrailAfterTP1,InpAtrPeriod,
+      InpTrailAtrMult,InpTrailFallbackPts,InpTrailMinDeltaPts,InpFallbackSL_USD,
+      (int)InpFailClosedOnCalcError,(int)InpAllowFallbackSL,InpConfirmTicksForTP1);
+   string tail="|TPMODE="+(string)(int)InpTargetMode;
+   if(InpTargetMode==MST_TARGET_ONE_R_PLUS_CASH) tail+="|EXTRA="+DoubleToString(InpTargetExtraCash,8);
+   return Fingerprint((string)Fingerprint(policy)+tail);
+}
+//--- The v2.02 formula, retained only so an existing frozen plan can adopt the
+//--- current formula without being paused or rebased.
+uint LegacyPolicyHash()
+{
+   string policy=StringFormat("%s|%.8f|%.8f|%d|%.8f|%s|%d|%.8f|%d|%.8f|%d|%d|%.8f|%d|%d|%d",
+      EnumToString(_Period),InpRiskUSD,InpCommissionPerLotRT,(int)InpIncludeSpreadInTP,
+      InpMaxSpreadCashForTP,InpSymbolSpreadCapMap,(int)InpEnableTrailAfterTP1,InpPartialPctAtTP1,InpAtrPeriod,
+      InpTrailAtrMult,InpTrailFallbackPts,InpTrailMinDeltaPts,InpFallbackSL_USD,
+      (int)InpFailClosedOnCalcError,(int)InpAllowFallbackSL,InpConfirmTicksForTP1);
+   return Fingerprint((string)Fingerprint(policy)+"|TPMODE="+(string)(int)InpTargetMode+"|EXTRA="+DoubleToString(InpTargetExtraCash,8));
 }
 string Key(ulong id,string field) { return g_prefix+(string)id+"_"+field; }
 bool Has(ulong id,string field) { return GlobalVariableCheck(Key(id,field)); }
@@ -340,9 +367,18 @@ void Manage(ulong ticket)
    if(point<=0 || tick<=0) return;
    if(Get(id,"POLICY")!=g_policy)
    {
-      if((InpTargetMode!=MST_TARGET_ONE_R && InpTargetMode!=MST_TARGET_ONE_R_PLUS_CASH) ||
+      if(Get(id,"POLICY")==g_legacy_policy)
+      {
+         //--- Same inputs, current formula: adopt the hash without touching prices.
+         if(!Put(id,"POLICY",g_policy)) return;
+         GlobalVariablesFlush();
+         PrintFormat("MST2 #%I64u: policy fingerprint migrated to v2.03; frozen prices retained",id);
+      }
+      else if((InpTargetMode!=MST_TARGET_ONE_R && InpTargetMode!=MST_TARGET_ONE_R_PLUS_CASH) ||
          InpEnableTrailAfterTP1 || !InpApplyOneRToExistingPlans)
       { Warn(id,"policy mismatch; retain original settings or explicitly choose hard 1R migration"); return; }
+      else
+      {
       double migrated=MST2OneR(side,Get(id,"ENTRY"),Get(id,"SL"));
       if(migrated<=0) return;
       if(InpTargetMode==MST_TARGET_ONE_R_PLUS_CASH)
@@ -364,6 +400,7 @@ void Manage(ulong ticket)
       GlobalVariablesFlush();
       PrintFormat("MST2 #%I64u: target-only migration to hard TP %.8f (%s); original SL retained",
                   id,migrated,EnumToString(InpTargetMode));
+      }
    }
    double sl=PositionGetDouble(POSITION_SL),tp=PositionGetDouble(POSITION_TP);
    double desired=Get(id,"SL"),clear=Clearance(sym,point,tick);
@@ -411,6 +448,40 @@ void Manage(ulong ticket)
       MST2Tightens(side,sl,candidate,MathMax(tick,InpTrailMinDeltaPts*point)))
       Modify(ticket,id,candidate,0);
 }
+//--- Housekeeping: drop frozen keys whose position no longer exists. A ticket
+//--- absent for one sweep is only a candidate; it must stay absent for a second
+//--- sweep before its keys are deleted, so a transient read failure cannot
+//--- discard a live plan. Live plans are never touched.
+void PruneOrphans()
+{
+   ulong seen[];
+   int n=PositionsTotal();
+   ArrayResize(seen,n);
+   for(int i=0;i<n;i++) seen[i]=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+   for(int i=0;i<ArraySize(g_absent);i++)
+   {
+      bool present=false;
+      for(int j=0;j<n;j++) if(seen[j]==g_absent[i]) { present=true; break; }
+      if(present) continue;
+      string base=g_prefix+(string)g_absent[i]+"_";
+      int total=GlobalVariablesTotal(),removed=0;
+      for(int k=total-1;k>=0;k--)
+      {
+         string name=GlobalVariableName(k);
+         if(StringFind(name,base)!=0) continue;
+         if(GlobalVariableDel(name)) removed++;
+      }
+      if(removed>0) PrintFormat("MST2 prune: removed %d orphaned keys for closed position #%I64u",removed,g_absent[i]);
+   }
+   ArrayResize(g_absent,0);
+   for(int i=0;i<n;i++)
+   {
+      bool known=false;
+      for(int j=0;j<ArraySize(g_existing);j++) if(g_existing[j]==seen[i]) { known=true; break; }
+      if(known) continue;
+      int m=ArraySize(g_absent); ArrayResize(g_absent,m+1); g_absent[m]=seen[i];
+   }
+}
 int OnInit()
 {
    g_login=AccountInfoInteger(ACCOUNT_LOGIN); g_server=AccountInfoString(ACCOUNT_SERVER);
@@ -423,7 +494,7 @@ int OnInit()
       InpConfirmTicksForTP1<1 || InpAtrPeriod<1 || InpTrailAtrMult<=0 || !MathIsValidNumber(InpTrailAtrMult) ||
       InpTrailFallbackPts<1 || InpTrailMinDeltaPts<0 || InpMaxSpreadCashForTP<0 ||
       !MathIsValidNumber(InpMaxSpreadCashForTP) || InpUnprotectedAlertSec<1 ||
-      InpMaxQuoteAgeSec<1 || InpRetrySeconds<1 ||
+      InpMaxQuoteAgeSec<1 || InpRetrySeconds<1 || InpPruneIntervalSec<1 ||
       InpTargetExtraCash<0 || !MathIsValidNumber(InpTargetExtraCash) ||
       (!InpEnableTrailAfterTP1 && InpPartialPctAtTP1>0) ||
       ((InpTargetMode==MST_TARGET_ONE_R || InpTargetMode==MST_TARGET_ONE_R_PLUS_CASH) && InpEnableTrailAfterTP1) ||
@@ -433,13 +504,8 @@ int OnInit()
    double holder=0;
    if(MM131AcquireAccountLock(g_lock,g_owner,holder)!=1)
    { g_lock=""; Print("MST2 blocked: remove the existing manual manager first; account lock held"); return INIT_FAILED; }
-   string policy=StringFormat("%s|%.8f|%.8f|%d|%.8f|%s|%d|%.8f|%d|%.8f|%d|%d|%.8f|%d|%d|%d",
-      EnumToString(_Period),InpRiskUSD,InpCommissionPerLotRT,(int)InpIncludeSpreadInTP,
-      InpMaxSpreadCashForTP,InpSymbolSpreadCapMap,(int)InpEnableTrailAfterTP1,InpPartialPctAtTP1,InpAtrPeriod,
-      InpTrailAtrMult,InpTrailFallbackPts,InpTrailMinDeltaPts,InpFallbackSL_USD,
-      (int)InpFailClosedOnCalcError,(int)InpAllowFallbackSL,InpConfirmTicksForTP1);
-   g_policy=Fingerprint(policy);
-   g_policy=Fingerprint((string)g_policy+"|TPMODE="+(string)(int)InpTargetMode+"|EXTRA="+DoubleToString(InpTargetExtraCash,8));
+   g_policy=PolicyHash();
+   g_legacy_policy=LegacyPolicyHash();
    for(int i=0;i<PositionsTotal();i++)
    {
       if(PositionGetTicket(i)==0) continue;
@@ -447,16 +513,17 @@ int OnInit()
       g_existing[n]=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
    }
    trade.SetAsyncMode(false); trade.SetDeviationInPoints(20);
+   EventSetTimer(InpPruneIntervalSec);
    g_status="MST2_STATUS_"+(string)ChartID();
    ObjectCreate(0,g_status,OBJ_LABEL,0,0,0);
    ObjectSetInteger(0,g_status,OBJPROP_XDISTANCE,12);
    ObjectSetInteger(0,g_status,OBJPROP_YDISTANCE,170);
    ObjectSetInteger(0,g_status,OBJPROP_COLOR,clrSilver);
    ObjectSetInteger(0,g_status,OBJPROP_SELECTABLE,false);
-   ObjectSetString(0,g_status,OBJPROP_TEXT,"MST2 v2.02 | "+(InpEnableTrailAfterTP1?"VIRTUAL TP1":"HARD TP")+" | manual only | "+
+   ObjectSetString(0,g_status,OBJPROP_TEXT,"MST2 v2.03 | "+(InpEnableTrailAfterTP1?"VIRTUAL TP1":"HARD TP")+" | manual only | "+
       (InpDryRun || !InpEnableManagement?"PREVIEW: no trade requests":"DEMO MANAGEMENT ENABLED")+
       (UnprotectedCount()>0?" | UNPROTECTED:"+(string)UnprotectedCount():""));
-   PrintFormat("MST2 v2.02 installed: manual-only; mode=%s; target=%s; no entry placement",
+   PrintFormat("MST2 v2.03 installed: manual-only; mode=%s; target=%s; no entry placement",
       InpEnableTrailAfterTP1?"virtual TP1 runner":"hard broker TP",EnumToString(InpTargetMode));
    return INIT_SUCCEEDED;
 }
@@ -466,8 +533,15 @@ void OnTick()
    if(!ContextAllowed() || g_storage_failed) return;
    for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0) Manage(t); }
 }
+void OnTimer()
+{
+   if(InpDryRun || !InpEnableManagement || g_storage_failed || g_prefix=="") return;
+   if(!ContextAllowed()) return;
+   PruneOrphans();
+}
 void OnDeinit(const int reason)
 {
+   EventKillTimer();
    if(g_status!="") ObjectDelete(0,g_status);
    for(int i=0;i<ArraySize(g_atr);i++) if(g_atr[i].handle!=INVALID_HANDLE) IndicatorRelease(g_atr[i].handle);
    if(g_lock!="" && GlobalVariableCheck(g_lock) && GlobalVariableGet(g_lock)==g_owner)

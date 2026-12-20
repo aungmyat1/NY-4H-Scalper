@@ -1,20 +1,23 @@
 {
   "classification": "FUNCTIONAL_FIXTURE_VALIDATION_NOT_STRATEGY_PROFITABILITY",
   "source_sha256": {
-    "Manager.mq5": "2143cfbfccecce1f9e9e9f105493bca0146910b7fc02a6c3e0117f672f71c637",
     "MST2_Policy.mqh": "cb7b7f754b3c58c93b0dd943198196f21e50c7950da1d8b8e29f2c9463a96382",
-    "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed"
+    "MM131_Policy.mqh": "36044f04c7cc3f43d80b890eb3a93985910cfc0cce4813a38e7a2e782f936aed",
+    "Manager.mq5": "2143cfbfccecce1f9e9e9f105493bca0146910b7fc02a6c3e0117f672f71c637",
+    "HarnessBody.mqh": "e353920910ab7f434c53f78ef35031cf3bf3d2d0a748150c7c7103b95837c386",
+    "Validation.mq5": "db6dc6e4695542c476bb36ce414aa3a29cf565e28ff1875677f4c3daacc6223f",
+    "compile.log": "f2b848880528b68cb580ec0ef349d113bf029d2cb8a3b2afa35c5b979bdf7bd8",
+    "Validation.ex5": "f08f4dd4251fbdd49e0ac97444ab926b0a90d31ced32a1c8ed4cba62bc052310"
   },
   "run_shards": [
-    "20261219T184345623113Z",
-    "20261219T184653264784Z",
-    "20261219T185011230292Z"
+    "20261219T213945616355Z",
+    "20261219T214311008998Z"
   ],
-  "cases": 22,
-  "expected_cases": 22,
+  "cases": 23,
+  "expected_cases": 23,
   "complete": true,
   "failed_assertions": 0,
-  "checks": 2178823,
+  "checks": 2309551,
   "all_reports_100pct_real_ticks": true,
   "results": [
     {
@@ -29,8 +32,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_hard_buy/v202_hard_buy.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_hard_buy/v202_hard_buy.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "f3109ca920e9ab26b67fda7a2915e60d8fda5b10e651fd733e4009642bdd8035"
     },
@@ -46,8 +49,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_hard_sell/v202_hard_sell.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_hard_sell/v202_hard_sell.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "19ca4fe86649bf03879e4bf83fc88d4faf08e025fbe3daf47953fef4946f4bf7"
     },
@@ -63,8 +66,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_runner_buy/v202_runner_buy.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_runner_buy/v202_runner_buy.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "f697416de0d98d312993d9b4fd900d12bc99f0728164beae24af12bca06be5a6"
     },
@@ -80,8 +83,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_runner_sell/v202_runner_sell.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_runner_sell/v202_runner_sell.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "ecafe950f634f006097f794cbca7a3eb5409fc65a04a4b2ea978a8e0b2c2b1a3"
     },
@@ -97,8 +100,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_runner_sell_dup/v202_runner_sell_dup.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_runner_sell_dup/v202_runner_sell_dup.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "7632f1b57297ba77cc45ba07179965abdff83cef35cba0f04ae67c7c9e96f068"
     },
@@ -114,8 +117,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184345623113Z",
-      "report": "20261219T184345623113Z/v202_preview/v202_preview.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_preview/v202_preview.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "0775df64d67a6306926945031df87313bb664652300c02ff1662c0ec024b9393"
     },
@@ -131,8 +134,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_disabled/v202_disabled.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_disabled/v202_disabled.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "52dded37d1dec09cc6079cb6f86dd478ee75197e840d1d04811a45747accd367"
     },
@@ -148,8 +151,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_foreign_magic/v202_foreign_magic.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_foreign_magic/v202_foreign_magic.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "a1111bb7634093fd1ac1cc2393a156ea4b7a7131db0074ad7729dc8d2b116f23"
     },
@@ -165,8 +168,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_existing_excluded/v202_existing_excluded.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_existing_excluded/v202_existing_excluded.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "40c73883cf621a276f2a4d361ee77a019b7f57838aecaa01131819ba4de2835d"
     },
@@ -182,8 +185,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_existing_adopted/v202_existing_adopted.htm",
+      "run": "20261219T213945616355Z",
+      "report": "20261219T213945616355Z/v202_existing_adopted/v202_existing_adopted.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "f654ea7cd1578ae9fe6ad0c8efe30a6e1f0f47f1c97de4626ae90597fe161b85"
     },
@@ -199,8 +202,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": false,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_lock_excluded/v202_lock_excluded.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_lock_excluded/v202_lock_excluded.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "7ffc02f2b00183c0707d506c31d94d4ad5b4ec757f0fadedeca97921a3714549"
     },
@@ -216,8 +219,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": false,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_invalid_modes/v202_invalid_modes.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_invalid_modes/v202_invalid_modes.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "b527c13daf85d941e73c5b0c9681c57eafc42348dc2624cce009425de92bde40"
     },
@@ -233,8 +236,8 @@
       "partials": 0,
       "unprotected": true,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_math_fail_closed/v202_math_fail_closed.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_math_fail_closed/v202_math_fail_closed.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "cb1688534ee8a56a3a7a4d28e1c3cd84e25f8da79652a18a8d573c3e9a9a1138"
     },
@@ -250,8 +253,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_existing_sl_fallback/v202_existing_sl_fallback.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_existing_sl_fallback/v202_existing_sl_fallback.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "2bb899dab0a4d966856c4edac5b9d6c8a1d386064b46a0172bb87175463d4ca6"
     },
@@ -267,8 +270,8 @@
       "partials": 5,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T184653264784Z",
-      "report": "20261219T184653264784Z/v202_partial_runner/v202_partial_runner.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_partial_runner/v202_partial_runner.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "3c03516fcd12316512dcd91df9002ae3051f2f7f71c1d58d88007f0120086faf"
     },
@@ -284,8 +287,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_runner_m5/v202_runner_m5.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_runner_m5/v202_runner_m5.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "cbe5c3abc0fd0c26208468e3ad5f8d3913c8e38ab2c20ae1e9d50e6ede1c298b"
     },
@@ -301,8 +304,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_reinitialize/v202_reinitialize.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_reinitialize/v202_reinitialize.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "215c953fbd3092907c3720fa49a22045f686536970f670295d3ce95fbb381a59"
     },
@@ -318,8 +321,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_stale_quote/v202_stale_quote.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_stale_quote/v202_stale_quote.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "3cdab2f34ace7142975c05f221ce8a0c019c26a85ff1a64cbab227e1e4c78e56"
     },
@@ -335,8 +338,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_delay_250ms/v202_delay_250ms.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_delay_250ms/v202_delay_250ms.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "0fb2bae243c4e025624b55e7f443cb75775445e4f28e4ee1cf8e850322d75b6c"
     },
@@ -352,8 +355,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_preserved_sl_no_false_alarm/v202_preserved_sl_no_false_alarm.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_preserved_sl_no_false_alarm/v202_preserved_sl_no_false_alarm.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "0a9a06084787326255d9471c3ba3fd845bab5e5087f8ae0b904b0a7155f4bdc3"
     },
@@ -369,8 +372,8 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_spread_cap_mode1/v202_spread_cap_mode1.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_spread_cap_mode1/v202_spread_cap_mode1.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "5f9e3111ae4d148e3bfc24a6e637f4888a3a58dcc485383071ee7d1c6e1ee6b7"
     },
@@ -386,10 +389,27 @@
       "partials": 0,
       "unprotected": false,
       "initialized": true,
-      "run": "20261219T185011230292Z",
-      "report": "20261219T185011230292Z/v202_spread_cap_mode1_gold/v202_spread_cap_mode1_gold.htm",
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_spread_cap_mode1_gold/v202_spread_cap_mode1_gold.htm",
       "history_quality": "100% real ticks",
       "report_sha256": "aaef469ba4540155755bae6a7fdccfb6d3e8722ff11886514e71f5f26089f197"
+    },
+    {
+      "case": "v202_runner_m15",
+      "variant": "v202",
+      "checks": 130728,
+      "failures": 0,
+      "seeds": 20,
+      "protected": 20,
+      "latches": 5,
+      "trail_moves": 48,
+      "partials": 0,
+      "unprotected": false,
+      "initialized": true,
+      "run": "20261219T214311008998Z",
+      "report": "20261219T214311008998Z/v202_runner_m15/v202_runner_m15.htm",
+      "history_quality": "100% real ticks",
+      "report_sha256": "57e0132a1c2b6e3463f12a697ca1d1b4b1aa795ef3c8b719d3f12560d142e597"
     }
   ]
 }

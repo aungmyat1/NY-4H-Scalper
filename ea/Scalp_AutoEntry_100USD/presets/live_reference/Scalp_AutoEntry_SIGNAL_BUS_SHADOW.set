@@ -1,0 +1,7 @@
+InpUseProducerRegistry=true
+InpProducerRegistry=Signal_Producers.csv
+InpCsvCommonFolder=false
+InpAllowAutoTrading=false
+InpUseExternalGate=false
+InpAllowedStatus=PRIME;GOOD
+InpMinScore=70

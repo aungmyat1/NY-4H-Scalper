@@ -28,3 +28,7 @@ Navigator. Loading a preset changes that indicator's inputs.
 
 The new overlay is included in its own subfolder:
 [D1_H4_M15_RangeOverlay](D1_H4_M15_RangeOverlay/README.md).
+
+## Scanner v1.25 workspace update
+
+[Scalp_MultiSymbol_Scanner](Scalp_MultiSymbol_Scanner/README.md) now includes the v1.25 source, helper, compiled binary, complete GOLD/seven-symbol bus presets, and shadow EA registry settings. Historical collected presets remain unchanged. This workspace update does not confirm deployment to the running terminal.

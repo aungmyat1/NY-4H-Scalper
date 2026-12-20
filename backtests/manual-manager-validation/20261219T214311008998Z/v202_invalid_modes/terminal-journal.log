@@ -1,0 +1,121 @@
+EM	0	04:13:55.382	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\MQL5 folder
+KP	0	04:13:55.382	Terminal	453 files updated
+KL	0	04:13:55.533	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini"
+LE	0	04:13:55.702	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+GL	0	04:13:55.703	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+CP	0	04:13:55.703	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+PR	0	04:13:55.703	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini
+CO	3	04:13:55.707	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+RJ	3	04:13:55.708	Compiler	Please update your MetaEditor to the latest version
+CL	0	04:13:57.671	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+CE	0	04:13:58.158	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+OF	0	04:13:58.158	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:43:18
+FE	0	04:13:58.912	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+CJ	0	04:13:58.912	Network	'1144985': trading has been enabled, demo account - hedging mode
+MN	0	04:13:58.912	Network	'1144985': balance management has been disabled - demo account
+JL	0	04:13:59.717	Network	'1144985': scanning network for access points
+FF	0	04:13:59.982	Tester	automatic testing started
+RS	0	04:14:00.322	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+GD	0	04:14:00.590	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.610
+QI	0	04:14:06.259	Tester	last test passed with result "successfully finished" in 0:00:00.154
+FO	0	04:14:07.955	Terminal	exit with code 0
+QH	0	04:14:07.966	Network	'1144985': disconnected from VTMarkets-Demo
+MM	0	04:14:08.322	Terminal	stopped with 0
+QH	0	04:14:08.437	Terminal	shutdown with 0
+HD	0	04:14:10.318	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini"
+HM	0	04:14:10.355	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+LE	0	04:14:10.355	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+PH	0	04:14:10.355	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+KJ	0	04:14:10.355	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini
+EG	3	04:14:10.356	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+FR	3	04:14:10.357	Compiler	Please update your MetaEditor to the latest version
+QD	0	04:14:12.369	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+DM	0	04:14:12.808	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+QN	0	04:14:12.808	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:43:57
+OL	0	04:14:13.212	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+JR	0	04:14:13.212	Network	'1144985': trading has been enabled, demo account - hedging mode
+PF	0	04:14:13.212	Network	'1144985': balance management has been disabled - demo account
+JG	0	04:14:13.505	Tester	automatic testing started
+EQ	0	04:14:16.326	Tester	last test passed with result "successfully finished" in 0:00:00.514
+OF	0	04:14:17.856	Terminal	exit with code 0
+HP	0	04:14:17.861	Network	'1144985': disconnected from VTMarkets-Demo
+JE	0	04:14:17.963	Terminal	stopped with 0
+EP	0	04:14:18.081	Terminal	shutdown with 0
+EL	0	04:14:19.132	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini"
+QE	0	04:14:19.159	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+FL	0	04:14:19.159	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+IP	0	04:14:19.159	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+NR	0	04:14:19.159	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini
+KO	3	04:14:19.160	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+KJ	3	04:14:19.160	Compiler	Please update your MetaEditor to the latest version
+JL	0	04:14:21.188	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+HE	0	04:14:21.743	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+GF	0	04:14:21.743	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:44:12
+GE	0	04:14:22.142	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+JJ	0	04:14:22.142	Network	'1144985': trading has been enabled, demo account - hedging mode
+PN	0	04:14:22.142	Network	'1144985': balance management has been disabled - demo account
+MO	0	04:14:22.416	Tester	automatic testing started
+KE	0	04:14:22.728	AutoTesting	XAUUSD-VIP: preliminary downloading of M1 history started
+FL	0	04:14:22.842	AutoTesting	XAUUSD-VIP: preliminary downloading of M1 history completed in 0:00:00.438
+MQ	0	04:14:26.586	Tester	last test passed with result "successfully finished" in 0:00:00.137
+PF	0	04:14:28.141	Terminal	exit with code 0
+GP	0	04:14:28.149	Network	'1144985': disconnected from VTMarkets-Demo
+RE	0	04:14:28.280	Terminal	stopped with 0
+JP	0	04:14:28.393	Terminal	shutdown with 0
+NL	0	04:14:30.136	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini"
+LE	0	04:14:30.168	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+HM	0	04:14:30.168	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+DP	0	04:14:30.168	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+CR	0	04:14:30.168	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\warm.ini
+KO	3	04:14:30.169	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+KJ	3	04:14:30.169	Compiler	Please update your MetaEditor to the latest version
+NL	0	04:14:32.195	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+FE	0	04:14:32.655	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+EF	0	04:14:32.655	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:44:21
+GE	0	04:14:33.063	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+JJ	0	04:14:33.063	Network	'1144985': trading has been enabled, demo account - hedging mode
+PN	0	04:14:33.063	Network	'1144985': balance management has been disabled - demo account
+JO	0	04:14:33.387	Tester	automatic testing started
+HH	0	04:14:36.172	Tester	last test passed with result "successfully finished" in 0:00:00.585
+LN	0	04:14:37.749	Terminal	exit with code 0
+RH	0	04:14:37.757	Network	'1144985': disconnected from VTMarkets-Demo
+JM	0	04:14:37.844	Terminal	stopped with 0
+OH	0	04:14:37.954	Terminal	shutdown with 0
+ME	0	04:14:39.304	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\test.ini"
+DM	0	04:14:39.332	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+PD	0	04:14:39.332	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+LH	0	04:14:39.332	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+JD	0	04:14:39.332	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\test.ini
+CG	3	04:14:39.333	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+CE	3	04:14:39.333	Compiler	Please update your MetaEditor to the latest version
+KG	0	04:14:41.350	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+HM	0	04:14:41.899	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+QN	0	04:14:41.899	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:44:32
+FM	0	04:14:42.303	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+KR	0	04:14:42.303	Network	'1144985': trading has been enabled, demo account - hedging mode
+EG	0	04:14:42.303	Network	'1144985': balance management has been disabled - demo account
+JG	0	04:14:42.592	Tester	automatic testing started
+IP	0	04:14:45.158	Tester	last test passed with result "successfully finished" in 0:00:00.355
+MF	0	04:14:46.672	Terminal	exit with code 0
+RP	0	04:14:46.676	Network	'1144985': disconnected from VTMarkets-Demo
+FD	0	04:14:46.754	Terminal	stopped with 0
+GP	0	04:14:46.864	Terminal	shutdown with 0
+IN	0	04:14:48.753	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\test.ini"
+ME	0	04:14:48.784	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+IL	0	04:14:48.784	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 19 / 234 Gb disk, UAC, GMT+6
+EP	0	04:14:48.784	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z
+OL	0	04:14:48.784	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\MST_VALIDATION_20261219T214311008998Z\test.ini
+NO	3	04:14:48.785	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+NM	3	04:14:48.785	Compiler	Please update your MetaEditor to the latest version
+HO	0	04:14:50.825	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+ME	0	04:14:51.255	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+PG	0	04:14:51.255	Network	'1144985': previous successful authorization performed from [redacted IP] on 2026.12.19 23:44:41
+LE	0	04:14:51.646	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+MJ	0	04:14:51.646	Network	'1144985': trading has been enabled, demo account - hedging mode
+CO	0	04:14:51.646	Network	'1144985': balance management has been disabled - demo account
+QL	0	04:14:51.922	Tester	automatic testing started
+EH	0	04:14:54.502	Tester	last test passed with result "successfully finished" in 0:00:00.404
+QN	0	04:14:56.046	Terminal	exit with code 0
+EK	0	04:14:56.052	Network	'1144985': disconnected from VTMarkets-Demo
+EL	0	04:14:56.147	Terminal	stopped with 0
+LH	0	04:14:56.255	Terminal	shutdown with 0

@@ -6,7 +6,8 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.24"
+#property version   "1.25"
+#include "Scalp_Scanner_Reclaim.mqh"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -69,8 +70,10 @@ input int             InpRedrawGuardSec = 1;                              // Min
 input bool            InpPopupAlert     = true;                           // Popup Alert() on new closed-M5 trigger
 input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
 input bool            InpLogCsv         = true;                           // Append triggered signals to CSV in MQL5/Files
-input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // Base CSV filename inside MQL5/Files (NY-dated)
-input string          InpCsvSourceTag   = "";                             // Source tag written to CSV (blank = host chart symbol:period)
+input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // Legacy compatibility input; v2 uses Signals_<source_tag>_<date>.csv
+input string          InpCsvSourceTag   = "GOLD";                             // Stable producer ID; letters/digits/underscore/hyphen only
+input int             InpSignalValidSec = 90;                             // Validity after execution bar CLOSE, not after restart
+input int             InpMaxQuoteAgeSec = 120;                            // Block stale quotes / market-closed replay
 input int             InpCornerX        = 14;                             // Dashboard X offset (px)
 input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
 input int             InpFontSize       = 9;                              // Dashboard font size
@@ -95,6 +98,8 @@ struct SymbolScanItem
    string   lastDirTag;    // BUY / SELL for that strategy
    datetime lastSignalTime;// Timestamp of the last triggered signal
    datetime lastProcessedBar;
+   bool publishFailed;
+   string diagnostic;
    datetime lastAlertBar[4];
    color    rowColor;
   };
@@ -197,12 +202,13 @@ long NyShiftSeconds(const datetime anchorServerTime)
    if(!InpAutoDstNY)
       return (long)InpNyServerShift * 3600;
 
-   datetime nowSrv = TimeCurrent();
+   if(MQLInfoInteger(MQL_TESTER)) return (long)InpNyServerShift * 3600;
+   datetime nowSrv = TimeTradeServer();
    datetime nowGmt = TimeGMT();
    if(nowSrv <= 0 || nowGmt <= 0)
       return (long)InpNyServerShift * 3600;
 
-   long srvMinusGmt = (long)nowSrv - (long)nowGmt;
+   long srvMinusGmt = (long)MathRound((double)((long)nowSrv-(long)nowGmt)/900.0)*900;
    datetime anchor  = (anchorServerTime > 0) ? anchorServerTime : nowSrv;
    long nyMinusGmt  = (long)UsEasternOffsetSec((datetime)((long)anchor - srvMinusGmt));
    return nyMinusGmt - srvMinusGmt;
@@ -231,7 +237,12 @@ datetime DayStart(const datetime t)
 
 bool IsCryptoSymbol(const string sym)
   {
-   return (ENUM_SYMBOL_SECTOR)SymbolInfoInteger(sym, SYMBOL_SECTOR) == SECTOR_CURRENCY_CRYPTO;
+   if((ENUM_SYMBOL_SECTOR)SymbolInfoInteger(sym, SYMBOL_SECTOR)==SECTOR_CURRENCY_CRYPTO) return true;
+   // Some brokers leave SYMBOL_SECTOR unspecified on CFD crypto symbols.
+   string base=SymbolInfoString(sym,SYMBOL_CURRENCY_BASE);
+   if(base=="BTC" || base=="ETH" || base=="XBT") return true;
+   string name=sym; StringToUpper(name);
+   return StringFind(name,"BTC")==0 || StringFind(name,"ETH")==0 || StringFind(name,"XBT")==0;
   }
 
 bool IsNyWeekend(const datetime nyTime, const string sym)
@@ -254,7 +265,7 @@ double CalcAtrBaseline(const int atrHandle, const int bars)
    double buf[];
    ArraySetAsSeries(buf, true);
    int n = CopyBuffer(atrHandle, 0, 1, bars, buf);
-   if(n <= 0)
+   if(n != bars)
       return 0.0;
 
    double sum = 0.0;
@@ -303,22 +314,14 @@ int GetBiasAt(const string sym, const int emaHandle, const ENUM_TIMEFRAMES tf,
    if(emaHandle == INVALID_HANDLE)
       return 0;
 
-   int sec = TfSeconds(tf);
-   if(sec <= 0)
-      sec = 3600;
-
-   datetime closedRef = (datetime)((long)refTime - (long)sec);
-
+   int shift=iBarShift(sym,tf,refTime,false);
+   if(shift<0) return 0;
+   datetime open=iTime(sym,tf,shift);
+   if(open+PeriodSeconds(tf)>refTime) shift++;
    double emaBuf[];
    MqlRates rates[];
-   ArraySetAsSeries(emaBuf, true);
-   ArraySetAsSeries(rates, true);
-
-   if(CopyBuffer(emaHandle, 0, closedRef, 2, emaBuf) < 1)
+   if(CopyBuffer(emaHandle,0,shift,1,emaBuf)!=1 || CopyRates(sym,tf,shift,1,rates)!=1)
       return 0;
-   if(CopyRates(sym, tf, closedRef, 2, rates) < 1)
-      return 0;
-
    if(rates[0].close > emaBuf[0])
       return +1;
    if(rates[0].close < emaBuf[0])
@@ -375,7 +378,7 @@ bool BuildNy4HRange(const string sym, const datetime nowServer,
 
    int minBars = InpNy4hBuildRangeFromM5
                  ? MathMax(1, (int)MathFloor(((InpNy4hRangeEndMin - InpNy4hRangeStartMin) / 5) * 0.80))
-                 : 4;
+                 : MathMax(1,(int)MathCeil((double)(InpNy4hRangeEndMin-InpNy4hRangeStartMin)/60.0*0.80));
 
    if(matched < minBars || rh <= rl)
       return false;
@@ -417,22 +420,22 @@ string BuildNyDailyCsvName(const string baseName, const datetime nyRefTime)
 //+------------------------------------------------------------------+
 //| Append a triggered signal row to the NY-dated CSV                |
 //+------------------------------------------------------------------+
-void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const string dirTag,
+bool AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const string dirTag,
                      const datetime barTime, const double entry, const double sl, const double tp)
   {
-   if(!InpLogCsv || StringLen(InpCsvFileName) == 0)
-      return;
+   if(!InpLogCsv) return true;
 
-   datetime nowSrv = TimeCurrent();
+   datetime nowSrv = TimeTradeServer();
+   if(nowSrv<=0) nowSrv=TimeCurrent();
    datetime nyRef  = (barTime > 0) ? NyFromServer(barTime) : NyFromServer(nowSrv);
-   string fileName = BuildNyDailyCsvName(InpCsvFileName, nyRef);
+   string fileName = BuildNyDailyCsvName("Signals_"+InpCsvSourceTag+".csv", nyRef);
 
    ResetLastError();
-   int handle = FileOpen(fileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI, ',');
+   int handle = FileOpen(fileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_SHARE_READ, ',', CP_UTF8);
    if(handle == INVALID_HANDLE)
      {
       PrintFormat("Warning: FileOpen failed for '%s' (err=%d)", fileName, GetLastError());
-      return;
+      return false;
      }
 
    bool isEmpty = (FileSize(handle) == 0);
@@ -440,39 +443,20 @@ void AppendSignalCsv(const SymbolScanItem &it, const string stratTag, const stri
 
    if(isEmpty)
      {
-      FileWrite(handle,
-                "server_time", "ny_time", "ny_date", "bar_time", "source_tag", "symbol", "strategy",
-                "direction", "score", "status", "regime", "adx", "spread_to_sl_pct",
-                "entry", "sl", "tp");
+      if(FileWrite(handle,"schema_ver","signal_id","event_time","bar_time","symbol","tf","strategy","source_tag","direction","status","score","entry","sl","tp","valid_until")==0) { FileClose(handle); return false; }
      }
-
-   //--- Identifies which scanner instance produced the row when several share one CSV
-   string srcTag = InpCsvSourceTag;
-   StringTrimLeft(srcTag);
-   StringTrimRight(srcTag);
-   if(StringLen(srcTag) == 0)
-      srcTag = _Symbol + ":" + EnumToString((ENUM_TIMEFRAMES)Period());
-
-   int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
-   FileWrite(handle,
-             TimeToString(nowSrv, TIME_DATE | TIME_SECONDS),
-             TimeToString(NyFromServer(nowSrv), TIME_DATE | TIME_SECONDS),
-             FormatYyyyMmDd(nyRef),
-             TimeToString(barTime, TIME_DATE | TIME_MINUTES),
-             srcTag,
-             it.symbol,
-             stratTag,
-             dirTag,
-             IntegerToString(it.score),
-             it.statusTag,
-             it.regimeTag,
-             DoubleToString(it.adxValue, 1),
-             DoubleToString(it.spreadRatio * 100.0, 2),
-             DoubleToString(entry, digits),
-             DoubleToString(sl, digits),
-             DoubleToString(tp, digits));
-
+   int digits=(int)SymbolInfoInteger(it.symbol,SYMBOL_DIGITS);
+   string id=it.symbol+"|"+stratTag+"|"+IntegerToString((long)barTime)+"|"+dirTag;
+   uint written=FileWrite(handle,"2",id,TimeToString(nowSrv,TIME_DATE|TIME_SECONDS),
+             TimeToString(barTime,TIME_DATE|TIME_SECONDS),it.symbol,EnumToString(InpExecTf),stratTag,
+             InpCsvSourceTag,dirTag,it.statusTag,it.score,DoubleToString(entry,digits),
+             DoubleToString(sl,digits),DoubleToString(tp,digits),
+             TimeToString(barTime+PeriodSeconds(InpExecTf)+InpSignalValidSec,TIME_DATE|TIME_SECONDS));
+   FileFlush(handle);
+   int err=GetLastError();
    FileClose(handle);
+   if(written==0 || err!=0) { PrintFormat("SIGNAL_WRITE_FAILED %s err=%d",id,err); return false; }
+   return true;
   }
 
 //+------------------------------------------------------------------+
@@ -488,12 +472,14 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
    if(barTime <= it.lastAlertBar[sIdx])
       return;
 
+   // Do not consume a strategy trigger when publication fails; retry this bar.
+   if(!AppendSignalCsv(it,stratTag,dirTag,barTime,entry,sl,tp))
+     { it.publishFailed=true; return; }
    it.lastAlertBar[sIdx] = barTime;
    it.lastStratTag       = stratTag;
    it.lastDirTag         = dirTag;
    it.lastSignalTime     = barTime;
 
-   AppendSignalCsv(it, stratTag, dirTag, barTime, entry, sl, tp);
 
    int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
    if(digits <= 0)
@@ -544,32 +530,41 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
   {
    MqlRates m5[];
    ArraySetAsSeries(m5, true); // index 0 = forming bar, index 1 = latest closed bar
-   int lookback = MathMax(InpRangeBars + InpBreakoutBars + 20, InpMaxReclaimBars + 60);
+   int lookback = MathMax(MathMax(InpRangeBars+2,InpBreakoutBars+2),86400/PeriodSeconds(InpExecTf)+2);
 
    int cnt = CopyRates(it.symbol, InpExecTf, 0, lookback, m5);
-   if(cnt < 30 || atrCur <= 0.0)
-      return;
+   if(cnt != lookback || atrCur <= 0.0)
+     { it.diagnostic="EXECUTION_HISTORY_NOT_READY"; return; }
 
    datetime closedBarTime = m5[1].time;
    if(closedBarTime <= it.lastProcessedBar)
       return;
-   it.lastProcessedBar = closedBarTime;
+   datetime closeTime=closedBarTime+PeriodSeconds(InpExecTf);
+   if(nowServer<closeTime || nowServer>=closeTime+InpSignalValidSec)
+     { it.diagnostic="BAR_EXPIRED_OR_NOT_CLOSED"; return; }
+   int biasShift=iBarShift(it.symbol,InpBiasTf,closeTime,false);
+   if(biasShift<0) return;
+   if(iTime(it.symbol,InpBiasTf,biasShift)+PeriodSeconds(InpBiasTf)>closeTime) biasShift++;
+   double biasReady[],pbEmaBuf[];
+   if(CopyBuffer(it.h1EmaHandle,0,biasShift,1,biasReady)!=1 ||
+      CopyBuffer(it.m5EmaHandle,0,1,1,pbEmaBuf)!=1) return;
+   if(biasReady[0]==EMPTY_VALUE || pbEmaBuf[0]==EMPTY_VALUE ||
+      !MathIsValidNumber(biasReady[0]) || !MathIsValidNumber(pbEmaBuf[0])) return;
+   it.publishFailed=false;
 
    //--- Spike guard on the closed bar
    double barRange = m5[1].high - m5[1].low;
    if(InpMaxSpikeAtrMult > 0.0 && barRange > (InpMaxSpikeAtrMult * atrCur))
-      return;
+     { it.lastProcessedBar=closedBarTime; it.diagnostic="SPIKE_GATE"; return; }
 
    double riskDist = atrCur * InpSlAtrMult;
    if(riskDist <= 0.0)
       return;
 
-   int h1Bias = GetBiasAt(it.symbol, it.h1EmaHandle, InpBiasTf, closedBarTime);
+   int h1Bias = GetBiasAt(it.symbol, it.h1EmaHandle, InpBiasTf, closeTime);
 
    //--- 1. TREND_PB: pullback into M5 EMA + directional confirmation close
-   double pbEmaBuf[];
-   ArraySetAsSeries(pbEmaBuf, true);
-   if(it.m5EmaHandle != INVALID_HANDLE && CopyBuffer(it.m5EmaHandle, 0, 1, 2, pbEmaBuf) >= 1)
+   if(ArraySize(pbEmaBuf)==1)
      {
       double emaPb     = pbEmaBuf[0];
       double pullTol   = InpPbPullTolAtr * atrCur;
@@ -641,108 +636,29 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
    //--- 3. NY4H_RECL: NY range sweep, then a closed M5 reclaim back inside
    double rh = 0.0, rl = 0.0;
    datetime cutoffNy = 0, endNy = 0;
-   if(BuildNy4HRange(it.symbol, nowServer, rh, rl, cutoffNy, endNy))
+   bool rangeReady=BuildNy4HRange(it.symbol,nowServer,rh,rl,cutoffNy,endNy);
+   datetime signalNy=NyFromServer(closedBarTime);
+   if(!rangeReady && !IsNyWeekend(signalNy,it.symbol) && signalNy>=cutoffNy && signalNy<endNy)
+     { it.diagnostic="NY_RANGE_NOT_READY"; return; }
+   if(rangeReady && m5[cnt-1].time<=ServerFromNy(cutoffNy))
      {
-      datetime barNy = NyFromServer(closedBarTime);
-      if(barNy >= cutoffNy && barNy < endNy)
+      ReclaimState state; ResetReclaim(state);
+      // Full-session chronological replay: consumed reclaims never re-arm the same bar.
+      for(int i=cnt-1;i>=1;i--)
         {
-         int    pending   = 0;
-         double extreme   = 0.0;
-         int    barsSince = 0;
-
-         // Replay history chronologically (oldest -> newest) up to the bar before m5[1]
-         for(int i = cnt - 1; i >= 2; i--)
-           {
-            datetime iNy = NyFromServer(m5[i].time);
-            if(iNy < cutoffNy || iNy >= endNy)
-               continue;
-
-            if(pending != 0)
-              {
-               barsSince++;
-               if(barsSince > InpMaxReclaimBars)
-                 {
-                  pending   = 0;
-                  extreme   = 0.0;
-                  barsSince = 0;
-                 }
-              }
-
-               bool swHi = InpNy4hArmOnWick ? (m5[i].high > rh) : (m5[i].close > rh);
-               bool swLo = InpNy4hArmOnWick ? (m5[i].low < rl)  : (m5[i].close < rl);
-            if(swHi && swLo) // ambiguous two-sided sweep: stand down
-              {
-               pending   = 0;
-               extreme   = 0.0;
-               barsSince = 0;
-               continue;
-              }
-
-            if(pending == +1 && m5[i].close <= rh)
-              {
-               pending   = 0;
-               extreme   = 0.0;
-               barsSince = 0;
-              }
-            else if(pending == -1 && m5[i].close >= rl)
-              {
-               pending   = 0;
-               extreme   = 0.0;
-               barsSince = 0;
-              }
-
-            if(pending == +1 && m5[i].high > extreme)
-               extreme = m5[i].high;
-            if(pending == -1 && m5[i].low < extreme)
-               extreme = m5[i].low;
-
-               if(swHi)
-              {
-               pending   = +1;
-               extreme   = m5[i].high;
-               barsSince = 0;
-              }
-               else if(swLo)
-              {
-               pending   = -1;
-               extreme   = m5[i].low;
-               barsSince = 0;
-              }
-           }
-
-         if(pending != 0)
-           {
-            barsSince++;
-            if(barsSince <= InpMaxReclaimBars)
-              {
-               if(pending == +1 && m5[1].high > extreme)
-                  extreme = m5[1].high;
-               if(pending == -1 && m5[1].low < extreme)
-                  extreme = m5[1].low;
-
-                  bool biasAllowsSell = (!InpNy4hUseH1Bias || h1Bias == -1);
-                  bool biasAllowsBuy  = (!InpNy4hUseH1Bias || h1Bias == +1);
-
-                  if(pending == +1 && m5[1].close <= rh && biasAllowsSell)
-                 {
-                     double sl    = extreme + (InpNy4hAtrMult * atrCur) + spreadPrice;
-                  double entry = m5[1].close;
-                  double risk  = sl - entry;
-                  if(risk > 0.0)
-                     MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "SELL", closedBarTime,
-                                        entry, sl, entry - InpNy4hTargetR * risk);
-                 }
-                  else if(pending == -1 && m5[1].close >= rl && biasAllowsBuy)
-                 {
-                     double sl    = extreme - (InpNy4hAtrMult * atrCur) - spreadPrice;
-                  double entry = m5[1].close;
-                  double risk  = entry - sl;
-                  if(risk > 0.0)
-                     MaybeEmitSignal(it, STRAT_NY4H_RCL, "NY4H_RECL", "BUY", closedBarTime,
-                                        entry, sl, entry + InpNy4hTargetR * risk);
-                 }
-              }
-           }
+         datetime barNy=NyFromServer(m5[i].time);
+         if(barNy<cutoffNy || barNy>=endNy) continue;
+         int direction=StepReclaim(state,m5[i].high,m5[i].low,m5[i].close,
+                                   rh,rl,InpMaxReclaimBars,InpNy4hArmOnWick);
+         if(i!=1 || direction==0) continue;
+         if(InpNy4hUseH1Bias && h1Bias!=direction) continue;
+         double entry=m5[i].close;
+         double sl=direction>0 ? state.signalExtreme-InpNy4hAtrMult*atrCur-spreadPrice
+                               : state.signalExtreme+InpNy4hAtrMult*atrCur+spreadPrice;
+         double risk=MathAbs(entry-sl);
+         if(risk>0)
+            MaybeEmitSignal(it,STRAT_NY4H_RCL,"NY4H_RECL",direction>0?"BUY":"SELL",
+                            closedBarTime,entry,sl,entry+direction*InpNy4hTargetR*risk);
         }
      }
 
@@ -791,6 +707,8 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
            }
         }
      }
+   if(!it.publishFailed) { it.lastProcessedBar=closedBarTime; it.diagnostic="EVALUATED"; }
+   else it.diagnostic="CSV_WRITE_RETRY";
   }
 
 //+------------------------------------------------------------------+
@@ -798,6 +716,7 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
 //+------------------------------------------------------------------+
 void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
   {
+   it.diagnostic  = "DATA_NOT_READY";
    it.valid       = false;
    it.score       = 0;
    it.spreadRatio = 999.0;
@@ -809,8 +728,11 @@ void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
    it.rowColor    = clrSilver;
 
    double point   = SymbolInfoDouble(it.symbol, SYMBOL_POINT);
-   long   sprPts  = SymbolInfoInteger(it.symbol, SYMBOL_SPREAD);
-   if(point <= 0.0 || sprPts < 0)
+   MqlTick quote;
+   if(!SymbolInfoTick(it.symbol,quote) || quote.bid<=0 || quote.ask<quote.bid ||
+      nowServer-quote.time>InpMaxQuoteAgeSec || quote.time>nowServer+5)
+     { it.diagnostic="QUOTE_MISSING_OR_STALE"; return; }
+   if(point <= 0.0)
       return;
 
    double atrBuf[];
@@ -818,16 +740,21 @@ void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
    ArraySetAsSeries(atrBuf, true);
    ArraySetAsSeries(adxBuf, true);
 
-   if(it.atrHandle == INVALID_HANDLE || CopyBuffer(it.atrHandle, 0, 0, 2, atrBuf) < 1)
+   if(it.atrHandle == INVALID_HANDLE || CopyBuffer(it.atrHandle, 0, 1, 1, atrBuf) != 1)
       return;
-   if(it.adxHandle == INVALID_HANDLE || CopyBuffer(it.adxHandle, 0, 0, 2, adxBuf) < 1)
+   datetime executionClose=iTime(it.symbol,InpExecTf,1)+PeriodSeconds(InpExecTf);
+   int adxShift=iBarShift(it.symbol,InpAdxTf,executionClose,false);
+   if(adxShift<0) return;
+   if(iTime(it.symbol,InpAdxTf,adxShift)+PeriodSeconds(InpAdxTf)>executionClose) adxShift++;
+   if(it.adxHandle == INVALID_HANDLE || CopyBuffer(it.adxHandle, 0, adxShift, 1, adxBuf) != 1)
       return;
 
+   if(atrBuf[0]==EMPTY_VALUE || adxBuf[0]==EMPTY_VALUE || !MathIsValidNumber(atrBuf[0]) || !MathIsValidNumber(adxBuf[0])) return;
    double atrCur   = atrBuf[0];
    double atrBase  = CalcAtrBaseline(it.atrHandle, InpAtrBaselineBars);
    double slDist   = atrCur * InpSlAtrMult;
-   double sprPrice = (double)sprPts * point;
-   if(atrCur <= 0.0 || slDist <= 0.0)
+   double sprPrice = quote.ask-quote.bid;
+   if(atrCur <= 0.0 || atrBase<=0.0 || slDist <= 0.0)
       return;
 
    it.valid       = true;
@@ -880,6 +807,7 @@ void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
    bool spreadPass = (InpMaxSpreadRatio <= 0.0 || it.spreadRatio <= InpMaxSpreadRatio);
    if(!spreadPass || it.tickRatio < 0.20)
      {
+      it.diagnostic= !spreadPass ? "SPREAD_GATE" : "TICK_ACTIVITY_GATE";
       it.statusTag = "SKIP";
       it.rowColor  = clrTomato;
       return;
@@ -901,6 +829,7 @@ void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
       it.rowColor  = clrGold;
      }
 
+   it.diagnostic="WAITING_FOR_FRESH_CLOSED_BAR";
    EvaluateClosedM5Strategies(it, nowServer, atrCur, atrBase, sprPrice);
   }
 
@@ -1082,6 +1011,8 @@ void InitItem(SymbolScanItem &it, const string sym)
    it.lastDirTag       = "-";
    it.lastSignalTime   = 0;
    it.lastProcessedBar = 0;
+   it.publishFailed = false;
+   it.diagnostic = "INITIALIZING";
    it.rowColor         = clrSilver;
    for(int k = 0; k < 4; k++)
       it.lastAlertBar[k] = 0;
@@ -1090,8 +1021,33 @@ void InitItem(SymbolScanItem &it, const string sym)
 //+------------------------------------------------------------------+
 //| Initialization                                                   |
 //+------------------------------------------------------------------+
+int g_busWriter=INVALID_HANDLE;
 int OnInit()
   {
+   if(PeriodSeconds(InpExecTf)<=0 || InpAtrPeriod<1 || InpAtrBaselineBars<2 ||
+      InpEmaPeriod<1 || InpAdxPeriod<1 || InpPbEmaPeriod<1 || InpRangeBars<5 ||
+      InpBreakoutBars<5 || InpMaxReclaimBars<1 || InpSignalValidSec<1 ||
+      InpMaxQuoteAgeSec<1 || PeriodSeconds(InpBiasTf)<=0 || PeriodSeconds(InpAdxTf)<=0 ||
+      InpAdxRangeMax>=InpAdxTrendMin || InpSlAtrMult<=0 || InpPbAtrStopMult<0 ||
+      InpNy4hAtrMult<0 || InpBrkAtrStopMult<=0 || InpPbTargetR<=0 ||
+      InpTargetR<=0 || InpNy4hTargetR<=0 || InpBrkTargetR<=0 ||
+      InpNy4hRangeStartMin<0 || InpNy4hRangeEndMin>1440 ||
+      InpNy4hRangeStartMin>=InpNy4hRangeEndMin ||
+      InpSessionEndHourNY*60<=InpNy4hRangeEndMin || InpSessionEndHourNY>24)
+      return INIT_PARAMETERS_INCORRECT;
+   if(InpLogCsv)
+     {
+      for(int c=0;c<StringLen(InpCsvSourceTag);c++)
+        {
+         ushort ch=StringGetCharacter(InpCsvSourceTag,c);
+         if(!((ch>='A' && ch<='Z') || (ch>='a' && ch<='z') ||
+              (ch>='0' && ch<='9') || ch=='_' || ch=='-')) return INIT_PARAMETERS_INCORRECT;
+        }
+      if(InpCsvSourceTag=="" || StringFind(InpCsvSourceTag,":")>=0 || StringFind(InpCsvSourceTag,"/")>=0 || StringFind(InpCsvSourceTag,"\\")>=0)
+         return INIT_PARAMETERS_INCORRECT;
+      g_busWriter=FileOpen("Writer_"+InpCsvSourceTag+".lock",FILE_READ|FILE_WRITE|FILE_BIN);
+      if(g_busWriter==INVALID_HANDLE) { Print("Duplicate producer writer: ",InpCsvSourceTag); return INIT_FAILED; }
+     }
    string parts[];
    int rawCnt = SplitSymbolList(InpSymbols, parts);
    ArrayResize(g_items, 0);
@@ -1104,12 +1060,17 @@ int OnInit()
       if(StringLen(s) == 0)
          continue;
 
-      if(!SymbolSelect(s, true))
-         PrintFormat("Warning: SymbolSelect failed for '%s' (err=%d)", s, GetLastError());
+      bool duplicate=false;
+      for(int k=0;k<ArraySize(g_items);k++) if(g_items[k].symbol==s) duplicate=true;
+      if(duplicate) continue;
+      if(!SymbolSelect(s,true)) { Print("Unknown watchlist symbol: ",s); return INIT_PARAMETERS_INCORRECT; }
 
       int idx = ArraySize(g_items);
       ArrayResize(g_items, idx + 1);
       InitItem(g_items[idx], s);
+      if(g_items[idx].atrHandle==INVALID_HANDLE || g_items[idx].adxHandle==INVALID_HANDLE ||
+         g_items[idx].h1EmaHandle==INVALID_HANDLE || g_items[idx].m5EmaHandle==INVALID_HANDLE)
+         return INIT_FAILED;
      }
 
    if(ArraySize(g_items) == 0)
@@ -1121,7 +1082,7 @@ int OnInit()
    ZeroMemory(g_lastAlert);
    g_lastScanTime   = 0;
    g_lastRedrawMs   = 0;
-   EventSetTimer(MathMax(1, InpScanIntervalSec));
+   if(!EventSetTimer(MathMax(1, InpScanIntervalSec))) return INIT_FAILED;
    OnTimer();
    return(INIT_SUCCEEDED);
   }
@@ -1131,6 +1092,7 @@ int OnInit()
 //+------------------------------------------------------------------+
 void OnDeinit(const int reason)
   {
+   if(g_busWriter!=INVALID_HANDLE) FileClose(g_busWriter);
    EventKillTimer();
    for(int i = 0; i < ArraySize(g_items); i++)
      {
@@ -1151,7 +1113,13 @@ void OnDeinit(const int reason)
 //+------------------------------------------------------------------+
 void OnTimer()
   {
-   datetime now = TimeCurrent();
+   if(InpLogCsv && g_busWriter!=INVALID_HANDLE)
+     {
+      int hb=FileOpen("Heartbeat_"+InpCsvSourceTag+".csv",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
+      if(hb!=INVALID_HANDLE) { FileWriteString(hb,IntegerToString((long)TimeLocal())); FileClose(hb); }
+     }
+   datetime now = TimeTradeServer();
+   if(now<=0) now=TimeCurrent();
    if(now <= 0)
       return;
    if(g_lastScanTime > 0 && ((long)now - (long)g_lastScanTime) < InpScanIntervalSec)
@@ -1161,6 +1129,21 @@ void OnTimer()
    for(int i = 0; i < ArraySize(g_items); i++)
       ScoreAndScanSymbol(g_items[i], now);
 
+   static datetime lastDiagnostic=0;
+   if(TimeLocal()-lastDiagnostic>=60)
+     {
+      int log=FileOpen("Scanner_Diagnostics_"+InpCsvSourceTag+".csv",FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_SHARE_READ,',',CP_UTF8);
+      if(log!=INVALID_HANDLE)
+        {
+         FileWrite(log,"local_time","symbol","status","score","regime","reason","last_evaluated_bar","last_signal_bar");
+         for(int k=0;k<ArraySize(g_items);k++)
+            FileWrite(log,TimeToString(TimeLocal(),TIME_DATE|TIME_SECONDS),g_items[k].symbol,
+                      g_items[k].statusTag,g_items[k].score,g_items[k].regimeTag,g_items[k].diagnostic,
+                      TimeToString(g_items[k].lastProcessedBar,TIME_DATE|TIME_SECONDS),
+                      TimeToString(g_items[k].lastSignalTime,TIME_DATE|TIME_SECONDS));
+         FileClose(log); lastDiagnostic=TimeLocal();
+        }
+     }
    SortItems();
    RenderBoard(now);
   }

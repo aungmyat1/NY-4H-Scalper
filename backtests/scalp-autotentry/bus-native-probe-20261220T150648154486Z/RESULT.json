@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "cases": 0,
+  "failures": [],
+  "files": [],
+  "live_terminal_modified": false,
+  "limits": "Native same-program file handle contention/reopen; not two charts or an OS crash. Synthetic entry, not real strategy detection or execution."
+}

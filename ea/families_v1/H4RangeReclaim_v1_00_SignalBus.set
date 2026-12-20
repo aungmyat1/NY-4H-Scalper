@@ -1,0 +1,11 @@
+; Signal-only producer. Registry BTC_H4RCL remains enabled=0, shadow=1.
+InpSymbol=BTCUSD
+InpSourceTag=BTC_H4RCL
+InpStrategyId=H4_RCL
+InpValiditySec=90
+InpHeartbeatTimerSec=10
+InpEmitCsv=true
+InpAutoDstNY=false
+InpNYServerShift=-7
+InpATRBuffer=0.30
+InpMaxQuoteAgeSec=120

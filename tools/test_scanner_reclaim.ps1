@@ -1,0 +1,198 @@
+param()
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+$kernel=Get-Content -Raw -LiteralPath (Join-Path $root 'indicators/Scalp_Scanner_Reclaim.mqh')
+# Compile actual pure MQL source with mechanical C# syntax adaptation.
+$kernel=$kernel -replace '(?m)^#.*$',''
+$kernel=$kernel -replace 'struct ReclaimState','public struct ReclaimState'
+$kernel=$kernel -replace '(?m)^(\s+)(int|double) (pending|barsSince|cooldown|extreme|signalExtreme);','$1public $2 $3;'
+$kernel=$kernel -replace 'void ResetReclaim\(ReclaimState &s\)','public static void ResetReclaim(ref ReclaimState s)'
+$kernel=$kernel -replace 'int StepReclaim\(ReclaimState &s,','public static int StepReclaim(ref ReclaimState s,'
+$kernel=$kernel -replace 'const (double|int|bool) ','$1 '
+$kernel=$kernel -replace 'ResetReclaim\(s\)','ResetReclaim(ref s)'
+$tests=@'
+public static int Run() {
+ int count=0;
+ ReclaimState s=new ReclaimState();
+ ResetReclaim(ref s);
+ Check(StepReclaim(ref s,112,95,108,100,90,3,false)==0,"arm upper"); count++;
+ Check(StepReclaim(ref s,109,96,106,100,90,3,false)==0 && s.extreme==112 && s.barsSince==1,"preserve worst upper sweep and age"); count++;
+ Check(StepReclaim(ref s,108,95,98,100,90,3,false)==-1 && s.signalExtreme==112 && s.pending==0,"sell with original worst stop"); count++;
+ Check(StepReclaim(ref s,99,94,96,100,90,3,false)==0,"consumed reclaim does not duplicate"); count++;
+ ResetReclaim(ref s);
+ StepReclaim(ref s,95,85,88,100,90,3,false);
+ StepReclaim(ref s,96,87,89,100,90,3,false);
+ Check(StepReclaim(ref s,97,86,94,100,90,3,false)==1 && s.signalExtreme==85,"lower sweep symmetry"); count++;
+ ResetReclaim(ref s);
+ StepReclaim(ref s,110,94,105,100,90,1,false);
+ StepReclaim(ref s,111,94,106,100,90,1,false);
+ Check(StepReclaim(ref s,112,94,98,100,90,1,false)==0 && s.pending==0,"repeated sweeps cannot extend deadline"); count++;
+ ResetReclaim(ref s);
+ StepReclaim(ref s,110,94,105,100,90,3,false);
+ Check(StepReclaim(ref s,112,88,95,100,90,3,false)==0 && s.pending==0,"two-sided bar cancels pending"); count++;
+ Check(StepReclaim(ref s,105,95,98,100,90,3,true)==-1 && s.signalExtreme==105,"wick same-bar reclaim"); count++;
+ Check(StepReclaim(ref s,105,95,98,100,90,3,false)==0 && s.pending==0,"close mode ignores wick-only sweep"); count++;
+ Check(StepReclaim(ref s,99,85,94,100,90,3,true)==1 && s.signalExtreme==85,"wick buy symmetry"); count++;
+ ResetReclaim(ref s);
+ StepReclaim(ref s,110,94,105,100,90,2,false);
+ Check(StepReclaim(ref s,101,94,100,100,90,2,false)==0,"boundary equality is not inside"); count++;
+ Check(StepReclaim(ref s,102,94,98,100,90,2,false)==-1,"last allowed reclaim bar"); count++;
+ ResetReclaim(ref s);
+ StepReclaim(ref s,110,94,105,100,90,1,false);
+ StepReclaim(ref s,111,94,106,100,90,1,false);
+ StepReclaim(ref s,112,94,107,100,90,1,false);
+ Check(StepReclaim(ref s,113,94,108,100,90,1,false)==0 && s.pending==0 && s.cooldown==1,"expired excursion cannot rearm while outside"); count++;
+ Check(StepReclaim(ref s,99,94,98,100,90,1,false)==0 && s.cooldown==0,"expired excursion must reset inside without a signal"); count++;
+ return count;
+}
+static void Check(bool ok,string label) { if(!ok) throw new System.Exception(label); }
+'@
+Add-Type -TypeDefinition ('public static class ScannerKernel {'+$kernel+$tests+'}')
+$count=[ScannerKernel]::Run()
+Write-Output "PASS: $count reclaim transition regression cases (actual shared MQL kernel)."
+
+# H4 v1.00 has different rules from scanner NY4H: test its actual adapter kernel separately.
+$adapter=Get-Content -Raw -LiteralPath (Join-Path $root 'ea/families_v1/H4RangeReclaim_v1_00_SignalBus.mq5')
+$h4=[regex]::Match($adapter,'(?s)// H4_KERNEL_BEGIN.*?\r?\n(.*?)// H4_KERNEL_END').Groups[1].Value
+if(!$h4) { throw 'Missing H4 adapter test kernel' }
+$h4=$h4 -replace 'struct H4BusState','public struct H4BusState'
+$h4=$h4 -replace '(?m)^(\s+)(int|double) (direction|extreme|signalExtreme);','$1public $2 $3;'
+$h4=$h4 -replace '(void|int|double|bool) (ResetH4|StepH4|H4Round|H4Prices|H4Score)\(','public static $1 $2('
+$h4=$h4 -replace 'H4BusState &s','ref H4BusState s'
+$h4=$h4 -replace 'double &(entry|sl|tp)','ref double $1'
+$h4=$h4 -replace 'const (double|int|bool) ','$1 '
+$h4=$h4 -replace 'ResetH4\(s\)','ResetH4(ref s)'
+$h4=$h4 -replace 'MathMax\(','System.Math.Max('
+$h4=$h4 -replace 'MathMin\(','System.Math.Min('
+$h4=$h4 -replace 'MathCeil\(','System.Math.Ceiling('
+$h4=$h4 -replace 'MathFloor\(','System.Math.Floor('
+$h4=$h4 -replace 'MathRound\(','System.Math.Round('
+$h4tests=@'
+static double NormalizeDouble(double value,int digits) { return System.Math.Round(value,digits,System.MidpointRounding.AwayFromZero); }
+public static int Run() {
+ int count=0; H4BusState s=new H4BusState(); ResetH4(ref s);
+ Check(StepH4(ref s,105,95,98,100,90)==-1 && s.signalExtreme==105,"same-bar sell"); count++;
+ Check(StepH4(ref s,98,85,94,100,90)==1 && s.signalExtreme==85,"same-bar buy"); count++;
+ Check(StepH4(ref s,105,85,94,100,90)==0 && s.direction==0,"both-sided cancellation"); count++;
+ StepH4(ref s,110,95,107,100,90);
+ StepH4(ref s,108,95,106,100,90);
+ Check(StepH4(ref s,107,95,98,100,90)==-1 && s.signalExtreme==110,"upper extreme preserved"); count++;
+ StepH4(ref s,95,80,85,100,90);
+ StepH4(ref s,95,82,86,100,90);
+ Check(StepH4(ref s,96,84,95,100,90)==1 && s.signalExtreme==80,"lower extreme preserved"); count++;
+ StepH4(ref s,110,95,107,100,90);
+ for(int i=0;i<20;i++) StepH4(ref s,108,95,105,100,90);
+ Check(StepH4(ref s,99,95,98,100,90)==-1,"v100 has no 12-bar expiry"); count++;
+ StepH4(ref s,110,95,107,100,90);
+ Check(StepH4(ref s,99,85,95,100,90)==1 && s.signalExtreme==85,"opposite excursion switches side"); count++;
+ StepH4(ref s,105,95,104,100,90);
+ Check(StepH4(ref s,100,95,100,100,90)==0 && s.direction==-1,"strict boundary equality"); count++;
+ Check(StepH4(ref s,99,95,98,100,90)==-1,"boundary then interior"); count++;
+ Check(StepH4(ref s,99,95,98,100,90)==0,"consumed setup no duplicate"); count++;
+ double entry=0,sl=0,tp=0;
+ Check(H4Prices(1,90,10,100,101,0.25,0.3,2,ref entry,ref sl,ref tp) && entry==101 && sl==86 && tp==131,"buy spread-buffered structural 2R"); count++;
+ Check(H4Prices(-1,110,10,100,101,0.25,0.3,2,ref entry,ref sl,ref tp) && entry==100 && sl==114 && tp==72,"sell spread-buffered structural 2R"); count++;
+ Check(H4Prices(1,90,0.01,100,100,0.25,0,2,ref entry,ref sl,ref tp) && sl==89.75,"minimum one-tick buffer"); count++;
+ Check(!H4Prices(1,120,10,100,101,0.25,0.3,2,ref entry,ref sl,ref tp),"wrong-side levels rejected"); count++;
+ Check(!H4Prices(1,90,10,100,99,0.25,0.3,2,ref entry,ref sl,ref tp),"inverted quote rejected"); count++;
+ Check(H4Score(0,10)==100 && H4Score(1.5,10)==70 && H4Score(3,10)==70,"scoring ranks without filtering"); count++;
+ return count;
+}
+static void Check(bool ok,string label) { if(!ok) throw new System.Exception(label); }
+'@
+Add-Type -TypeDefinition ('public static class H4AdapterKernel {'+$h4+$h4tests+'}')
+$h4count=[H4AdapterKernel]::Run()
+Write-Output "PASS: $h4count H4 v1.00 transition/price/score regression cases (actual adapter kernel)."
+# Prevent introducing a trading API or an execution include into this signal-only adapter.
+if($adapter -match 'CTrade|OrderSend|OrderSendAsync|PositionModify|PositionClose|#include') {
+  throw 'Signal-only adapter unexpectedly depends on an execution API or external include'
+}
+if($adapter -match 'input\s+\w+\s+Inp(MinScore|AllowedStatus)') { throw 'Producer contains consumer-only filters' }
+
+$consumer=Get-Content -Raw -LiteralPath (Join-Path $root 'ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5')
+$registry=[regex]::Match($consumer,'(?s)(bool RegistryNumber\(.*?)void PollProducerRegistry\(').Groups[1].Value
+if(!$registry) { throw 'Missing actual registry validator' }
+$registry=$registry -replace '\bdecimal\b','allowDecimal'
+$registry=$registry -replace 'bool (RegistryNumber|ValidateProducerRegistry)\(','public static bool $1('
+$registry=$registry -replace 'const (string|int|bool) ','$1 '
+$registry=$registry -replace 'string tags\[\]; long offsets\[\];','string[] tags=new string[0]; long[] offsets=new long[0];'
+$registry=$registry -replace 'string line=FileReadString\(handle\),v\[\];','string line=FileReadString(handle); string[] v;'
+$registry=$registry -replace "StringSplit\(line,',',v\)","StringSplit(line,',',out v)"
+$registry=$registry -replace 'ArraySize\(tags\)','tags.Length'
+$registry=$registry -replace 'ArrayResize\((tags|offsets),count\+1\)','System.Array.Resize(ref $1,count+1)'
+$registrytests=@'
+const ulong InpMagicNumber=1144985;
+const int SEEK_SET=0;
+static string[] lines; static int index;
+static string FileReadString(int h) { return lines[index++].TrimEnd('\r'); }
+static bool FileIsEnding(int h) { return index>=lines.Length; }
+static bool FileSeek(int h,int pos,int mode) { index=0; return true; }
+static int StringLen(string s) { return s.Length; }
+static ushort StringGetCharacter(string s,int i) { return s[i]; }
+static int StringSplit(string s,char separator,out string[] values) { values=s.Split(separator); return values.Length; }
+static long StringToInteger(string s) { long n; return long.TryParse(s,out n)?n:0; }
+static double StringToDouble(string s) { return double.Parse(s,System.Globalization.CultureInfo.InvariantCulture); }
+static bool MathIsValidNumber(double x) { return !double.IsNaN(x) && !double.IsInfinity(x); }
+static bool Valid(string csv) { lines=csv.Split(new char[]{'\n'},System.StringSplitOptions.RemoveEmptyEntries); index=0; return ValidateProducerRegistry(1); }
+static void Check(bool ok,string name) { if(!ok) throw new System.Exception(name); }
+public static int Run() {
+ string header="enabled,source_tag,file_pattern,symbols,allowed_strategies,min_score,producer_version,allowed_status,magic_offset,risk_pct_override,max_spread_sl_pct,shadow\n";
+ string gold="1,GOLD,Signals_GOLD_*.csv,XAUUSD-VIP,TREND_PB;NY4H_RECL,70,v1.25,PRIME;GOOD,0,0.50,15,1\n";
+ string btc="0,BTC_H4RCL,Signals_BTC_H4RCL_*.csv,BTCUSD,H4_RCL,70,v1.00,PRIME;GOOD,10000,0.25,15,1\n";
+ Check(Valid(header+gold+btc),"valid disabled BTC and shadow GOLD");
+ Check(!Valid(header+gold.Replace(",70,",",invalid,")),"invalid score");
+ Check(!Valid(header+gold.Replace(",0.50,",",NaN,")),"invalid risk");
+ Check(!Valid(header+btc.Replace(",10000,",",oops,")),"invalid offset cannot become base magic");
+ Check(!Valid(header+gold.Replace(",15,1",",15,2")),"invalid shadow");
+ Check(!Valid(header+gold.Replace("Signals_GOLD_", "Signals_OTHER_")),"source pattern mismatch");
+ Check(!Valid(header+gold+btc.Replace(",10000,",",0,")),"duplicate later offset blocks entire registry");
+ Check(!Valid(header+gold+gold),"duplicate source blocks entire registry");
+ Check(!Valid("bad header\n"+gold),"invalid header");
+ Check(!Valid(header+gold.Substring(1).Insert(0,"2")),"invalid enabled");
+ Check(!Valid(header+gold.Replace(",15,1",",16,1")),"spread above 15");
+ Check(!Valid(header+gold.Replace(",70,",",99999999999999999999999999,")),"oversized score token");
+ return 12;
+}
+'@
+Add-Type -TypeDefinition ('public static class BusRegistryValidator {'+$registry+$registrytests+'}')
+$registryCount=[BusRegistryValidator]::Run()
+Write-Output "PASS: $registryCount registry validation cases (actual consumer validation code)."
+
+$gate=[regex]::Match($consumer,'(?s)(bool BusGateAllows\(.*?)bool RegistryNumber\(').Groups[1].Value
+if(!$gate) { throw 'Missing actual gate reader' }
+$gate=$gate -replace 'bool BusGateAllows\(','public static bool BusGateAllows('
+$gate=$gate -replace 'const string ','string '
+$gate=$gate -replace 'const datetime ','long '
+$gate=$gate -replace '(GlobalVariableGet\([^,]+,)(first|last|flag)(\))','$1out $2$3'
+$gatetests=@'
+static System.Collections.Generic.Dictionary<string,double> values=new System.Collections.Generic.Dictionary<string,double>();
+static bool changeDuringRead;
+static bool GlobalVariableGet(string key,out double value) {
+ bool found=values.TryGetValue(key,out value);
+ if(changeDuringRead && key=="Gate_BTCUSD") values["Gate_BTCUSD_updated"]++;
+ return found;
+}
+static bool MathIsValidNumber(double x) { return !double.IsNaN(x) && !double.IsInfinity(x); }
+static void Check(bool ok,string label) { if(!ok) throw new System.Exception(label); }
+public static int Run() {
+ Check(!BusGateAllows("BTCUSD",1000),"missing gate");
+ values["Gate_BTCUSD"]=1;
+ Check(!BusGateAllows("BTCUSD",1000),"flag without explicit stamp fails closed");
+ values["Gate_BTCUSD_updated"]=1000;
+ Check(BusGateAllows("BTCUSD",1000),"fresh allow");
+ Check(BusGateAllows("BTCUSD",1060),"60-second boundary");
+ Check(!BusGateAllows("BTCUSD",1061),"read cannot refresh stale producer stamp");
+ Check(!BusGateAllows("BTCUSD",994),"future stamp rejected");
+ Check(BusGateAllows("BTCUSD",995),"five-second future tolerance");
+ values["Gate_BTCUSD"]=0;
+ Check(!BusGateAllows("BTCUSD",1000),"explicit veto");
+ values["Gate_BTCUSD"]=1; values["Gate_BTCUSD_updated"]=double.NaN;
+ Check(!BusGateAllows("BTCUSD",1000),"invalid stamp");
+ values["Gate_BTCUSD_updated"]=1000; changeDuringRead=true;
+ Check(!BusGateAllows("BTCUSD",1000),"changed snapshot rejected");
+ return 10;
+}
+'@
+Add-Type -TypeDefinition ('public static class BusGateReader {'+$gate+$gatetests+'}')
+$gateCount=[BusGateReader]::Run()
+Write-Output "PASS: $gateCount explicit gate timestamp cases (actual consumer gate code)."

@@ -1,4 +1,72 @@
-# ManualSLTP cash-risk manager — reviewed v2.01
+# ManualSLTP cash-risk manager - v2.03
+
+## v2.03 changes
+
+Two changes, both approved before implementation. No price, risk or trailing
+arithmetic was altered.
+
+- **Policy fingerprint hygiene.** `InpPartialPctAtTP1` and `InpTargetExtraCash`
+  are now hashed only when they can affect behaviour: the partial percentage
+  only when `InpEnableTrailAfterTP1=false`, and the extra cash only in target
+  mode 3. Changing either input in a mode where it is ignored no longer pauses
+  a frozen plan. `InpPruneIntervalSec` is housekeeping and is deliberately
+  excluded from the fingerprint.
+- **Orphaned-key pruning.** A new `OnTimer` sweep (default 300 s) deletes
+  `MST2_<login>_<serverfp>_<position_id>_*` keys whose position no longer
+  exists. A ticket absent for one sweep is only a candidate; it must stay absent
+  for a second sweep before deletion, so a transient read failure cannot discard
+  a live plan. Live plans are never touched. This is the first code path that
+  deletes frozen state; previously keys accumulated indefinitely.
+
+**Fingerprint migration.** Because the hash formula changed, a plan frozen by
+v2.02 would otherwise pause. `LegacyPolicyHash()` reproduces the v2.02 formula
+exactly, and a plan whose stored `POLICY` equals it adopts the new hash in place
+with frozen prices retained, logging `policy fingerprint migrated to v2.03`.
+A plan matching neither hash still pauses as before. This is a one-time
+transition; the legacy path can be removed once no v2.02 plans remain.
+
+**Not changed, despite being requested:** no breakeven floor was added (the
+trail can still sit below entry on a sell until price moves 1.5 x ATR), and the
+account lock remains account-wide. Seven separate charts are therefore still
+unsupported; multi-symbol operation is one instance with
+`InpOnlyCurrentSymbol=false`.
+
+## Default SET profile: runner
+
+For other symbols, load `presets/MST2_RUNNER_ALL_SYMBOLS_DEMO_ENABLED.set`
+on the one existing manager instance. It changes OnlyCurrentSymbol to false;
+the runner's risk, cost and trailing inputs are otherwise identical to the
+demo-enabled runner profile. An ALL_SYMBOLS_PREVIEW alternative remains disarmed.
+This scope includes ALL manual-magic-0 symbols, not a seven-symbol whitelist.
+Keep just one manager instance per account. Each managed symbol gets its own
+ATR handle, using the manager chart timeframe (M15 chart = M15 ATR for all).
+Risk remains USD10 per position. Commission is still the common estimated
+USD6/lot round turn; symbol-specific broker fees were not verified. A scope-only
+change is excluded from the policy fingerprint and does not itself rebase plans;
+already mismatched plans stay paused. Writing the preset does not activate it.
+
+`ManualSLTP_1R_PlusCost_Trail_v2.set` is now demo-enabled WHEN LOADED:
+DryRun=false, EnableManagement=true, AdoptExisting=true, TargetMode=1,
+EnableTrailAfterTP1=true. It uses USD10 risk per position, estimated USD6/lot
+round-turn commission, a USD1.50 spread overlay cap, two-quote confirmation,
+0% partial closing, and 1.5 x closed ATR(14) on the chart timeframe.
+TargetExtraCash is ignored in mode 1: this is cost-adjusted virtual TP1,
+not the separate hard 1R + USD2 mode.
+
+The same profile is `presets/MST2_RUNNER_DEMO_ENABLED.set`.
+`MST2_RUNNER_PREVIEW.set` and the three symbol PREVIEW presets use the same
+runner rules but keep DryRun=true and EnableManagement=false. The separate
+`MST2_1R_PLUS_2USD_PREVIEW.set` retains hard mode 3 with trailing off.
+All these current presets use cash spread-cap inputs; the obsolete point-cap
+input is removed. Original files are retained in a verified preset-backup ZIP.
+
+Use EA Properties > Inputs > Load to select the default SET. Writing the file
+does not change the attached EA. Source-coded input defaults still start in
+preview/hard-TP mode until a SET is loaded. A SET does not change chart timeframe:
+M15 uses M15 ATR; attach to H4 for H4 ATR. Existing frozen plans with a different
+policy pause rather than automatically migrating to runner mode; adoption does
+not erase or reset those plans. No live position was changed by this preset edit.
+
 
 Based on the supplied v2.00 cash-risk/TP1/trailing manager. Original code is
 preserved verbatim as `supplied_v2.00.mq5.txt`. This is a separate tool, not an
@@ -29,7 +97,7 @@ The canonical source and its current-running mirror now both contain v2.02.
 The separately named ManualSLTP_v202_HardTP folder is an older staged snapshot
 with a different source hash; it is not the current validated revision.
 The latest observed attached manager initialized as v2.02 in virtual-runner mode.
-Repository presets remain preview; this documentation update changes no live inputs.
+Named PREVIEW presets remain disarmed; the default SET is demo-enabled only when loaded.
 
 ## Installation and use
 
@@ -45,7 +113,7 @@ It uses the existing `MM131_LOCK_<login>` account lock. One manual manager per
 account is allowed; multi-symbol operation is available from one chart with
 InpOnlyCurrentSymbol=false. Calls are driven by the host chart's ticks.
 
-Default state is **PREVIEW**: InpDryRun=true, InpEnableManagement=false.
+Code defaults before loading a SET are **PREVIEW**: InpDryRun=true, InpEnableManagement=false.
 No trade requests, plan writes, TP1 latches, or partial closes occur in preview.
 The account-lock variable and status label are the only preview bookkeeping.
 Preview does not simulate orders or calculate/display per-position risk.
@@ -106,8 +174,9 @@ or backtest-validated symbol configurations.
   are not automatically retried. A crash after its marker may omit the partial;
   this at-most-once attempt policy does not promise exactly-once execution.
 - State keys use server fingerprint + login + stable position identifier.
-  Frozen state is retained after closure and is not automatically deleted. This
-  avoids deleting another position's state but means old keys accumulate.
+  Frozen state is retained after closure; a periodic sweep deletes keys for
+  positions that have been absent for two consecutive sweeps. This avoids
+  deleting another position's state while bounding accumulation.
 
 ## Legacy cost-rule and optional runner semantics
 
@@ -146,18 +215,20 @@ Test-MST2Policy.ps1 executes the shared production arithmetic expressions in
 broker clearance boundaries, stop ratchets, duplicate-quote confirmation, and
 cash-denominated spread-cap equivalence across differing tick economics.
 This is an arithmetic harness, not an MQL5 runtime or order-execution test.
+The v2.03 changes are fingerprint and housekeeping logic; they are not covered
+by this harness, which exercises only the shared `MST2_Policy.mqh` arithmetic.
 
 The new EX5 and sources are copied to a separate terminal staging folder and checked for byte identity.
 
-Current-source native fixture validation is complete: **22/22 cases, 0 failed
-assertions, 2,178,823 checks**, all on 100% real ticks. The results span three
+Current-source native fixture validation is complete: **23/23 cases, 0 failed
+assertions, 2,309,551 checks**, all on 100% real ticks. The results span two
 run shards whose manager and policy-header hashes match this source.
 [Current validation and evidence index](../../backtests/manual-manager-validation/CURRENT_VALIDATION.md).
 The earlier 20-case core and 12-case scalper-context runs remain historical
 evidence for their own frozen source revisions.
 Covered: BUY/SELL initial protection and hard 1R + USD2 broker TP (verified
-against the broker deal ledger), virtual TP1 latch, M5 trailing and partial
-close, preview/disabled/foreign-magic/pre-existing exclusion, adoption,
+against the broker deal ledger), virtual TP1 latch, M5 and M15 trailing and
+partial close, preview/disabled/foreign-magic/pre-existing exclusion, adoption,
 account-lock and incompatible-mode rejection, calculation-failure fail-closed
 and the 1R-only existing-SL fallback, stale-quote blocking, reinitialization
 state retention, and 250 ms execution delay. Fixture entries exercise
@@ -166,8 +237,13 @@ profitable strategy.
 
 Not covered: live chart attachment, real broker execution, power-loss or
 terminal-crash recovery, and any profitability or out-of-sample performance
-test. On demo, still verify partial minimum volume/rejection, policy mismatch,
-and state recovery before relying on it.
+test. **Multi-symbol scope is not backtest-verifiable.** The MT5 Strategy Tester
+generates ticks only for the chart symbol; any other symbol returns a stale
+placeholder tick, which the manager's `InpMaxQuoteAgeSec` guard correctly
+refuses. `InpOnlyCurrentSymbol=false` therefore cannot be exercised in a
+single-symbol tester run, and no case claims to validate it. On demo, still
+verify partial minimum volume/rejection, policy mismatch, multi-symbol
+operation, and state recovery before relying on it.
 
 Reference behavior checked against
 [PositionModify](https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradepositionmodify)

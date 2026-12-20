@@ -1,0 +1,40 @@
+{
+  "version": "1.25",
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "reclaim_cases_passed": 14,
+  "complete_scanner_presets": 2,
+  "inputs_per_preset": 52,
+  "canonical_source_and_helper_match": true,
+  "sha256": {
+    "Scalp_MultiSymbol_Scanner.mq5": "18b5542a064e9bdcd9950742bae61e53ab522c4e9bbd63ba698905d1a3b308aa",
+    "Scalp_MultiSymbol_Scanner.ex5": "8d51f4760b9d9f61cc07194e8683d5f358aa80dbe7ef032fbd1a0114ef778f96",
+    "Scalp_Scanner_Reclaim.mqh": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
+  },
+  "ea_auto_trading": false,
+  "all_registry_rows_shadow": true,
+  "terminal_deployed": false,
+  "binary_compiled_from_canonical_source": true,
+  "signal_bus_regression_cases": {
+    "scanner": 14,
+    "h4_adapter": 16,
+    "registry": 12,
+    "gate_timestamps": 10,
+    "python_tests": 4
+  },
+  "btc_h4rcl_enabled": false,
+  "native_demo_injection_tested": false,
+  "signal_bus_compile_errors": 0,
+  "signal_bus_compile_warnings": 0,
+  "signal_bus_source_sha256": {
+    "ea\\families_v1\\H4RangeReclaim_v1_00_SignalBus.mq5": "fd1d781d1461829056a9d2d7e545e88fc75576293bf321b5396bd6b60a53829e",
+    "ea\\Scalp_AutoEntry_100USD\\Scalp_AutoEntry_100USD_EA.mq5": "41ba9c8f1d8c03e944b46be47654cc6487b8154f97ae0bb58c2a49fcafb7d89e"
+  },
+  "native_tester_bus_probe": {
+    "passed": true,
+    "cases": 15,
+    "result": "backtests\\scalp-autotentry\\bus-native-probe-20261220T150734727763Z\\RESULT.json",
+    "two_chart_or_os_crash_tested": false,
+    "real_strategy_detection_tested": false
+  }
+}

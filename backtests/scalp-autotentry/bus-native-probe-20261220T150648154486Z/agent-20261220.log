@@ -1,0 +1,95 @@
+CS	0	21:37:00.289	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	21:37:00.289	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 50 / 234 Gb disk, UAC, GMT+6
+CS	0	21:37:00.289	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	21:37:00.292	Startup	cloud network mode is off
+CS	0	21:37:00.292	Startup	initialization finished
+CS	0	21:37:00.320	127.0.0.1	login (build 6410)
+CS	0	21:37:00.339	Network	38288 bytes of account info loaded
+CS	0	21:37:00.339	Network	1478 bytes of tester parameters loaded
+CS	0	21:37:00.339	Network	29892 bytes of input parameters loaded
+CS	0	21:37:00.342	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	21:37:00.342	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 103714 bytes loaded
+CS	0	21:37:00.344	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	21:37:00.344	Tester	successfully initialized
+CS	0	21:37:00.344	Network	112 Kb of total initialization data received
+CS	0	21:37:00.344	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	21:37:00.350	Symbols	BTCUSD: symbol to be synchronized
+CS	0	21:37:00.350	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	21:37:00.612	History	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.259
+CS	0	21:37:00.612	History	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	21:37:00.613	Ticks	BTCUSD: ticks synchronization started
+CS	0	21:37:03.652	Ticks	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:03.047
+CS	0	21:37:03.652	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	21:37:03.710	History	BTCUSD,M5: history cache allocated for 171059 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CS	0	21:37:03.710	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	21:37:03.771	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	21:37:03.771	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	21:37:03.771	Tester	  InpSymbol=BTCUSD
+CS	0	21:37:03.771	Tester	  InpSourceTag=BTC_H4RCL
+CS	0	21:37:03.771	Tester	  InpStrategyId=H4_RCL
+CS	0	21:37:03.771	Tester	  InpValiditySec=90
+CS	0	21:37:03.771	Tester	  InpHeartbeatTimerSec=10
+CS	0	21:37:03.771	Tester	  InpAutoDstNY=false
+CS	0	21:37:03.771	Tester	  InpNYServerShift=-7
+CS	0	21:37:03.771	Tester	  InpATRBuffer=0.3
+CS	0	21:37:03.771	Tester	  InpMaxQuoteAgeSec=120
+CS	0	21:37:03.771	Tester	  InpUseProducerRegistry=true
+CS	0	21:37:03.771	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	21:37:03.771	Tester	  InpUseExternalGate=false
+CS	0	21:37:03.771	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	21:37:03.771	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	21:37:03.771	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	21:37:03.771	Tester	  InpCsvCommonFolder=false
+CS	0	21:37:03.771	Tester	  InpCsvPollSec=2
+CS	0	21:37:03.771	Tester	  InpSymbolFilter=
+CS	0	21:37:03.771	Tester	  InpStrategyFilter=
+CS	0	21:37:03.771	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	21:37:03.771	Tester	  InpMinScore=70
+CS	0	21:37:03.771	Tester	  InpMaxSignalAgeSec=0
+CS	0	21:37:03.771	Tester	  InpFunnelLogCsv=true
+CS	0	21:37:03.771	Tester	  InpMaxSignalRetries=3
+CS	0	21:37:03.771	Tester	  InpRetryMaxAgeSec=90
+CS	0	21:37:03.771	Tester	  InpWatermarkFutureTolSec=60
+CS	0	21:37:03.771	Tester	  InpFunnelTestOnInit=false
+CS	0	21:37:03.771	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	21:37:03.771	Tester	  InpAccountBaselineUsd=100.0
+CS	0	21:37:03.771	Tester	  InpRiskPercent=0.5
+CS	0	21:37:03.771	Tester	  InpMaxMarginPct=30.0
+CS	0	21:37:03.771	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	21:37:03.771	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	21:37:03.771	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	21:37:03.771	Tester	  InpMaxDailyTrades=4
+CS	0	21:37:03.771	Tester	  InpDailyLossEaOnly=true
+CS	0	21:37:03.771	Tester	  === Execution Guards ====
+CS	0	21:37:03.771	Tester	  InpMagicNumber=1144985
+CS	0	21:37:03.771	Tester	  InpSlippagePoints=15
+CS	0	21:37:03.771	Tester	  InpMaxSpreadPoints=0
+CS	0	21:37:03.771	Tester	  InpMaxOpenPositions=2
+CS	0	21:37:03.771	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	21:37:03.771	Tester	  InpCountPendingOrders=true
+CS	0	21:37:03.771	Tester	  === Trade Management (1:1 Partial & Breakeven) ====
+CS	0	21:37:03.771	Tester	  InpEnablePartial1R=true
+CS	0	21:37:03.771	Tester	  InpUsePartialAt1R=false
+CS	0	21:37:03.771	Tester	  InpPartialClosePct=50.0
+CS	0	21:37:03.771	Tester	  InpEnableBreakeven1R=true
+CS	0	21:37:03.771	Tester	  InpBreakevenBufferPts=5
+CS	0	21:37:03.771	Tester	  === Runner ATR Trailing (Post-1:1 BE) ====
+CS	0	21:37:03.771	Tester	  InpEnableRunnerAtrTrail=true
+CS	0	21:37:03.771	Tester	  InpClearTpOnTrailArm=false
+CS	0	21:37:03.771	Tester	  InpTrailAtrPeriod=14
+CS	0	21:37:03.771	Tester	  InpTrailAtrMult=1.25
+CS	0	21:37:03.771	Tester	  InpTrailStepPoints=5
+CS	0	21:37:03.771	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	21:37:03.771	Tester	  InpTrailMinDeltaTicks=5
+CS	0	21:37:03.771	Tester	  InpAutoSymbolProfile=true
+CS	0	21:37:03.778	Tester	final balance 10000.00 USD
+CS	0	21:37:03.803	Tester	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:03.322. Test passed in 0:00:00.160.
+CS	0	21:37:03.803	Tester	BTCUSD,M5: total time from login to stop testing 0:00:03.482 (including 0:00:03.322 for history data synchronization)
+CS	0	21:37:03.803	Tester	88 Mb memory used including 9 Mb of history data, 0 Mb of tick data
+CS	0	21:37:03.803	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150648154486Z\Tester\Agent-127.0.0.1-3000\logs\20261220.log" written
+CS	0	21:37:03.803	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	21:37:03.837	127.0.0.1	tester forced to close
+CS	0	21:37:03.837	127.0.0.1	prepare for shutdown
+CS	0	21:37:03.837	127.0.0.1	stop immediately
+CS	0	21:37:03.837	127.0.0.1	shutdown finished
+CS	0	21:37:04.125	Server	MetaTester 5 stopped

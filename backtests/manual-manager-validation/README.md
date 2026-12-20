@@ -4,9 +4,9 @@ This folder contains isolated native MT5 Strategy Tester fixture tests of the
 manual manager. Fixture entries exercise management; they are not trade signals
 and their P/L is not evidence of a profitable strategy.
 
-The current source's complete result is [22/22 cases, zero failures](CURRENT_VALIDATION.md),
-with 2,178,823 checks. It combines successful results from three resumed runs;
-all three frozen manager/policy source hashes match the current canonical files.
+The current source's complete result is [23/23 cases, zero failures](CURRENT_VALIDATION.md),
+with 2,309,551 checks. It combines successful results from two resumed runs;
+both frozen manager/policy source hashes match the current canonical files.
 
 Historical complete suites remain expanded:
 [20261219T163142088541Z](20261219T163142088541Z/README.md) (earlier core, 20 cases) and
@@ -21,9 +21,16 @@ manual-magic-0 only, so it does not manage the scalper's magic-1144985 positions
 the fixtures stand in for manual positions on those symbols.
 
 The historical suites include the earlier v2.01 and v2.02 snapshots. The current
-22-case suite contains only the current v2.02 revision. Production source is included by the wrapper without changing
+23-case suite contains only the current v2.02 revision. Production source is included by the wrapper without changing
 its entry, stop, target, or trailing functions. Tester-only hooks inject calculation
 errors and stale quotes. The wrapper refuses to run outside Strategy Tester.
+
+**Multi-symbol scope is not backtest-verifiable.** The MT5 Strategy Tester
+generates ticks only for the chart symbol; any other symbol returns a stale
+placeholder tick, which the manager's `InpMaxQuoteAgeSec` guard correctly
+refuses. `InpOnlyCurrentSymbol=false` therefore cannot be exercised in a
+single-symbol tester run, and no case claims to validate it. Verify multi-symbol
+operation on demo instead.
 
 The `v201` variant has been retired. The `ea/current running EA` mirror is now a
 synced copy of the canonical `manual_trade_manager` source (both report
@@ -51,9 +58,12 @@ retain those artifacts and resume the missing cases in fresh per-case runtimes:
 
 ```powershell
 python tools/validate_manual_manager.py --only <missing,case,names>
-python tools/resume_manual_validation.py backtests/manual-manager-validation/<run-folder>
-python tools/summarize_manual_validation.py backtests/manual-manager-validation/<run-folder>
+python tools/consolidate_manual_validation.py backtests/manual-manager-validation/<shard-a> backtests/manual-manager-validation/<shard-b>
 ```
+
+`consolidate_manual_validation.py` selects only successful per-case results,
+requires every manifest case exactly once, and refuses to publish a partial
+index. It rewrites `CURRENT_VALIDATION.md` and `CURRENT_VALIDATION.json`.
 
 The case runtime contains private copied account configuration outside the project.
 Those files are never exported to the backtest evidence or version control.

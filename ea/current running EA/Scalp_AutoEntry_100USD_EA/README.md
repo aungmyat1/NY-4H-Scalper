@@ -1,5 +1,11 @@
 # Current backtest EA
 
+Signal Bus v2 rollout uses the [canonical bus EA and instructions](../../Scalp_AutoEntry_100USD/SIGNAL_BUS.md).
+This collected EA has its own optional `TradeMgmt_Core.mqh` ladder and still uses the legacy signal reader;
+it has deliberately not been overwritten with the canonical bus variant. Its collected binary and
+manifest do not certify the bus build. Use the canonical bus binary, matching registry and disarmed
+shadow preset together for demo validation. BTC_H4RCL remains disabled in that registry.
+
 Collected on 2026-12-19 from the terminal selected by this workspace.
 The saved terminal.ini Tester selection is Scalp_AutoEntry_100USD_EA,
 XAUUSD-VIP, M5. Live tester state was not inspected.

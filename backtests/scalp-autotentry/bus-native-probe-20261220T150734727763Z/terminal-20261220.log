@@ -1,0 +1,43 @@
+KQ	0	21:37:44.351	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\MQL5 folder
+PG	0	21:37:44.351	Terminal	453 files updated
+HM	0	21:37:44.555	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\probe.ini"
+IF	0	21:37:44.911	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+JS	0	21:37:44.911	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 50 / 234 Gb disk, UAC, GMT+6
+NO	0	21:37:44.911	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z
+FN	0	21:37:44.911	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\probe.ini
+DQ	3	21:37:44.914	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+DO	3	21:37:44.914	Compiler	Please update your MetaEditor to the latest version
+QI	0	21:37:47.424	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+NK	0	21:37:47.859	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+KD	0	21:37:47.859	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.20 17:06:57
+LG	0	21:37:48.466	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+EH	0	21:37:48.466	Network	'1144985': trading has been enabled, demo account - hedging mode
+KM	0	21:37:48.466	Network	'1144985': balance management has been disabled - demo account
+KM	0	21:37:48.807	Tester	automatic testing started
+GP	0	21:37:48.924	Network	'1144985': scanning network for access points
+KE	0	21:37:49.139	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+DJ	0	21:37:49.240	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.438
+RO	0	21:37:58.709	Tester	last test passed with result "successfully finished" in 0:00:00.118
+RP	0	21:38:00.326	Terminal	exit with code 0
+GJ	0	21:38:00.331	Network	'1144985': disconnected from VTMarkets-Demo
+PO	0	21:38:00.548	Terminal	stopped with 0
+QN	0	21:38:00.656	Terminal	shutdown with 0
+RG	0	21:38:02.492	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\probe_retry.ini"
+RO	0	21:38:02.517	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+CK	0	21:38:02.518	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 50 / 234 Gb disk, UAC, GMT+6
+PF	0	21:38:02.518	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z
+EF	0	21:38:02.518	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\probe_retry.ini
+RI	3	21:38:02.519	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+RG	3	21:38:02.519	Compiler	Please update your MetaEditor to the latest version
+GQ	0	21:38:04.534	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+CS	0	21:38:05.105	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+FL	0	21:38:05.105	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.20 17:07:47
+GO	0	21:38:05.519	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+RP	0	21:38:05.519	Network	'1144985': trading has been enabled, demo account - hedging mode
+HE	0	21:38:05.519	Network	'1144985': balance management has been disabled - demo account
+ME	0	21:38:05.933	Tester	automatic testing started
+QF	0	21:38:08.558	Tester	last test passed with result "successfully finished" in 0:00:00.438
+DH	0	21:38:10.112	Terminal	exit with code 0
+GR	0	21:38:10.116	Network	'1144985': disconnected from VTMarkets-Demo
+KF	0	21:38:10.227	Terminal	stopped with 0
+JF	0	21:38:10.333	Terminal	shutdown with 0

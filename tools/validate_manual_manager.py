@@ -112,6 +112,10 @@ bool ManagerOrderCalcProfit(ENUM_ORDER_TYPE type,const string symbol,double volu
         # cash-capped. Asserts the realised overlay cash never exceeds the cap.
         ('v202_spread_cap_mode1', 'v202', {'InpTargetMode': 1, 'InpMaxSpreadCashForTP': 1.50, 'TestSpreadCapCash': 1.50, 'TestMaxPositions': 3, '__period': 'M5'}),
         ('v202_spread_cap_mode1_gold', 'v202', {'InpTargetMode': 1, 'InpMaxSpreadCashForTP': 1.50, 'InpSymbolSpreadCapMap': 'XAUUSD-VIP:2.50', 'TestSpreadCapCash': 2.50, 'TestMaxPositions': 3, '__symbol': 'XAUUSD-VIP', '__period': 'M5', '__from': '2026.12.11', '__to': '2026.12.12'}),
+        # M15 coverage: the live manager chart is BTCUSD M15, so the ATR(14) series
+        # that actually feeds the trail distance must be exercised on M15, not only
+        # on the H4 and M5 cases above.
+        ('v202_runner_m15', 'v202', {'InpTargetMode': 1, 'InpEnableTrailAfterTP1': True, 'TestRequireLatch': True, 'TestRequireTrail': True, '__period': 'M15'}),
     ]
     # Scalper-context cases: same manager, but on the symbols and M5 timeframe the
     # Scalp_AutoEntry scalper actually trades. Fixture entries remain test-only.

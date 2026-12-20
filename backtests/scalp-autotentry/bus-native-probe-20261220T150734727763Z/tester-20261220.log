@@ -1,0 +1,253 @@
+RL	0	21:37:45.987	Tester	Cloud servers switched off
+FP	0	21:37:48.555	Tester	Local network farm switched off
+LE	0	21:37:48.555	Tester	"BusProbe\BusNativeProbe.ex5" X64
+MP	0	21:37:49.024	Tester	BTCUSD: history check started
+EK	0	21:37:49.139	Tester	BTCUSD: preliminary downloading of M1 history started
+HS	0	21:37:49.240	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.438
+MS	0	21:37:49.699	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+RN	0	21:37:49.699	Tester	BTCUSD: preliminary downloading of history ticks completed
+IF	0	21:37:49.699	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+OM	0	21:37:49.699	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+DM	0	21:37:49.699	Tester	BTCUSD: preliminary downloading of history ticks completed
+GH	0	21:37:49.699	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+GP	0	21:37:49.904	Core 01	agent process started on 127.0.0.1:3000
+LF	0	21:37:49.904	Core 01	connecting to 127.0.0.1:3000
+LQ	0	21:37:50.937	Core 01	connected
+DH	0	21:37:50.956	Core 01	authorized (agent build 6410)
+NS	0	21:37:50.968	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00
+HR	0	21:37:50.978	Core 01	common synchronization completed
+KJ	0	21:37:51.189	Core 01	BTCUSD: history for 2025 year synchronized
+FQ	0	21:37:51.189	Core 01	BTCUSD: history synchronization completed [5702 Kb]
+OG	0	21:37:51.189	Core 01	BTCUSD: 5.57 Mb of history processed in 0:00:00.203
+DP	0	21:37:53.319	Core 01	BTCUSD: ticks synchronization started
+LO	0	21:37:57.344	Core 01	BTCUSD: ticks downloading completed
+JR	0	21:37:57.352	Core 01	BTCUSD: ticks synchronization completed [3195 Kb]
+JL	0	21:37:57.491	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DF	0	21:37:57.491	Core 01	cloud network mode is off
+CR	0	21:37:57.491	Core 01	initialization finished
+RO	0	21:37:57.491	Core 01	login (build 6410)
+PD	0	21:37:57.491	Core 01	38288 bytes of account info loaded
+IP	0	21:37:57.491	Core 01	1478 bytes of tester parameters loaded
+RD	0	21:37:57.491	Core 01	29892 bytes of input parameters loaded
+DQ	0	21:37:57.491	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+KI	0	21:37:57.491	Core 01	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 103424 bytes loaded
+OE	0	21:37:57.491	Core 01	initial deposit 10000.00 USD, leverage 1:500
+FP	0	21:37:57.491	Core 01	successfully initialized
+DE	0	21:37:57.491	Core 01	112 Kb of total initialization data received
+JR	0	21:37:57.491	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+FH	0	21:37:57.491	Core 01	BTCUSD: symbol to be synchronized
+DL	0	21:37:57.491	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+FE	0	21:37:57.491	Core 01	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.315
+FF	0	21:37:57.491	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+MR	0	21:37:57.491	Core 01	BTCUSD: ticks synchronization started
+NI	0	21:37:57.491	Core 01	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:06.078
+CH	0	21:37:57.491	Core 01	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+NM	0	21:37:57.491	Core 01	BTCUSD,M5: history cache allocated for 171059 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+MN	0	21:37:57.491	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+NE	0	21:37:57.491	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CH	0	21:37:57.491	Core 01	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+PH	0	21:37:57.491	Core 01	  InpSymbol=BTCUSD
+GP	0	21:37:57.491	Core 01	  InpSourceTag=BTC_H4RCL
+CI	0	21:37:57.491	Core 01	  InpStrategyId=H4_RCL
+MG	0	21:37:57.491	Core 01	  InpValiditySec=90
+PO	0	21:37:57.491	Core 01	  InpHeartbeatTimerSec=10
+MJ	0	21:37:57.491	Core 01	  InpAutoDstNY=false
+GR	0	21:37:57.491	Core 01	  InpNYServerShift=-7
+CJ	0	21:37:57.491	Core 01	  InpATRBuffer=0.3
+HJ	0	21:37:57.491	Core 01	  InpMaxQuoteAgeSec=120
+CN	0	21:37:57.491	Core 01	  InpUseProducerRegistry=true
+LK	0	21:37:57.491	Core 01	  InpProducerRegistry=Signal_Producers.csv
+QQ	0	21:37:57.491	Core 01	  InpUseExternalGate=false
+JG	0	21:37:57.491	Core 01	  InpHeartbeatMaxAgeSec=120
+JR	0	21:37:57.491	Core 01	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+EG	0	21:37:57.491	Core 01	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+OQ	0	21:37:57.491	Core 01	  InpCsvCommonFolder=false
+QD	0	21:37:57.491	Core 01	  InpCsvPollSec=2
+CO	0	21:37:57.491	Core 01	  InpSymbolFilter=
+DP	0	21:37:57.491	Core 01	  InpStrategyFilter=
+MK	0	21:37:57.491	Core 01	  InpAllowedStatus=PRIME,GOOD
+PR	0	21:37:57.491	Core 01	  InpMinScore=70
+OK	0	21:37:57.491	Core 01	  InpMaxSignalAgeSec=0
+EL	0	21:37:57.491	Core 01	  InpFunnelLogCsv=true
+RQ	0	21:37:57.491	Core 01	  InpMaxSignalRetries=3
+DJ	0	21:37:57.491	Core 01	  InpRetryMaxAgeSec=90
+RS	0	21:37:57.491	Core 01	  InpWatermarkFutureTolSec=60
+IJ	0	21:37:57.491	Core 01	  InpFunnelTestOnInit=false
+KQ	0	21:37:57.491	Core 01	  === Account & Risk (baseline $100 @ 1:100) ====
+FE	0	21:37:57.491	Core 01	  InpAccountBaselineUsd=100.0
+DR	0	21:37:57.491	Core 01	  InpRiskPercent=0.5
+ER	0	21:37:57.491	Core 01	  InpMaxMarginPct=30.0
+KH	0	21:37:57.491	Core 01	  InpMaxMinLotRiskPct=5.0
+HQ	0	21:37:57.491	Core 01	  InpStrictMaxRiskUsd=1.0
+NI	0	21:37:57.491	Core 01	  InpMaxDailyLossUsd=3.0
+QO	0	21:37:57.491	Core 01	  InpMaxDailyTrades=4
+ON	0	21:37:57.491	Core 01	  InpDailyLossEaOnly=true
+HI	0	21:37:57.491	Core 01	  === Execution Guards ====
+QN	0	21:37:57.491	Core 01	  InpMagicNumber=1144985
+QE	0	21:37:57.491	Core 01	  InpSlippagePoints=15
+IR	0	21:37:57.491	Core 01	  InpMaxSpreadPoints=0
+CG	0	21:37:57.491	Core 01	  InpMaxOpenPositions=2
+OD	0	21:37:57.491	Core 01	  InpMaxPositionsPerSymbol=1
+HP	0	21:37:57.491	Core 01	  InpCountPendingOrders=true
+LJ	0	21:37:57.491	Core 01	  === Trade Management (1:1 Partial & Breakeven) ====
+JP	0	21:37:57.491	Core 01	  InpEnablePartial1R=true
+PH	0	21:37:57.491	Core 01	  InpUsePartialAt1R=false
+HO	0	21:37:57.491	Core 01	  InpPartialClosePct=50.0
+DE	0	21:37:57.491	Core 01	  InpEnableBreakeven1R=true
+DO	0	21:37:57.491	Core 01	  InpBreakevenBufferPts=5
+DD	0	21:37:57.491	Core 01	  === Runner ATR Trailing (Post-1:1 BE) ====
+KO	0	21:37:57.491	Core 01	  InpEnableRunnerAtrTrail=true
+NE	0	21:37:57.491	Core 01	  InpClearTpOnTrailArm=false
+FK	0	21:37:57.491	Core 01	  InpTrailAtrPeriod=14
+RP	0	21:37:57.491	Core 01	  InpTrailAtrMult=1.25
+GE	0	21:37:57.491	Core 01	  InpTrailStepPoints=5
+GL	0	21:37:57.491	Core 01	  InpTrailMinDeltaAtr=0.25
+PE	0	21:37:57.491	Core 01	  InpTrailMinDeltaTicks=5
+CD	0	21:37:57.491	Core 01	  InpAutoSymbolProfile=true
+NQ	0	21:37:57.491	Core 01	final balance 10000.00 USD
+RG	0	21:37:57.491	Core 01	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:06.419. Test passed in 0:00:00.118.
+GF	0	21:37:57.491	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:06.537 (including 0:00:06.419 for history data synchronization)
+GP	0	21:37:57.491	Core 01	88 Mb memory used including 9 Mb of history data, 0 Mb of tick data
+LG	0	21:37:57.491	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\Tester\Agent-127.0.0.1-3000\logs\20261220.log" written
+IS	0	21:37:57.518	Tester	automatic testing finished
+NM	0	21:37:57.519	Core 01	connection closed
+NK	0	21:38:03.445	Tester	Local network farm switched off
+NP	0	21:38:03.445	Tester	Cloud servers switched off
+FH	0	21:38:05.597	Tester	"BusProbe\BusNativeProbe.ex5" X64
+IO	0	21:38:06.149	Tester	BTCUSD: history check started
+ED	0	21:38:06.289	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+NR	0	21:38:06.290	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+QO	0	21:38:06.290	Tester	BTCUSD: preliminary downloading of history ticks completed
+JI	0	21:38:06.290	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+PL	0	21:38:06.290	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+CM	0	21:38:06.290	Tester	BTCUSD: preliminary downloading of history ticks completed
+HK	0	21:38:06.290	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+JQ	0	21:38:06.299	Core 01	agent process started on 127.0.0.1:3000
+MF	0	21:38:06.299	Core 01	connecting to 127.0.0.1:3000
+KQ	0	21:38:06.811	Core 01	connected
+DI	0	21:38:06.824	Core 01	authorized (agent build 6410)
+JS	0	21:38:06.825	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00
+QM	0	21:38:06.832	Core 01	common synchronization completed
+DJ	0	21:38:06.840	Core 01	BTCUSD: history for 2025 year synchronized
+OM	0	21:38:06.897	Core 01	BTCUSD: history for 2026 year synchronized
+EH	0	21:38:06.897	Core 01	BTCUSD: history synchronization completed [5128 Kb]
+NN	0	21:38:06.898	Core 01	BTCUSD: 5.01 Mb of history processed in 0:00:00.063
+RN	0	21:38:06.959	Core 01	BTCUSD: ticks synchronized already [43 bytes]
+JG	0	21:38:07.390	Core 01	MetaTester 5 started on 127.0.0.1:3000
+LM	0	21:38:07.390	Core 01	cloud network mode is off
+KK	0	21:38:07.390	Core 01	initialization finished
+JF	0	21:38:07.390	Core 01	login (build 6410)
+PM	0	21:38:07.390	Core 01	38288 bytes of account info loaded
+QI	0	21:38:07.390	Core 01	1478 bytes of tester parameters loaded
+RM	0	21:38:07.390	Core 01	29892 bytes of input parameters loaded
+LH	0	21:38:07.390	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+CP	0	21:38:07.390	Core 01	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 103424 bytes loaded
+OM	0	21:38:07.390	Core 01	initial deposit 10000.00 USD, leverage 1:500
+FH	0	21:38:07.390	Core 01	successfully initialized
+DL	0	21:38:07.390	Core 01	112 Kb of total initialization data received
+JE	0	21:38:07.390	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+NO	0	21:38:07.390	Core 01	BTCUSD: symbol to be synchronized
+DK	0	21:38:07.390	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+IL	0	21:38:07.390	Core 01	BTCUSD: load 5.01 Mb of history data to synchronize in 0:00:00.119
+CO	0	21:38:07.390	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+EI	0	21:38:07.390	Core 01	BTCUSD: ticks synchronization started
+PN	0	21:38:07.390	Core 01	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:00.000
+QQ	0	21:38:07.390	Core 01	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+LD	0	21:38:07.390	Core 01	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+KG	0	21:38:07.390	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+HJ	0	21:38:07.390	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+QQ	0	21:38:07.390	Core 01	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+FS	0	21:38:07.390	Core 01	  InpSymbol=BTCUSD
+MI	0	21:38:07.390	Core 01	  InpSourceTag=BTC_H4RCL
+QR	0	21:38:07.390	Core 01	  InpStrategyId=H4_RCL
+GH	0	21:38:07.390	Core 01	  InpValiditySec=90
+RD	0	21:38:07.390	Core 01	  InpHeartbeatTimerSec=10
+GS	0	21:38:07.390	Core 01	  InpAutoDstNY=false
+MK	0	21:38:07.390	Core 01	  InpNYServerShift=-7
+MS	0	21:38:07.390	Core 01	  InpATRBuffer=0.3
+JR	0	21:38:07.390	Core 01	  InpMaxQuoteAgeSec=120
+QG	0	21:38:07.390	Core 01	  InpUseProducerRegistry=true
+NL	0	21:38:07.390	Core 01	  InpProducerRegistry=Signal_Producers.csv
+GH	0	21:38:07.390	Core 01	  InpUseExternalGate=false
+HO	0	21:38:07.390	Core 01	  InpHeartbeatMaxAgeSec=120
+LI	0	21:38:07.390	Core 01	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+ON	0	21:38:07.390	Core 01	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+EJ	0	21:38:07.390	Core 01	  InpCsvCommonFolder=false
+CS	0	21:38:07.390	Core 01	  InpCsvPollSec=2
+ED	0	21:38:07.390	Core 01	  InpSymbolFilter=
+NO	0	21:38:07.390	Core 01	  InpStrategyFilter=
+CP	0	21:38:07.390	Core 01	  InpAllowedStatus=PRIME,GOOD
+FK	0	21:38:07.390	Core 01	  InpMinScore=70
+EP	0	21:38:07.390	Core 01	  InpMaxSignalAgeSec=0
+OE	0	21:38:07.390	Core 01	  InpFunnelLogCsv=true
+DH	0	21:38:07.390	Core 01	  InpMaxSignalRetries=3
+NS	0	21:38:07.390	Core 01	  InpRetryMaxAgeSec=90
+PK	0	21:38:07.390	Core 01	  InpWatermarkFutureTolSec=60
+KS	0	21:38:07.390	Core 01	  InpFunnelTestOnInit=false
+MI	0	21:38:07.390	Core 01	  === Account & Risk (baseline $100 @ 1:100) ====
+PL	0	21:38:07.390	Core 01	  InpAccountBaselineUsd=100.0
+NI	0	21:38:07.390	Core 01	  InpRiskPercent=0.5
+KM	0	21:38:07.390	Core 01	  InpMaxMarginPct=30.0
+MP	0	21:38:07.390	Core 01	  InpMaxMinLotRiskPct=5.0
+NH	0	21:38:07.390	Core 01	  InpStrictMaxRiskUsd=1.0
+DN	0	21:38:07.390	Core 01	  InpMaxDailyLossUsd=3.0
+GD	0	21:38:07.390	Core 01	  InpMaxDailyTrades=4
+EQ	0	21:38:07.390	Core 01	  InpDailyLossEaOnly=true
+JP	0	21:38:07.390	Core 01	  === Execution Guards ====
+CE	0	21:38:07.390	Core 01	  InpMagicNumber=1144985
+CR	0	21:38:07.390	Core 01	  InpSlippagePoints=15
+KK	0	21:38:07.390	Core 01	  InpMaxSpreadPoints=0
+QN	0	21:38:07.390	Core 01	  InpMaxOpenPositions=2
+IM	0	21:38:07.390	Core 01	  InpMaxPositionsPerSymbol=1
+RK	0	21:38:07.390	Core 01	  InpCountPendingOrders=true
+FS	0	21:38:07.390	Core 01	  === Trade Management (1:1 Partial & Breakeven) ====
+LI	0	21:38:07.390	Core 01	  InpEnablePartial1R=true
+RS	0	21:38:07.390	Core 01	  InpUsePartialAt1R=false
+NF	0	21:38:07.390	Core 01	  InpPartialClosePct=50.0
+NL	0	21:38:07.390	Core 01	  InpEnableBreakeven1R=true
+RD	0	21:38:07.390	Core 01	  InpBreakevenBufferPts=5
+NM	0	21:38:07.390	Core 01	  === Runner ATR Trailing (Post-1:1 BE) ====
+ED	0	21:38:07.390	Core 01	  InpEnableRunnerAtrTrail=true
+LL	0	21:38:07.390	Core 01	  InpClearTpOnTrailArm=false
+DD	0	21:38:07.390	Core 01	  InpTrailAtrPeriod=14
+HK	0	21:38:07.390	Core 01	  InpTrailAtrMult=1.25
+IM	0	21:38:07.390	Core 01	  InpTrailStepPoints=5
+QE	0	21:38:07.390	Core 01	  InpTrailMinDeltaAtr=0.25
+RM	0	21:38:07.390	Core 01	  InpTrailMinDeltaTicks=5
+QK	0	21:38:07.390	Core 01	  InpAutoSymbolProfile=true
+MG	0	21:38:07.390	Core 01	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+KH	0	21:38:07.390	Core 01	BTCUSD,H1: history cache allocated for 16405 bars and contains 16388 bars from 2025.01.01 00:00 to 2026.11.30 23:00
+KD	0	21:38:07.390	Core 01	BTCUSD,H1: 1 bar from 2026.12.01 00:00 added
+RL	0	21:38:07.390	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+FI	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BTC_H4RCL signal-only adapter initialized; registry activation remains separate.
+HJ	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE producer_init PASS 
+MK	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE exclusive_writer_contender PASS 5004
+DQ	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE exclusive_adapter_contender PASS 
+EL	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE clean_bus_sandbox PASS 
+CG	0	21:38:07.390	Core 01	2026.12.01 00:00:00   H4_SIGNAL_PREVIEW 2026.11.30 23:55:00
+CN	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE preview_without_bus_mutation PASS 
+QQ	0	21:38:07.390	Core 01	2026.12.01 00:00:00   H4_SIGNAL_PUBLISHED id=BTCUSD|H4_RCL|1796082900|BUY score=100 entry=59017.54000000 sl=58678.54000000 tp=59695.54000000
+IE	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE production_emit_row PASS 
+DL	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE native_csv_15_unquoted_fields PASS 2;BTCUSD|H4_RCL|1796082900|BUY;2026.12.01 00:00:00;2026.11.30 23:55:00;BTCUSD;M5;H4_RCL;BTC_H4RCL;BUY;PRIME;100;59017.54;58678.54;59695.54;2026.12.01 00:01:30
+CO	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE production_consumer_parser PASS 
+CP	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE writer_reopen_after_deinit PASS 
+EH	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE adapter_reopen_after_deinit PASS 
+EJ	0	21:38:07.390	Core 01	2026.12.01 00:00:00   Scalp_AutoEntry ready | magic=1144985 armed=NO risk=0.50% watermark=none
+HH	0	21:38:07.390	Core 01	2026.12.01 00:00:00   EXIT MODE | partial=OFF(50%) be=ON trail=ON clearTpOnArm=NO minDelta=0.25ATR/5ticks
+LE	0	21:38:07.390	Core 01	2026.12.01 00:00:00   SAFETY: InpAllowAutoTrading=false - signals will be evaluated but no orders sent.
+JD	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE consumer_init_hard_disarmed PASS 
+EL	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_TIME_HEALTH source=BTC_H4RCL server=2026.12.01 00:00:00 local=2026.12.01 00:00:00 last_tick_age_sec=0 heartbeat_age_sec=0
+OH	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE consumer_magic_and_risk_context PASS 
+DD	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE funnel_attribution_disarmed PASS eval_server_time;signal_server_time;source_tag;symbol;strategy;direction;score;status;regime;spread_pct;signal_entry;signal_sl;signal_tp;outcome 2026.12.01 00:00:00;2026.12.01 00:00:00;BTC_H4RCL;;;;0;;;0.00;0.00;0.00;0.00;HEARTBEAT:ALIVE_NO_SIGNAL 2026.12.01 00:00:00;2026.12.01 00:00:00;BTC_H4RCL;BTCUSD;H4_RCL;BUY;100;PRIME;;0.00;59017.54;58678.54;59695.54;GUARD:DISARMED id=BTCUSD|H4_RCL|1796082900|BUY remaining_sec=90 event_age_sec=0 
+ND	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE durable_duplicate_claim_rejected PASS 
+KJ	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE no_orders_or_positions PASS 
+JP	0	21:38:07.390	Core 01	2026.12.01 00:00:00   BUS_NATIVE_PROBE_COMPLETE failures=0
+RQ	3	21:38:07.390	Core 01	2026.12.01 00:00:00   ExpertRemove() function called
+JD	0	21:38:07.390	Core 01	final balance 10000.00 USD
+KS	3	21:38:07.390	Core 01	removed itself on 0% of testing interval
+GE	0	21:38:07.390	Core 01	BTCUSD,M5: 1 ticks, 1 bars generated. Environment synchronized in 0:00:00.129. Test passed in 0:00:00.438 (including ticks preprocessing 0:00:00.015).
+NQ	0	21:38:07.390	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:00.567 (including 0:00:00.129 for history data synchronization)
+GP	0	21:38:07.390	Core 01	243 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+FD	0	21:38:07.390	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\Tester\Agent-127.0.0.1-3000\logs\20261220.log" written
+HN	0	21:38:07.416	Tester	automatic testing finished
+HI	0	21:38:07.416	Core 01	connection closed

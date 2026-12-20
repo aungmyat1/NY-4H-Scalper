@@ -1,0 +1,2 @@
+enabled,source_tag,file_pattern,symbols,allowed_strategies,min_score,producer_version,allowed_status,magic_offset,risk_pct_override,max_spread_sl_pct,shadow
+1,MULTI_7,Signals_MULTI_7_*.csv,EURUSD-VIP;GBPUSD-VIP;USDJPY-VIP;USDCHF-VIP;XAUUSD-VIP;BTCUSD;ETHUSD,TREND_PB;RNG_FADE;NY4H_RECL;BRK_EXP,70,Scalp_MultiSymbol_Scanner_v1.25,PRIME;GOOD,20000,0.25,15,1

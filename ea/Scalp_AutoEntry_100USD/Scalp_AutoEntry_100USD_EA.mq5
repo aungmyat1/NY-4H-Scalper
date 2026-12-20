@@ -12,12 +12,17 @@
 //|                              remaining position                   |
 //+------------------------------------------------------------------+
 #property copyright "AG EdgeLab / Trading Workstation"
-#property version   "1.10"
+#property version   "1.11"
 #property strict
 
 #include <Trade\Trade.mqh>
 
 //--- Signal source: Scalp_MultiSymbol_Scanner CSV (MQL5\Files)
+input bool InpUseProducerRegistry = true;
+input string InpProducerRegistry = "Signal_Producers.csv";
+input bool InpUseExternalGate = false; // Gate_<symbol>=1 plus explicit Gate_<symbol>_updated epoch.
+input int InpHeartbeatMaxAgeSec = 120;
+
 input group "=== Signal Source (Scalp_MultiSymbol_Scanner CSV) ==="
 input string InpCsvBaseName     = "Scalp_Scanner_Signals.csv"; // Base CSV name (matches scanner InpCsvFileName)
 input bool   InpCsvCommonFolder = false;                        // Read from the terminal Common folder instead
@@ -69,6 +74,14 @@ input double InpTrailMinDeltaAtr   = 0.25;    // Min SL improvement as an ATR fr
 input int    InpTrailMinDeltaTicks = 5;       // Min SL improvement in tick sizes (ratchet guard)
 input bool   InpAutoSymbolProfile  = true;    // Auto-scale spread cap, BE buffer and trail step per symbol
 
+ulong g_activeMagic;
+double g_activeRisk;
+double g_spreadLimit = 15.0;
+bool g_producerShadow = true;
+const int BUS_REPLAY_DAYS=14; // Must remain shorter than the maintenance ledger retention (21 days).
+
+datetime BusServerNow()
+  { datetime now=TimeTradeServer(); return now>0?now:TimeCurrent(); }
 CTrade   g_trade;
 
 //--- Daily counters
@@ -85,6 +98,8 @@ datetime g_csvWatermark    = 0;   // last processed server_time (append-only fil
 //+------------------------------------------------------------------+
 struct SignalRow
   {
+   datetime validUntil;
+   string signalId;
    datetime serverTime;
    datetime barTime;
    string   sourceTag;   // which scanner instance produced the row
@@ -209,7 +224,7 @@ double CalcRiskBasedLot(const string sym, const ENUM_ORDER_TYPE orderType,
    if(equity <= 0.0)
       equity = InpAccountBaselineUsd;
 
-   double riskMoney = equity * (InpRiskPercent / 100.0);
+   double riskMoney = equity * (g_activeRisk / 100.0);
    if(riskMoney <= 0.0)
       return 0.0;
 
@@ -236,7 +251,7 @@ double CalcRiskBasedLot(const string sym, const ENUM_ORDER_TYPE orderType,
    //--- Min-lot clamp guard: never let the broker minimum exceed the risk budget
    double minLot      = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
    double minLotRisk  = LossPerLot(sym, orderType, entryPrice, slPrice) * minLot;
-   double maxMinRisk  = equity * (InpMaxMinLotRiskPct / 100.0);
+   double maxMinRisk  = equity * (MathMin(InpMaxMinLotRiskPct, g_activeRisk) / 100.0);
    if(minLotRisk > maxMinRisk)
      {
       PrintFormat("SKIP %s: min-lot %.2f would risk %.2f (%.1f%% of equity) > cap %.1f%%",
@@ -277,7 +292,7 @@ int OwnedPositions(const string sym = "")
       ulong ticket = PositionGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagicNumber)
+      if((ulong)PositionGetInteger(POSITION_MAGIC) != g_activeMagic)
          continue;
       if(StringLen(sym) > 0 && PositionGetString(POSITION_SYMBOL) != sym)
          continue;
@@ -314,7 +329,7 @@ ManagedPosState g_posStates[];
 string GvPrefix(const ulong posId)
   {
    long login = AccountInfoInteger(ACCOUNT_LOGIN);
-   return StringFormat("SA100_%I64d_%I64u_%I64u_", login, InpMagicNumber, posId);
+   return StringFormat("SA100_%I64d_%I64u_%I64u_", login, g_activeMagic, posId);
   }
 
 void SavePosState(const ulong posId, const ManagedPosState &st)
@@ -361,7 +376,7 @@ bool LoadPosState(const ulong posId, const double fallbackEntry, const double fa
 //--- Drop persisted state for tickets that are no longer open.
 void PruneClosedGvStates()
   {
-   string prefix = StringFormat("SA100_%I64d_%I64u_", (long)AccountInfoInteger(ACCOUNT_LOGIN), InpMagicNumber);
+   string prefix = StringFormat("SA100_%I64d_%I64u_", (long)AccountInfoInteger(ACCOUNT_LOGIN), g_activeMagic);
    for(int i = GlobalVariablesTotal() - 1; i >= 0; i--)
      {
       string name = GlobalVariableName(i);
@@ -380,7 +395,7 @@ void PruneClosedGvStates()
          ulong ticket = PositionGetTicket(p);
          if(ticket == 0)
             continue;
-         if((ulong)PositionGetInteger(POSITION_MAGIC) == InpMagicNumber &&
+         if((ulong)PositionGetInteger(POSITION_MAGIC) == g_activeMagic &&
             (ulong)PositionGetInteger(POSITION_IDENTIFIER) == posId)
            {
             stillOpen = true;
@@ -531,7 +546,7 @@ void ReleaseRunnerAtrHandles()
 //|                          buffer, trailArmed latched in GV state  |
 //|   3. runner phase      - closed-M5-bar ATR trail on the full     |
 //|                          remaining position                      |
-//| Applies strictly to positions carrying InpMagicNumber            |
+//| Applies strictly to positions carrying g_activeMagic            |
 //+------------------------------------------------------------------+
 void ManageOpenPositions1R()
   {
@@ -546,7 +561,7 @@ void ManageOpenPositions1R()
       if(ticket == 0 || !PositionSelectByTicket(ticket))
          continue;
 
-      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagicNumber)
+      if((ulong)PositionGetInteger(POSITION_MAGIC) != g_activeMagic)
          continue;
 
       string sym     = PositionGetString(POSITION_SYMBOL);
@@ -580,7 +595,7 @@ void ManageOpenPositions1R()
       if(favMove + 1e-9 < riskDist)
          continue;
 
-      g_trade.SetExpertMagicNumber(InpMagicNumber);
+      g_trade.SetExpertMagicNumber(g_activeMagic);
       g_trade.SetDeviationInPoints(InpSlippagePoints);
       g_trade.SetTypeFillingBySymbol(sym);
 
@@ -781,7 +796,7 @@ int OwnedPendingOrders(const string sym = "")
       ulong ticket = OrderGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)OrderGetInteger(ORDER_MAGIC) != InpMagicNumber)
+      if((ulong)OrderGetInteger(ORDER_MAGIC) != g_activeMagic)
          continue;
       if(StringLen(sym) > 0 && OrderGetString(ORDER_SYMBOL) != sym)
          continue;
@@ -823,7 +838,7 @@ double EaRealizedPnlToday()
       ulong ticket = HistoryDealGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)HistoryDealGetInteger(ticket, DEAL_MAGIC) != InpMagicNumber)
+      if((ulong)HistoryDealGetInteger(ticket, DEAL_MAGIC) != g_activeMagic)
          continue;
       if(HistoryDealGetInteger(ticket, DEAL_ENTRY) != DEAL_ENTRY_OUT
          && HistoryDealGetInteger(ticket, DEAL_ENTRY) != DEAL_ENTRY_OUT_BY)
@@ -865,7 +880,7 @@ bool PassesAccountGuards(const string sym, const double entryPrice, const double
                          string &reason)
   {
    reason = "";
-   if(!InpAllowAutoTrading)
+   if(!InpAllowAutoTrading || (InpUseProducerRegistry && g_producerShadow))
      {
       reason = "DISARMED";
       return false;
@@ -960,6 +975,8 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
                          string &outcome)
   {
    outcome = "";
+   if(InpUseProducerRegistry && AccountInfoInteger(ACCOUNT_MARGIN_MODE)!=ACCOUNT_MARGIN_MODE_RETAIL_HEDGING && PositionSelect(sym))
+     { outcome="GUARD:netting_symbol_owned"; return false; }
    if(dir != +1 && dir != -1)
      {
       outcome = "BAD_DIRECTION";
@@ -1029,6 +1046,8 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
             tpPrice = 0.0;   // too close to be accepted; drop TP rather than fail the entry
         }
 
+   if(spreadNow / slDist * 100.0 > g_spreadLimit)
+     { outcome="GUARD:spread_to_sl"; return false; }
    string guardReason = "";
    if(!PassesAccountGuards(sym, entry, slPrice, guardReason))
      {
@@ -1052,7 +1071,7 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
       if(tpNorm > 0.0 && ((dir > 0 && tpNorm <= entry) || (dir < 0 && tpNorm >= entry)))
          tpNorm = 0.0;
 
-   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_trade.SetExpertMagicNumber(g_activeMagic);
    g_trade.SetDeviationInPoints(InpSlippagePoints);
    g_trade.SetTypeFillingBySymbol(sym);
 
@@ -1118,7 +1137,7 @@ bool IsPlausibleStamp(const datetime stamp)
       return false;
    if(InpWatermarkFutureTolSec <= 0)
       return true;
-   return (stamp <= TimeCurrent() + InpWatermarkFutureTolSec);
+   return (stamp <= (InpUseProducerRegistry?BusServerNow():TimeCurrent()) + InpWatermarkFutureTolSec);
   }
 
 //+------------------------------------------------------------------+
@@ -1229,6 +1248,26 @@ bool ParseRow(const string line, SignalRow &row)
 
    string parts[];
    int n = StringSplit(line, ',', parts);
+   ZeroMemory(row);
+   if(n == 15 && parts[0] == "2")
+     {
+      if(!RegistryNumber(parts[10],false) || StringLen(parts[10])>3 ||
+         !RegistryNumber(parts[11],true) || !RegistryNumber(parts[12],true) || !RegistryNumber(parts[13],true)) return false;
+      row.signalId=parts[1]; row.serverTime=StringToTime(parts[2]);
+      row.barTime=StringToTime(parts[3]); row.symbol=parts[4];
+      row.strategy=parts[6]; row.sourceTag=parts[7]; row.direction=parts[8];
+      row.status=parts[9]; row.score=(int)StringToInteger(parts[10]);
+      row.entry=StringToDouble(parts[11]); row.sl=StringToDouble(parts[12]);
+      row.tp=StringToDouble(parts[13]); row.validUntil=StringToTime(parts[14]);
+      string key=row.symbol+"|"+row.strategy+"|"+IntegerToString((long)row.barTime)+"|"+row.direction;
+      bool buy=row.direction=="BUY",sell=row.direction=="SELL";
+      return row.signalId==key && row.barTime>0 && IsPlausibleStamp(row.serverTime) && row.serverTime>=row.barTime &&
+             row.validUntil>row.barTime && row.symbol!="" && row.strategy!="" && row.sourceTag!="" &&
+             row.score>=0 && row.score<=100 && MathIsValidNumber(row.entry) && MathIsValidNumber(row.sl) &&
+             MathIsValidNumber(row.tp) && row.entry>0 && row.sl>0 && row.tp>=0 &&
+             ((buy && row.sl<row.entry && (row.tp==0 || row.tp>row.entry)) ||
+              (sell && row.sl>row.entry && (row.tp==0 || row.tp<row.entry)));
+     }
    if(n < 15)
       return false;
    if(StringCompare(parts[0], "server_time", false) == 0)
@@ -1423,7 +1462,7 @@ bool IsTerminalOutcome(const string outcome)
 //+------------------------------------------------------------------+
 void QueuePending(const SignalRow &row)
   {
-   if(InpMaxSignalRetries <= 0)
+   if(InpUseProducerRegistry || InpMaxSignalRetries <= 0)
       return;
    for(int i = 0; i < ArraySize(g_pending); i++)
       if(g_pending[i].row.serverTime == row.serverTime
@@ -1502,7 +1541,7 @@ void AppendFunnelCsv(const SignalRow &row, const string outcome)
 
    int dg = GetDigits(row.symbol);
    FileWrite(h,
-             TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS),
+             TimeToString(InpUseProducerRegistry?BusServerNow():TimeCurrent(), TIME_DATE | TIME_SECONDS),
              TimeToString(row.serverTime, TIME_DATE | TIME_SECONDS),
              row.sourceTag,
              row.symbol, row.strategy, row.direction,
@@ -1618,6 +1657,8 @@ void PollScannerCsv()
 //+------------------------------------------------------------------+
 int OnInit()
   {
+   if(InpUseProducerRegistry && (InpMagicNumber==0 || InpHeartbeatMaxAgeSec<1))
+      return INIT_PARAMETERS_INCORRECT;
    if(InpRiskPercent <= 0.0 || InpRiskPercent > 100.0)
       return INIT_PARAMETERS_INCORRECT;
    if(InpMaxMarginPct <= 0.0 || InpMaxMarginPct > 100.0)
@@ -1645,6 +1686,9 @@ int OnInit()
    if(InpTrailMinDeltaAtr < 0.0 || InpTrailMinDeltaTicks < 0)
       return INIT_PARAMETERS_INCORRECT;
 
+   g_activeMagic=InpMagicNumber;
+   g_activeRisk=InpRiskPercent;
+   EventSetTimer(MathMax(1,InpCsvPollSec));
    g_lastDayStart   = 0;
    g_dayStartEquity = AccountInfoDouble(ACCOUNT_EQUITY);
    g_dailyTrades    = 0;
@@ -1656,12 +1700,12 @@ int OnInit()
    //--- so a restart cannot re-trigger a partial close or mis-measure R.
    PruneClosedGvStates();
 
-   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_trade.SetExpertMagicNumber(g_activeMagic);
    g_trade.SetDeviationInPoints(InpSlippagePoints);
    g_trade.SetMarginMode();
 
    PrintFormat("Scalp_AutoEntry ready | magic=%I64u armed=%s risk=%.2f%% watermark=%s",
-               InpMagicNumber, (InpAllowAutoTrading ? "YES" : "NO"), InpRiskPercent,
+               g_activeMagic, (InpAllowAutoTrading ? "YES" : "NO"), g_activeRisk,
                (g_csvWatermark > 0 ? TimeToString(g_csvWatermark, TIME_DATE | TIME_SECONDS) : "none"));
 
    PrintFormat("EXIT MODE | partial=%s(%.0f%%) be=%s trail=%s clearTpOnArm=%s minDelta=%.2fATR/%dticks",
@@ -1671,7 +1715,7 @@ int OnInit()
                (InpClearTpOnTrailArm ? "YES" : "NO"),
                InpTrailMinDeltaAtr, InpTrailMinDeltaTicks);
 
-   if(!InpAllowAutoTrading)
+   if(!InpAllowAutoTrading || (InpUseProducerRegistry && g_producerShadow))
       Print("SAFETY: InpAllowAutoTrading=false - signals will be evaluated but no orders sent.");
 
    if(InpFunnelTestOnInit)
@@ -1702,6 +1746,7 @@ int OnInit()
 //+------------------------------------------------------------------+
 void OnDeinit(const int reason)
   {
+   EventKillTimer();
    SaveWatermark(g_csvWatermark);
    ReleaseRunnerAtrHandles();
    ArrayResize(g_pending, 0);
@@ -1712,9 +1757,171 @@ void OnDeinit(const int reason)
 //+------------------------------------------------------------------+
 void OnTick()
   {
-   //--- manage 1:1 partial / breakeven on every tick, before any bar gate
+   if(InpUseProducerRegistry) { PollProducerRegistry(); return; }
+   g_activeMagic=InpMagicNumber; g_activeRisk=InpRiskPercent;
    ManageOpenPositions1R();
-
    PollScannerCsv();
   }
 //+------------------------------------------------------------------+
+
+void OnTimer() { OnTick(); }
+
+// Exclusive ledger claim before evaluation: fail closed, at-most-once even after crash.
+bool ClaimBusSignal(const SignalRow &row)
+  {
+   int h=FileOpen("SignalBus_Seen_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+".txt",
+                  FILE_READ|FILE_WRITE|FILE_TXT|FILE_ANSI|(InpCsvCommonFolder?FILE_COMMON:0));
+   if(h==INVALID_HANDLE) return false;
+   while(!FileIsEnding(h))
+      if(FileReadString(h)==row.signalId) { FileClose(h); return false; }
+   ResetLastError();
+   FileSeek(h,0,SEEK_END);
+   string record=row.signalId+"\r\n";
+   uint written=FileWriteString(h,record);
+   FileFlush(h); int err=GetLastError(); FileClose(h);
+   if(written!=(uint)StringLen(record) || err!=0)
+     { Print("SIGNAL_LEDGER_WRITE_FAILED: entries blocked for ",row.signalId); return false; }
+   return true;
+  }
+
+bool BusGateAllows(const string symbol,const datetime now)
+  {
+   string key="Gate_"+symbol;
+   double first=0,last=0,flag=0;
+   // GlobalVariableTime tracks access, including our own reads; never use it for freshness.
+   if(!GlobalVariableGet(key+"_updated",first) || !GlobalVariableGet(key,flag) ||
+      !GlobalVariableGet(key+"_updated",last)) return false;
+   return flag==1 && first==last && MathIsValidNumber(last) && last>0 && last<=now+5 && now-last<=60;
+  }
+
+bool RegistryNumber(const string value,const bool decimal)
+  {
+   int digits=0,dots=0;
+   for(int i=0;i<StringLen(value);i++)
+     {
+      ushort c=StringGetCharacter(value,i);
+      if(c>='0' && c<='9') digits++;
+      else if(c=='.' && decimal) dots++;
+      else return false;
+     }
+   return digits>0 && dots<=1;
+  }
+bool ValidateProducerRegistry(const int handle)
+  {
+   string header=FileReadString(handle);
+   if(header!="enabled,source_tag,file_pattern,symbols,allowed_strategies,min_score,producer_version,allowed_status,magic_offset,risk_pct_override,max_spread_sl_pct,shadow") return false;
+   string tags[]; long offsets[];
+   while(!FileIsEnding(handle))
+     {
+      string line=FileReadString(handle),v[];
+      if(line=="") continue;
+      if(StringSplit(line,',',v)!=12) return false;
+      if((v[0]!="0" && v[0]!="1") || (v[11]!="0" && v[11]!="1") || v[1]=="" ||
+         v[3]=="" || v[4]=="" || v[7]=="" || !RegistryNumber(v[5],false) ||
+         !RegistryNumber(v[8],false) || !RegistryNumber(v[9],true) || !RegistryNumber(v[10],true)) return false;
+      for(int i=0;i<StringLen(v[1]);i++)
+        {
+         ushort c=StringGetCharacter(v[1],i);
+         if(!((c>='A' && c<='Z') || (c>='a' && c<='z') || (c>='0' && c<='9') || c=='_' || c=='-')) return false;
+        }
+      if(v[2]!="Signals_"+v[1]+"_*.csv") return false;
+      long offset=StringToInteger(v[8]); double risk=StringToDouble(v[9]),spread=StringToDouble(v[10]);
+      if(StringLen(v[5])>3 || StringToInteger(v[5])>100 || StringLen(v[8])>9 || offset>999999999 ||
+         (double)InpMagicNumber+(double)offset>9007199254740991.0 ||
+         !MathIsValidNumber(risk) || risk<=0 || risk>100 || !MathIsValidNumber(spread) || spread<=0 || spread>15) return false;
+      int count=ArraySize(tags);
+      for(int i=0;i<count;i++) if(tags[i]==v[1] || offsets[i]==offset) return false;
+      ArrayResize(tags,count+1); ArrayResize(offsets,count+1); tags[count]=v[1]; offsets[count]=offset;
+     }
+   return FileSeek(handle,0,SEEK_SET);
+  }
+
+void PollProducerRegistry()
+  {
+   static ulong last=0;
+   static ulong healthLog=0;
+   datetime now=TimeLocal();
+   ulong monotonic=GetTickCount64();
+   if(last!=0 && monotonic-last<(ulong)MathMax(1,InpCsvPollSec)*1000) return;
+   last=monotonic;
+   bool healthDue=(healthLog==0 || monotonic-healthLog>=60000);
+   int common=(InpCsvCommonFolder?FILE_COMMON:0);
+   string ownerPrefix="SB_OWNER_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+IntegerToString((long)InpMagicNumber)+"_";
+   for(int n=GlobalVariablesTotal()-1;n>=0;n--)
+     {
+      string gv=GlobalVariableName(n);
+      if(StringFind(gv,ownerPrefix)!=0) continue;
+      g_activeMagic=(ulong)GlobalVariableGet(gv);
+      ManageOpenPositions1R();
+     }
+   int c=FileOpen(InpProducerRegistry,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|common);
+   if(c==INVALID_HANDLE) { Print("REGISTRY_UNAVAILABLE: entries blocked"); return; }
+   // Validate the entire locked file before evaluating its first enabled row.
+   if(!ValidateProducerRegistry(c)) { FileClose(c); Print("REGISTRY_INVALID: all new entries blocked"); return; }
+   string tags[]; ulong magics[];
+   while(!FileIsEnding(c))
+     {
+      string line=FileReadString(c), v[];
+      if(StringSplit(line,',',v)!=12 || v[0]=="enabled") continue;
+      long offset=StringToInteger(v[8]);
+      double risk=StringToDouble(v[9]), spread=StringToDouble(v[10]);
+      if(offset<0 || risk<=0 || risk>100 || spread<=0 || spread>15) continue;
+      g_activeMagic=InpMagicNumber+(ulong)offset; g_activeRisk=risk;
+      g_spreadLimit=spread; g_producerShadow=(v[11]!="0");
+      bool duplicate=false;
+      for(int k=0;k<ArraySize(tags);k++)
+         if(tags[k]==v[1] || magics[k]==g_activeMagic) duplicate=true;
+      if(duplicate) { Print("REGISTRY_DUPLICATE: ",v[1]); continue; }
+      int k=ArraySize(tags); ArrayResize(tags,k+1); ArrayResize(magics,k+1);
+      tags[k]=v[1]; magics[k]=g_activeMagic;
+      // Disabled rows still retain management of existing positions.
+      GlobalVariableSet(ownerPrefix+IntegerToString((long)g_activeMagic),(double)g_activeMagic);
+      ManageOpenPositions1R();
+      if(v[0]!="1") continue;
+      if(healthDue)
+        {
+         int hb=FileOpen("Heartbeat_"+v[1]+".csv",FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE|common);
+         datetime stamp=0;
+         if(hb!=INVALID_HANDLE) { stamp=(datetime)StringToInteger(FileReadString(hb)); FileClose(hb); }
+         SignalRow health; ZeroMemory(health); health.sourceTag=v[1]; health.serverTime=BusServerNow();
+         string heartbeat=(stamp>now+5)?"HEARTBEAT:CLOCK_SKEW":
+                           (stamp<=0 || now-stamp>InpHeartbeatMaxAgeSec)?"HEARTBEAT:STALLED_OR_MISSING":"HEARTBEAT:ALIVE_NO_SIGNAL";
+         AppendFunnelCsv(health,heartbeat);
+         PrintFormat("BUS_TIME_HEALTH source=%s server=%s local=%s last_tick_age_sec=%d heartbeat_age_sec=%d",
+                     v[1],TimeToString(BusServerNow(),TIME_DATE|TIME_SECONDS),
+                     TimeToString(now,TIME_DATE|TIME_SECONDS),(int)(BusServerNow()-TimeCurrent()),(int)(now-stamp));
+        }
+      string name; long search=FileFindFirst(v[2],name,common);
+      if(search==INVALID_HANDLE) continue;
+      do
+        {
+         int h=FileOpen(name,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE|common);
+         if(h==INVALID_HANDLE) continue;
+         while(!FileIsEnding(h))
+           {
+            SignalRow row;
+            if(!ParseRow(FileReadString(h),row) || row.signalId=="" || row.sourceTag!=v[1]) continue;
+            // Reject outside the replay horizon BEFORE claiming: archived/compacted IDs cannot re-fire.
+            datetime serverNow=BusServerNow();
+            if(row.barTime<serverNow-BUS_REPLAY_DAYS*86400 || row.barTime>serverNow+InpWatermarkFutureTolSec) continue;
+            if(!ClaimBusSignal(row)) continue;
+            string outcome="";
+            if(!ListContains(v[3],row.symbol)) outcome="FILTER:symbol";
+            else if(!ListContains(v[4],row.strategy)) outcome="FILTER:strategy";
+            else if(!ListContains(v[7],row.status) || !ListContains(InpAllowedStatus,row.status)) outcome="FILTER:status";
+            else if(row.score<MathMax(InpMinScore,(int)StringToInteger(v[5]))) outcome="FILTER:score";
+            else if(row.validUntil<=serverNow) outcome="EXPIRED";
+            else if(InpUseExternalGate && !BusGateAllows(row.symbol,now)) outcome="GATE:VETO";
+            else TryPlaceSignalOrder(row.symbol,row.direction=="BUY"?1:-1,row.sl,row.tp,row.strategy,outcome);
+            AppendFunnelCsv(row,outcome+" id="+row.signalId+" remaining_sec="+IntegerToString((long)(row.validUntil-serverNow))+
+                           " event_age_sec="+IntegerToString((long)(serverNow-row.serverTime)));
+           }
+         FileClose(h);
+        }
+      while(FileFindNext(search,name));
+      FileFindClose(search);
+     }
+   FileClose(c);
+   if(healthDue) healthLog=monotonic;
+   // Rate limit health logging across all rows, using a separate minute latch.
+  }

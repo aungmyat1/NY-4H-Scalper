@@ -1,0 +1,113 @@
+--- installed
+
++++ workspace
+
+@@ -70,7 +70,7 @@
+
+ input bool            InpPushAlert      = false;                          // Mobile SendNotification() on new trigger
+ input bool            InpLogCsv         = true;                           // Append triggered signals to CSV in MQL5/Files
+ input string          InpCsvFileName    = "Scalp_Scanner_Signals.csv";    // Base CSV filename inside MQL5/Files (NY-dated)
+-input string          InpCsvSourceTag   = "";                             // Source tag written to CSV (blank = host chart symbol:period)
++input string          InpCsvSourceTag   = "GOLD";                             // Source tag written to CSV (blank = host chart symbol:period)
+ input int             InpCornerX        = 14;                             // Dashboard X offset (px)
+ input int             InpCornerY        = 26;                             // Dashboard Y offset (px)
+ input int             InpFontSize       = 9;                              // Dashboard font size
+@@ -425,7 +425,7 @@
+
+ 
+    datetime nowSrv = TimeCurrent();
+    datetime nyRef  = (barTime > 0) ? NyFromServer(barTime) : NyFromServer(nowSrv);
+-   string fileName = BuildNyDailyCsvName(InpCsvFileName, nyRef);
++   string fileName = BuildNyDailyCsvName("Signals_"+InpCsvSourceTag+".csv", nyRef);
+ 
+    ResetLastError();
+    int handle = FileOpen(fileName, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI, ',');
+@@ -440,38 +440,15 @@
+
+ 
+    if(isEmpty)
+      {
+-      FileWrite(handle,
+-                "server_time", "ny_time", "ny_date", "bar_time", "source_tag", "symbol", "strategy",
+-                "direction", "score", "status", "regime", "adx", "spread_to_sl_pct",
+-                "entry", "sl", "tp");
+-     }
+-
+-   //--- Identifies which scanner instance produced the row when several share one CSV
+-   string srcTag = InpCsvSourceTag;
+-   StringTrimLeft(srcTag);
+-   StringTrimRight(srcTag);
+-   if(StringLen(srcTag) == 0)
+-      srcTag = _Symbol + ":" + EnumToString((ENUM_TIMEFRAMES)Period());
+-
+-   int digits = (int)SymbolInfoInteger(it.symbol, SYMBOL_DIGITS);
+-   FileWrite(handle,
+-             TimeToString(nowSrv, TIME_DATE | TIME_SECONDS),
+-             TimeToString(NyFromServer(nowSrv), TIME_DATE | TIME_SECONDS),
+-             FormatYyyyMmDd(nyRef),
+-             TimeToString(barTime, TIME_DATE | TIME_MINUTES),
+-             srcTag,
+-             it.symbol,
+-             stratTag,
+-             dirTag,
+-             IntegerToString(it.score),
+-             it.statusTag,
+-             it.regimeTag,
+-             DoubleToString(it.adxValue, 1),
+-             DoubleToString(it.spreadRatio * 100.0, 2),
+-             DoubleToString(entry, digits),
+-             DoubleToString(sl, digits),
+-             DoubleToString(tp, digits));
+-
++      FileWrite(handle,"schema_ver","signal_id","event_time","bar_time","symbol","tf","strategy","source_tag","direction","status","score","entry","sl","tp","valid_until");
++     }
++   int digits=(int)SymbolInfoInteger(it.symbol,SYMBOL_DIGITS);
++   string id=it.symbol+"|"+stratTag+"|"+IntegerToString((long)barTime)+"|"+dirTag;
++   FileWrite(handle,"2",id,TimeToString(nowSrv,TIME_DATE|TIME_SECONDS),
++             TimeToString(barTime,TIME_DATE|TIME_SECONDS),it.symbol,"M5",stratTag,
++             InpCsvSourceTag,dirTag,it.statusTag,it.score,DoubleToString(entry,digits),
++             DoubleToString(sl,digits),DoubleToString(tp,digits),
++             TimeToString(nowSrv+90,TIME_DATE|TIME_SECONDS));
+    FileClose(handle);
+   }
+ 
+@@ -1090,8 +1067,16 @@
+
+ //+------------------------------------------------------------------+
+ //| Initialization                                                   |
+ //+------------------------------------------------------------------+
++int g_busWriter=INVALID_HANDLE;
+ int OnInit()
+   {
++   if(InpLogCsv)
++     {
++      if(InpCsvSourceTag=="" || StringFind(InpCsvSourceTag,":")>=0 || StringFind(InpCsvSourceTag,"/")>=0 || StringFind(InpCsvSourceTag,"\\")>=0)
++         return INIT_PARAMETERS_INCORRECT;
++      g_busWriter=FileOpen("Writer_"+InpCsvSourceTag+".lock",FILE_READ|FILE_WRITE|FILE_BIN);
++      if(g_busWriter==INVALID_HANDLE) { Print("Duplicate producer writer: ",InpCsvSourceTag); return INIT_FAILED; }
++     }
+    string parts[];
+    int rawCnt = SplitSymbolList(InpSymbols, parts);
+    ArrayResize(g_items, 0);
+@@ -1131,6 +1116,7 @@
+
+ //+------------------------------------------------------------------+
+ void OnDeinit(const int reason)
+   {
++   if(g_busWriter!=INVALID_HANDLE) FileClose(g_busWriter);
+    EventKillTimer();
+    for(int i = 0; i < ArraySize(g_items); i++)
+      {
+@@ -1151,6 +1137,11 @@
+
+ //+------------------------------------------------------------------+
+ void OnTimer()
+   {
++   if(InpLogCsv && g_busWriter!=INVALID_HANDLE)
++     {
++      int hb=FileOpen("Heartbeat_"+InpCsvSourceTag+".csv",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
++      if(hb!=INVALID_HANDLE) { FileWriteString(hb,IntegerToString((long)TimeLocal())); FileClose(hb); }
++     }
+    datetime now = TimeCurrent();
+    if(now <= 0)
+       return;

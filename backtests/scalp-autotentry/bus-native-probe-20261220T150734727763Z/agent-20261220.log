@@ -1,0 +1,219 @@
+CS	0	21:37:50.713	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	21:37:50.713	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 50 / 234 Gb disk, UAC, GMT+6
+CS	0	21:37:50.714	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	21:37:50.715	Startup	cloud network mode is off
+CS	0	21:37:50.715	Startup	initialization finished
+CS	0	21:37:50.952	127.0.0.1	login (build 6410)
+CS	0	21:37:50.970	Network	38288 bytes of account info loaded
+CS	0	21:37:50.970	Network	1478 bytes of tester parameters loaded
+CS	0	21:37:50.970	Network	29892 bytes of input parameters loaded
+CS	0	21:37:50.973	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	21:37:50.973	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 103424 bytes loaded
+CS	0	21:37:50.976	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	21:37:50.976	Tester	successfully initialized
+CS	0	21:37:50.976	Network	112 Kb of total initialization data received
+CS	0	21:37:50.976	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	21:37:50.984	Symbols	BTCUSD: symbol to be synchronized
+CS	0	21:37:50.984	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	21:37:51.303	History	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.315
+CS	0	21:37:51.303	History	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	21:37:51.303	Ticks	BTCUSD: ticks synchronization started
+CS	0	21:37:57.383	Ticks	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:06.078
+CS	0	21:37:57.383	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	21:37:57.424	History	BTCUSD,M5: history cache allocated for 171059 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CS	0	21:37:57.424	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	21:37:57.468	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	21:37:57.468	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	21:37:57.468	Tester	  InpSymbol=BTCUSD
+CS	0	21:37:57.468	Tester	  InpSourceTag=BTC_H4RCL
+CS	0	21:37:57.468	Tester	  InpStrategyId=H4_RCL
+CS	0	21:37:57.468	Tester	  InpValiditySec=90
+CS	0	21:37:57.468	Tester	  InpHeartbeatTimerSec=10
+CS	0	21:37:57.468	Tester	  InpAutoDstNY=false
+CS	0	21:37:57.468	Tester	  InpNYServerShift=-7
+CS	0	21:37:57.468	Tester	  InpATRBuffer=0.3
+CS	0	21:37:57.468	Tester	  InpMaxQuoteAgeSec=120
+CS	0	21:37:57.468	Tester	  InpUseProducerRegistry=true
+CS	0	21:37:57.468	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	21:37:57.468	Tester	  InpUseExternalGate=false
+CS	0	21:37:57.468	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	21:37:57.468	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	21:37:57.468	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	21:37:57.468	Tester	  InpCsvCommonFolder=false
+CS	0	21:37:57.468	Tester	  InpCsvPollSec=2
+CS	0	21:37:57.468	Tester	  InpSymbolFilter=
+CS	0	21:37:57.468	Tester	  InpStrategyFilter=
+CS	0	21:37:57.468	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	21:37:57.468	Tester	  InpMinScore=70
+CS	0	21:37:57.468	Tester	  InpMaxSignalAgeSec=0
+CS	0	21:37:57.468	Tester	  InpFunnelLogCsv=true
+CS	0	21:37:57.468	Tester	  InpMaxSignalRetries=3
+CS	0	21:37:57.468	Tester	  InpRetryMaxAgeSec=90
+CS	0	21:37:57.468	Tester	  InpWatermarkFutureTolSec=60
+CS	0	21:37:57.468	Tester	  InpFunnelTestOnInit=false
+CS	0	21:37:57.468	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	21:37:57.468	Tester	  InpAccountBaselineUsd=100.0
+CS	0	21:37:57.468	Tester	  InpRiskPercent=0.5
+CS	0	21:37:57.468	Tester	  InpMaxMarginPct=30.0
+CS	0	21:37:57.468	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	21:37:57.468	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	21:37:57.468	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	21:37:57.468	Tester	  InpMaxDailyTrades=4
+CS	0	21:37:57.468	Tester	  InpDailyLossEaOnly=true
+CS	0	21:37:57.468	Tester	  === Execution Guards ====
+CS	0	21:37:57.468	Tester	  InpMagicNumber=1144985
+CS	0	21:37:57.468	Tester	  InpSlippagePoints=15
+CS	0	21:37:57.468	Tester	  InpMaxSpreadPoints=0
+CS	0	21:37:57.468	Tester	  InpMaxOpenPositions=2
+CS	0	21:37:57.468	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	21:37:57.468	Tester	  InpCountPendingOrders=true
+CS	0	21:37:57.468	Tester	  === Trade Management (1:1 Partial & Breakeven) ====
+CS	0	21:37:57.468	Tester	  InpEnablePartial1R=true
+CS	0	21:37:57.468	Tester	  InpUsePartialAt1R=false
+CS	0	21:37:57.468	Tester	  InpPartialClosePct=50.0
+CS	0	21:37:57.468	Tester	  InpEnableBreakeven1R=true
+CS	0	21:37:57.468	Tester	  InpBreakevenBufferPts=5
+CS	0	21:37:57.468	Tester	  === Runner ATR Trailing (Post-1:1 BE) ====
+CS	0	21:37:57.468	Tester	  InpEnableRunnerAtrTrail=true
+CS	0	21:37:57.468	Tester	  InpClearTpOnTrailArm=false
+CS	0	21:37:57.468	Tester	  InpTrailAtrPeriod=14
+CS	0	21:37:57.468	Tester	  InpTrailAtrMult=1.25
+CS	0	21:37:57.468	Tester	  InpTrailStepPoints=5
+CS	0	21:37:57.468	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	21:37:57.468	Tester	  InpTrailMinDeltaTicks=5
+CS	0	21:37:57.468	Tester	  InpAutoSymbolProfile=true
+CS	0	21:37:57.476	Tester	final balance 10000.00 USD
+CS	0	21:37:57.490	Tester	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:06.419. Test passed in 0:00:00.118.
+CS	0	21:37:57.490	Tester	BTCUSD,M5: total time from login to stop testing 0:00:06.537 (including 0:00:06.419 for history data synchronization)
+CS	0	21:37:57.490	Tester	88 Mb memory used including 9 Mb of history data, 0 Mb of tick data
+CS	0	21:37:57.490	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\Tester\Agent-127.0.0.1-3000\logs\20261220.log" written
+CS	0	21:37:57.490	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	21:37:57.518	127.0.0.1	tester forced to close
+CS	0	21:37:57.518	127.0.0.1	prepare for shutdown
+CS	0	21:37:57.518	127.0.0.1	stop immediately
+CS	0	21:37:57.518	127.0.0.1	shutdown finished
+CS	0	21:37:57.745	Server	MetaTester 5 stopped
+CS	0	21:38:06.583	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	21:38:06.583	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 50 / 234 Gb disk, UAC, GMT+6
+CS	0	21:38:06.584	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	21:38:06.586	Startup	cloud network mode is off
+CS	0	21:38:06.586	Startup	initialization finished
+CS	0	21:38:06.822	127.0.0.1	login (build 6410)
+CS	0	21:38:06.827	Network	38288 bytes of account info loaded
+CS	0	21:38:06.827	Network	1478 bytes of tester parameters loaded
+CS	0	21:38:06.827	Network	29892 bytes of input parameters loaded
+CS	0	21:38:06.830	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	21:38:06.830	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 103424 bytes loaded
+CS	0	21:38:06.831	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	21:38:06.831	Tester	successfully initialized
+CS	0	21:38:06.831	Network	112 Kb of total initialization data received
+CS	0	21:38:06.831	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	21:38:06.838	Symbols	BTCUSD: symbol to be synchronized
+CS	0	21:38:06.839	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	21:38:06.958	History	BTCUSD: load 5.01 Mb of history data to synchronize in 0:00:00.119
+CS	0	21:38:06.958	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+CS	0	21:38:06.959	Ticks	BTCUSD: ticks synchronization started
+CS	0	21:38:06.959	Ticks	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:00.000
+CS	0	21:38:06.959	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	21:38:07.030	History	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+CS	0	21:38:07.030	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	21:38:07.074	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	21:38:07.074	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	21:38:07.074	Tester	  InpSymbol=BTCUSD
+CS	0	21:38:07.074	Tester	  InpSourceTag=BTC_H4RCL
+CS	0	21:38:07.074	Tester	  InpStrategyId=H4_RCL
+CS	0	21:38:07.074	Tester	  InpValiditySec=90
+CS	0	21:38:07.074	Tester	  InpHeartbeatTimerSec=10
+CS	0	21:38:07.074	Tester	  InpAutoDstNY=false
+CS	0	21:38:07.074	Tester	  InpNYServerShift=-7
+CS	0	21:38:07.074	Tester	  InpATRBuffer=0.3
+CS	0	21:38:07.074	Tester	  InpMaxQuoteAgeSec=120
+CS	0	21:38:07.074	Tester	  InpUseProducerRegistry=true
+CS	0	21:38:07.074	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	21:38:07.074	Tester	  InpUseExternalGate=false
+CS	0	21:38:07.074	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	21:38:07.074	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	21:38:07.074	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	21:38:07.074	Tester	  InpCsvCommonFolder=false
+CS	0	21:38:07.074	Tester	  InpCsvPollSec=2
+CS	0	21:38:07.074	Tester	  InpSymbolFilter=
+CS	0	21:38:07.074	Tester	  InpStrategyFilter=
+CS	0	21:38:07.074	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	21:38:07.074	Tester	  InpMinScore=70
+CS	0	21:38:07.074	Tester	  InpMaxSignalAgeSec=0
+CS	0	21:38:07.074	Tester	  InpFunnelLogCsv=true
+CS	0	21:38:07.074	Tester	  InpMaxSignalRetries=3
+CS	0	21:38:07.074	Tester	  InpRetryMaxAgeSec=90
+CS	0	21:38:07.074	Tester	  InpWatermarkFutureTolSec=60
+CS	0	21:38:07.074	Tester	  InpFunnelTestOnInit=false
+CS	0	21:38:07.074	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	21:38:07.074	Tester	  InpAccountBaselineUsd=100.0
+CS	0	21:38:07.074	Tester	  InpRiskPercent=0.5
+CS	0	21:38:07.074	Tester	  InpMaxMarginPct=30.0
+CS	0	21:38:07.074	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	21:38:07.074	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	21:38:07.074	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	21:38:07.074	Tester	  InpMaxDailyTrades=4
+CS	0	21:38:07.074	Tester	  InpDailyLossEaOnly=true
+CS	0	21:38:07.074	Tester	  === Execution Guards ====
+CS	0	21:38:07.074	Tester	  InpMagicNumber=1144985
+CS	0	21:38:07.074	Tester	  InpSlippagePoints=15
+CS	0	21:38:07.074	Tester	  InpMaxSpreadPoints=0
+CS	0	21:38:07.074	Tester	  InpMaxOpenPositions=2
+CS	0	21:38:07.074	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	21:38:07.074	Tester	  InpCountPendingOrders=true
+CS	0	21:38:07.074	Tester	  === Trade Management (1:1 Partial & Breakeven) ====
+CS	0	21:38:07.074	Tester	  InpEnablePartial1R=true
+CS	0	21:38:07.074	Tester	  InpUsePartialAt1R=false
+CS	0	21:38:07.074	Tester	  InpPartialClosePct=50.0
+CS	0	21:38:07.074	Tester	  InpEnableBreakeven1R=true
+CS	0	21:38:07.074	Tester	  InpBreakevenBufferPts=5
+CS	0	21:38:07.074	Tester	  === Runner ATR Trailing (Post-1:1 BE) ====
+CS	0	21:38:07.074	Tester	  InpEnableRunnerAtrTrail=true
+CS	0	21:38:07.074	Tester	  InpClearTpOnTrailArm=false
+CS	0	21:38:07.074	Tester	  InpTrailAtrPeriod=14
+CS	0	21:38:07.074	Tester	  InpTrailAtrMult=1.25
+CS	0	21:38:07.074	Tester	  InpTrailStepPoints=5
+CS	0	21:38:07.074	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	21:38:07.074	Tester	  InpTrailMinDeltaTicks=5
+CS	0	21:38:07.074	Tester	  InpAutoSymbolProfile=true
+CS	0	21:38:07.092	Ticks	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+CS	0	21:38:07.317	History	BTCUSD,H1: history cache allocated for 16405 bars and contains 16388 bars from 2025.01.01 00:00 to 2026.11.30 23:00
+CS	0	21:38:07.365	History	BTCUSD,H1: 1 bar from 2026.12.01 00:00 added
+CS	0	21:38:07.365	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	21:38:07.366	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BTC_H4RCL signal-only adapter initialized; registry activation remains separate.
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE producer_init PASS 
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE exclusive_writer_contender PASS 5004
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE exclusive_adapter_contender PASS 
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE clean_bus_sandbox PASS 
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   H4_SIGNAL_PREVIEW 2026.11.30 23:55:00
+CS	0	21:38:07.367	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE preview_without_bus_mutation PASS 
+CS	0	21:38:07.368	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   H4_SIGNAL_PUBLISHED id=BTCUSD|H4_RCL|1796082900|BUY score=100 entry=59017.54000000 sl=58678.54000000 tp=59695.54000000
+CS	0	21:38:07.368	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE production_emit_row PASS 
+CS	0	21:38:07.369	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE native_csv_15_unquoted_fields PASS 2;BTCUSD|H4_RCL|1796082900|BUY;2026.12.01 00:00:00;2026.11.30 23:55:00;BTCUSD;M5;H4_RCL;BTC_H4RCL;BUY;PRIME;100;59017.54;58678.54;59695.54;2026.12.01 00:01:30
+CS	0	21:38:07.369	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE production_consumer_parser PASS 
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE writer_reopen_after_deinit PASS 
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE adapter_reopen_after_deinit PASS 
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   Scalp_AutoEntry ready | magic=1144985 armed=NO risk=0.50% watermark=none
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   EXIT MODE | partial=OFF(50%) be=ON trail=ON clearTpOnArm=NO minDelta=0.25ATR/5ticks
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SAFETY: InpAllowAutoTrading=false - signals will be evaluated but no orders sent.
+CS	0	21:38:07.370	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE consumer_init_hard_disarmed PASS 
+CS	0	21:38:07.381	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_TIME_HEALTH source=BTC_H4RCL server=2026.12.01 00:00:00 local=2026.12.01 00:00:00 last_tick_age_sec=0 heartbeat_age_sec=0
+CS	0	21:38:07.384	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE consumer_magic_and_risk_context PASS 
+CS	0	21:38:07.385	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE funnel_attribution_disarmed PASS eval_server_time;signal_server_time;source_tag;symbol;strategy;direction;score;status;regime;spread_pct;signal_entry;signal_sl;signal_tp;outcome 2026.12.01 00:00:00;2026.12.01 00:00:00;BTC_H4RCL;;;;0;;;0.00;0.00;0.00;0.00;HEARTBEAT:ALIVE_NO_SIGNAL 2026.12.01 00:00:00;2026.12.01 00:00:00;BTC_H4RCL;BTCUSD;H4_RCL;BUY;100;PRIME;;0.00;59017.54;58678.54;59695.54;GUARD:DISARMED id=BTCUSD|H4_RCL|1796082900|BUY remaining_sec=90 event_age_sec=0 
+CS	0	21:38:07.385	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE durable_duplicate_claim_rejected PASS 
+CS	0	21:38:07.385	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE no_orders_or_positions PASS 
+CS	0	21:38:07.386	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   BUS_NATIVE_PROBE_COMPLETE failures=0
+CS	3	21:38:07.386	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   ExpertRemove() function called
+CS	0	21:38:07.386	Tester	final balance 10000.00 USD
+CS	3	21:38:07.389	Tester	removed itself on 0% of testing interval
+CS	0	21:38:07.389	Tester	BTCUSD,M5: 1 ticks, 1 bars generated. Environment synchronized in 0:00:00.129. Test passed in 0:00:00.438 (including ticks preprocessing 0:00:00.015).
+CS	0	21:38:07.389	Tester	BTCUSD,M5: total time from login to stop testing 0:00:00.567 (including 0:00:00.129 for history data synchronization)
+CS	0	21:38:07.389	Tester	243 Mb memory used including 13 Mb of history data, 64 Mb of tick data
+CS	0	21:38:07.389	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T150734727763Z\Tester\Agent-127.0.0.1-3000\logs\20261220.log" written
+CS	0	21:38:07.390	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	21:38:07.416	127.0.0.1	tester forced to close
+CS	0	21:38:07.416	127.0.0.1	prepare for shutdown
+CS	0	21:38:07.416	127.0.0.1	stop immediately
+CS	0	21:38:07.416	127.0.0.1	shutdown finished
+CS	0	21:38:07.692	Server	MetaTester 5 stopped

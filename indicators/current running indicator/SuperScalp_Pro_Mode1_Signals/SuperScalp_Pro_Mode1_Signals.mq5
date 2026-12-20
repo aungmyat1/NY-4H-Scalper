@@ -13,7 +13,7 @@
 //|   THIS INDICATOR NEVER TRADES. It only draws signals.            |
 //+------------------------------------------------------------------+
 #property copyright "MetaTrader Assistant"
-#property version   "1.10"
+#property version   "1.11"
 #property description "Read-only replica of the Mode-1 signal logic of 'SuperScalp Pro Auto Trader'."
 #property description "Supertrend trigger + EMA trend + higher-timeframe EMA + RSI filters + ATR SL/TP."
 #property description "v1.10 adds measured filters: allowed direction and minimum distance from the HTF EMA."
@@ -98,6 +98,7 @@ double g_dn[];
 double g_dir[];
 
 //--- indicator handles
+int h_stAtr   = INVALID_HANDLE;
 int h_atr     = INVALID_HANDLE;
 int h_emaFast = INVALID_HANDLE;
 int h_emaSlow = INVALID_HANDLE;
@@ -107,11 +108,34 @@ int h_rsi     = INVALID_HANDLE;
 double g_point = 0.0;
 datetime g_lastAlertBarTime = 0;   // guards exactly one alert per newly closed bar
 
+// SSP_KERNEL_BEGIN -- production decisions exercised by regression tests.
+bool SSPValue(double value)
+  { return MathIsValidNumber(value) && value!=EMPTY_VALUE && value>0; }
+int SSPClosedShift(int shift,long barOpen,int seconds,long decisionTime)
+  {
+   if(shift<0 || barOpen<=0 || seconds<=0 || decisionTime<barOpen) return -1;
+   return barOpen+seconds>decisionTime ? shift+1 : shift;
+  }
+bool SSPHtfPass(int side,double price,double ema,double atr,double minDistance)
+  {
+   return (side==1 || side==-1) && SSPValue(price) && SSPValue(ema) && SSPValue(atr) &&
+          minDistance>=0 && side*(price-ema)>0 && MathAbs(price-ema)/atr>=minDistance;
+  }
+// SSP_KERNEL_END
+
 //+------------------------------------------------------------------+
 //| Initialization                                                   |
 //+------------------------------------------------------------------+
 int OnInit()
   {
+   if(InpSupertrendPeriod<1 || InpAtrPeriod<1 || InpEmaFast<1 || InpEmaSlow<1 ||
+      InpHtfEmaPeriod<1 || InpRsiPeriod<1 || InpArrowShiftPoints<0 ||
+      !SSPValue(InpSupertrendMult) || !SSPValue(InpAtrSlMult) || !SSPValue(InpAtrTpMult) ||
+      !MathIsValidNumber(InpMinDistHtfAtr) || InpMinDistHtfAtr<0 ||
+      InpRsiOversold<0 || InpRsiOverbought>100 || InpRsiOversold>=InpRsiOverbought ||
+      !MathIsValidNumber(InpRsiOversold) || !MathIsValidNumber(InpRsiOverbought) ||
+      (InpTradeDirection!=SSP_DIR_BOTH && InpTradeDirection!=SSP_DIR_LONG_ONLY && InpTradeDirection!=SSP_DIR_SHORT_ONLY))
+      return INIT_PARAMETERS_INCORRECT;
    SetIndexBuffer(0, g_buy,  INDICATOR_DATA);
    SetIndexBuffer(1, g_sell, INDICATOR_DATA);
    SetIndexBuffer(2, g_sl,   INDICATOR_DATA);
@@ -132,7 +156,8 @@ int OnInit()
    g_point = _Point;
 
    h_atr = iATR(_Symbol, PERIOD_CURRENT, InpAtrPeriod);
-   if(h_atr == INVALID_HANDLE)
+   h_stAtr = iATR(_Symbol, PERIOD_CURRENT, InpSupertrendPeriod);
+   if(h_atr == INVALID_HANDLE || h_stAtr == INVALID_HANDLE)
       return INIT_FAILED;
 
    if(InpUseEmaFilter)
@@ -175,6 +200,8 @@ int OnInit()
 //+------------------------------------------------------------------+
 void OnDeinit(const int reason)
   {
+   if(h_stAtr   != INVALID_HANDLE)
+      IndicatorRelease(h_stAtr);
    if(h_atr     != INVALID_HANDLE)
       IndicatorRelease(h_atr);
    if(h_emaFast != INVALID_HANDLE)
@@ -207,26 +234,30 @@ int OnCalculate(const int rates_total,
                 const long &volume[],
                 const int &spread[])
   {
-   int minBars = InpSupertrendPeriod + 2;
+   // Never depend on the terminal's default array direction.
+   ArraySetAsSeries(time,false); ArraySetAsSeries(high,false);
+   ArraySetAsSeries(low,false); ArraySetAsSeries(close,false);
+   int warmup=(int)MathMax(InpSupertrendPeriod,InpAtrPeriod)+1;
+   if(InpUseEmaFilter) warmup=(int)MathMax(warmup,MathMax(InpEmaFast,InpEmaSlow));
+   if(InpUseRsi) warmup=(int)MathMax(warmup,InpRsiPeriod+1);
+   int minBars = warmup + 2;
    if(rates_total <= minBars)
       return 0;
 
    //--- seed the very first bar once
    if(prev_calculated == 0)
      {
-      g_up[0]   = high[0];
-      g_dn[0]   = low[0];
-      g_dir[0]  = 1.0;
-      g_buy[0]  = EMPTY_VALUE;
-      g_sell[0] = EMPTY_VALUE;
-      g_sl[0]   = EMPTY_VALUE;
-      g_tp[0]   = EMPTY_VALUE;
+      ArrayInitialize(g_buy,EMPTY_VALUE); ArrayInitialize(g_sell,EMPTY_VALUE);
+      ArrayInitialize(g_sl,EMPTY_VALUE); ArrayInitialize(g_tp,EMPTY_VALUE);
+      ArrayInitialize(g_up,0); ArrayInitialize(g_dn,0); ArrayInitialize(g_dir,0);
+      g_up[warmup-1]=high[warmup-1]; g_dn[warmup-1]=low[warmup-1];
+      g_dir[warmup-1]=1;
       //--- mark the newest already-closed bar, so loading the chart does not
       //--- replay alerts for signals that existed before this instance started
       g_lastAlertBarTime = time[rates_total - 2];
      }
 
-   int start = (prev_calculated > 1) ? prev_calculated - 1 : 1;
+   int start = (prev_calculated > warmup) ? prev_calculated - 1 : warmup;
    if(start < 1)
       start = 1;
    if(start >= rates_total)
@@ -236,10 +267,11 @@ int OnCalculate(const int rates_total,
    int pos = 0;                           // newest bar of the copied window
 
    //--- ATR window
-   double atr[];
+   double atr[],stAtr[];
    if(CopyBuffer(h_atr, 0, pos, cnt, atr) < cnt)
       return prev_calculated;             // indicator not ready yet: retry next call
 
+   if(CopyBuffer(h_stAtr,0,pos,cnt,stAtr)<cnt) return prev_calculated;
    double emaF[], emaS[], rsi[];
    if(InpUseEmaFilter)
      {
@@ -275,10 +307,11 @@ int OnCalculate(const int rates_total,
      {
       int i = start + j;
 
-      //--- Supertrend
+      if(!SSPValue(atr[j]) || !SSPValue(stAtr[j])) return prev_calculated;
+      //--- Supertrend (independent period from SL/TP ATR)
       double hl2 = (high[i] + low[i]) / 2.0;
-      double up  = hl2 + InpSupertrendMult * atr[j];
-      double dn  = hl2 - InpSupertrendMult * atr[j];
+      double up  = hl2 + InpSupertrendMult * stAtr[j];
+      double dn  = hl2 - InpSupertrendMult * stAtr[j];
 
       double fup = g_up[i - 1];
       double fdn = g_dn[i - 1];
@@ -306,39 +339,29 @@ int OnCalculate(const int rates_total,
 
       if(InpUseEmaFilter)
         {
-         buyOk  = buyOk  && (emaF[j] > emaS[j]);
-         sellOk = sellOk && (emaF[j] < emaS[j]);
+         buyOk  = buyOk  && (SSPValue(emaF[j]) && SSPValue(emaS[j]) && emaF[j] > emaS[j]);
+         sellOk = sellOk && (SSPValue(emaF[j]) && SSPValue(emaS[j]) && emaF[j] < emaS[j]);
         }
 
       if(InpUseHtfFilter)
         {
-         int hi = iBarShift(_Symbol, InpHtfTimeframe, time[i], false);
-         if(hi >= 0 && hi < ArraySize(htf) && htf[hi] > 0.0)
-           {
-            buyOk  = buyOk  && (close[i] > htf[hi]);
-            sellOk = sellOk && (close[i] < htf[hi]);
-
-            //--- measured filter: require the arrow to be far enough from the
-            //--- higher-timeframe EMA. Near-EMA arrows were whipsaw noise in
-            //--- the measured sample (see the measurement report).
-            if(InpMinDistHtfAtr > 0.0 && atr[j] > 0.0)
-              {
-               double distAtr = MathAbs(close[i] - htf[hi]) / atr[j];
-               if(distAtr < InpMinDistHtfAtr)
-                 {
-                  if(buyOk || sellOk)
-                     blockedByDist++;
-                  buyOk  = false;
-                  sellOk = false;
-                 }
-              }
-           }
+         // Select only the HTF bar fully completed at this signal's decision time.
+         // A forming signal uses the current time, never a future nominal close.
+         datetime decisionTime=time[i]+PeriodSeconds(PERIOD_CURRENT);
+         if(i==rates_total-1) decisionTime=TimeCurrent();
+         int hi=iBarShift(_Symbol,InpHtfTimeframe,decisionTime,false);
+         hi=SSPClosedShift(hi,iTime(_Symbol,InpHtfTimeframe,hi),PeriodSeconds(InpHtfTimeframe),decisionTime);
+         double value=(hi>=0 && hi+InpHtfEmaPeriod<=ArraySize(htf)) ? htf[hi] : EMPTY_VALUE;
+         bool distanceBlocked=SSPValue(value) && MathAbs(close[i]-value)/atr[j]<InpMinDistHtfAtr;
+         if(distanceBlocked) blockedByDist++;
+         buyOk=buyOk && SSPHtfPass(1,close[i],value,atr[j],InpMinDistHtfAtr);
+         sellOk=sellOk && SSPHtfPass(-1,close[i],value,atr[j],InpMinDistHtfAtr);
         }
 
       if(InpUseRsi)
         {
-         buyOk  = buyOk  && (rsi[j] < InpRsiOverbought);
-         sellOk = sellOk && (rsi[j] > InpRsiOversold);
+         buyOk  = buyOk  && (MathIsValidNumber(rsi[j]) && rsi[j]>=0 && rsi[j] < InpRsiOverbought);
+         sellOk = sellOk && (MathIsValidNumber(rsi[j]) && rsi[j]<=100 && rsi[j] > InpRsiOversold);
         }
 
       //--- allowed-direction gate (measured: shorts carried the edge in the
@@ -387,18 +410,18 @@ int OnCalculate(const int rates_total,
       //--- alert only once, and only for the signal on the most recently closed bar.
       //--- Without this guard a full history recalculation would fire thousands of pop-ups.
       int alertBar = InpConfirmOnClosedBar ? (rates_total - 2) : (rates_total - 1);
-      if(InpEnableAlerts && (buySignal || sellSignal) && i == alertBar && time[i] != g_lastAlertBarTime)
+      if((buySignal || sellSignal) && i == alertBar && time[i] != g_lastAlertBarTime)
         {
          g_lastAlertBarTime = time[i];
          string side = buySignal ? "BUY" : "SELL";
          double alertSl = buySignal ? (close[i] - InpAtrSlMult * atr[j]) : (close[i] + InpAtrSlMult * atr[j]);
          double alertTp = buySignal ? (close[i] + InpAtrTpMult * atr[j]) : (close[i] - InpAtrTpMult * atr[j]);
-         Alert("SuperScalp Pro Mode1: ", _Symbol, " ", EnumToString((ENUM_TIMEFRAMES)Period()), " ", side,
+         if(InpEnableAlerts) Alert("SuperScalp Pro Mode1: ", _Symbol, " ", EnumToString((ENUM_TIMEFRAMES)Period()), " ", side,
                " @ ", DoubleToString(close[i], _Digits),
                "  SL ", DoubleToString(alertSl, _Digits),
                "  TP ", DoubleToString(alertTp, _Digits));
-         PrintFormat("SuperScalp Pro Mode1 (read-only): %s %s closed-bar %s signal, close=%s SL=%s TP=%s",
-                     _Symbol, EnumToString((ENUM_TIMEFRAMES)Period()), side,
+         PrintFormat("SuperScalp Pro Mode1 (read-only): %s %s %s %s signal, close=%s SL=%s TP=%s",
+                     _Symbol, EnumToString((ENUM_TIMEFRAMES)Period()), InpConfirmOnClosedBar?"closed-bar":"PROVISIONAL", side,
                      DoubleToString(close[i], _Digits), DoubleToString(alertSl, _Digits), DoubleToString(alertTp, _Digits));
         }
      }

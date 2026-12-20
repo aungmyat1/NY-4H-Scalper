@@ -259,3 +259,82 @@ public static int Run() {
   if($wrapper -notmatch '\.ProcessScope\('){throw "Wrapper does not delegate to the shared core: $path"}
  }
 }
+
+# Signal indicators: exercise actual production filters and the daily-cache routine.
+$ssp=Get-Content -Raw -LiteralPath (Join-Path $root 'indicators/current running indicator/SuperScalp_Pro_Mode1_Signals/SuperScalp_Pro_Mode1_Signals.mq5')
+$room=Get-Content -Raw -LiteralPath (Join-Path $root 'indicators/current running indicator/Scalp_1R_Room_Check/Scalp_1R_Room_Check.mq5')
+$sspKernel=[regex]::Match($ssp,'(?s)// SSP_KERNEL_BEGIN.*?\n(.*?)// SSP_KERNEL_END').Groups[1].Value
+$roomKernel=[regex]::Match($room,'(?s)// RRC_KERNEL_BEGIN.*?\n(.*?)// RRC_KERNEL_END').Groups[1].Value
+$daily=[regex]::Match($room,'(?s)void UpdateDailyGate\(\).*?(?=//\+---)').Value
+if(!$sspKernel -or !$roomKernel -or !$daily){throw 'Missing production signal gate source'}
+$body=$sspKernel+$roomKernel+$daily
+$body=$body -replace '(?m)^(bool|int|void) ','static $1 '
+$body=$body -replace '\bdatetime\b','long'
+$body=$body -replace 'MqlRates d1\[\];','MqlRates[] d1=new MqlRates[1];'
+$body=$body -replace 'double buf\[\];','double[] buf=new double[1];'
+$tests=@'
+const double EMPTY_VALUE=double.MaxValue;
+const int INVALID_HANDLE=-1, PERIOD_D1=16408;
+const string _Symbol="FIXTURE";
+static bool Daily_Gate_Enabled=true,Log_Daily_Gate=false;
+static double Min_Daily_Range_ATR_Mult=0.6,g_prevD1Range,g_d1Atr;
+static int g_hAtrD1=1;
+static bool g_gateReady,g_dailyRangeOk;
+static long g_gateCachedD1,g_deadZoneLogged;
+static bool fixtureRates=true,fixtureAtr=true;
+static double fixtureAtrValue=20;
+static MqlRates fixtureDay=new MqlRates{time=100,high=110,low=100};
+struct MqlRates { public long time; public double high,low; }
+static void ArraySetAsSeries(MqlRates[] a,bool b) {}
+static int CopyRates(string symbol,int tf,int shift,int count,MqlRates[] a) { a[0]=fixtureDay; return fixtureRates?1:0; }
+static int CopyBuffer(int handle,int b,int shift,int count,double[] a) { a[0]=fixtureAtrValue; return fixtureAtr?1:0; }
+static void PrintFormat(string format,params object[] args) {}
+static double MathAbs(double value) { return System.Math.Abs(value); }
+static bool MathIsValidNumber(double value) { return !double.IsNaN(value) && !double.IsInfinity(value); }
+static int count;
+static void Check(bool ok,string name) { count++; if(!ok)throw new System.Exception(name); }
+public static int Run() {
+ Check(SSPClosedShift(0,100,60,159)==1,"forming HTF excluded");
+ Check(SSPClosedShift(0,100,60,160)==0,"completed HTF included at close");
+ Check(SSPClosedShift(-1,100,60,160)==-1,"missing HTF rejected");
+ Check(SSPClosedShift(0,100,60,99)==-1,"future HTF rejected");
+ Check(SSPHtfPass(1,110,100,2,5),"buy HTF distance boundary");
+ Check(SSPHtfPass(-1,90,100,2,5),"sell HTF distance boundary");
+ Check(!SSPHtfPass(1,109,100,2,5),"near HTF filtered");
+ Check(!SSPHtfPass(1,90,100,2,0),"wrong trend blocked");
+ Check(!SSPHtfPass(1,110,EMPTY_VALUE,2,0),"missing HTF cannot fail open");
+ Check(!SSPHtfPass(1,110,100,0,0),"zero ATR rejected");
+ Check(!SSPValue(double.NaN),"NaN rejected");
+ Check(!SSPValue(EMPTY_VALUE),"empty indicator rejected");
+ Check(RRCFreshQuote(100,101,100,110,10),"quote-age boundary");
+ Check(!RRCFreshQuote(100,101,99,110,10),"stale quote blocked");
+ Check(!RRCFreshQuote(100,101,116,110,10),"future quote blocked");
+ Check(!RRCFreshQuote(101,100,110,110,10),"crossed quote blocked");
+ Check(!RRCPositive(EMPTY_VALUE),"room ATR empty rejected");
+ Check(!RRCDailyPass(110,100,EMPTY_VALUE,0.6),"daily empty ATR blocks");
+ Check(!RRCDailyPass(99,100,20,0.6),"invalid D1 range blocks");
+ fixtureAtr=false; UpdateDailyGate();
+ Check(!g_gateReady && !g_dailyRangeOk && g_gateCachedD1==0,"ATR failure neither opens nor caches day");
+ fixtureAtr=true; UpdateDailyGate();
+ Check(g_gateReady && !g_dailyRangeOk && g_gateCachedD1==100,"same-day ATR recovery evaluates blocked range");
+ UpdateDailyGate();
+ Check(g_gateReady && !g_dailyRangeOk,"cached blocked day remains blocked");
+ fixtureDay.time=200; fixtureDay.high=120; fixtureAtr=false; UpdateDailyGate();
+ Check(!g_gateReady && !g_dailyRangeOk && g_gateCachedD1==100,"new-day missing ATR cannot inherit prior result");
+ fixtureAtr=true; UpdateDailyGate();
+ Check(g_gateReady && g_dailyRangeOk && g_gateCachedD1==200,"new-day data recovery opens valid range");
+ fixtureRates=false; UpdateDailyGate();
+ Check(!g_gateReady && !g_dailyRangeOk,"history failure blocks");
+ Daily_Gate_Enabled=false; UpdateDailyGate();
+ Check(g_gateReady && g_dailyRangeOk,"explicitly disabled daily gate bypasses");
+ return count;
+}
+'@
+Add-Type -TypeDefinition ('public static class SignalIndicatorGates {'+$body+$tests+'}')
+$count=[SignalIndicatorGates]::Run()
+Write-Output "PASS: $count SuperScalp/Room Check production gate and daily-cache regression cases."
+foreach($signalSource in @($ssp,$room,(Get-Content -Raw -LiteralPath (Join-Path $root 'indicators/Scalp_MultiSymbol_Scanner.mq5')))) {
+ if($signalSource -match '\b(OrderSend|OrderSendAsync|PositionModify|PositionClose|PositionClosePartial)\s*\('){throw 'Signal indicator contains order/position execution'}
+}
+if($ssp -notmatch 'iATR\(_Symbol, PERIOD_CURRENT, InpSupertrendPeriod\)' -or $ssp -notmatch 'InpSupertrendMult \* stAtr\[j\]'){throw 'Supertrend period not connected to its own ATR'}
+if($ssp -notmatch 'ArraySetAsSeries\(time,false\)' -or $ssp -notmatch 'ArraySetAsSeries\(close,false\)'){throw 'SuperScalp depends on implicit price-array indexing'}

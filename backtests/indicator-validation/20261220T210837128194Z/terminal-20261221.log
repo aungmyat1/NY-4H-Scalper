@@ -1,0 +1,35 @@
+MQ	0	03:38:46.919	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261220T210837128194Z\MQL5 folder
+EP	0	03:38:46.919	Terminal	453 files updated
+FN	0	03:38:47.082	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261220T210837128194Z\probe.ini"
+KE	0	03:38:47.322	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+KM	0	03:38:47.323	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 27 / 234 Gb disk, UAC, GMT+6
+PL	0	03:38:47.323	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261220T210837128194Z
+DP	0	03:38:47.323	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261220T210837128194Z\probe.ini
+LN	3	03:38:47.329	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+LJ	3	03:38:47.329	Compiler	Please update your MetaEditor to the latest version
+OL	0	03:38:50.339	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+PF	0	03:38:50.821	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+LI	0	03:38:50.821	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 22:20:46
+HD	0	03:38:51.482	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+RE	0	03:38:51.482	Network	'1144985': trading has been enabled, demo account - hedging mode
+HN	0	03:38:51.482	Network	'1144985': balance management has been disabled - demo account
+FN	0	03:38:51.892	Tester	automatic testing started
+FK	0	03:38:52.214	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+JL	0	03:38:52.329	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.422
+KN	0	03:38:53.365	Network	'1144985': scanning network for access points
+GK	0	03:39:12.040	Network	'1144985': scanning network finished
+HR	0	03:39:12.041	Network	'1144985': auto connecting to better point was skipped due tester is working
+PI	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud Asia 2: 10 gbit" found
+PI	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud USA 1: 10 gbit" found
+HL	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 2: 10 gbit" found
+OE	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud USA 2: 10 gbit" found
+IS	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud Asia 1: 1 gbit" found
+MN	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 3: 10 gbit" found
+MD	0	03:39:19.983	Tester	MQL5 Cloud Server "MQL5 Cloud Europe 1: 10 gbit" found
+HM	0	03:39:20.929	Tester	last test passed with result "successfully finished" in 0:00:01.407 + history synchronization 0:00:20.376
+PO	0	03:39:23.911	Terminal	exit with code 0
+CK	2	03:39:23.936	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+GJ	0	03:39:23.942	Network	'1144985': disconnected from VTMarkets-Demo
+NN	2	03:39:24.689	MQL5.community	authorization failed
+KF	0	03:39:24.759	Terminal	stopped with 0
+JE	0	03:39:24.902	Terminal	shutdown with 0

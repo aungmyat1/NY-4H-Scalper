@@ -1,10 +1,20 @@
-# Current workspace alignment
+# Current default SET — attached v3.01 profile
 
-The active wrapper is v3.01, retaining the newer cost-aware TP extension, multi-symbol support and validated legacy-plan cutover. Workspace defaults and all SET files remain disarmed preview; no terminal-file copy or chart reload was performed by this alignment. The common profile is shared with AutoEntry. The newer core has a 19-check native record; the older v2.x notes below are historical. See the master specification for exact migration rules and coverage.
+`ManualSLTP_1R_PlusCost_Trail_v2.set` is the exact 26-input export of the attached v3.01 manager, saved after cutover. It is armed: `InpDryRun=false`, `InpEnableManagement=true`, `InpAdoptExisting=true`, `InpOnlyCurrentSymbol=false`, manual magic 0. It uses USD10 initial price risk, a 2R cost-adjusted hard target for new plans, virtual +1R, BE+5 points and full-volume M5 ATR(14) x1.25 trailing. Existing frozen plans retain their adopted prices. The matching SET is also beside the terminal-installed EX5.
+
+To use on another account, copy the v3.01 EX5 and this SET, attach one manager to BTCUSD M15, choose **Inputs > Load**, then change `InpAllowedLogin` from `1144985` to the destination account number before pressing OK. Enable Algo Trading. This build requires a **USD demo hedging account**; a SET cannot enable real, netting or non-USD accounts. Existing manual trades on every symbol are adopted. Frozen position state is not transferred. The SET filename does not automatically load it or change compiled input defaults. Broker symbol specifications and costs can produce different prices on another account; the commission is an estimate of USD6/lot round turn.
+
+The current profile manages all eligible manual magic-0 symbols through one chart, including EURUSD-VIP, GBPUSD-VIP, USDJPY-VIP, USDCHF-VIP, XAUUSD-VIP, BTCUSD and ETHUSD. This is not a seven-symbol whitelist. Keep only one manual manager per account. Each position uses its own symbol quotes, tick size, broker stop/freeze clearance and M5 ATR; the one-second timer services symbols independently of host-chart ticks. USD10 is per position, not an account-wide risk cap. The USD6/lot commission input remains a common estimate, not verified per-symbol broker fees.
+
+The canonical manual folder and named preview presets retain their separate preview settings. The alignment notes below predate this exported current-running default.
+
+# Earlier workspace alignment
+
+The active wrapper is v3.01, retaining the newer cost-aware TP extension, multi-symbol support and validated legacy-plan cutover. That earlier alignment left workspace defaults and SET files in disarmed preview; the current-running default above now supersedes that SET state. The common profile is shared with AutoEntry. The newer core has a 19-check native record; the older v2.x notes below are historical. See the master specification for exact migration rules and coverage.
 
 # ManualSLTP workspace alias ? unified v3.01
 
-The MQ5/EX5 here now use the single [TM100 core](../../TradeMgmt_Core.mqh), exactly as the canonical manual wrapper and AutoEntry EA. The historical folder name does not select a separate hard-TP or partial-close policy. All current SET files are disarmed preview and use virtual +1R, BE+buffer, 100%-volume trailing, and a separate hard TP above +1R. The source includes the canonical core; keep the workspace layout when compiling, or install the compiled EX5.
+The MQ5/EX5 here now use the single [TM100 core](../../TradeMgmt_Core.mqh), exactly as the canonical manual wrapper and AutoEntry EA. The historical folder name does not select a separate hard-TP or partial-close policy. Named preview SET files remain disarmed; the default SET above is armed. The shared engine uses virtual +1R, BE+buffer, 100%-volume trailing, and a separate hard TP above +1R. The source includes the canonical core; keep the workspace layout when compiling, or install the compiled EX5.
 
 [Unified specification](../../Scalp_AutoEntry_100USD/SIGNAL_BUS.md) ? [Manual wrapper notes](../../../manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2/README.md)
 

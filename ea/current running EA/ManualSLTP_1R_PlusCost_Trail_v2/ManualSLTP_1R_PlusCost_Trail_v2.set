@@ -1,19 +1,27 @@
-; Unified TM100 standard shared profile; workspace preview only.
+; v3.01 / TM100: current attached multi-symbol manager profile.
+; ARMED: manages and adopts eligible manual magic-0 positions across ALL symbols.
+; Includes EURUSD-VIP, GBPUSD-VIP, USDJPY-VIP, USDCHF-VIP, XAUUSD-VIP, BTCUSD, ETHUSD.
+; This is all-symbol scope, not a strict seven-symbol whitelist; use ONE manager/account.
+; Other account: set InpAllowedLogin to its login before pressing OK.
+; Requires a USD DEMO HEDGING account; real/netting/non-USD accounts are rejected.
+; One chart services every managed symbol on ticks and a 1-second timer; each uses its own M5 ATR.
+; Inputs > Load this SET; its filename does not automatically load it on attachment.
+; Frozen per-position plans/state are not included in this preset.
 InpAllowedLogin=1144985
-InpDryRun=true
-InpEnableManagement=false
-InpOnlyCurrentSymbol=true
+InpDryRun=false
+InpEnableManagement=true
+InpOnlyCurrentSymbol=false
 InpMagicFilter=0
-InpAdoptExisting=false
+InpAdoptExisting=true
 InpRiskUSD=10.0
 InpHardTpR=2.0
 InpPreserveExistingTP=true
-InpBreakevenBufferPts=5
+InpBreakevenBufferPts=5.0
 InpTrailTf=5
 InpAtrPeriod=14
 InpTrailAtrMult=1.25
 InpTrailFallbackPts=150
-InpTrailMinDeltaPts=5
+InpTrailMinDeltaPts=5.0
 InpTrailMinDeltaAtr=0.25
 InpMaxQuoteAgeSec=10
 InpRetrySeconds=3
@@ -21,7 +29,7 @@ InpPruneIntervalSec=300
 InpCostTargetEnabled=true
 InpCommissionPerLotRT=6.0
 InpIncludeSpreadInTP=true
-InpMaxSpreadCashForTP=1.50
+InpMaxSpreadCashForTP=1.5
 InpSymbolSpreadCapMap=
-InpPartialPctAtTP1=0
+InpPartialPctAtTP1=0.0
 InpEnableTrailAfterTP1=true

@@ -25,7 +25,7 @@
 //|  No order placement or position management. Read-only.           |
 //+------------------------------------------------------------------+
 #property copyright   "P1144985"
-#property version     "2.14"
+#property version     "2.15"
 #property description "Read-only scalp checker v2.14: closed H1 EMA stack, pivot sweep/confluence or live touch, directional RSI, v1.48 daily dead-zone gate, optional divergence, H1-bias-gated trigger bias row, chart arrows and 1R diagnostics, plus an optional Signal Bus v2 CSV/alerts producer. Minimisable HUD keeps the entry arrow visible. No execution."
 #property indicator_chart_window
 #property indicator_buffers 3
@@ -127,6 +127,7 @@ input double              RSI_Max_Short          = 100.0;       // Optional uppe
 
 input group "=== 4. Room / friction (diagnostics) ==="
 input ENUM_ROOM_ROLE      Room_Role              = ROOM_ROLE_INFO; // Room & friction role in the verdict
+input int                 Quote_Max_Age_Sec      = 10;          // Block setups on stale or future symbol quotes
 input int                 ATR_Period             = 14;          // ATR period (current TF)
 input double              Stop_ATR_Mult          = 1.0;         // Base stop distance in ATR units
 input int                 Fixed_Stop_Points      = 0;           // >0: fixed base stop in points
@@ -844,11 +845,22 @@ void RefreshDirection()
 //+------------------------------------------------------------------+
 //| Closed-bar ATR and RSI                                           |
 //+------------------------------------------------------------------+
+// RRC_KERNEL_BEGIN -- production gate decisions exercised by regression tests.
+bool RRCPositive(double value)
+  { return MathIsValidNumber(value) && value!=EMPTY_VALUE && value>0; }
+bool RRCDailyPass(double high,double low,double atr,double minimum)
+  { return RRCPositive(high) && RRCPositive(low) && high>=low && RRCPositive(atr) &&
+           MathIsValidNumber(minimum) && minimum>=0 && high-low>=minimum*atr; }
+bool RRCFreshQuote(double bid,double ask,long stamp,long now,int maxAge)
+  { return RRCPositive(bid) && RRCPositive(ask) && ask>=bid && stamp>0 && now>0 &&
+           maxAge>0 && now-stamp<=maxAge && stamp<=now+5; }
+// RRC_KERNEL_END
+
 void RefreshClosedStats()
   {
    double a[1], r[1];
    g_atrClosed = (CopyBuffer(g_hAtr, 0, 1, 1, a) == 1) ? a[0] : 0.0;
-   if(!MathIsValidNumber(g_atrClosed) || g_atrClosed < 0.0) g_atrClosed = 0.0;
+   if(!RRCPositive(g_atrClosed)) g_atrClosed = 0.0;
 
    bool rsiCopied = (CopyBuffer(g_hRsi, 0, 1, 1, r) == 1);
    g_rsiClosed = rsiCopied ? r[0] : 0.0;
@@ -1260,39 +1272,42 @@ void RefreshSpeed()
 //| v1.48 daily dead-zone gate (read-only parity with the live EA).  |
 //| Pauses NEW manual setups when the prior completed D1 range is    |
 //| below N x D1 ATR (low-range chop). Evaluated once per D1 day and |
-//| cached; fails open when the D1 ATR is not ready. This routine    |
+//| cached only after valid D1 history/ATR; unavailable data waits. |
 //| only reports state and never places, modifies or closes orders.  |
 //+------------------------------------------------------------------+
 void UpdateDailyGate()
   {
    g_gateReady = false;
-   if(!Daily_Gate_Enabled || Min_Daily_Range_ATR_Mult <= 0.0 || g_hAtrD1 == INVALID_HANDLE)
+   g_dailyRangeOk = false;
+   if(!Daily_Gate_Enabled || Min_Daily_Range_ATR_Mult <= 0.0)
      {
-      g_dailyRangeOk = true;
+      g_dailyRangeOk = true; g_gateReady = true;
       return;
      }
+   if(g_hAtrD1 == INVALID_HANDLE) return;
 
    MqlRates d1[];
    ArraySetAsSeries(d1, true);
    if(CopyRates(_Symbol, PERIOD_D1, 1, 1, d1) < 1) return;
    datetime d1Time = d1[0].time;
 
-   if(d1Time == g_gateCachedD1) { g_gateReady = true; return; }   // once per D1 day
-   g_gateCachedD1 = d1Time;
+   if(!RRCPositive(d1[0].high) || !RRCPositive(d1[0].low) || d1[0].high<d1[0].low || d1Time<=0) return;
+   if(d1Time == g_gateCachedD1)
+     {
+      g_dailyRangeOk=RRCDailyPass(d1[0].high,d1[0].low,g_d1Atr,Min_Daily_Range_ATR_Mult);
+      g_gateReady = true; return;
+     }
 
    double prevRange = d1[0].high - d1[0].low;
    double atrD1 = 0.0;
    double buf[];
    if(CopyBuffer(g_hAtrD1, 0, 1, 1, buf) == 1) atrD1 = buf[0];
-   if(!MathIsValidNumber(atrD1) || atrD1 <= 0.0)
-     {
-      g_dailyRangeOk = true;                 // ATR not ready - fail open
-      return;
-     }
+   if(!RRCPositive(atrD1)) return; // Retry on next tick; never cache an unavailable ATR.
 
    g_prevD1Range  = prevRange;
    g_d1Atr        = atrD1;
-   g_dailyRangeOk = (prevRange >= Min_Daily_Range_ATR_Mult * atrD1);
+   g_dailyRangeOk = RRCDailyPass(d1[0].high,d1[0].low,atrD1,Min_Daily_Range_ATR_Mult);
+   g_gateCachedD1 = d1Time;
    g_gateReady    = true;
 
    if(!g_dailyRangeOk && Log_Daily_Gate && g_deadZoneLogged != d1Time)
@@ -1392,11 +1407,13 @@ void TriggerBiasRow(string &text, color &col)
 void EvaluateStrategy()
   {
    //--- quotes -----------------------------------------------------
-   g_ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
-   g_bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   MqlTick quote; bool copied=SymbolInfoTick(_Symbol,quote);
+   datetime now=TimeTradeServer(); if(now<=0) now=TimeCurrent();
+   g_ask = copied ? quote.ask : 0;
+   g_bid = copied ? quote.bid : 0;
    double pt = _Point;
    if(pt <= 0.0) pt = 0.00001;
-   g_haveQuote    = (g_ask > 0.0 && g_bid > 0.0 && g_ask >= g_bid);
+   g_haveQuote    = copied && RRCFreshQuote(g_bid,g_ask,(long)quote.time,(long)now,Quote_Max_Age_Sec);
    g_spreadPrice  = g_haveQuote ? (g_ask - g_bid) : 0.0;
    g_spreadPts    = g_spreadPrice / pt;
 
@@ -1473,7 +1490,9 @@ void EvaluateStrategy()
    // LONG chain
    if(g_dir == DIR_LONG)
      {
-      if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_dailyRangeOk)
+      if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_gateReady)
+                                   g_blockLong = "daily ATR/history unavailable";
+      else if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_dailyRangeOk)
                                    g_blockLong = StringFormat("daily dead-zone: prev D1 range %.0f < %.2fx D1 ATR", g_prevD1Range, Min_Daily_Range_ATR_Mult);
       else if(!g_pivReady)         g_blockLong = "pivot data unavailable";
       else if(!g_haveQuote)        g_blockLong = "quote unavailable";
@@ -1492,7 +1511,9 @@ void EvaluateStrategy()
    // SHORT chain
    if(g_dir == DIR_SHORT)
      {
-      if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_dailyRangeOk)
+      if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_gateReady)
+                                   g_blockShort = "daily ATR/history unavailable";
+      else if(Daily_Gate_Enabled && Daily_Gate_Role == GATE_ROLE_GATE && !g_dailyRangeOk)
                                    g_blockShort = StringFormat("daily dead-zone: prev D1 range %.0f < %.2fx D1 ATR", g_prevD1Range, Min_Daily_Range_ATR_Mult);
       else if(!g_pivReady)         g_blockShort = "pivot data unavailable";
       else if(!g_haveQuote)        g_blockShort = "quote unavailable";
@@ -2091,7 +2112,7 @@ void RenderAll()
 //+------------------------------------------------------------------+
 int OnInit()
   {
-   if(EMA_Fast_Period < 1 || EMA_Mid_Period < 1 || EMA_Slow_Period < 1 ||
+   if(Quote_Max_Age_Sec<1 || EMA_Fast_Period < 1 || EMA_Mid_Period < 1 || EMA_Slow_Period < 1 ||
       ATR_Period < 1 || Swing_Lookback_Bars < 5 || Swing_Strength < 1 ||
       Stop_ATR_Mult <= 0.0 || Min_Target_R <= 0.0 || Max_Spread_To_Stop_Pct <= 0.0 ||
       HUD_FontSize < 6 || HUD_FontSize > 20 ||
@@ -2102,7 +2123,8 @@ int OnInit()
      }
    if(RSI_Period < 2 ||
       RSI_Max_Long < 0.0 || RSI_Max_Long > 100.0 ||
-      RSI_Min_Short < 0.0 || RSI_Min_Short > 100.0)
+      RSI_Min_Short < 0.0 || RSI_Min_Short > 100.0 ||
+      RSI_Min_Long<0 || RSI_Min_Long>RSI_Max_Long || RSI_Max_Short>100 || RSI_Max_Short<RSI_Min_Short)
      {
       Print("Scalp_1R_Room_Check: invalid RSI filter inputs.");
       return(INIT_PARAMETERS_INCORRECT);

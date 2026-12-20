@@ -1,0 +1,11 @@
+{
+  "sources_sha256": {
+    "SuperScalp_Pro_Mode1_Signals": "c775e684bc157899d62d23de289656c7ae95b521a219e0d3d00e481ff39e3064",
+    "Scalp_1R_Room_Check": "d22a8a8335be19752a72ec17640ba7bcc0ee2fc429c4953c8954f42bda056d4a",
+    "Scalp_MultiSymbol_Scanner": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
+  },
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\INDICATOR_PROBE_20261220T210837128194Z",
+  "live_terminal_modified": false,
+  "classification": "NATIVE_INDICATOR_FUNCTIONAL_PROBE_NOT_PROFITABILITY",
+  "limits": "One BTC M5 tester day; seven-symbol scanner; Room bus toggled on only in isolated snapshot. No entry code. Not live arrival, mobile delivery, crash/restart or seven-symbol strategy coverage."
+}

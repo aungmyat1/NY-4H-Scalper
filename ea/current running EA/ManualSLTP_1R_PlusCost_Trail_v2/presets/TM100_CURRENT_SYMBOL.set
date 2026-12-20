@@ -1,11 +1,10 @@
-; Unified TM100 v3.01 - ARMED, current-symbol only. Prebuilt values only.
-; Use when one chart should manage only its own symbol instead of the whole basket.
+; Unified TM100 standard shared profile; workspace preview only.
 InpAllowedLogin=1144985
-InpDryRun=false
-InpEnableManagement=true
+InpDryRun=true
+InpEnableManagement=false
 InpOnlyCurrentSymbol=true
 InpMagicFilter=0
-InpAdoptExisting=true
+InpAdoptExisting=false
 InpRiskUSD=10.0
 InpHardTpR=2.0
 InpPreserveExistingTP=true

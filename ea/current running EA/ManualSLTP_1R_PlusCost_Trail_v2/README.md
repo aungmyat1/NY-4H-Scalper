@@ -1,4 +1,8 @@
-# ManualSLTP workspace alias ? unified v3.00
+# Current workspace alignment
+
+The active wrapper is v3.01, retaining the newer cost-aware TP extension, multi-symbol support and validated legacy-plan cutover. Workspace defaults and all SET files remain disarmed preview; no terminal-file copy or chart reload was performed by this alignment. The common profile is shared with AutoEntry. The newer core has a 19-check native record; the older v2.x notes below are historical. See the master specification for exact migration rules and coverage.
+
+# ManualSLTP workspace alias ? unified v3.01
 
 The MQ5/EX5 here now use the single [TM100 core](../../TradeMgmt_Core.mqh), exactly as the canonical manual wrapper and AutoEntry EA. The historical folder name does not select a separate hard-TP or partial-close policy. All current SET files are disarmed preview and use virtual +1R, BE+buffer, 100%-volume trailing, and a separate hard TP above +1R. The source includes the canonical core; keep the workspace layout when compiling, or install the compiled EX5.
 

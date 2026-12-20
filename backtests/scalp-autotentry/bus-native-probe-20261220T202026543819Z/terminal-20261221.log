@@ -1,0 +1,26 @@
+FQ	0	02:50:38.647	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T202026543819Z\MQL5 folder
+GG	0	02:50:38.647	Terminal	453 files updated
+MM	0	02:50:39.057	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T202026543819Z\probe.ini"
+RF	0	02:50:39.381	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+ES	0	02:50:39.382	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 28 / 234 Gb disk, UAC, GMT+6
+FO	0	02:50:39.382	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T202026543819Z
+NN	0	02:50:39.382	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T202026543819Z\probe.ini
+KQ	3	02:50:39.395	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+KO	3	02:50:39.395	Compiler	Please update your MetaEditor to the latest version
+JI	0	02:50:45.955	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+GK	0	02:50:46.659	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+ED	0	02:50:46.659	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 20:53:53
+MG	0	02:50:47.449	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+KH	0	02:50:47.450	Network	'1144985': trading has been enabled, demo account - hedging mode
+EM	0	02:50:47.450	Network	'1144985': balance management has been disabled - demo account
+KM	0	02:50:48.186	Tester	automatic testing started
+RL	0	02:50:48.681	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+KQ	0	02:50:48.788	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.563
+OK	0	02:50:49.473	Network	'1144985': scanning network for access points
+DO	0	02:51:02.869	Tester	last test passed with result "successfully finished" in 0:00:01.088
+CP	0	02:51:06.000	Terminal	exit with code 0
+RI	2	02:51:06.007	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+JL	0	02:51:06.008	Network	'1144985': disconnected from VTMarkets-Demo
+DH	2	02:51:06.886	MQL5.community	authorization failed
+CP	0	02:51:06.976	Terminal	stopped with 0
+PK	0	02:51:07.113	Terminal	shutdown with 0

@@ -1,0 +1,23 @@
+Review my completed BTCUSD manual scalp using the actual trade journal, scanner record, Trade Panel sizing evidence and TM100 management log.
+
+Evaluate:
+
+- Strategy and market-regime compatibility.
+- H4/H1 directional alignment.
+- M5 trigger and confirmation quality.
+- Entry timing and execution slippage.
+- Initial percentage risk and final volume.
+- Original R preservation.
+- Cost-adjusted BE accuracy.
+- ATR14 ×2 trailing accuracy.
+- Full-volume management and hard TP preservation.
+- Realized net R, MFE, MAE and profit giveback.
+- Compliance with the manual scalping SOP.
+
+Classify any loss or performance degradation as strategy, execution, management, discipline or data-quality related.
+
+Separate verified facts from hypotheses.
+
+Recommend research experiments rather than immediately changing strategy parameters.
+
+Do not modify the repository, terminal settings or broker positions.

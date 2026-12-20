@@ -1,4 +1,4 @@
-; Unified TM100 v3.00 - disarmed preview. Legacy filename retained; old cost/partial modes retired.
+; Unified TM100 standard shared profile; workspace preview only.
 InpAllowedLogin=1144985
 InpDryRun=true
 InpEnableManagement=false
@@ -18,5 +18,10 @@ InpTrailMinDeltaAtr=0.25
 InpMaxQuoteAgeSec=10
 InpRetrySeconds=3
 InpPruneIntervalSec=300
+InpCostTargetEnabled=true
+InpCommissionPerLotRT=6.0
+InpIncludeSpreadInTP=true
+InpMaxSpreadCashForTP=1.50
+InpSymbolSpreadCapMap=
 InpPartialPctAtTP1=0
 InpEnableTrailAfterTP1=true

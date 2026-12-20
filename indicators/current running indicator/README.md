@@ -29,6 +29,46 @@ Navigator. Loading a preset changes that indicator's inputs.
 The new overlay is included in its own subfolder:
 [D1_H4_M15_RangeOverlay](D1_H4_M15_RangeOverlay/README.md).
 
+## D1_H4_M15_RangeOverlay v2.10 rules
+
+Visual-only chart-window overlay (0 buffers, 0 plots, no trading calls). It
+selects the next two higher timeframes from M1 > M5 > M15 > H1 > H4 > D1 > W1 > MN1.
+
+| Chart | First (aqua) | Second (gold) |
+|---|---|---|
+| M1 | M5 | M15 |
+| M5 | M15 | H1 |
+| M15 / M30 | H1 | H4 |
+| H1 / H2 / H3 | H4 | D1 |
+| H4 | D1 | W1 |
+| D1 | W1 | MN1 |
+
+Range sources:
+
+| Slot | Source |
+|---|---|
+| H4 | New York 00:00-04:00 opening range, built from the four completed H1 candles |
+| H1 | Previous completed H1 candle |
+| D1 | Previous completed D1 candle |
+| W1 / MN1 | Previous completed period |
+| M5 / M15 | Today's first candle opening exactly at the broker D1 open |
+
+- The H4 range is the NY opening range, not the broker 4H candle. It appears
+  only after the 04:00 NY candle closes. A missing or still-forming H1 candle
+  shows an unavailable/gap status; a later candle is never substituted.
+- On a NY weekend (Sat/Sun NY clock) the H4 slot keeps the most recent
+  completed NY 00:00-04:00 range, so the last Friday range stays visible.
+  Outside the weekend, the same last-completed fallback is drawn while today's
+  NY range is pending, and the status text reports both states.
+- The H1 slot always uses the previous completed H1 candle, including weekends.
+- New York time is derived from the broker server clock with the same EST/EDT
+  boundaries and rounded offset measurement as the H4RangeReclaim signal
+  adapter. `InpNyServerShift` (default -7) is the fixed broker-to-NY offset;
+  `InpAutoDstNY` enables the measured EST/EDT offset instead.
+- High/low lines extend across today and forward by `InpProjectionBars` chart
+  bars. Optional source-candle boxes, EQ midpoints and price labels are
+  available. Each instance owns its own objects and removes them on detach.
+
 ## Scanner v1.25 workspace update
 
 [Scalp_MultiSymbol_Scanner](Scalp_MultiSymbol_Scanner/README.md) now includes the v1.25 source, helper, compiled binary, complete GOLD/seven-symbol bus presets, and shadow EA registry settings. Historical collected presets remain unchanged. This workspace update does not confirm deployment to the running terminal.

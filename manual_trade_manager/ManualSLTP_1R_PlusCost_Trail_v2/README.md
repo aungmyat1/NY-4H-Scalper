@@ -1,8 +1,12 @@
-# ManualSLTP unified manager ? v3.00 / TM100
+# Current workspace alignment
+
+The active wrapper is v3.01, retaining the newer cost-aware TP extension, multi-symbol support and validated legacy-plan cutover. Workspace defaults and all SET files remain disarmed preview; no terminal-file copy or chart reload was performed by this alignment. The common profile is shared with AutoEntry. The newer core has a 19-check native record; the older v2.x notes below are historical. See the master specification for exact migration rules and coverage.
+
+# ManualSLTP unified manager ? v3.01 / TM100
 
 This is now a thin manual-only wrapper around the canonical [shared TradeMgmt_Core.mqh](../../ea/TradeMgmt_Core.mqh). The AutoEntry EA calls the same implementation. No entries or partial closes are performed by this manager.
 
-Current rule: automatically attach a cash-budget SL and separate hard TP when enabled; freeze original R; virtual +1R arms breakeven plus the configured buffer; trail 100% of volume using the configured closed-bar ATR; retain the separate hard TP above +1R. Defaults: USD10 initial risk, 2R hard TP, M5 ATR14 x1.25, BE5 points. Existing valid TP above +1R is preserved. Legacy cost-overlay/partial modes are retired from the active wrapper.
+Current rule: automatically attach a cash-budget SL and separate hard TP when enabled; freeze original R; virtual +1R arms breakeven plus the configured buffer; trail 100% of volume using the configured closed-bar ATR; retain the separate hard TP above +1R. Defaults: USD10 initial risk, 2R hard TP, M5 ATR14 x1.25, BE5 points. Existing valid TP above +1R is preserved. Legacy partial modes are retired; the shared cost-aware hard-TP extension is retained and may only extend the R backstop.
 
 Defaults and all active workspace SET files are preview-only: InpDryRun=true, InpEnableManagement=false, InpAdoptExisting=false, InpMagicFilter=0. The wrapper requires the authorized USD demo hedging account and retains the old account-wide MM131 lock. The shared core additionally enforces exact ownership and scope locks. Only magic 0 is managed.
 
@@ -10,7 +14,7 @@ The old v2.03 implementation is retained in supplied_v2.03_before_shared_core.mq
 
 See [the unified architecture and rule specification](../../ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md) and [current validation](../../backtests/manual-manager-validation/CURRENT_VALIDATION.md). Frozen v2.02 backtests do not validate this new engine. No live chart or position was changed.
 
-## Historical v2.x notes ? not the active v3.00 contract
+## Historical v2.x notes ? not the active v3.01 contract
 
 # ManualSLTP cash-risk manager - v2.03
 

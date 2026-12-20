@@ -1,12 +1,12 @@
 #property strict
-#property version "3.00"
-#property description "Unified TM100 manual wrapper: magic 0 only, USD demo hedging, preview by default."
+#property version "3.01"
+#property description "Unified TM100 manual wrapper: magic 0 only, USD demo hedging, multi-symbol, preview by default."
 #include "../../TradeMgmt_Core.mqh"
 #include "MM131_Policy.mqh"
 input long InpAllowedLogin=1144985;
 input bool InpDryRun=true;
 input bool InpEnableManagement=false;
-input bool InpOnlyCurrentSymbol=true;
+input bool InpOnlyCurrentSymbol=false;
 input long InpMagicFilter=0;
 input bool InpAdoptExisting=false;
 input double InpRiskUSD=10.0;
@@ -22,6 +22,11 @@ input double InpTrailMinDeltaAtr=0.25;
 input int InpMaxQuoteAgeSec=10;
 input int InpRetrySeconds=3;
 input int InpPruneIntervalSec=300;
+input bool InpCostTargetEnabled=true;      // Extend the R backstop by commission + capped spread
+input double InpCommissionPerLotRT=6.0;    // User-supplied estimate, not detected broker fees
+input bool InpIncludeSpreadInTP=true;      // Add the capped spread overlay to the hard TP
+input double InpMaxSpreadCashForTP=1.50;   // Max spread overlay in account currency
+input string InpSymbolSpreadCapMap="";     // Optional per-symbol cash overrides, e.g. "XAUUSD-VIP:2.50,BTCUSD:3.00"
 input double InpPartialPctAtTP1=0; // Compatibility: nonzero is rejected; shared engine never partial-closes.
 input bool InpEnableTrailAfterTP1=true; // Compatibility: false is rejected by the unified runner.
 CTradeMgmtCore g_management;
@@ -51,6 +56,9 @@ int OnInit()
    cfg.atr_mult=InpTrailAtrMult; cfg.fallback_points=InpTrailFallbackPts; cfg.min_delta_points=InpTrailMinDeltaPts;
    cfg.min_delta_atr=InpTrailMinDeltaAtr; cfg.quote_age_seconds=InpMaxQuoteAgeSec;
    cfg.retry_seconds=InpRetrySeconds; cfg.prune_seconds=InpPruneIntervalSec;
+   cfg.cost_target_enabled=InpCostTargetEnabled; cfg.commission_per_lot_rt=InpCommissionPerLotRT;
+   cfg.include_spread_in_tp=InpIncludeSpreadInTP; cfg.max_spread_cash_tp=InpMaxSpreadCashForTP;
+   cfg.symbol_spread_cap_map=InpSymbolSpreadCapMap;
    if(!g_management.Init(cfg) || !g_management.AcquireScope(0) || !EventSetTimer(1)) return INIT_FAILED;
    Print("TM100 manual manager: virtual +1R -> BE+buffer -> 100%-volume trailing; separate hard TP; preview=",InpDryRun || !InpEnableManagement);
    return INIT_SUCCEEDED;

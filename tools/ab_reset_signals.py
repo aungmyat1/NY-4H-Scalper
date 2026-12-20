@@ -337,7 +337,7 @@ Shared core SHA256: `{protocol['shared_core_sha256']}`.
 
 {protocol['limits']}
 
-The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 36 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance, monotonic stops and the cost-aware hard-TP overlay (`TMCostTarget`, `TMSpreadOverlayPrice`).
+The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 34 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance, monotonic stops and the cost-aware hard-TP overlay (`TMCostTarget`, `TMSpreadOverlayPrice`).
 
 This is not full inherited coverage of the previous manager. Crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. The v3.01 wrapper and shared core were copied to the live terminal and hash-verified; the terminal chart still runs the v2.03 build until the EA is reloaded.
 

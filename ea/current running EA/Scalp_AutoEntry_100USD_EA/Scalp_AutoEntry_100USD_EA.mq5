@@ -73,6 +73,11 @@ input double InpTrailMinDeltaAtr=0.25;
 input int InpMaxQuoteAgeSec=10;
 input int InpRetrySeconds=3;
 input int InpPruneIntervalSec=300;
+input bool InpCostTargetEnabled=true;
+input double InpCommissionPerLotRT=6.0;
+input bool InpIncludeSpreadInTP=true;
+input double InpMaxSpreadCashForTP=1.50;
+input string InpSymbolSpreadCapMap="";
 input bool InpAutoSymbolProfile=true; // Entry spread guards only; shared trailing uses the explicit preset.
 
 CTradeMgmtCore g_management;
@@ -287,6 +292,9 @@ bool InitSharedManagement()
    cfg.atr_mult=InpTrailAtrMult; cfg.fallback_points=InpTrailFallbackPts; cfg.min_delta_points=InpTrailMinDeltaPts;
    cfg.min_delta_atr=InpTrailMinDeltaAtr; cfg.quote_age_seconds=InpMaxQuoteAgeSec;
    cfg.retry_seconds=InpRetrySeconds; cfg.prune_seconds=InpPruneIntervalSec;
+   cfg.cost_target_enabled=InpCostTargetEnabled; cfg.commission_per_lot_rt=InpCommissionPerLotRT;
+   cfg.include_spread_in_tp=InpIncludeSpreadInTP; cfg.max_spread_cash_tp=InpMaxSpreadCashForTP;
+   cfg.symbol_spread_cap_map=InpSymbolSpreadCapMap;
    g_managementReady=g_management.Init(cfg); return g_managementReady;
   }
 void ManageOpenPositions1R()

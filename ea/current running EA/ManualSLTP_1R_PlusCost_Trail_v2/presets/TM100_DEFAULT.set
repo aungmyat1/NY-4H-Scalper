@@ -1,14 +1,10 @@
-; Unified TM100 v3.01 - ARMED default. Prebuilt values only; no tuning required.
-; Manual magic 0 only, USD demo hedging, multi-symbol scope through one instance.
-; Virtual +1R -> BE+buffer -> closed-bar ATR trailing; hard TP = max(2R, cost target).
-; Existing positions are adopted; a legacy MST2 plan is adopted with its frozen
-; prices, and an incomplete one pauses instead of being rebuilt.
+; Unified TM100 standard shared profile; workspace preview only.
 InpAllowedLogin=1144985
-InpDryRun=false
-InpEnableManagement=true
+InpDryRun=true
+InpEnableManagement=false
 InpOnlyCurrentSymbol=false
 InpMagicFilter=0
-InpAdoptExisting=true
+InpAdoptExisting=false
 InpRiskUSD=10.0
 InpHardTpR=2.0
 InpPreserveExistingTP=true

@@ -1,0 +1,2 @@
+schema_ver,signal_id,event_time,bar_time,symbol,tf,strategy,source_tag,direction,status,score,entry,sl,tp,valid_until
+2,BTCUSD|H4_RCL|1796082900|BUY,2026.12.01 00:00:00,2026.11.30 23:55:00,BTCUSD,M5,H4_RCL,BTC_H4RCL,BUY,PRIME,100,59017.54,58678.54,59695.54,2026.12.01 00:01:30

@@ -1,14 +1,14 @@
 #property strict
 #property version "3.01"
-#property description "Unified TM100 manual wrapper: magic 0 only, USD demo hedging, multi-symbol, armed by default."
+#property description "Unified TM100 manual wrapper: magic 0 only, USD demo hedging, multi-symbol, preview by default."
 #include "../../TradeMgmt_Core.mqh"
 #include "MM131_Policy.mqh"
 input long InpAllowedLogin=1144985;
-input bool InpDryRun=false;
-input bool InpEnableManagement=true;
+input bool InpDryRun=true;
+input bool InpEnableManagement=false;
 input bool InpOnlyCurrentSymbol=false;
 input long InpMagicFilter=0;
-input bool InpAdoptExisting=true;
+input bool InpAdoptExisting=false;
 input double InpRiskUSD=10.0;
 input double InpHardTpR=2.0;
 input bool InpPreserveExistingTP=true;

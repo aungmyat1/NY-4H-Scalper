@@ -1,4 +1,4 @@
-; Unified AutoEntry v2.00 - entries and management disarmed.
+; Unified TM100 standard shared profile; workspace preview only.
 InpUseProducerRegistry=true
 InpProducerRegistry=Signal_Producers.csv
 InpUseExternalGate=false
@@ -35,14 +35,19 @@ InpManagementDryRun=true
 InpAdoptExisting=false
 InpHardTpR=2.0
 InpPreserveExistingTP=true
-InpBreakevenBufferPts=8
+InpBreakevenBufferPts=5
 InpTrailTf=5
 InpAtrPeriod=14
-InpTrailAtrMult=1.35
+InpTrailAtrMult=1.25
 InpTrailFallbackPts=150
 InpTrailMinDeltaPts=5
 InpTrailMinDeltaAtr=0.25
 InpMaxQuoteAgeSec=10
 InpRetrySeconds=3
 InpPruneIntervalSec=300
+InpCostTargetEnabled=true
+InpCommissionPerLotRT=6.0
+InpIncludeSpreadInTP=true
+InpMaxSpreadCashForTP=1.50
+InpSymbolSpreadCapMap=
 InpAutoSymbolProfile=true

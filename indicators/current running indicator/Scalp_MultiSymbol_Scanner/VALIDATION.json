@@ -20,7 +20,7 @@
     "h4_adapter": 16,
     "registry": 12,
     "gate_timestamps": 10,
-    "shared_tm100": 24,
+    "shared_tm100": 34,
     "python_tests": 4
   },
   "btc_h4rcl_enabled": false,
@@ -29,26 +29,27 @@
   "signal_bus_compile_warnings": 0,
   "signal_bus_source_sha256": {
     "ea\\families_v1\\H4RangeReclaim_v1_00_SignalBus.mq5": "da9eb1a29cea3978dd646f2fbf17f8e61fe3a809e0ff73aa74917af808222967",
-    "ea\\Scalp_AutoEntry_100USD\\Scalp_AutoEntry_100USD_EA.mq5": "f7fb466919f2db9825df7e60baab84aeed6b3b688a951f3dddda27ed9b2c748b",
-    "ea\\TradeMgmt_Core.mqh": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979"
+    "ea\\Scalp_AutoEntry_100USD\\Scalp_AutoEntry_100USD_EA.mq5": "376a3a53bac1ba9719c26ca4e1246bb8c420b32758cd03130ca88249dda5b9ab",
+    "ea\\TradeMgmt_Core.mqh": "5b4983f04dfbc9072246a80d528ddc2028f28025b63a44132db7d391499e833a"
   },
   "native_tester_bus_probe": {
     "passed": true,
     "cases": 18,
-    "result": "backtests\\scalp-autotentry\\bus-native-probe-20261220T155604204966Z\\RESULT.json",
+    "result": "backtests\\scalp-autotentry\\bus-native-probe-20261220T202026543819Z\\RESULT.json",
     "two_chart_or_os_crash_tested": false,
     "real_strategy_detection_tested": false
   },
   "scanner_version": "1.26",
   "auto_entry_version": "2.00",
-  "manual_wrapper_version": "3.00",
-  "shared_core_sha256": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979",
+  "manual_wrapper_version": "3.01",
+  "shared_core_sha256": "5b4983f04dfbc9072246a80d528ddc2028f28025b63a44132db7d391499e833a",
   "native_shared_management_probe": {
     "passed": true,
-    "cases": 15,
-    "result": "backtests\\manual-manager-validation\\shared-core-20261220T155851383207Z\\RESULT.json",
+    "cases": 19,
+    "result": "backtests\\manual-manager-validation\\shared-core-20261220T185311206286Z\\RESULT.json",
     "sl_tp_comparisons": 2550,
     "diagnostic_atr_multiplier": 0.25,
     "production_default_atr_multiplier": 1.25
-  }
+  },
+  "workspace_presets_disarmed": 57
 }

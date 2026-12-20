@@ -208,8 +208,10 @@ if(Test-Path -LiteralPath $corePath){
  $body=$body -replace 'MathMax\(','System.Math.Max('
  $body=$body -replace 'MathMin\(','System.Math.Min('
  $tests=@'
-static void Check(bool ok,string message) { if(!ok) throw new System.Exception(message); }
+static int checks=0;
+static void Check(bool ok,string message) { checks++; if(!ok) throw new System.Exception(message); }
 public static int Run() {
+ checks=0;
  Check(TMOneR(1,100,90)==10,"buy original R");
  Check(TMOneR(-1,100,110)==10,"sell original R");
  Check(TMOneR(1,100,101)==0,"never reconstruct R from a profit stop");
@@ -244,7 +246,7 @@ public static int Run() {
  Check(System.Math.Abs(TMSpreadOverlayPrice(0.01,0.1,1.0,1.0,1.5)-0.01)<0.000001,"spread overlay below cap passes through");
  Check(TMSpreadOverlayPrice(1.0,0,1.0,1.0,1.5)==0,"spread overlay rejects invalid tick size");
  Check(TMSpreadOverlayPrice(1.0,0.1,1.0,0,1.5)==0,"spread overlay rejects zero volume");
- return 36;
+ return checks;
 }
 '@
  Add-Type -TypeDefinition ('public static class SharedTradePolicy {'+$body+$tests+'}')

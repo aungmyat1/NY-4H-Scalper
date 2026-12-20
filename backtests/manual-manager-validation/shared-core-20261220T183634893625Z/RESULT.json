@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "cases": 18,
+  "failures": [
+    {
+      "case": "both_modes_attach_initial_sl_and_hard_tp",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "legacy_mst2_plan_adopted_with_frozen_prices",
+      "passed": "0",
+      "detail": "id=2 sl=59017.59 tp=60017.44"
+    },
+    {
+      "case": "legacy_mst2_incomplete_plan_refused",
+      "passed": "0",
+      "detail": "id=3 brokerSL=59100.54 legacySL=58850.59"
+    }
+  ],
+  "files": [
+    "Probe_Results.csv",
+    "Scalp_AutoEntry_Funnel.csv"
+  ],
+  "live_terminal_modified": false,
+  "limits": "Tester-only fixture entries, USD10 initial price risk, 10R hard TP, diagnostic M5/14/0.25 ATR with zero ATR minimum delta to exercise ratchets, BE5 points. Production defaults remain 1.25 ATR/0.25 delta. Not strategy profitability or live chart validation."
+}

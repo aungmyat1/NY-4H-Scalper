@@ -234,7 +234,17 @@ public static int Run() {
  Check(!TMStopSafe(-1,111.5,110,111,0.5),"strict sell clearance");
  Check(System.Math.Abs(TMRound(1,100.12,0.25,true)-100)<0.000001,"trail tick rounding");
  Check(System.Math.Abs(TMRound(-1,100.12,0.25,true)-100.25)<0.000001,"sell trail tick rounding");
- return 24;
+ Check(System.Math.Abs(TMCostTarget(1,120,125)-125)<0.000001,"cost overlay extends buy backstop");
+ Check(System.Math.Abs(TMCostTarget(1,120,110)-120)<0.000001,"cost overlay never tightens buy backstop");
+ Check(System.Math.Abs(TMCostTarget(-1,80,75)-75)<0.000001,"cost overlay extends sell backstop");
+ Check(System.Math.Abs(TMCostTarget(-1,80,85)-80)<0.000001,"cost overlay never tightens sell backstop");
+ Check(System.Math.Abs(TMCostTarget(1,120,0)-120)<0.000001,"no cost target leaves plain R backstop");
+ Check(TMCostTarget(0,120,125)==0,"invalid side cost target");
+ Check(System.Math.Abs(TMSpreadOverlayPrice(1.0,0.1,1.0,1.0,1.5)-0.15)<0.000001,"spread overlay capped in cash");
+ Check(System.Math.Abs(TMSpreadOverlayPrice(0.01,0.1,1.0,1.0,1.5)-0.01)<0.000001,"spread overlay below cap passes through");
+ Check(TMSpreadOverlayPrice(1.0,0,1.0,1.0,1.5)==0,"spread overlay rejects invalid tick size");
+ Check(TMSpreadOverlayPrice(1.0,0.1,1.0,0,1.5)==0,"spread overlay rejects zero volume");
+ return 36;
 }
 '@
  Add-Type -TypeDefinition ('public static class SharedTradePolicy {'+$body+$tests+'}')

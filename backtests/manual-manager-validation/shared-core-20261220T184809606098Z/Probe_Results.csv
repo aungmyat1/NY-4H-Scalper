@@ -1,0 +1,20 @@
+case,passed,detail
+manual_core_initializes,1,
+auto_core_initializes,1,
+manual_rejects_bus_magic_scope,1,
+auto_rejects_manual_magic_scope,1,
+auto_rejects_foreign_magic_scope,1,
+fixture_positions_created_in_tester_only,1,
+preview_does_not_attach_or_freeze,1,
+both_modes_attach_initial_sl_and_hard_tp,1,
+manual_secures_be_buffer_at_virtual_1r,1,
+auto_secures_be_buffer_at_virtual_1r,1,
+manual_trails_beyond_be,1,
+auto_trails_beyond_be,1,
+100_percent_volume_no_partial_reductions,1,
+manual_auto_stop_and_tp_parity,1,comparisons=2550
+foreign_magic_remains_unmodified,1,
+multi_symbol_scope_manages_every_symbol,1,symbols=true multiAge=0.0 btcAge=0.0 fxAge=121.0
+legacy_mst2_plan_adopted_with_frozen_prices,1,id=8 brokerSL=58900.59 brokerTP=0.0
+legacy_mst2_incomplete_plan_refused,1,id=9 brokerSL=58850.59 legacySL=58850.59
+legacy_adoption_preview_does_not_mutate_state,1,

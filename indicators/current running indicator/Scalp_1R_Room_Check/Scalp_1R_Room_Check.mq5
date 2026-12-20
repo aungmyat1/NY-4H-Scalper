@@ -2,6 +2,10 @@
 //|                                        Scalp_1R_Room_Check.mq5   |
 //|                     Read-only three-indicator scalp strategy gate |
 //|                                                                  |
+//|  v2.14: adds an optional Signal Bus v2 producer (CSV + popup/push) |
+//|  so the same shared eligibility that drives the HUD arrow can be   |
+//|  consumed by Scalp_AutoEntry. Publication is signal-only: no order |
+//|  placement, no position management, no consumer-side filters.      |
 //|  v2.13: adds an H1-bias-gated TRIGGER BIAS row. The trigger bias  |
 //|  is published only after the H1 EMA trend bias is confirmed, and   |
 //|  the signal candle is at or after the H1 bar the bias was read     |
@@ -21,8 +25,8 @@
 //|  No order placement or position management. Read-only.           |
 //+------------------------------------------------------------------+
 #property copyright   "P1144985"
-#property version     "2.13"
-#property description "Read-only scalp checker v2.13: closed H1 EMA stack, pivot sweep/confluence or live touch, directional RSI, v1.48 daily dead-zone gate, optional divergence, H1-bias-gated trigger bias row, chart arrows and 1R diagnostics. Minimisable HUD keeps the entry arrow visible. No execution."
+#property version     "2.14"
+#property description "Read-only scalp checker v2.14: closed H1 EMA stack, pivot sweep/confluence or live touch, directional RSI, v1.48 daily dead-zone gate, optional divergence, H1-bias-gated trigger bias row, chart arrows and 1R diagnostics, plus an optional Signal Bus v2 CSV/alerts producer. Minimisable HUD keeps the entry arrow visible. No execution."
 #property indicator_chart_window
 #property indicator_buffers 3
 #property indicator_plots   3
@@ -168,6 +172,18 @@ input bool                Trigger_Bias_Enabled     = true;      // Show the H1-b
 input bool                Trigger_Bias_AfterH1Bias = true;      // Publish the trigger bias only after the H1 trend bias is confirmed
 input bool                Trigger_Bias_ShowStage   = true;      // Show the WAITING stage line before the H1 bias confirms
 
+input group "=== 9. SIGNAL BUS v2 producer (signal-only) ==="
+input bool                Bus_Enabled            = false;       // Publish eligible setups to the Signal Bus v2 CSV
+input string              Bus_SourceTag          = "R1RRC";     // Stable producer ID; letters/digits/underscore/hyphen only
+input string              Bus_StrategyId         = "R1R_ROOM";  // Strategy tag written to the bus row
+input int                 Bus_ValiditySec        = 90;          // Validity after the signal bar CLOSE (1..90)
+input int                 Bus_HeartbeatSec       = 10;          // Heartbeat timer interval (1..60)
+input bool                Bus_PopupAlert         = true;        // Popup Alert() on a published setup
+input bool                Bus_PushAlert          = false;       // Mobile SendNotification() on a published setup
+input bool                Bus_CommonFolder       = false;       // Write to the terminal Common folder instead
+input int                 Bus_NYServerShift      = -7;          // Fallback NY offset from server (hours)
+input bool                Bus_AutoDstNY          = true;        // Compute the US EST/EDT offset dynamically
+
 //--- unique object prefix (program-owned objects only) ------------
 #define S1RRC_PREFIX "S1RRC_"
 
@@ -295,6 +311,18 @@ datetime g_speedBarTime    = 0;
 //--- HUD gradient state -----------------------------------------
 int      g_gradBandsDrawn  = 0;
 bool     g_hudMinimized    = false;  // collapse/expand state of the HUD panel
+
+//--- Signal Bus v2 producer state -------------------------------
+int      g_busWriter      = INVALID_HANDLE;  // Writer_<tag>.lock, held while publishing
+datetime g_busLastBar     = 0;               // last signal bar already published
+int      g_busLastDir     = DIR_NONE;        // direction published for that bar
+bool     g_busPending     = false;           // a row is waiting for a successful write
+datetime g_busPendingBar  = 0;
+int      g_busPendingDir  = DIR_NONE;
+double   g_busPendingEntry = 0.0, g_busPendingSl = 0.0, g_busPendingTp = 0.0;
+string   g_busPendingTrigger = "";
+int      g_busPendingScore = 0;
+string   g_busReason      = "INIT";
 
 //+------------------------------------------------------------------+
 //| Small helpers                                                    |
@@ -1482,6 +1510,214 @@ void EvaluateStrategy()
   }
 
 //+------------------------------------------------------------------+
+//| Signal Bus v2 producer (signal-only)                             |
+//|                                                                  |
+//| Contract: schema_ver,signal_id,event_time,bar_time,symbol,tf,    |
+//| strategy,source_tag,direction,status,score,entry,sl,tp,          |
+//| valid_until. Identity is symbol|strategy|bar_time|BUY_or_SELL.   |
+//| This block publishes the SAME shared eligibility that drives the |
+//| HUD arrow. It places no orders and manages no positions.         |
+//+------------------------------------------------------------------+
+int UsEasternOffsetSec(const datetime refTime)
+  {
+   MqlDateTime dt;
+   TimeToStruct(refTime, dt);
+   int year = dt.year;
+
+   // DST starts 02:00 local EST on the second Sunday of March = 07:00 UTC
+   MqlDateTime m;
+   ZeroMemory(m);
+   m.year = year; m.mon = 3; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = ((7 - m.day_of_week) % 7 + 1) + 7;
+   m.hour = 7; m.min = 0; m.sec = 0;
+   datetime dstStartUtc = StructToTime(m);
+
+   // DST ends 02:00 local EDT on the first Sunday of November = 06:00 UTC
+   ZeroMemory(m);
+   m.year = year; m.mon = 11; m.day = 1;
+   TimeToStruct(StructToTime(m), m);
+   m.day  = (7 - m.day_of_week) % 7 + 1;
+   m.hour = 6; m.min = 0; m.sec = 0;
+   datetime dstEndUtc = StructToTime(m);
+
+   return (refTime >= dstStartUtc && refTime < dstEndUtc) ? (-4 * 3600) : (-5 * 3600);
+  }
+
+long BusNyShiftSeconds(const datetime anchorServerTime)
+  {
+   if(!Bus_AutoDstNY)
+      return (long)Bus_NYServerShift * 3600;
+
+   if(MQLInfoInteger(MQL_TESTER)) return (long)Bus_NYServerShift * 3600;
+   datetime nowSrv = TimeTradeServer();
+   datetime nowGmt = TimeGMT();
+   if(nowSrv <= 0 || nowGmt <= 0)
+      return (long)Bus_NYServerShift * 3600;
+
+   long srvMinusGmt = (long)MathRound((double)((long)nowSrv - (long)nowGmt) / 900.0) * 900;
+   datetime anchor  = (anchorServerTime > 0) ? anchorServerTime : nowSrv;
+   long nyMinusGmt  = (long)UsEasternOffsetSec((datetime)((long)anchor - srvMinusGmt));
+   return nyMinusGmt - srvMinusGmt;
+  }
+
+string BusNyDate(const datetime serverTime)
+  {
+   datetime ny = (datetime)((long)serverTime + BusNyShiftSeconds(serverTime));
+   MqlDateTime t;
+   TimeToStruct(ny, t);
+   return StringFormat("%04d-%02d-%02d", t.year, t.mon, t.day);
+  }
+
+string BusStamp(const datetime t) { return TimeToString(t, TIME_DATE | TIME_SECONDS); }
+
+int BusCommonFlag() { return Bus_CommonFolder ? FILE_COMMON : 0; }
+
+void BusHeartbeat()
+  {
+   if(!Bus_Enabled) return;
+   int h = FileOpen("Heartbeat_" + Bus_SourceTag + ".csv",
+                    FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | BusCommonFlag());
+   if(h == INVALID_HANDLE) { PrintFormat("R1RRC_HEARTBEAT_WRITE_FAILED err=%d", GetLastError()); return; }
+   FileWriteString(h, IntegerToString((long)TimeLocal()));
+   FileFlush(h);
+   FileClose(h);
+  }
+
+// Mechanical composite of the same gates that produced eligibility.
+// It is a ranking aid, not a probability or a performance estimate.
+int BusScore()
+  {
+   int score = 60;                                   // eligible-setup floor
+   string trig = g_eligLong ? g_triggerLong : g_triggerShort;
+   if(trig == "SWEEP")                score += 10;   // closed-bar sweep rejection
+   else if(trig == "CONFLUENCE")      score += 5;
+   string room = g_eligLong ? g_longRoomStatus : g_shortRoomStatus;
+   if(room == "PASS")                 score += 10;
+   if(g_fricOk)                       score += 10;
+   if(g_tbArmed)                      score += 10;   // H1 bias and trigger agree
+   return MathMin(score, 100);
+  }
+
+string BusStatus(const int score)
+  {
+   if(score >= 78) return "PRIME";
+   if(score >= 60) return "GOOD";
+   return "WATCH";
+  }
+
+void BusAlertPublished(const bool preview)
+  {
+   string dirTag = (g_busPendingDir == DIR_LONG) ? "BUY" : "SELL";
+   string msg = StringFormat("[%s] %s %s | score=%d status=%s | entry=%s SL=%s TP=%s | expires=%s",
+                             _Symbol, Bus_StrategyId, dirTag, g_busPendingScore, BusStatus(g_busPendingScore),
+                             FmtPrice(g_busPendingEntry), FmtPrice(g_busPendingSl), FmtPrice(g_busPendingTp),
+                             BusStamp(g_busPendingBar + PeriodSeconds(PERIOD_CURRENT) + Bus_ValiditySec));
+   Print(preview ? "R1RRC_SIGNAL_PREVIEW " : "R1RRC_SIGNAL_ALERT ", msg);
+   if(Bus_PopupAlert) Alert(msg);
+   if(Bus_PushAlert && !SendNotification(msg))
+      PrintFormat("R1RRC_NOTIFICATION_FAILED err=%d; CSV delivery unaffected", GetLastError());
+  }
+
+bool BusEmitRow()
+  {
+   datetime barClose = g_busPendingBar + PeriodSeconds(PERIOD_CURRENT);
+   datetime nowSrv   = TimeTradeServer();
+   if(nowSrv <= 0) nowSrv = TimeCurrent();
+   if(nowSrv >= barClose + Bus_ValiditySec) return false;   // expired before it could be written
+
+   string dirTag = (g_busPendingDir == DIR_LONG) ? "BUY" : "SELL";
+   string name   = "Signals_" + Bus_SourceTag + "_" + BusNyDate(g_busPendingBar) + ".csv";
+
+   ResetLastError();
+   int h = FileOpen(name, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_SHARE_READ | BusCommonFlag(), ',', CP_UTF8);
+   if(h == INVALID_HANDLE) { PrintFormat("R1RRC_CSV_OPEN_FAILED %s err=%d", name, GetLastError()); return false; }
+
+   if(FileSize(h) == 0)
+     {
+      if(FileWrite(h, "schema_ver", "signal_id", "event_time", "bar_time", "symbol", "tf", "strategy",
+                   "source_tag", "direction", "status", "score", "entry", "sl", "tp", "valid_until") == 0)
+        { FileClose(h); return false; }
+     }
+   FileSeek(h, 0, SEEK_END);
+
+   string id = _Symbol + "|" + Bus_StrategyId + "|" + IntegerToString((long)g_busPendingBar) + "|" + dirTag;
+   uint written = FileWrite(h, "2", id, BusStamp(nowSrv), BusStamp(g_busPendingBar), _Symbol,
+                            TfShort(PERIOD_CURRENT), Bus_StrategyId, Bus_SourceTag, dirTag,
+                            BusStatus(g_busPendingScore), g_busPendingScore,
+                            FmtPrice(g_busPendingEntry), FmtPrice(g_busPendingSl), FmtPrice(g_busPendingTp),
+                            BusStamp(barClose + Bus_ValiditySec));
+   FileFlush(h);
+   int err = GetLastError();
+   FileClose(h);
+   if(written == 0 || err != 0) { PrintFormat("R1RRC_CSV_WRITE_FAILED id=%s err=%d", id, err); return false; }
+
+   BusAlertPublished(false);
+   PrintFormat("R1RRC_SIGNAL_PUBLISHED id=%s score=%d trigger=%s entry=%.8f sl=%.8f tp=%.8f",
+               id, g_busPendingScore, g_busPendingTrigger, g_busPendingEntry, g_busPendingSl, g_busPendingTp);
+   return true;
+  }
+
+// Called once per evaluation pass, after EvaluateStrategy().
+void BusPublish()
+  {
+   if(!Bus_Enabled) return;
+
+   // A failed write is retried on the next pass while the row is still valid.
+   if(g_busPending)
+     {
+      if(BusEmitRow()) { g_busPending = false; g_busReason = "PUBLISHED"; }
+      else
+        {
+         datetime barClose = g_busPendingBar + PeriodSeconds(PERIOD_CURRENT);
+         datetime nowSrv   = TimeTradeServer();
+         if(nowSrv <= 0) nowSrv = TimeCurrent();
+         if(nowSrv >= barClose + Bus_ValiditySec)
+           {
+            // The row expired unwritten; release the slot so later setups can publish.
+            g_busPending = false;
+            g_busReason  = "CSV_WRITE_EXPIRED";
+            PrintFormat("R1RRC_CSV_WRITE_EXPIRED bar=%s; row dropped, later setups unaffected",
+                        BusStamp(g_busPendingBar));
+           }
+         else
+            g_busReason = "CSV_WRITE_RETRY";
+        }
+      return;
+     }
+
+   if(!g_eligLong && !g_eligShort) { g_busReason = "NO_ELIGIBLE_SETUP"; return; }
+   if(g_signalTime <= 0)           { g_busReason = "NO_SIGNAL_BAR"; return; }
+
+   // Live touch is provisional and can disappear; the bus contract is closed-bar only.
+   if(Signal_Mode == TRIGGER_LIVE_TOUCH) { g_busReason = "LIVE_TOUCH_NOT_PUBLISHED"; return; }
+
+   int dir = g_eligLong ? DIR_LONG : DIR_SHORT;
+   if(g_busLastBar == g_signalTime && g_busLastDir == dir) { g_busReason = "ALREADY_PUBLISHED"; return; }
+
+   g_busPendingBar     = g_signalTime;
+   g_busPendingDir     = dir;
+   g_busPendingEntry   = (dir == DIR_LONG) ? g_longEntry : g_shortEntry;
+   g_busPendingSl      = (dir == DIR_LONG) ? g_longStop  : g_shortStop;
+   g_busPendingTp      = (dir == DIR_LONG) ? g_longTgt   : g_shortTgt;
+   g_busPendingTrigger = (dir == DIR_LONG) ? g_triggerLong : g_triggerShort;
+   g_busPendingScore   = BusScore();
+   g_busPending        = true;
+   // Claim the bar now: the pending slot is the dedup guard, so a retry that
+   // succeeds later cannot publish the same bar a second time.
+   g_busLastBar        = g_busPendingBar;
+   g_busLastDir        = dir;
+
+   if(BusEmitRow())
+     {
+      g_busPending = false;
+      g_busReason  = "PUBLISHED";
+     }
+   else
+      g_busReason = "CSV_WRITE_RETRY";
+  }
+
+//+------------------------------------------------------------------+
 //| One alert per setup: direction + pivot level + direction-TF bar   |
 //+------------------------------------------------------------------+
 void MaybeAlert()
@@ -1902,6 +2138,46 @@ int OnInit()
       return(INIT_PARAMETERS_INCORRECT);
      }
 
+   if(Bus_ValiditySec < 1 || Bus_ValiditySec > 90 || Bus_HeartbeatSec < 1 || Bus_HeartbeatSec > 60 ||
+      Bus_NYServerShift < -18 || Bus_NYServerShift > 18)
+     {
+      Print("Scalp_1R_Room_Check: invalid Signal Bus inputs (validity 1..90, heartbeat 1..60, NY shift -18..18).");
+      return(INIT_PARAMETERS_INCORRECT);
+     }
+   if(Bus_Enabled)
+     {
+      if(StringLen(Bus_SourceTag) == 0 || StringLen(Bus_StrategyId) == 0)
+        {
+         Print("Scalp_1R_Room_Check: Signal Bus requires a non-empty source tag and strategy id.");
+         return(INIT_PARAMETERS_INCORRECT);
+        }
+      for(int c = 0; c < StringLen(Bus_SourceTag); c++)
+        {
+         ushort ch = StringGetCharacter(Bus_SourceTag, c);
+         if(!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||
+              (ch >= '0' && ch <= '9') || ch == '_' || ch == '-'))
+           {
+            Print("Scalp_1R_Room_Check: Signal Bus source tag allows letters, digits, underscore and hyphen only.");
+            return(INIT_PARAMETERS_INCORRECT);
+           }
+        }
+      // The strategy id is written into a comma-separated row; a comma would
+      // split the field and break the consumer's 15-column parse.
+      if(StringFind(Bus_StrategyId, ",") >= 0 || StringFind(Bus_StrategyId, "|") >= 0)
+        {
+         Print("Scalp_1R_Room_Check: Signal Bus strategy id must not contain ',' or '|'.");
+         return(INIT_PARAMETERS_INCORRECT);
+        }
+      // One writer per source tag: a second instance must not share the tag.
+      g_busWriter = FileOpen("Writer_" + Bus_SourceTag + ".lock",
+                             FILE_READ | FILE_WRITE | FILE_BIN | BusCommonFlag());
+      if(g_busWriter == INVALID_HANDLE)
+        {
+         Print("Scalp_1R_Room_Check: duplicate Signal Bus producer writer for tag ", Bus_SourceTag);
+         return(INIT_FAILED);
+        }
+     }
+
    if(Direction_Timeframe!=PERIOD_H1 || EMA_Fast_Period>=EMA_Mid_Period || EMA_Mid_Period>=EMA_Slow_Period ||
       RSI_Min_Long<0 || RSI_Min_Long>RSI_Max_Long || RSI_Max_Short>100 || RSI_Min_Short>RSI_Max_Short ||
       Divergence_Min_Separation<2 || Divergence_Lookback<Divergence_Min_Separation || Divergence_Lookback>500 ||
@@ -1957,13 +2233,28 @@ int OnInit()
       return(INIT_FAILED);
      }
 
-   IndicatorSetString(INDICATOR_SHORTNAME, "Scalp 3-Indicator Checker v2.13");
+   IndicatorSetString(INDICATOR_SHORTNAME, "Scalp 3-Indicator Checker v2.14");
    IndicatorSetInteger(INDICATOR_DIGITS, _Digits);
 
    g_lastBarTime  = 0;
    g_htfCount     = 0;
    g_htfNewest    = 0;
    g_hudMinimized = HUD_Start_Minimized;
+   g_busLastBar   = 0;
+   g_busLastDir   = DIR_NONE;
+   g_busPending   = false;
+   g_busReason    = Bus_Enabled ? "INIT" : "DISABLED";
+   if(Bus_Enabled)
+     {
+      if(!EventSetTimer(Bus_HeartbeatSec))
+        {
+         Print("Scalp_1R_Room_Check: Signal Bus heartbeat timer could not be created.");
+         return(INIT_FAILED);
+        }
+      BusHeartbeat();
+      PrintFormat("Scalp_1R_Room_Check: Signal Bus v2 producer active tag=%s strategy=%s validity=%ds",
+                  Bus_SourceTag, Bus_StrategyId, Bus_ValiditySec);
+     }
    return(INIT_SUCCEEDED);
   }
 
@@ -1986,6 +2277,8 @@ void OnChartEvent(const int id, const long &lparam, const double &dparam, const 
 
 void OnDeinit(const int reason)
   {
+   if(Bus_Enabled) EventKillTimer();
+   if(g_busWriter != INVALID_HANDLE) { FileClose(g_busWriter); g_busWriter = INVALID_HANDLE; }
    if(g_hDirFast != INVALID_HANDLE) { IndicatorRelease(g_hDirFast); g_hDirFast = INVALID_HANDLE; }
    if(g_hDirMid  != INVALID_HANDLE) { IndicatorRelease(g_hDirMid);  g_hDirMid  = INVALID_HANDLE; }
    if(g_hDirSlow != INVALID_HANDLE) { IndicatorRelease(g_hDirSlow); g_hDirSlow = INVALID_HANDLE; }
@@ -2065,9 +2358,25 @@ int OnCalculate(const int rates_total, const int prev_calculated,
 
    EvaluateStrategy();
    RefreshTriggerBias();
+   BusPublish();
    RecordChartArrow();
    RenderAll();
    MaybeAlert();
    return(rates_total);
+  }
+
+//+------------------------------------------------------------------+
+//| Heartbeat timer: proves producer liveness, not quote freshness    |
+//+------------------------------------------------------------------+
+void OnTimer()
+  {
+   BusHeartbeat();
+   static datetime lastHealth = 0;
+   if(TimeLocal() - lastHealth >= 60)
+     {
+      PrintFormat("R1RRC_PRODUCER_HEALTH reason=%s server=%s local=%s last_bar=%s",
+                  g_busReason, BusStamp(TimeTradeServer()), BusStamp(TimeLocal()), BusStamp(g_busLastBar));
+      lastHealth = TimeLocal();
+     }
   }
 //+------------------------------------------------------------------+

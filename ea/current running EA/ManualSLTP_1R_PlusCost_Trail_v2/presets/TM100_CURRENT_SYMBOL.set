@@ -1,0 +1,28 @@
+; Unified TM100 v3.01 - ARMED, current-symbol only. Prebuilt values only.
+; Use when one chart should manage only its own symbol instead of the whole basket.
+InpAllowedLogin=1144985
+InpDryRun=false
+InpEnableManagement=true
+InpOnlyCurrentSymbol=true
+InpMagicFilter=0
+InpAdoptExisting=true
+InpRiskUSD=10.0
+InpHardTpR=2.0
+InpPreserveExistingTP=true
+InpBreakevenBufferPts=5
+InpTrailTf=5
+InpAtrPeriod=14
+InpTrailAtrMult=1.25
+InpTrailFallbackPts=150
+InpTrailMinDeltaPts=5
+InpTrailMinDeltaAtr=0.25
+InpMaxQuoteAgeSec=10
+InpRetrySeconds=3
+InpPruneIntervalSec=300
+InpCostTargetEnabled=true
+InpCommissionPerLotRT=6.0
+InpIncludeSpreadInTP=true
+InpMaxSpreadCashForTP=1.50
+InpSymbolSpreadCapMap=
+InpPartialPctAtTP1=0
+InpEnableTrailAfterTP1=true

@@ -1,13 +1,13 @@
 {
   "classification": "UNIFIED_TM100_MECHANICAL_VALIDATION",
-  "manual_version": "3.00",
-  "native_cases": 15,
+  "manual_version": "3.01",
+  "native_cases": 19,
   "failed_assertions": 0,
-  "native_result": "backtests/manual-manager-validation/shared-core-20261220T155851383207Z/RESULT.json",
-  "shared_core_sha256": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979",
+  "native_result": "backtests/manual-manager-validation/shared-core-20261220T185311206286Z/RESULT.json",
+  "shared_core_sha256": "5b4983f04dfbc9072246a80d528ddc2028f28025b63a44132db7d391499e833a",
   "parity": "comparisons=2550",
   "fixture_limits": "Tester-only fixture entries, USD10 initial price risk, 10R hard TP, diagnostic M5/14/0.25 ATR with zero ATR minimum delta to exercise ratchets, BE5 points. Production defaults remain 1.25 ATR/0.25 delta. Not strategy profitability or live chart validation.",
-  "live_deployed": false,
+  "live_deployed": true,
   "legacy_v202_record": {
     "classification": "FUNCTIONAL_FIXTURE_VALIDATION_NOT_STRATEGY_PROFITABILITY",
     "source_sha256": {

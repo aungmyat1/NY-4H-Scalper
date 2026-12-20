@@ -1,0 +1,383 @@
+CS	0	01:17:14.373	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	01:17:14.373	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 30 / 234 Gb disk, UAC, GMT+6
+CS	0	01:17:14.375	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	01:17:14.378	Startup	cloud network mode is off
+CS	0	01:17:14.379	Startup	initialization finished
+CS	0	01:17:14.602	127.0.0.1	login (build 6410)
+CS	0	01:17:14.615	Network	38288 bytes of account info loaded
+CS	0	01:17:14.615	Network	1478 bytes of tester parameters loaded
+CS	0	01:17:14.615	Network	31428 bytes of input parameters loaded
+CS	0	01:17:14.620	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	01:17:14.621	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 105698 bytes loaded
+CS	0	01:17:14.624	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	01:17:14.624	Tester	successfully initialized
+CS	0	01:17:14.624	Network	114 Kb of total initialization data received
+CS	0	01:17:14.624	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	01:17:14.638	Symbols	BTCUSD: symbol to be synchronized
+CS	0	01:17:14.638	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	01:17:15.006	History	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.361
+CS	0	01:17:15.006	History	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	01:17:15.006	Ticks	BTCUSD: ticks synchronization started
+CS	0	01:17:21.090	Ticks	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:06.078
+CS	0	01:17:21.090	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	01:17:21.152	History	BTCUSD,M5: history cache allocated for 171059 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CS	0	01:17:21.152	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	01:17:21.220	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	01:17:21.220	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	01:17:21.220	Tester	  Adapter_InpSymbol=BTCUSD
+CS	0	01:17:21.220	Tester	  Adapter_InpSourceTag=BTC_H4RCL
+CS	0	01:17:21.220	Tester	  Adapter_InpStrategyId=H4_RCL
+CS	0	01:17:21.220	Tester	  Adapter_InpValiditySec=90
+CS	0	01:17:21.220	Tester	  Adapter_InpHeartbeatTimerSec=10
+CS	0	01:17:21.220	Tester	  Adapter_InpPopupAlert=false
+CS	0	01:17:21.220	Tester	  Adapter_InpPushAlert=false
+CS	0	01:17:21.220	Tester	  Adapter_InpAutoDstNY=false
+CS	0	01:17:21.220	Tester	  Adapter_InpNYServerShift=-7
+CS	0	01:17:21.220	Tester	  Adapter_InpATRBuffer=0.3
+CS	0	01:17:21.220	Tester	  Adapter_InpMaxQuoteAgeSec=120
+CS	0	01:17:21.220	Tester	  InpUseProducerRegistry=true
+CS	0	01:17:21.220	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	01:17:21.220	Tester	  InpUseExternalGate=false
+CS	0	01:17:21.220	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	01:17:21.220	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	01:17:21.220	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	01:17:21.220	Tester	  InpCsvCommonFolder=false
+CS	0	01:17:21.220	Tester	  InpCsvPollSec=2
+CS	0	01:17:21.220	Tester	  InpSymbolFilter=
+CS	0	01:17:21.220	Tester	  InpStrategyFilter=
+CS	0	01:17:21.220	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	01:17:21.220	Tester	  InpMinScore=70
+CS	0	01:17:21.220	Tester	  InpMaxSignalAgeSec=0
+CS	0	01:17:21.220	Tester	  InpFunnelLogCsv=true
+CS	0	01:17:21.220	Tester	  InpMaxSignalRetries=3
+CS	0	01:17:21.220	Tester	  InpRetryMaxAgeSec=90
+CS	0	01:17:21.220	Tester	  InpWatermarkFutureTolSec=60
+CS	0	01:17:21.220	Tester	  InpFunnelTestOnInit=false
+CS	0	01:17:21.220	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	01:17:21.220	Tester	  InpAccountBaselineUsd=100.0
+CS	0	01:17:21.220	Tester	  InpRiskPercent=0.5
+CS	0	01:17:21.220	Tester	  InpMaxMarginPct=30.0
+CS	0	01:17:21.220	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	01:17:21.220	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	01:17:21.220	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	01:17:21.220	Tester	  InpMaxDailyTrades=4
+CS	0	01:17:21.220	Tester	  InpDailyLossEaOnly=true
+CS	0	01:17:21.220	Tester	  === Execution Guards ====
+CS	0	01:17:21.220	Tester	  InpMagicNumber=1144985
+CS	0	01:17:21.220	Tester	  InpSlippagePoints=15
+CS	0	01:17:21.220	Tester	  InpMaxSpreadPoints=0
+CS	0	01:17:21.220	Tester	  InpMaxOpenPositions=2
+CS	0	01:17:21.220	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	01:17:21.220	Tester	  InpCountPendingOrders=true
+CS	0	01:17:21.220	Tester	  === Shared TM100 Management (100% volume) ====
+CS	0	01:17:21.220	Tester	  InpManagementDryRun=true
+CS	0	01:17:21.220	Tester	  InpAdoptExisting=false
+CS	0	01:17:21.220	Tester	  InpHardTpR=2.0
+CS	0	01:17:21.220	Tester	  InpPreserveExistingTP=true
+CS	0	01:17:21.220	Tester	  InpBreakevenBufferPts=5.0
+CS	0	01:17:21.220	Tester	  InpTrailTf=5
+CS	0	01:17:21.220	Tester	  InpAtrPeriod=14
+CS	0	01:17:21.220	Tester	  InpTrailAtrMult=1.25
+CS	0	01:17:21.220	Tester	  InpTrailFallbackPts=150
+CS	0	01:17:21.220	Tester	  InpTrailMinDeltaPts=5.0
+CS	0	01:17:21.220	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	01:17:21.220	Tester	  InpMaxQuoteAgeSec=10
+CS	0	01:17:21.220	Tester	  InpRetrySeconds=3
+CS	0	01:17:21.220	Tester	  InpPruneIntervalSec=300
+CS	0	01:17:21.220	Tester	  InpAutoSymbolProfile=true
+CS	0	01:17:21.234	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+CS	0	01:17:21.234	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+CS	0	01:17:21.234	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+CS	0	01:17:21.234	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+CS	0	01:17:21.234	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+CS	0	01:17:21.234	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	01:17:21.234	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	01:17:21.235	Tester	final balance 10000.00 USD
+CS	0	01:17:21.237	Tester	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:06.467. Test passed in 0:00:00.167.
+CS	0	01:17:21.237	Tester	BTCUSD,M5: total time from login to stop testing 0:00:06.634 (including 0:00:06.467 for history data synchronization)
+CS	0	01:17:21.237	Tester	94 Mb memory used including 9 Mb of history data, 0 Mb of tick data
+CS	0	01:17:21.237	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T184654556915Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+CS	0	01:17:21.237	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	01:17:21.285	127.0.0.1	tester forced to close
+CS	0	01:17:21.285	127.0.0.1	prepare for shutdown
+CS	0	01:17:21.285	127.0.0.1	stop immediately
+CS	0	01:17:21.285	127.0.0.1	shutdown finished
+CS	0	01:17:21.502	Server	MetaTester 5 stopped
+CS	0	01:17:32.147	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	01:17:32.148	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 30 / 234 Gb disk, UAC, GMT+6
+CS	0	01:17:32.148	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	01:17:32.151	Startup	cloud network mode is off
+CS	0	01:17:32.151	Startup	initialization finished
+CS	0	01:17:32.280	127.0.0.1	login (build 6410)
+CS	0	01:17:32.286	Network	38288 bytes of account info loaded
+CS	0	01:17:32.286	Network	1478 bytes of tester parameters loaded
+CS	0	01:17:32.286	Network	31428 bytes of input parameters loaded
+CS	0	01:17:32.290	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	01:17:32.290	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 105698 bytes loaded
+CS	0	01:17:32.293	Tester	1208 Mb available, 14 blocks set for ticks generating
+CS	0	01:17:32.293	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	01:17:32.293	Tester	successfully initialized
+CS	0	01:17:32.293	Network	114 Kb of total initialization data received
+CS	0	01:17:32.293	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	01:17:32.303	Symbols	BTCUSD: symbol to be synchronized
+CS	0	01:17:32.303	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	01:17:32.426	History	BTCUSD: load 5.01 Mb of history data to synchronize in 0:00:00.121
+CS	0	01:17:32.426	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+CS	0	01:17:32.428	Ticks	BTCUSD: ticks synchronization started
+CS	0	01:17:32.428	Ticks	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:00.000
+CS	0	01:17:32.428	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	01:17:32.524	History	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+CS	0	01:17:32.524	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	01:17:32.588	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	01:17:32.588	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	01:17:32.588	Tester	  Adapter_InpSymbol=BTCUSD
+CS	0	01:17:32.588	Tester	  Adapter_InpSourceTag=BTC_H4RCL
+CS	0	01:17:32.588	Tester	  Adapter_InpStrategyId=H4_RCL
+CS	0	01:17:32.588	Tester	  Adapter_InpValiditySec=90
+CS	0	01:17:32.588	Tester	  Adapter_InpHeartbeatTimerSec=10
+CS	0	01:17:32.588	Tester	  Adapter_InpPopupAlert=false
+CS	0	01:17:32.588	Tester	  Adapter_InpPushAlert=false
+CS	0	01:17:32.588	Tester	  Adapter_InpAutoDstNY=false
+CS	0	01:17:32.588	Tester	  Adapter_InpNYServerShift=-7
+CS	0	01:17:32.588	Tester	  Adapter_InpATRBuffer=0.3
+CS	0	01:17:32.588	Tester	  Adapter_InpMaxQuoteAgeSec=120
+CS	0	01:17:32.588	Tester	  InpUseProducerRegistry=true
+CS	0	01:17:32.588	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	01:17:32.588	Tester	  InpUseExternalGate=false
+CS	0	01:17:32.588	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	01:17:32.588	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	01:17:32.588	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	01:17:32.588	Tester	  InpCsvCommonFolder=false
+CS	0	01:17:32.588	Tester	  InpCsvPollSec=2
+CS	0	01:17:32.588	Tester	  InpSymbolFilter=
+CS	0	01:17:32.588	Tester	  InpStrategyFilter=
+CS	0	01:17:32.588	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	01:17:32.588	Tester	  InpMinScore=70
+CS	0	01:17:32.588	Tester	  InpMaxSignalAgeSec=0
+CS	0	01:17:32.588	Tester	  InpFunnelLogCsv=true
+CS	0	01:17:32.588	Tester	  InpMaxSignalRetries=3
+CS	0	01:17:32.588	Tester	  InpRetryMaxAgeSec=90
+CS	0	01:17:32.588	Tester	  InpWatermarkFutureTolSec=60
+CS	0	01:17:32.588	Tester	  InpFunnelTestOnInit=false
+CS	0	01:17:32.588	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	01:17:32.588	Tester	  InpAccountBaselineUsd=100.0
+CS	0	01:17:32.588	Tester	  InpRiskPercent=0.5
+CS	0	01:17:32.588	Tester	  InpMaxMarginPct=30.0
+CS	0	01:17:32.588	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	01:17:32.588	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	01:17:32.588	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	01:17:32.588	Tester	  InpMaxDailyTrades=4
+CS	0	01:17:32.588	Tester	  InpDailyLossEaOnly=true
+CS	0	01:17:32.588	Tester	  === Execution Guards ====
+CS	0	01:17:32.588	Tester	  InpMagicNumber=1144985
+CS	0	01:17:32.588	Tester	  InpSlippagePoints=15
+CS	0	01:17:32.588	Tester	  InpMaxSpreadPoints=0
+CS	0	01:17:32.588	Tester	  InpMaxOpenPositions=2
+CS	0	01:17:32.588	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	01:17:32.588	Tester	  InpCountPendingOrders=true
+CS	0	01:17:32.588	Tester	  === Shared TM100 Management (100% volume) ====
+CS	0	01:17:32.588	Tester	  InpManagementDryRun=true
+CS	0	01:17:32.588	Tester	  InpAdoptExisting=false
+CS	0	01:17:32.588	Tester	  InpHardTpR=2.0
+CS	0	01:17:32.588	Tester	  InpPreserveExistingTP=true
+CS	0	01:17:32.588	Tester	  InpBreakevenBufferPts=5.0
+CS	0	01:17:32.588	Tester	  InpTrailTf=5
+CS	0	01:17:32.588	Tester	  InpAtrPeriod=14
+CS	0	01:17:32.588	Tester	  InpTrailAtrMult=1.25
+CS	0	01:17:32.588	Tester	  InpTrailFallbackPts=150
+CS	0	01:17:32.588	Tester	  InpTrailMinDeltaPts=5.0
+CS	0	01:17:32.588	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	01:17:32.588	Tester	  InpMaxQuoteAgeSec=10
+CS	0	01:17:32.588	Tester	  InpRetrySeconds=3
+CS	0	01:17:32.588	Tester	  InpPruneIntervalSec=300
+CS	0	01:17:32.588	Tester	  InpAutoSymbolProfile=true
+CS	0	01:17:32.599	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+CS	0	01:17:32.599	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+CS	0	01:17:32.599	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+CS	0	01:17:32.599	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+CS	0	01:17:32.599	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+CS	0	01:17:32.599	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	01:17:32.600	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	01:17:32.620	Ticks	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	01:17:32.756	Trades	2026.12.01 00:00:00   deal #2 buy 0.1 BTCUSD at 59017.54 done (based on order #2)
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#2 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.756	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   market sell 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	01:17:32.756	Trades	2026.12.01 00:00:00   deal #3 sell 0.1 BTCUSD at 59000.59 done (based on order #3)
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   deal performed [#3 sell 0.1 BTCUSD at 59000.59]
+CS	0	01:17:32.756	Trade	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#3 sell 0.1 BTCUSD at 59000.59]
+CS	0	01:17:32.757	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD [done at 59000.59]
+CS	0	01:17:32.757	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	01:17:32.758	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	01:17:32.760	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PLAN_FROZEN; volume=100%
+CS	0	01:17:32.772	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_REQUEST
+CS	0	01:17:32.773	Trade	2026.12.01 00:00:00   position modified [#3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08]
+CS	0	01:17:32.773	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #3 BTCUSD (sl: 59100.54, tp: 58001.08) [done]
+CS	0	01:17:32.773	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_OK retcode=10009
+CS	0	01:17:32.774	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 WAIT_VIRTUAL_1R
+CS	0	01:17:32.775	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PLAN_FROZEN; volume=100%
+CS	0	01:17:32.776	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_REQUEST
+CS	0	01:17:32.778	Trade	2026.12.01 00:00:00   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 58917.55 tp: 60017.44]
+CS	0	01:17:32.778	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 58917.55, tp: 60017.44) [done]
+CS	0	01:17:32.778	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_OK retcode=10009
+CS	0	01:17:32.779	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 WAIT_VIRTUAL_1R
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58917.55 tp: 60017.44 (59000.59 / 59017.54)
+CS	0	01:17:32.780	Trades	2026.12.01 00:00:00   deal #4 buy 0.1 BTCUSD at 59017.54 done (based on order #4)
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   deal performed [#4 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#4 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.780	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58917.55 tp: 60017.44 [done at 59017.54]
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   market sell 0.1 BTCUSD sl: 59100.54 tp: 58001.08 (59000.59 / 59017.54)
+CS	0	01:17:32.780	Trades	2026.12.01 00:00:00   deal #5 sell 0.1 BTCUSD at 59000.59 done (based on order #5)
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   deal performed [#5 sell 0.1 BTCUSD at 59000.59]
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#5 sell 0.1 BTCUSD at 59000.59]
+CS	0	01:17:32.780	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 59100.54 tp: 58001.08 [done at 59000.59]
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	01:17:32.780	Trades	2026.12.01 00:00:00   deal #6 buy 0.1 BTCUSD at 59017.54 done (based on order #6)
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   deal performed [#6 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.780	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#6 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:32.780	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+CS	0	01:17:32.781	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	01:17:32.782	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	01:17:32.784	Symbols	ETHUSD: symbol to be synchronized
+CS	0	01:17:32.784	Symbols	ETHUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	01:17:33.128	History	ETHUSD: load 4.11 Mb of history data to synchronize in 0:00:00.341
+CS	0	01:17:33.128	History	ETHUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	01:17:33.128	Ticks	ETHUSD: ticks synchronization started
+CS	0	01:17:36.563	Ticks	ETHUSD: load 1.65 Mb of tick data to synchronize in 0:00:03.437
+CS	0	01:17:36.563	Ticks	ETHUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	01:17:36.600	Trade	2026.12.01 00:00:00   market buy 0.1 ETHUSD (1645.71 / 1648.18)
+CS	0	01:17:36.600	Trades	2026.12.01 00:00:00   deal #7 buy 0.1 ETHUSD at 1648.18 done (based on order #7)
+CS	0	01:17:36.600	Trade	2026.12.01 00:00:00   deal performed [#7 buy 0.1 ETHUSD at 1648.18]
+CS	0	01:17:36.600	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 1648.18 [#7 buy 0.1 ETHUSD at 1648.18]
+CS	0	01:17:36.600	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 ETHUSD [done at 1648.18]
+CS	0	01:17:36.600	Symbols	EURUSD-VIP: symbol to be synchronized
+CS	0	01:17:36.601	Symbols	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	01:17:52.565	History	EURUSD-VIP: load 3.37 Mb of history data to synchronize in 0:00:15.963
+CS	0	01:17:52.565	History	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.02
+CS	0	01:17:52.566	Ticks	EURUSD-VIP: ticks synchronization started
+CS	0	01:17:55.621	Ticks	EURUSD-VIP: load 533 Kb of tick data to synchronize in 0:00:03.063
+CS	0	01:17:55.621	Ticks	EURUSD-VIP: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58900.59 (59000.59 / 59017.54)
+CS	0	01:17:55.634	Trades	2026.12.01 00:00:00   deal #8 buy 0.1 BTCUSD at 59017.54 done (based on order #8)
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   deal performed [#8 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#8 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:55.634	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58900.59 [done at 59017.54]
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58850.59 (59000.59 / 59017.54)
+CS	0	01:17:55.634	Trades	2026.12.01 00:00:00   deal #9 buy 0.1 BTCUSD at 59017.54 done (based on order #9)
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   deal performed [#9 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:55.634	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#9 buy 0.1 BTCUSD at 59017.54]
+CS	0	01:17:55.634	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58850.59 [done at 59017.54]
+CS	0	01:17:55.634	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #9 LEGACY_MST2_INCOMPLETE; adoption refused, management paused
+CS	0	01:17:55.635	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #8 PREVIEW_LEGACY_MST2_ADOPT; frozen prices retained
+CS	0	01:17:55.637	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	01:17:55.638	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #8 LEGACY_MST2_ADOPTED; frozen prices retained
+CS	0	01:17:55.651	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 PLAN_FROZEN; volume=100%
+CS	0	01:17:55.653	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 INITIAL_ATTACH_REQUEST
+CS	0	01:17:55.654	Trade	2026.12.01 00:00:00   position modified [#7 buy 0.1 ETHUSD 1648.18 sl: 1548.25 tp: 2647.48]
+CS	0	01:17:55.654	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #7 ETHUSD (sl: 1548.25, tp: 2647.48) [done]
+CS	0	01:17:55.654	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 INITIAL_ATTACH_OK retcode=10009
+CS	0	01:17:55.655	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 WAIT_VIRTUAL_1R
+CS	0	01:17:55.658	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #8 INITIAL_ATTACH_REQUEST
+CS	0	01:17:55.660	Trade	2026.12.01 00:00:00   position modified [#8 buy 0.1 BTCUSD 59017.54 sl: 58900.59 tp: 59200.59]
+CS	0	01:17:55.660	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #8 BTCUSD (sl: 58900.59, tp: 59200.59) [done]
+CS	0	01:17:55.660	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #8 INITIAL_ATTACH_OK retcode=10009
+CS	0	01:17:55.661	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #8 WAIT_VIRTUAL_1R
+CS	0	01:17:55.663	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PLAN_FROZEN; volume=100%
+CS	0	01:17:55.664	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 WAIT_VIRTUAL_1R
+CS	0	01:17:55.665	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PLAN_FROZEN; volume=100%
+CS	0	01:17:55.666	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 WAIT_VIRTUAL_1R
+CS	0	01:17:55.673	Ticks	EURUSD-VIP : real ticks begin from 2026.12.01 00:00:00
+CS	0	01:17:55.786	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:11   TM100 PROBE_MANUAL #7 WAIT_FRESH_QUOTE
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   stop loss triggered #3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#10 buy 0.1 BTCUSD at 59100.54]
+CS	0	01:17:55.825	Trades	2026.12.01 00:03:48   deal #10 buy 0.1 BTCUSD at 59102.59 done (based on order #10)
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   deal performed [#10 buy 0.1 BTCUSD at 59102.59]
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#10 buy 0.1 BTCUSD at 59100.54]
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   stop loss triggered #5 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#11 buy 0.1 BTCUSD at 59100.54]
+CS	0	01:17:55.825	Trades	2026.12.01 00:03:48   deal #11 buy 0.1 BTCUSD at 59102.59 done (based on order #11)
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   deal performed [#11 buy 0.1 BTCUSD at 59102.59]
+CS	0	01:17:55.825	Trade	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#11 buy 0.1 BTCUSD at 59100.54]
+CS	0	01:17:55.826	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 VIRTUAL_TP1_ARMED; volume=100%
+CS	0	01:17:55.826	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_REQUEST
+CS	0	01:17:55.828	Trade	2026.12.01 00:03:49   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+CS	0	01:17:55.829	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+CS	0	01:17:55.829	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_OK retcode=10009
+CS	0	01:17:55.849	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 VIRTUAL_TP1_ARMED; volume=100%
+CS	0	01:17:55.850	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_REQUEST
+CS	0	01:17:55.851	Trade	2026.12.01 00:03:49   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+CS	0	01:17:55.851	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+CS	0	01:17:55.851	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_OK retcode=10009
+CS	0	01:17:55.853	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #8 VIRTUAL_TP1_ARMED; volume=100%
+CS	0	01:17:55.854	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #8 BE_BUFFER_REQUEST
+CS	0	01:17:55.855	Trade	2026.12.01 00:03:49   position modified [#8 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 59200.59]
+CS	0	01:17:55.855	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   CTrade::OrderSend: modify position #8 BTCUSD (sl: 59017.59, tp: 59200.59) [done]
+CS	0	01:17:55.855	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #8 BE_BUFFER_OK retcode=10009
+CS	0	01:17:55.871	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #8 FULL_VOLUME_TRAIL_REQUEST
+CS	0	01:17:55.887	Trade	2026.12.01 00:03:52   position modified [#8 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 59200.59]
+CS	0	01:17:55.887	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   CTrade::OrderSend: modify position #8 BTCUSD (sl: 59117.08, tp: 59200.59) [done]
+CS	0	01:17:55.887	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #8 FULL_VOLUME_TRAIL_OK retcode=10009
+CS	0	01:17:55.893	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_REQUEST
+CS	0	01:17:55.897	Trade	2026.12.01 00:03:52   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	01:17:55.897	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+CS	0	01:17:55.897	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_OK retcode=10009
+CS	0	01:17:55.898	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_REQUEST
+CS	0	01:17:55.900	Trade	2026.12.01 00:03:52   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	01:17:55.900	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+CS	0	01:17:55.900	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_OK retcode=10009
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE fixture_positions_created_in_tester_only PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE preview_does_not_attach_or_freeze PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE both_modes_attach_initial_sl_and_hard_tp PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE manual_secures_be_buffer_at_virtual_1r PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE auto_secures_be_buffer_at_virtual_1r PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE manual_trails_beyond_be PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE auto_trails_beyond_be PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE 100_percent_volume_no_partial_reductions PASS 
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE manual_auto_stop_and_tp_parity PASS comparisons=2550
+CS	0	01:17:55.901	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE foreign_magic_remains_unmodified PASS 
+CS	0	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE multi_symbol_scope_manages_every_symbol PASS symbols=true multiAge=0.0 btcAge=0.0 fxAge=121.0
+CS	0	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE legacy_mst2_plan_adopted_with_frozen_prices PASS id=8 brokerSL=58900.59 brokerTP=0.0
+CS	0	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE legacy_mst2_incomplete_plan_refused PASS id=9 brokerSL=58850.59 legacySL=58850.59
+CS	0	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE legacy_adoption_preview_does_not_mutate_state PASS 
+CS	0	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   SHARED_CORE_PROBE_COMPLETE failures=0
+CS	3	01:17:55.902	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   ExpertRemove() function called
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 59150.01 [#9 buy 0.1 BTCUSD 59017.54 sl: 58850.59]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #12 sell 0.1 BTCUSD at 59150.01 done (based on order #12)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#12 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 59150.01 [#12 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 59150.01 [#8 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 59200.59]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #13 sell 0.1 BTCUSD at 59150.01 done (based on order #13)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#13 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 59150.01 [#13 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 1645.71 [#7 buy 0.1 ETHUSD 1648.18 sl: 1548.25 tp: 2647.48]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #14 sell 0.1 ETHUSD at 1645.71 done (based on order #14)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#14 sell 0.1 ETHUSD at 1645.71]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 1645.71 [#14 sell 0.1 ETHUSD at 1645.71]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 59150.01 [#6 buy 0.1 BTCUSD 59017.54]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #15 sell 0.1 BTCUSD at 59150.01 done (based on order #15)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#15 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 59150.01 [#15 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 59150.01 [#4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #16 sell 0.1 BTCUSD at 59150.01 done (based on order #16)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#16 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 59150.01 [#16 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   position closed due end of test at 59150.01 [#2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	01:17:55.903	Trades	2026.12.01 00:03:52   deal #17 sell 0.1 BTCUSD at 59150.01 done (based on order #17)
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   deal performed [#17 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Trade	2026.12.01 00:03:52   order performed sell 0.1 at 59150.01 [#17 sell 0.1 BTCUSD at 59150.01]
+CS	0	01:17:55.903	Tester	final balance 10045.60 USD
+CS	3	01:17:55.907	Tester	removed itself on 0% of testing interval
+CS	0	01:17:55.907	Tester	BTCUSD,M5: 1300 ticks, 1 bars generated. Environment synchronized in 0:00:00.135. Test passed in 0:00:23.492 (including ticks preprocessing 0:00:00.016).
+CS	0	01:17:55.907	Tester	BTCUSD,M5: total time from login to stop testing 0:00:23.627 (including 0:00:22.928 for history data synchronization)
+CS	0	01:17:55.907	Tester	1307 total ticks for all symbols
+CS	0	01:17:55.907	Tester	BTCUSD: generate 515879 ticks in 0:00:00.016, passed to tester 515874 ticks
+CS	0	01:17:55.907	Tester	ETHUSD: passed to tester 0 ticks
+CS	0	01:17:55.907	Tester	EURUSD-VIP: generate 152043 ticks in 0:00:00.000, passed to tester 152044 ticks
+CS	0	01:17:55.907	Tester	315 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+CS	0	01:17:55.907	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T184654556915Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+CS	0	01:17:55.908	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	01:17:55.965	127.0.0.1	tester forced to close
+CS	0	01:17:55.966	127.0.0.1	prepare for shutdown
+CS	0	01:17:55.966	127.0.0.1	stop immediately
+CS	0	01:17:55.966	127.0.0.1	shutdown finished
+CS	0	01:17:56.247	Server	MetaTester 5 stopped

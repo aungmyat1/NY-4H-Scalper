@@ -1,0 +1,54 @@
+LQ	0	00:19:53.791	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z\MQL5 folder
+OG	0	00:19:53.791	Terminal	453 files updated
+HM	0	00:19:54.218	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z\probe.ini"
+EF	0	00:19:54.542	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+CS	0	00:19:54.543	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 34 / 234 Gb disk, UAC, GMT+6
+QO	0	00:19:54.543	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z
+IN	0	00:19:54.543	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z\probe.ini
+MQ	3	00:19:54.548	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+MO	3	00:19:54.548	Compiler	Please update your MetaEditor to the latest version
+MI	0	00:19:58.135	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+KK	0	00:19:58.754	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+JD	0	00:19:58.754	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 19:47:55
+RG	0	00:19:59.519	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+GH	0	00:19:59.519	Network	'1144985': trading has been enabled, demo account - hedging mode
+QM	0	00:19:59.519	Network	'1144985': balance management has been disabled - demo account
+DM	0	00:20:00.096	Tester	automatic testing started
+OL	0	00:20:00.423	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+EO	0	00:20:00.648	Network	'1144985': scanning network for access points
+RJ	0	00:20:00.680	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.562
+FO	0	00:20:11.651	Tester	last test passed with result "successfully finished" in 0:00:00.167
+OP	0	00:20:13.628	Terminal	exit with code 0
+RI	2	00:20:13.632	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+KL	0	00:20:13.632	Network	'1144985': disconnected from VTMarkets-Demo
+JH	2	00:20:14.052	MQL5.community	authorization failed
+JP	0	00:20:14.118	Terminal	stopped with 0
+QK	0	00:20:14.240	Terminal	shutdown with 0
+CS	0	00:20:16.074	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z\probe_retry.ini"
+QR	0	00:20:16.111	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+NG	0	00:20:16.111	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 1 / 7 Gb memory, 33 / 234 Gb disk, UAC, GMT+6
+FS	0	00:20:16.111	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z
+OI	0	00:20:16.111	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174941636382Z\probe_retry.ini
+ND	3	00:20:16.112	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+NP	3	00:20:16.112	Compiler	Please update your MetaEditor to the latest version
+EJ	0	00:20:19.215	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+OH	0	00:20:19.685	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+KP	0	00:20:19.685	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 19:49:58
+IR	0	00:20:20.097	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+HO	0	00:20:20.097	Network	'1144985': trading has been enabled, demo account - hedging mode
+RP	0	00:20:20.097	Network	'1144985': balance management has been disabled - demo account
+EI	0	00:20:20.462	Tester	automatic testing started
+HR	0	00:20:28.555	AutoTesting	ETHUSD: history synchronization started
+HE	0	00:20:54.350	AutoTesting	ETHUSD: history downloading completed
+RR	0	00:21:14.990	AutoTesting	EURUSD-VIP: history synchronization started
+OD	0	00:21:18.677	LiveUpdate	'mt5clwide64' downloaded (46410 kb)
+IL	0	00:21:19.119	LiveUpdate	downloaded successfully
+GG	0	00:21:19.121	LiveUpdate	'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\AE7883D63F3B7715BB02A44C74D565E4\liveupdate\mt5clwide64.6063' saved
+IN	0	00:21:29.517	AutoTesting	EURUSD-VIP: history downloading completed
+MH	0	00:21:36.611	Tester	last test passed with result "successfully finished" in 0:00:03.081 + history synchronization 0:01:10.576
+EK	0	00:21:38.936	Terminal	exit with code 0
+RF	2	00:21:38.940	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+PG	0	00:21:38.941	Network	'1144985': disconnected from VTMarkets-Demo
+IQ	2	00:21:39.219	MQL5.community	authorization failed
+PJ	0	00:21:39.244	Terminal	stopped with 0
+FR	0	00:21:39.250	Terminal	shutdown with 0

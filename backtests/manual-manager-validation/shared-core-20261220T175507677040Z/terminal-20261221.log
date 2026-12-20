@@ -1,0 +1,32 @@
+EQ	0	00:25:16.580	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175507677040Z\MQL5 folder
+CG	0	00:25:16.580	Terminal	453 files updated
+NM	0	00:25:16.975	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175507677040Z\probe.ini"
+RF	0	00:25:17.215	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+MS	0	00:25:17.216	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 31 / 234 Gb disk, UAC, GMT+6
+IO	0	00:25:17.216	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175507677040Z
+QN	0	00:25:17.216	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175507677040Z\probe.ini
+MQ	3	00:25:17.221	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+MO	3	00:25:17.221	Compiler	Please update your MetaEditor to the latest version
+GI	0	00:25:20.801	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+PK	0	00:25:21.435	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+DD	0	00:25:21.435	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 19:54:23
+EG	0	00:25:22.146	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+LH	0	00:25:22.146	Network	'1144985': trading has been enabled, demo account - hedging mode
+FM	0	00:25:22.146	Network	'1144985': balance management has been disabled - demo account
+CM	0	00:25:22.821	Tester	automatic testing started
+KL	0	00:25:23.173	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+MQ	0	00:25:23.282	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.437
+KK	0	00:25:23.282	Network	'1144985': scanning network for access points
+OR	0	00:25:37.696	Trades	'1144985': deal #751024570 buy 0.1 BTCUSD at 46758.43 done (based on order #1085272373)
+LS	0	00:25:38.116	AutoTesting	EURUSD-VIP: history synchronization started
+CG	0	00:25:40.210	Network	'1144985': scanning network finished
+CN	0	00:25:40.210	Network	'1144985': auto connecting to better point was skipped due tester is working
+MM	0	00:25:54.913	AutoTesting	EURUSD-VIP: history downloading completed
+PE	0	00:26:02.472	Tester	last test passed with result "successfully finished" in 0:00:00.976 + history synchronization 0:00:29.517
+CG	0	00:26:03.374	Trades	'1144985': deal #751024696 sell 0.1 BTCUSD at 46704.38 done (based on order #1085272501)
+EI	0	00:26:06.723	Terminal	exit with code 0
+HO	2	00:26:06.732	Virtual Hosting	failed to get list of virtual hosts [1001]
+KI	0	00:26:06.742	Network	'1144985': disconnected from VTMarkets-Demo
+ML	2	00:26:07.534	MQL5.community	authorization failed
+DD	0	00:26:07.677	Terminal	stopped with 0
+HP	0	00:26:07.814	Terminal	shutdown with 0

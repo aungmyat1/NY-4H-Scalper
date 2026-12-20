@@ -1,0 +1,30 @@
+IQ	0	01:08:25.834	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T183814798596Z\MQL5 folder
+OG	0	01:08:25.834	Terminal	453 files updated
+QM	0	01:08:26.139	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T183814798596Z\probe.ini"
+MF	0	01:08:26.492	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+KS	0	01:08:26.492	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 35 / 234 Gb disk, UAC, GMT+6
+KO	0	01:08:26.492	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T183814798596Z
+CN	0	01:08:26.492	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T183814798596Z\probe.ini
+PQ	3	01:08:26.497	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+PO	3	01:08:26.497	Compiler	Please update your MetaEditor to the latest version
+GI	0	01:08:30.574	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+OK	0	01:08:31.095	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+PD	0	01:08:31.095	Network	'1144985': previous successful authorization performed from 34.124.222.64 on 2026.12.20 20:37:30
+EG	0	01:08:31.806	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+KH	0	01:08:31.806	Network	'1144985': trading has been enabled, demo account - hedging mode
+EM	0	01:08:31.806	Network	'1144985': balance management has been disabled - demo account
+OM	0	01:08:32.282	Tester	automatic testing started
+OP	0	01:08:32.567	Network	'1144985': scanning network for access points
+OE	0	01:08:32.629	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+KJ	0	01:08:32.739	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.438
+IQ	0	01:08:43.861	AutoTesting	EURUSD-VIP: history synchronization started
+KQ	0	01:08:48.562	Network	'1144985': scanning network finished
+LH	0	01:08:48.563	Network	'1144985': auto connecting to better point was skipped due tester is working
+HS	0	01:08:58.749	AutoTesting	EURUSD-VIP: history downloading completed
+HG	0	01:09:03.572	Tester	last test passed with result "successfully finished" in 0:00:00.898 + history synchronization 0:00:22.999
+JE	0	01:09:05.273	Terminal	exit with code 0
+MM	2	01:09:05.276	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+PP	0	01:09:05.276	Network	'1144985': disconnected from VTMarkets-Demo
+PD	2	01:09:05.614	MQL5.community	authorization failed
+EL	0	01:09:05.650	Terminal	stopped with 0
+NO	0	01:09:05.757	Terminal	shutdown with 0

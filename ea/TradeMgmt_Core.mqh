@@ -22,6 +22,13 @@ struct STM_Config
    int quote_age_seconds;
    int retry_seconds;
    int prune_seconds;
+   // Cost-aware hard-TP overlay. The overlay can only EXTEND the R backstop,
+   // never tighten it, so a default configuration stays at the plain R target.
+   bool cost_target_enabled;
+   double commission_per_lot_rt;
+   bool include_spread_in_tp;
+   double max_spread_cash_tp;
+   string symbol_spread_cap_map;
   };
 void TMDefaultConfig(STM_Config &c)
   {
@@ -30,6 +37,8 @@ void TMDefaultConfig(STM_Config &c)
    c.be_buffer_points=5; c.atr_tf=PERIOD_M5; c.atr_period=14; c.atr_mult=1.25;
    c.fallback_points=150; c.min_delta_points=5; c.min_delta_atr=0.25;
    c.quote_age_seconds=10; c.retry_seconds=3; c.prune_seconds=300;
+   c.cost_target_enabled=true; c.commission_per_lot_rt=6.0; c.include_spread_in_tp=true;
+   c.max_spread_cash_tp=1.50; c.symbol_spread_cap_map="";
   }
 
 // TM_KERNEL_BEGIN -- production decision expressions; exercised by offline regression tests.
@@ -57,6 +66,25 @@ double TMCandidate(int side,double entry,double quote,double buffer,double gap,d
    if(side*(quote-candidate)<=clearance) return 0;
    return candidate;
   }
+// Cost-aware hard-TP overlay. The overlay is a MINIMUM extension of the R
+// backstop: it can only push the target further out, never pull it in, so a
+// zero-cost configuration reproduces the plain R target exactly.
+double TMCostTarget(int side,double rTarget,double costTarget)
+  {
+   if((side!=1 && side!=-1) || rTarget<=0) return 0;
+   if(costTarget<=0) return rTarget;
+   return side==1?MathMax(rTarget,costTarget):MathMin(rTarget,costTarget);
+  }
+// Spread overlay capped in account currency, returned as a per-lot price offset.
+// Denominating the cap in cash keeps a 5-digit FX pair and a 2-digit gold
+// contract under equivalent friction limits, unlike a raw-point cap.
+double TMSpreadOverlayPrice(double spreadPrice,double tickSize,double tickValue,double volume,double capCash)
+  {
+   if(spreadPrice<0 || tickSize<=0 || tickValue<=0 || volume<=0 || capCash<0) return 0;
+   double spreadCash=(spreadPrice/tickSize)*tickValue*volume;
+   double usedCash=spreadCash<capCash?spreadCash:capCash;
+   return (usedCash/(tickValue*volume))*tickSize;
+  }
 // TM_KERNEL_END
 
 struct STM_AtrSlot { string symbol; int handle; };
@@ -79,6 +107,9 @@ private:
    ulong m_last_prune;
    uint Hash(string value)
      { uint n=17; for(int i=0;i<StringLen(value);i++) n=n*31+(uint)StringGetCharacter(value,i); return n; }
+   // The legacy v2.03 manager hashed the server string with the same rolling
+   // function, so the same expression reproduces its namespace exactly.
+   uint LegacyServerHash() { return Hash(m_server); }
    string Prefix(ulong magic,ulong id)
      { return m_prefix+(string)magic+"_"+(string)id+"_"; }
    bool Put(string key,double value)
@@ -153,6 +184,109 @@ private:
         }
       sl=entry-side*(low+high)*0.5; return sl>0;
      }
+   // Convert a target account-currency profit into a price, by bisection on
+   // OrderCalcProfit. Mirrors MoneyStop but for the profit side.
+   bool MoneyTarget(string symbol,int side,double entry,double volume,double cash,double &price)
+     {
+      price=0; double tick=SymbolInfoDouble(symbol,SYMBOL_TRADE_TICK_SIZE),low=0,high=tick,value=0;
+      if(tick<=0 || volume<=0 || cash<=0) return false;
+      ENUM_ORDER_TYPE type=side==1?ORDER_TYPE_BUY:ORDER_TYPE_SELL;
+      bool bracket=false;
+      for(int i=0;i<60;i++)
+        {
+         double candidate=entry+side*high;
+         if(candidate<=0 || !OrderCalcProfit(type,symbol,volume,entry,candidate,value) || !MathIsValidNumber(value)) return false;
+         if(value>=cash) { bracket=true; break; }
+         high*=2;
+        }
+      if(!bracket) return false;
+      for(int i=0;i<64;i++)
+        {
+         double mid=(low+high)*0.5;
+         if(!OrderCalcProfit(type,symbol,volume,entry,entry+side*mid,value) || !MathIsValidNumber(value)) return false;
+         if(value<cash) low=mid; else high=mid;
+        }
+      price=entry+side*(low+high)*0.5; return price>0;
+     }
+   double SpreadCashCap(string symbol)
+     {
+      string items[];
+      int n=StringSplit(m_cfg.symbol_spread_cap_map,',',items);
+      for(int i=0;i<n;i++)
+        {
+         string pair[];
+         if(StringSplit(items[i],':',pair)==2)
+           {
+            string key=pair[0];
+            StringTrimLeft(key); StringTrimRight(key);
+            if(key==symbol)
+              {
+               double val=StringToDouble(pair[1]);
+               if(val>=0.0 && MathIsValidNumber(val)) return val;
+              }
+           }
+        }
+      return MathMax(0.0,m_cfg.max_spread_cash_tp);
+     }
+   double SpreadOverlayPrice(string symbol,double volume)
+     {
+      double bid=SymbolInfoDouble(symbol,SYMBOL_BID),ask=SymbolInfoDouble(symbol,SYMBOL_ASK);
+      double tickSize=SymbolInfoDouble(symbol,SYMBOL_TRADE_TICK_SIZE),tickValue=SymbolInfoDouble(symbol,SYMBOL_TRADE_TICK_VALUE);
+      return TMSpreadOverlayPrice(MathMax(0.0,ask-bid),tickSize,tickValue,volume,SpreadCashCap(symbol));
+     }
+   // Cost-aware hard-TP candidate. Returns 0 when the overlay cannot be valued,
+   // which leaves the caller on the plain R backstop.
+   double CostTargetPrice(string symbol,int side,double entry,double volume,double riskCash,double &costOut)
+     {
+      costOut=0;
+      if(!m_cfg.cost_target_enabled || riskCash<=0) return 0;
+      double cash=riskCash+m_cfg.commission_per_lot_rt*volume;
+      double price=0;
+      if(!MoneyTarget(symbol,side,entry,volume,cash,price)) return 0;
+      if(m_cfg.include_spread_in_tp) price+=side*SpreadOverlayPrice(symbol,volume);
+      costOut=price;
+      return price;
+     }
+   // One-shot, logged adoption of a legacy MST2_* frozen plan into this
+   // namespace. Only the plan's own frozen prices are carried over; nothing is
+   // recomputed, so an active trade is never silently rebased or dropped.
+   // Returns 1 when a complete legacy plan was adopted, 0 when the position has
+   // no legacy plan at all (normal first-run case), and -1 when a legacy plan
+   // exists but fails integrity checks, which must pause rather than rebuild.
+   int MigrateLegacy(ulong magic,ulong id,string source,string symbol,int side,double entry,double volume,bool preview)
+     {
+      string legacy="MST2_"+(string)m_login+"_"+IntegerToString((long)LegacyServerHash())+"_"+(string)id+"_";
+      if(!GlobalVariableCheck(legacy+"READY")) return 0;
+      string required[]={"POLICY","ENTRY","SIDE","V0","SL","TP1","CASHR","CNT","QUOTE","HIT","PART"};
+      for(int i=0;i<ArraySize(required);i++)
+         if(!GlobalVariableCheck(legacy+required[i]) || !MathIsValidNumber(GlobalVariableGet(legacy+required[i])))
+           { Journal(id,source,symbol,"LEGACY_MST2_INCOMPLETE; adoption refused, management paused"); return -1; }
+      if(GlobalVariableGet(legacy+"READY")!=201)
+        { Journal(id,source,symbol,"LEGACY_MST2_NOT_READY; adoption refused, management paused"); return -1; }
+      double lEntry=GlobalVariableGet(legacy+"ENTRY"),lSide=GlobalVariableGet(legacy+"SIDE");
+      double lV0=GlobalVariableGet(legacy+"V0"),lSL=GlobalVariableGet(legacy+"SL"),lTP=GlobalVariableGet(legacy+"TP1");
+      if(lEntry!=entry || (int)lSide!=side || lSL<=0 || lTP<=0 || lV0<=0)
+        { Journal(id,source,symbol,"LEGACY_MST2_INTEGRITY_MISMATCH; adoption refused, management paused"); return -1; }
+      if(volume>lV0+1e-8)
+        { Journal(id,source,symbol,"LEGACY_MST2_VOLUME_INCREASED; adoption refused, management paused"); return -1; }
+      double r=TMOneR(side,entry,lSL);
+      if(r<=0)
+        { Journal(id,source,symbol,"LEGACY_MST2_NO_RECOVERABLE_R; adoption refused, management paused"); return -1; }
+      // Preview must never mutate state, so the adoption is reported and the
+      // caller returns without freezing anything.
+      if(preview)
+        { Journal(id,source,symbol,"PREVIEW_LEGACY_MST2_ADOPT; frozen prices retained",entry,lSL,lTP); return 1; }
+      string p=Prefix(magic,id);
+      Put(p+"ENTRY",entry); Put(p+"SL0",lSL); Put(p+"R",r); Put(p+"TP",lTP);
+      Put(p+"SIDE",side); Put(p+"V0",lV0); Put(p+"POLICY",m_policy);
+      // The legacy plan already latched its virtual milestone; carry that state
+      // so an armed position is not re-armed from scratch.
+      Put(p+"ARM",GlobalVariableGet(legacy+"HIT")==1?1:0); Put(p+"BAR",0);
+      if(m_storage_failed || !Put(p+"READY",100)) return -1;
+      GlobalVariablesFlush();
+      Journal(id,source,symbol,"LEGACY_MST2_ADOPTED; frozen prices retained",entry,lSL,lTP,true);
+      return 1;
+     }
    bool Modify(ulong ticket,ulong id,ulong magic,string source,double nextSL,double target,string action)
      {
       if(!Selected(ticket,id,magic)) return false;
@@ -201,6 +335,11 @@ private:
          if(!m_cfg.adopt_existing)
             for(int i=0;i<ArraySize(m_existing);i++) if(m_existing[i]==id)
               { Journal(id,source,symbol,"UNSEEDED_EXISTING_POSITION; explicit adoption required"); return; }
+         // Cutover path: adopt a live legacy MST2 plan before building a new one,
+         // so an active trade is never silently orphaned or rebased. A legacy
+         // plan that fails integrity checks pauses instead of being rebuilt.
+         int legacy=MigrateLegacy(magic,id,source,symbol,side,entry,volume,preview);
+         if(legacy!=0) return;
          double initial=sl;
          if(initial<=0 && !MoneyStop(symbol,side,entry,volume,m_cfg.initial_cash_risk,initial))
            { Journal(id,source,symbol,"UNPROTECTED_NO_VALID_INITIAL_SL"); return; }
@@ -211,6 +350,13 @@ private:
          if(m_cfg.initial_cash_risk>0 && -risk>m_cfg.initial_cash_risk+0.01)
            { Journal(id,source,symbol,"INITIAL_RISK_BUDGET_EXCEEDED"); return; }
          double hard=(m_cfg.preserve_existing_tp && tp>0)?tp:NormalizeDouble(TMRound(side,entry+side*m_cfg.hard_tp_r*r,tick,false),digits);
+         // Cost-aware overlay: only ever extends the R backstop, never tightens it.
+         double costPrice=0;
+         if(!(m_cfg.preserve_existing_tp && tp>0) && CostTargetPrice(symbol,side,entry,volume,-risk,costPrice)>0)
+           {
+            double merged=TMCostTarget(side,hard,costPrice);
+            if(merged>0) hard=NormalizeDouble(TMRound(side,merged,tick,false),digits);
+           }
          if(side*(hard-entry)<=r+tick*0.5)
            { Journal(id,source,symbol,"HARD_TP_MUST_EXCEED_VIRTUAL_1R"); return; }
          if(!TMStopSafe(side,initial,q.bid,q.ask,clear) || (side==1?hard<=q.ask+clear:hard>=q.bid-clear))
@@ -284,13 +430,17 @@ public:
          PeriodSeconds(cfg.atr_tf)<=0 || cfg.atr_period<1 || cfg.atr_mult<=0 || !MathIsValidNumber(cfg.atr_mult) ||
          cfg.fallback_points<0 || cfg.min_delta_points<0 || cfg.min_delta_atr<0 ||
          !MathIsValidNumber(cfg.min_delta_points) || !MathIsValidNumber(cfg.min_delta_atr) ||
+         cfg.commission_per_lot_rt<0 || !MathIsValidNumber(cfg.commission_per_lot_rt) ||
+         cfg.max_spread_cash_tp<0 || !MathIsValidNumber(cfg.max_spread_cash_tp) ||
          cfg.quote_age_seconds<1 || cfg.retry_seconds<1 || cfg.prune_seconds<1) return false;
       m_login=AccountInfoInteger(ACCOUNT_LOGIN); m_server=AccountInfoString(ACCOUNT_SERVER);
       m_prefix="TM100_"+(string)m_login+"_"+(string)Hash(m_server)+"_";
-      m_policy=Hash(StringFormat("TM100|%.8f|%.8f|%d|%.8f|%d|%d|%.8f|%d|%.8f|%.8f|%d|%d",
+      m_policy=Hash(StringFormat("TM100|%.8f|%.8f|%d|%.8f|%d|%d|%.8f|%d|%.8f|%.8f|%d|%d|%d|%.8f|%d|%.8f|%s",
                     cfg.initial_cash_risk,cfg.hard_tp_r,(int)cfg.preserve_existing_tp,cfg.be_buffer_points,
                     (int)cfg.atr_tf,cfg.atr_period,cfg.atr_mult,cfg.fallback_points,cfg.min_delta_points,
-                    cfg.min_delta_atr,cfg.quote_age_seconds,cfg.retry_seconds));
+                    cfg.min_delta_atr,cfg.quote_age_seconds,cfg.retry_seconds,
+                    (int)cfg.cost_target_enabled,cfg.commission_per_lot_rt,(int)cfg.include_spread_in_tp,
+                    cfg.max_spread_cash_tp,cfg.symbol_spread_cap_map));
       ArrayResize(m_existing,0);
       for(int i=0;i<PositionsTotal();i++)
         { if(PositionGetTicket(i)==0) continue; int n=ArraySize(m_existing); ArrayResize(m_existing,n+1); m_existing[n]=(ulong)PositionGetInteger(POSITION_IDENTIFIER); }

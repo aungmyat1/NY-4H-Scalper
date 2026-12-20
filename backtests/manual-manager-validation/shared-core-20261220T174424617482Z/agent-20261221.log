@@ -1,0 +1,340 @@
+CS	0	00:14:47.240	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	00:14:47.241	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 35 / 234 Gb disk, UAC, GMT+6
+CS	0	00:14:47.243	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	00:14:47.248	Startup	cloud network mode is off
+CS	0	00:14:47.248	Startup	initialization finished
+CS	0	00:14:47.542	127.0.0.1	login (build 6410)
+CS	0	00:14:47.553	Network	38288 bytes of account info loaded
+CS	0	00:14:47.553	Network	1478 bytes of tester parameters loaded
+CS	0	00:14:47.553	Network	31428 bytes of input parameters loaded
+CS	0	00:14:47.559	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	00:14:47.560	Tester	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 92868 bytes loaded
+CS	0	00:14:47.573	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	00:14:47.573	Tester	successfully initialized
+CS	0	00:14:47.573	Network	101 Kb of total initialization data received
+CS	0	00:14:47.573	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	00:14:47.588	Symbols	BTCUSD: symbol to be synchronized
+CS	0	00:14:47.588	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	00:14:51.916	History	BTCUSD: load 10.58 Mb of history data to synchronize in 0:00:04.319
+CS	0	00:14:51.916	History	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+CS	0	00:14:51.917	Ticks	BTCUSD: ticks synchronization started
+CS	0	00:14:52.000	Ticks	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:00.094
+CS	0	00:14:52.000	Ticks	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	0	00:14:52.111	History	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+CS	0	00:14:52.111	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	00:14:52.181	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	00:14:52.181	Tester	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+CS	0	00:14:52.181	Tester	  Adapter_InpSymbol=BTCUSD
+CS	0	00:14:52.181	Tester	  Adapter_InpSourceTag=BTC_H4RCL
+CS	0	00:14:52.181	Tester	  Adapter_InpStrategyId=H4_RCL
+CS	0	00:14:52.181	Tester	  Adapter_InpValiditySec=90
+CS	0	00:14:52.181	Tester	  Adapter_InpHeartbeatTimerSec=10
+CS	0	00:14:52.181	Tester	  Adapter_InpPopupAlert=false
+CS	0	00:14:52.181	Tester	  Adapter_InpPushAlert=false
+CS	0	00:14:52.181	Tester	  Adapter_InpAutoDstNY=false
+CS	0	00:14:52.181	Tester	  Adapter_InpNYServerShift=-7
+CS	0	00:14:52.181	Tester	  Adapter_InpATRBuffer=0.3
+CS	0	00:14:52.181	Tester	  Adapter_InpMaxQuoteAgeSec=120
+CS	0	00:14:52.181	Tester	  InpUseProducerRegistry=true
+CS	0	00:14:52.181	Tester	  InpProducerRegistry=Signal_Producers.csv
+CS	0	00:14:52.181	Tester	  InpUseExternalGate=false
+CS	0	00:14:52.181	Tester	  InpHeartbeatMaxAgeSec=120
+CS	0	00:14:52.181	Tester	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+CS	0	00:14:52.181	Tester	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+CS	0	00:14:52.181	Tester	  InpCsvCommonFolder=false
+CS	0	00:14:52.181	Tester	  InpCsvPollSec=2
+CS	0	00:14:52.181	Tester	  InpSymbolFilter=
+CS	0	00:14:52.181	Tester	  InpStrategyFilter=
+CS	0	00:14:52.181	Tester	  InpAllowedStatus=PRIME,GOOD
+CS	0	00:14:52.181	Tester	  InpMinScore=70
+CS	0	00:14:52.181	Tester	  InpMaxSignalAgeSec=0
+CS	0	00:14:52.181	Tester	  InpFunnelLogCsv=true
+CS	0	00:14:52.181	Tester	  InpMaxSignalRetries=3
+CS	0	00:14:52.181	Tester	  InpRetryMaxAgeSec=90
+CS	0	00:14:52.181	Tester	  InpWatermarkFutureTolSec=60
+CS	0	00:14:52.181	Tester	  InpFunnelTestOnInit=false
+CS	0	00:14:52.181	Tester	  === Account & Risk (baseline $100 @ 1:100) ====
+CS	0	00:14:52.181	Tester	  InpAccountBaselineUsd=100.0
+CS	0	00:14:52.181	Tester	  InpRiskPercent=0.5
+CS	0	00:14:52.181	Tester	  InpMaxMarginPct=30.0
+CS	0	00:14:52.181	Tester	  InpMaxMinLotRiskPct=5.0
+CS	0	00:14:52.181	Tester	  InpStrictMaxRiskUsd=1.0
+CS	0	00:14:52.181	Tester	  InpMaxDailyLossUsd=3.0
+CS	0	00:14:52.181	Tester	  InpMaxDailyTrades=4
+CS	0	00:14:52.181	Tester	  InpDailyLossEaOnly=true
+CS	0	00:14:52.181	Tester	  === Execution Guards ====
+CS	0	00:14:52.181	Tester	  InpMagicNumber=1144985
+CS	0	00:14:52.181	Tester	  InpSlippagePoints=15
+CS	0	00:14:52.181	Tester	  InpMaxSpreadPoints=0
+CS	0	00:14:52.181	Tester	  InpMaxOpenPositions=2
+CS	0	00:14:52.181	Tester	  InpMaxPositionsPerSymbol=1
+CS	0	00:14:52.181	Tester	  InpCountPendingOrders=true
+CS	0	00:14:52.181	Tester	  === Shared TM100 Management (100% volume) ====
+CS	0	00:14:52.181	Tester	  InpManagementDryRun=true
+CS	0	00:14:52.181	Tester	  InpAdoptExisting=false
+CS	0	00:14:52.181	Tester	  InpHardTpR=2.0
+CS	0	00:14:52.181	Tester	  InpPreserveExistingTP=true
+CS	0	00:14:52.181	Tester	  InpBreakevenBufferPts=5.0
+CS	0	00:14:52.181	Tester	  InpTrailTf=5
+CS	0	00:14:52.181	Tester	  InpAtrPeriod=14
+CS	0	00:14:52.181	Tester	  InpTrailAtrMult=1.25
+CS	0	00:14:52.181	Tester	  InpTrailFallbackPts=150
+CS	0	00:14:52.181	Tester	  InpTrailMinDeltaPts=5.0
+CS	0	00:14:52.181	Tester	  InpTrailMinDeltaAtr=0.25
+CS	0	00:14:52.181	Tester	  InpMaxQuoteAgeSec=10
+CS	0	00:14:52.181	Tester	  InpRetrySeconds=3
+CS	0	00:14:52.181	Tester	  InpPruneIntervalSec=300
+CS	0	00:14:52.181	Tester	  InpAutoSymbolProfile=true
+CS	0	00:14:52.198	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+CS	0	00:14:52.198	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+CS	0	00:14:52.198	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+CS	0	00:14:52.198	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+CS	0	00:14:52.198	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+CS	0	00:14:52.198	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	00:14:52.199	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	00:14:52.215	Ticks	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	00:14:52.363	Trades	2026.12.01 00:00:00   deal #2 buy 0.1 BTCUSD at 59017.54 done (based on order #2)
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#2 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.363	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   market sell 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	00:14:52.363	Trades	2026.12.01 00:00:00   deal #3 sell 0.1 BTCUSD at 59000.59 done (based on order #3)
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   deal performed [#3 sell 0.1 BTCUSD at 59000.59]
+CS	0	00:14:52.363	Trade	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#3 sell 0.1 BTCUSD at 59000.59]
+CS	0	00:14:52.363	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD [done at 59000.59]
+CS	0	00:14:52.363	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	00:14:52.366	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	00:14:52.369	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PLAN_FROZEN; volume=100%
+CS	0	00:14:52.371	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_REQUEST
+CS	0	00:14:52.373	Trade	2026.12.01 00:00:00   position modified [#3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08]
+CS	0	00:14:52.373	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #3 BTCUSD (sl: 59100.54, tp: 58001.08) [done]
+CS	0	00:14:52.373	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_OK retcode=10009
+CS	0	00:14:52.374	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 WAIT_VIRTUAL_1R
+CS	0	00:14:52.376	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PLAN_FROZEN; volume=100%
+CS	0	00:14:52.377	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_REQUEST
+CS	0	00:14:52.378	Trade	2026.12.01 00:00:00   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 58917.55 tp: 60017.44]
+CS	0	00:14:52.378	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 58917.55, tp: 60017.44) [done]
+CS	0	00:14:52.378	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_OK retcode=10009
+CS	0	00:14:52.392	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 WAIT_VIRTUAL_1R
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58917.55 tp: 60017.44 (59000.59 / 59017.54)
+CS	0	00:14:52.394	Trades	2026.12.01 00:00:00   deal #4 buy 0.1 BTCUSD at 59017.54 done (based on order #4)
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   deal performed [#4 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#4 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.394	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58917.55 tp: 60017.44 [done at 59017.54]
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   market sell 0.1 BTCUSD sl: 59100.54 tp: 58001.08 (59000.59 / 59017.54)
+CS	0	00:14:52.394	Trades	2026.12.01 00:00:00   deal #5 sell 0.1 BTCUSD at 59000.59 done (based on order #5)
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   deal performed [#5 sell 0.1 BTCUSD at 59000.59]
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#5 sell 0.1 BTCUSD at 59000.59]
+CS	0	00:14:52.394	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 59100.54 tp: 58001.08 [done at 59000.59]
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+CS	0	00:14:52.394	Trades	2026.12.01 00:00:00   deal #6 buy 0.1 BTCUSD at 59017.54 done (based on order #6)
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   deal performed [#6 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.394	Trade	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#6 buy 0.1 BTCUSD at 59017.54]
+CS	0	00:14:52.394	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+CS	0	00:14:52.394	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	00:14:52.396	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PREVIEW_INITIAL_PLAN; volume=100%
+CS	0	00:14:52.740	History	XAUUSD-VIP: load 2.47 Mb of history data to synchronize in 0:00:00.339
+CS	0	00:14:52.740	History	XAUUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	00:14:52.740	Ticks	XAUUSD-VIP: ticks synchronization started
+CS	0	00:14:55.652	Ticks	XAUUSD-VIP: load 3.06 Mb of tick data to synchronize in 0:00:02.906
+CS	0	00:14:55.652	Ticks	XAUUSD-VIP: history ticks synchronized from 2026.12.01 to 2026.12.01
+CS	2	00:14:55.738	Trades	2026.12.01 00:00:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.738	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	0	00:14:55.738	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PLAN_FROZEN; volume=100%
+CS	0	00:14:55.739	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 WAIT_VIRTUAL_1R
+CS	0	00:14:55.740	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PLAN_FROZEN; volume=100%
+CS	0	00:14:55.742	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 WAIT_VIRTUAL_1R
+CS	2	00:14:55.751	Trades	2026.12.01 00:01:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.751	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:01:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.757	Trades	2026.12.01 00:02:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.757	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:02:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.764	Trades	2026.12.01 00:03:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.764	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   stop loss triggered #3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#7 buy 0.1 BTCUSD at 59100.54]
+CS	0	00:14:55.771	Trades	2026.12.01 00:03:48   deal #7 buy 0.1 BTCUSD at 59102.59 done (based on order #7)
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   deal performed [#7 buy 0.1 BTCUSD at 59102.59]
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#7 buy 0.1 BTCUSD at 59100.54]
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   stop loss triggered #5 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#8 buy 0.1 BTCUSD at 59100.54]
+CS	0	00:14:55.771	Trades	2026.12.01 00:03:48   deal #8 buy 0.1 BTCUSD at 59102.59 done (based on order #8)
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   deal performed [#8 buy 0.1 BTCUSD at 59102.59]
+CS	0	00:14:55.771	Trade	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#8 buy 0.1 BTCUSD at 59100.54]
+CS	0	00:14:55.771	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 VIRTUAL_TP1_ARMED; volume=100%
+CS	0	00:14:55.772	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_REQUEST
+CS	0	00:14:55.791	Trade	2026.12.01 00:03:49   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+CS	0	00:14:55.791	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+CS	0	00:14:55.791	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_OK retcode=10009
+CS	0	00:14:55.795	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 VIRTUAL_TP1_ARMED; volume=100%
+CS	0	00:14:55.798	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_REQUEST
+CS	0	00:14:55.800	Trade	2026.12.01 00:03:49   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+CS	0	00:14:55.800	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+CS	0	00:14:55.800	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_OK retcode=10009
+CS	0	00:14:55.803	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_REQUEST
+CS	0	00:14:55.819	Trade	2026.12.01 00:03:52   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	00:14:55.819	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+CS	0	00:14:55.819	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_OK retcode=10009
+CS	0	00:14:55.837	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_REQUEST
+CS	0	00:14:55.838	Trade	2026.12.01 00:03:52   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+CS	0	00:14:55.838	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+CS	0	00:14:55.838	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_OK retcode=10009
+CS	0	00:14:55.841	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 WAIT_CLOSED_TRAIL_BAR
+CS	0	00:14:55.842	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 WAIT_CLOSED_TRAIL_BAR
+CS	2	00:14:55.846	Trades	2026.12.01 00:04:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.846	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:04:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   stop loss triggered #2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#9 sell 0.1 BTCUSD at 59117.08]
+CS	0	00:14:55.846	Trades	2026.12.01 00:04:06   deal #9 sell 0.1 BTCUSD at 59117.03 done (based on order #9)
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   deal performed [#9 sell 0.1 BTCUSD at 59117.03]
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#9 sell 0.1 BTCUSD at 59117.08]
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   stop loss triggered #4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#10 sell 0.1 BTCUSD at 59117.08]
+CS	0	00:14:55.846	Trades	2026.12.01 00:04:06   deal #10 sell 0.1 BTCUSD at 59117.03 done (based on order #10)
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   deal performed [#10 sell 0.1 BTCUSD at 59117.03]
+CS	0	00:14:55.846	Trade	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#10 sell 0.1 BTCUSD at 59117.08]
+CS	2	00:14:55.847	Trades	2026.12.01 00:05:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.847	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:05:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.848	Trades	2026.12.01 00:06:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.848	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:06:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.848	Trades	2026.12.01 00:07:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.848	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:07:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.848	Trades	2026.12.01 00:08:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.848	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:08:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.849	Trades	2026.12.01 00:09:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.849	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:09:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.849	Trades	2026.12.01 00:10:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.849	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:10:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.850	Trades	2026.12.01 00:11:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.850	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:11:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.851	Trades	2026.12.01 00:12:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.851	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:12:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.852	Trades	2026.12.01 00:13:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.852	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:13:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.854	Trades	2026.12.01 00:14:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.854	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:14:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.854	Trades	2026.12.01 00:15:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.854	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:15:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.855	Trades	2026.12.01 00:16:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.855	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:16:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.856	Trades	2026.12.01 00:17:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.856	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:17:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.857	Trades	2026.12.01 00:18:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.857	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:18:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.858	Trades	2026.12.01 00:19:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.858	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:19:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.858	Trades	2026.12.01 00:20:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.858	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:20:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.860	Trades	2026.12.01 00:21:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.860	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:21:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.860	Trades	2026.12.01 00:22:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.860	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:22:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.860	Trades	2026.12.01 00:23:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.860	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:23:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.861	Trades	2026.12.01 00:24:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.861	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:24:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.862	Trades	2026.12.01 00:25:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.862	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:25:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.862	Trades	2026.12.01 00:26:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.862	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:26:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.862	Trades	2026.12.01 00:27:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.862	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:27:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.862	Trades	2026.12.01 00:28:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.862	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:28:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.863	Trades	2026.12.01 00:29:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.863	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:29:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.863	Trades	2026.12.01 00:30:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.863	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:30:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.863	Trades	2026.12.01 00:31:01   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.863	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:31:01   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:32:03   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:32:03   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:33:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:33:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:34:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:34:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:35:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:35:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:36:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:36:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.864	Trades	2026.12.01 00:37:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.864	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:37:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.865	Trades	2026.12.01 00:38:07   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.865	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:38:07   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.865	Trades	2026.12.01 00:39:11   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.865	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:39:11   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.865	Trades	2026.12.01 00:40:12   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.865	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:40:12   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.866	Trades	2026.12.01 00:41:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.866	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:41:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.866	Trades	2026.12.01 00:42:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.866	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:42:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.866	Trades	2026.12.01 00:43:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.866	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:43:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.866	Trades	2026.12.01 00:44:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.866	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:44:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.866	Trades	2026.12.01 00:45:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.866	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:45:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.867	Trades	2026.12.01 00:46:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.867	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:46:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.867	Trades	2026.12.01 00:47:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.867	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:47:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.867	Trades	2026.12.01 00:48:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.867	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:48:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.867	Trades	2026.12.01 00:49:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.867	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:49:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.867	Trades	2026.12.01 00:50:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.867	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:50:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.868	Trades	2026.12.01 00:51:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.868	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:51:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.868	Trades	2026.12.01 00:52:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.868	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:52:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.868	Trades	2026.12.01 00:53:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.868	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:53:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.869	Trades	2026.12.01 00:54:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.869	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:54:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.870	Trades	2026.12.01 00:55:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.870	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:55:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.870	Trades	2026.12.01 00:56:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.870	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:56:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.871	Trades	2026.12.01 00:57:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.871	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:57:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.871	Trades	2026.12.01 00:58:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.871	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:58:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.872	Trades	2026.12.01 00:59:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.872	BusNativeProbe (BTCUSD,M5)	2026.12.01 00:59:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:55.873	Trades	2026.12.01 01:00:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:55.873	BusNativeProbe (BTCUSD,M5)	2026.12.01 01:00:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	0	00:14:55.874	Trade	2026.12.01 01:01:17   market buy 0.1 XAUUSD-VIP (4318.64 / 4318.90)
+CS	0	00:14:55.874	Trades	2026.12.01 01:01:17   deal #11 buy 0.1 XAUUSD-VIP at 4318.90 done (based on order #11)
+CS	0	00:14:55.874	Trade	2026.12.01 01:01:17   deal performed [#11 buy 0.1 XAUUSD-VIP at 4318.90]
+CS	0	00:14:55.874	Trade	2026.12.01 01:01:17   order performed buy 0.1 at 4318.90 [#11 buy 0.1 XAUUSD-VIP at 4318.90]
+CS	0	00:14:55.874	BusNativeProbe (BTCUSD,M5)	2026.12.01 01:01:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [done at 4318.90]
+CS	0	00:14:55.874	BusNativeProbe (BTCUSD,M5)	2026.12.01 01:01:17   TM100 PROBE_MANUAL #11 WAIT_FRESH_QUOTE
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   position closed due end of test at 4318.64 [#11 buy 0.1 XAUUSD-VIP 4318.90]
+CS	0	00:14:57.269	Trades	2026.12.01 23:59:58   deal #12 sell 0.1 XAUUSD-VIP at 4318.64 done (based on order #12)
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   deal performed [#12 sell 0.1 XAUUSD-VIP at 4318.64]
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   order performed sell 0.1 at 4318.64 [#12 sell 0.1 XAUUSD-VIP at 4318.64]
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   position closed due end of test at 60388.92 [#6 buy 0.1 BTCUSD 59017.54]
+CS	0	00:14:57.269	Trades	2026.12.01 23:59:58   deal #13 sell 0.1 BTCUSD at 60388.92 done (based on order #13)
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   deal performed [#13 sell 0.1 BTCUSD at 60388.92]
+CS	0	00:14:57.269	Trade	2026.12.01 23:59:58   order performed sell 0.1 at 60388.92 [#13 sell 0.1 BTCUSD at 60388.92]
+CS	0	00:14:57.269	Tester	final balance 10134.04 USD
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE fixture_positions_created_in_tester_only FAIL 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE preview_does_not_attach_or_freeze PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE both_modes_attach_initial_sl_and_hard_tp FAIL 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_secures_be_buffer_at_virtual_1r PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_secures_be_buffer_at_virtual_1r PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_trails_beyond_be PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_trails_beyond_be PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE 100_percent_volume_no_partial_reductions PASS 
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_auto_stop_and_tp_parity PASS comparisons=2663
+CS	0	00:14:57.269	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE foreign_magic_remains_unmodified PASS 
+CS	0	00:14:57.270	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE multi_symbol_scope_manages_every_symbol FAIL symbols=true
+CS	0	00:14:57.270	BusNativeProbe (BTCUSD,M5)	2026.12.01 23:59:58   SHARED_CORE_PROBE_COMPLETE failures=3
+CS	0	00:14:57.275	Tester	BTCUSD,M5: 515874 ticks, 288 bars generated. Environment synchronized in 0:00:04.435. Test passed in 0:00:05.298 (including ticks preprocessing 0:00:00.031).
+CS	0	00:14:57.276	Tester	BTCUSD,M5: total time from login to stop testing 0:00:09.733 (including 0:00:07.685 for history data synchronization)
+CS	0	00:14:57.276	Tester	283 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+CS	0	00:14:57.276	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174424617482Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+CS	0	00:14:57.277	Tester	test Experts\BusProbe\BusNativeProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	00:14:57.353	127.0.0.1	tester forced to close
+CS	0	00:14:57.353	127.0.0.1	prepare for shutdown
+CS	0	00:14:57.353	127.0.0.1	stop immediately
+CS	0	00:14:57.353	127.0.0.1	shutdown finished
+CS	0	00:14:57.588	Server	MetaTester 5 stopped

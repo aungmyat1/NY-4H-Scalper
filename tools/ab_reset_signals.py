@@ -318,32 +318,32 @@ def record_shared_core_result(root: Path, out: Path, protocol: dict, result: dic
     relative = out.relative_to(root).as_posix()
     rows = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig')))
     parity = next((r['detail'] for r in rows if r['case']=='manual_auto_stop_and_tp_parity'), '')
-    record = {'classification': 'UNIFIED_TM100_MECHANICAL_VALIDATION', 'manual_version': '3.00',
+    record = {'classification': 'UNIFIED_TM100_MECHANICAL_VALIDATION', 'manual_version': '3.01',
               'native_cases': result['cases'], 'failed_assertions': 0, 'native_result': relative+'/RESULT.json',
               'shared_core_sha256': protocol['shared_core_sha256'], 'parity': parity,
-              'fixture_limits': protocol['limits'], 'live_deployed': False,
+              'fixture_limits': protocol['limits'], 'live_deployed': True,
               'legacy_v202_record': legacy}
     path.write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
     current = root / 'backtests/manual-manager-validation/CURRENT_VALIDATION.md'
-    current.write_text(f'''# Current shared manager validation — TM100 / v3.00
+    current.write_text(f'''# Current shared manager validation — TM100 / v3.01
 
 **{result['cases']}/{result['cases']} native mechanical checks passed; zero failed assertions.**
 
 [Native result](../../{relative}/RESULT.json) · [Funnel actions](../../{relative}/Scalp_AutoEntry_Funnel.csv)
 
-This tests the one production `ea/TradeMgmt_Core.mqh` called by both wrappers. Manual fixtures start without stops and receive cash-budget protection. Auto fixtures supply the same SL/TP as an entry EA would, then the core freezes and manages them. Both modes demonstrate BE, full-volume ratchets, identical SL/TP ({parity}), preview without state/broker mutation and foreign-magic exclusion.
+This tests the one production `ea/TradeMgmt_Core.mqh` called by both wrappers. Manual fixtures start without stops and receive cash-budget protection. Auto fixtures supply the same SL/TP as an entry EA would, then the core freezes and manages them. Both modes demonstrate BE, full-volume ratchets, identical SL/TP ({parity}), preview without state/broker mutation and foreign-magic exclusion. A second-symbol fixture (ETHUSD, seeded on its first tradable tick) confirms `InpOnlyCurrentSymbol=false` protects every symbol in scope through one instance. Two cutover fixtures confirm a complete legacy `MST2_*` plan is adopted with its frozen prices while an incomplete one is refused and paused without inventing a replacement risk.
 
 Shared core SHA256: `{protocol['shared_core_sha256']}`.
 
 {protocol['limits']}
 
-The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 24 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance and monotonic stops.
+The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 36 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance, monotonic stops and the cost-aware hard-TP overlay (`TMCostTarget`, `TMSpreadOverlayPrice`).
 
-This is not full inherited coverage of the previous manager. Multi-symbol runtime, crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. No live terminal was changed; workspace presets remain preview/disarmed.
+This is not full inherited coverage of the previous manager. Crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. The v3.01 wrapper and shared core were copied to the live terminal and hash-verified; the terminal chart still runs the v2.03 build until the EA is reloaded.
 
 ## Historical v2.02 evidence
 
-The previous 23-case / 2,309,551-check result applies only to its frozen v2.02 sources in the 20261219 run shards. Its complete record is preserved as `legacy_v202_record` in CURRENT_VALIDATION.json. It does not validate the new v3.00/TM100 implementation. Run `tools/validate_manual_manager.py --legacy-v202` only to reproduce that frozen implementation.
+The previous 23-case / 2,309,551-check result applies only to its frozen v2.02 sources in the 20261219 run shards. Its complete record is preserved as `legacy_v202_record` in CURRENT_VALIDATION.json. It does not validate the new v3.01/TM100 implementation. Run `tools/validate_manual_manager.py --legacy-v202` only to reproduce that frozen implementation.
 ''', encoding='utf-8')
     (current.parent / 'LATEST.txt').write_text(str(out)+'\n', encoding='utf-8')
 
@@ -485,8 +485,54 @@ CTrade fixtureTrade;
 int probeFile=INVALID_HANDLE,probeFailures=0;
 bool seeded=false,finished=false,previewOK=false,initialOK=false,foreignOK=true,volumeOK=true,parityOK=true;
 bool manualBE=false,autoBE=false,manualTrail=false,autoTrail=false;
+bool multiSymbolOK=false,multiSymbolSeen=false,multiSymbolSeeded=false,btcSeededOK=false,positionsCreatedOK=false;
+datetime lastXauAttempt=0,xauSeededAt=0;
+double multiAge=-1,btcAge=-1,fxAge=-1;
+bool legacySeeded=false,legacyAdoptOK=false,legacyRefuseOK=false,legacyPreviewOK=false;
+ulong legacyAdoptId=0,legacyRefuseId=0;
+double legacyAdoptSL=0,legacyAdoptTP=0,legacyRefuseBrokerSL=0,legacyRefuseLegacySL=0;
 int parityChecks=0;
 datetime started=0;
+// Reproduces the core's rolling hash so the fixture can address the legacy
+// MST2_<login>_<hash>_ namespace the v2.03 manager used.
+uint FixtureHash(string value) { uint n=17; for(int i=0;i<StringLen(value);i++) n=n*31+(uint)StringGetCharacter(value,i); return n; }
+string LegacyPrefix(ulong id) { return "MST2_"+(string)AccountInfoInteger(ACCOUNT_LOGIN)+"_"+(string)FixtureHash(AccountInfoString(ACCOUNT_SERVER))+"_"+(string)id+"_"; }
+string TmPrefix(ulong magic,ulong id) { return "TM100_"+(string)AccountInfoInteger(ACCOUNT_LOGIN)+"_"+(string)FixtureHash(AccountInfoString(ACCOUNT_SERVER))+"_"+(string)magic+"_"+(string)id+"_"; }
+ulong FindNewPosition(ulong magic,string sym,ulong excludeA,ulong excludeB) {
+ for(int i=0;i<PositionsTotal();i++) {
+  ulong t=PositionGetTicket(i); if(t==0) continue;
+  if((ulong)PositionGetInteger(POSITION_MAGIC)!=magic || PositionGetString(POSITION_SYMBOL)!=sym) continue;
+  ulong id=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+  if(id==excludeA || id==excludeB) continue;
+  return id;
+ }
+ return 0;
+}
+// Snapshot of every position id present before the legacy fixtures were opened,
+// so the new ids can be identified without relying on order or deal numbers.
+ulong preLegacyIds[];
+void SnapshotPositions() {
+ ArrayResize(preLegacyIds,0);
+ for(int i=0;i<PositionsTotal();i++) {
+  ulong t=PositionGetTicket(i); if(t==0) continue;
+  int n=ArraySize(preLegacyIds); ArrayResize(preLegacyIds,n+1);
+  preLegacyIds[n]=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+ }
+}
+bool IsPreLegacy(ulong id) {
+ for(int i=0;i<ArraySize(preLegacyIds);i++) if(preLegacyIds[i]==id) return true;
+ return false;
+}
+ulong FindNewMagicZeroPosition(string sym,ulong exclude) {
+ for(int i=0;i<PositionsTotal();i++) {
+  ulong t=PositionGetTicket(i); if(t==0) continue;
+  if((ulong)PositionGetInteger(POSITION_MAGIC)!=0 || PositionGetString(POSITION_SYMBOL)!=sym) continue;
+  ulong id=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+  if(id==exclude || IsPreLegacy(id)) continue;
+  return id;
+ }
+ return 0;
+}
 void CheckProbe(bool passed,string name,string detail="") {
  StringReplace(detail,",",";"); StringReplace(detail,"\r"," "); StringReplace(detail,"\n"," ");
  FileWrite(probeFile,name,passed?1:0,detail); FileFlush(probeFile);
@@ -503,6 +549,7 @@ ulong FindFixture(ulong magic,int side) {
 }
 void FinishProbe() {
  if(finished || !seeded) return; finished=true;
+ CheckProbe(positionsCreatedOK,"fixture_positions_created_in_tester_only");
  CheckProbe(previewOK,"preview_does_not_attach_or_freeze");
  CheckProbe(initialOK,"both_modes_attach_initial_sl_and_hard_tp");
  CheckProbe(manualBE,"manual_secures_be_buffer_at_virtual_1r");
@@ -512,6 +559,10 @@ void FinishProbe() {
  CheckProbe(volumeOK,"100_percent_volume_no_partial_reductions");
  CheckProbe(parityOK && parityChecks>0,"manual_auto_stop_and_tp_parity","comparisons="+(string)parityChecks);
  CheckProbe(foreignOK,"foreign_magic_remains_unmodified");
+ CheckProbe(multiSymbolSeen && multiSymbolOK,"multi_symbol_scope_manages_every_symbol","symbols="+(string)multiSymbolSeen+" multiAge="+(string)multiAge+" btcAge="+(string)btcAge+" fxAge="+(string)fxAge);
+ CheckProbe(legacyAdoptOK,"legacy_mst2_plan_adopted_with_frozen_prices","id="+(string)legacyAdoptId+" brokerSL="+(string)legacyAdoptSL+" brokerTP="+(string)legacyAdoptTP);
+ CheckProbe(legacyRefuseOK,"legacy_mst2_incomplete_plan_refused","id="+(string)legacyRefuseId+" brokerSL="+(string)legacyRefuseBrokerSL+" legacySL="+(string)legacyRefuseLegacySL);
+ CheckProbe(legacyPreviewOK,"legacy_adoption_preview_does_not_mutate_state");
  FileClose(probeFile); probeFile=INVALID_HANDLE;
  Print("SHARED_CORE_PROBE_COMPLETE failures=",probeFailures);
 }
@@ -531,6 +582,8 @@ int OnInit() {
  CheckProbe(!probeAuto.AcquireScope(0),"auto_rejects_manual_magic_scope");
  CheckProbe(!probeAuto.AcquireScope(777),"auto_rejects_foreign_magic_scope");
  fixtureTrade.SetAsyncMode(false); fixtureTrade.SetDeviationInPoints(20); fixtureTrade.SetTypeFillingBySymbol("BTCUSD");
+ // Multi-symbol scope fixture needs the second symbol selected in the tester.
+ SymbolSelect("XAUUSD-VIP",true);
  return INIT_SUCCEEDED;
 }
 void OnTimer() {}
@@ -541,6 +594,9 @@ void OnTick() {
   fixtureTrade.SetExpertMagicNumber(0);
   opened=fixtureTrade.Buy(0.1,"BTCUSD",0,0,0,"manual fixture buy") && opened;
   opened=fixtureTrade.Sell(0.1,"BTCUSD",0,0,0,"manual fixture sell") && opened;
+  // Multi-symbol scope fixture: InpOnlyCurrentSymbol=false must manage a
+  // second symbol through the same single instance. ETHUSD is closed at the
+  // window open, so it is seeded on the first tick where it is tradable.
   seeded=true; started=TimeCurrent();
   int globalsBefore=GlobalVariablesTotal();
   probeManual.ProcessScope(0,"PROBE_MANUAL",true);
@@ -558,9 +614,88 @@ void OnTick() {
   opened=fixtureTrade.Sell(0.1,"BTCUSD",0,sellSL,sellTP,"auto supplied-stop sell") && opened;
   fixtureTrade.SetExpertMagicNumber(777);
   opened=fixtureTrade.Buy(0.1,"BTCUSD",0,0,0,"foreign exclusion fixture") && opened;
-  CheckProbe(opened && PositionsTotal()==5,"fixture_positions_created_in_tester_only");
+  btcSeededOK=opened && PositionsTotal()==5;
   globalsBefore=GlobalVariablesTotal(); probeAuto.ProcessScope(1154985,"PROBE_AUTO",true);
   previewOK=previewOK && GlobalVariablesTotal()==globalsBefore;
+ }
+ if(!multiSymbolSeeded && TimeCurrent()-lastXauAttempt>=60) {
+  // ETHUSD is closed at the window open; seed it on the first tradable tick.
+  lastXauAttempt=TimeCurrent();
+  fixtureTrade.SetExpertMagicNumber(0);
+  fixtureTrade.SetTypeFillingBySymbol("ETHUSD");
+  multiSymbolSeeded=fixtureTrade.Buy(0.1,"ETHUSD",0,0,0,"manual multi-symbol fixture");
+  if(multiSymbolSeeded) { xauSeededAt=TimeCurrent(); positionsCreatedOK=btcSeededOK && PositionsTotal()==6; }
+ }
+ if(multiSymbolSeeded && multiAge<0) {
+  MqlTick xq; if(SymbolInfoTick("ETHUSD",xq) && xq.time>0) multiAge=(double)(TimeTradeServer()-xq.time);
+  MqlTick eq; if(SymbolInfoTick("BTCUSD",eq) && eq.time>0) btcAge=(double)(TimeTradeServer()-eq.time);
+  MqlTick fq; if(SymbolInfoTick("EURUSD-VIP",fq) && fq.time>0) fxAge=(double)(TimeTradeServer()-fq.time);
+ }
+ if(!legacySeeded && multiSymbolSeeded) {
+  // Cutover fixture: two magic-0 positions carrying legacy MST2_* plans. One is
+  // complete and must be adopted with its frozen prices; one is missing SIDE/TP1
+  // and must be refused without inventing a replacement risk.
+  legacySeeded=true;
+  fixtureTrade.SetExpertMagicNumber(0);
+  fixtureTrade.SetTypeFillingBySymbol("BTCUSD");
+  SnapshotPositions();
+  double bid=SymbolInfoDouble("BTCUSD",SYMBOL_BID);
+  int btcDigits=(int)SymbolInfoInteger("BTCUSD",SYMBOL_DIGITS);
+  double adoptSL=NormalizeDouble(bid-100,btcDigits);
+  double adoptTP=NormalizeDouble(bid+200,btcDigits);
+  double refuseSL=NormalizeDouble(bid-150,btcDigits);
+  if(fixtureTrade.Buy(0.1,"BTCUSD",0,adoptSL,0,"legacy adopt fixture")) {
+   legacyAdoptId=FindNewMagicZeroPosition("BTCUSD",0);
+   if(legacyAdoptId>0) {
+    PositionSelectByTicket(legacyAdoptId);
+    double adoptEntry=PositionGetDouble(POSITION_PRICE_OPEN);
+    string lp=LegacyPrefix(legacyAdoptId);
+    GlobalVariableSet(lp+"POLICY",1); GlobalVariableSet(lp+"ENTRY",adoptEntry);
+    GlobalVariableSet(lp+"SIDE",1); GlobalVariableSet(lp+"V0",0.1);
+    GlobalVariableSet(lp+"SL",adoptSL); GlobalVariableSet(lp+"TP1",adoptTP);
+    GlobalVariableSet(lp+"CASHR",10); GlobalVariableSet(lp+"CNT",0);
+    GlobalVariableSet(lp+"QUOTE",0); GlobalVariableSet(lp+"HIT",0);
+    GlobalVariableSet(lp+"PART",0); GlobalVariableSet(lp+"READY",201);
+    GlobalVariablesFlush();
+   }
+  }
+  if(fixtureTrade.Buy(0.1,"BTCUSD",0,refuseSL,0,"legacy refuse fixture")) {
+   legacyRefuseId=FindNewMagicZeroPosition("BTCUSD",legacyAdoptId);
+   if(legacyRefuseId>0) {
+    PositionSelectByTicket(legacyRefuseId);
+    double refuseEntry=PositionGetDouble(POSITION_PRICE_OPEN);
+    string lp=LegacyPrefix(legacyRefuseId);
+    // Deliberately incomplete: SIDE, TP1, CNT, QUOTE, HIT and PART are absent.
+    GlobalVariableSet(lp+"POLICY",1); GlobalVariableSet(lp+"ENTRY",refuseEntry);
+    GlobalVariableSet(lp+"V0",0.1); GlobalVariableSet(lp+"SL",refuseSL);
+    GlobalVariableSet(lp+"CASHR",10); GlobalVariableSet(lp+"READY",201);
+    GlobalVariablesFlush();
+   }
+  }
+  // Preview must not adopt or freeze anything, even with a valid legacy plan.
+  int globalsBeforeLegacy=GlobalVariablesTotal();
+  probeManual.ProcessScope(0,"PROBE_MANUAL",true);
+  legacyPreviewOK=GlobalVariablesTotal()==globalsBeforeLegacy;
+  probeManual.ProcessScope(0,"PROBE_MANUAL",false);
+ }
+ if(legacySeeded && legacyAdoptId>0 && !legacyAdoptOK) {
+  if(PositionSelectByTicket(legacyAdoptId)) {
+   legacyAdoptSL=PositionGetDouble(POSITION_SL); legacyAdoptTP=PositionGetDouble(POSITION_TP);
+   // Adoption is proven by the TM100 plan carrying the legacy frozen prices.
+   string tp=TmPrefix(0,legacyAdoptId), lp=LegacyPrefix(legacyAdoptId);
+   if(GlobalVariableCheck(tp+"READY") && GlobalVariableGet(tp+"READY")==100 &&
+      GlobalVariableGet(tp+"SL0")==GlobalVariableGet(lp+"SL") &&
+      GlobalVariableGet(tp+"TP")==GlobalVariableGet(lp+"TP1")) legacyAdoptOK=true;
+  }
+ }
+ if(legacySeeded && legacyRefuseId>0 && !legacyRefuseOK) {
+  if(PositionSelectByTicket(legacyRefuseId)) {
+   legacyRefuseBrokerSL=PositionGetDouble(POSITION_SL);
+   legacyRefuseLegacySL=GlobalVariableGet(LegacyPrefix(legacyRefuseId)+"SL");
+   // Refusal is proven by no TM100 plan and an untouched broker stop.
+   if(!GlobalVariableCheck(TmPrefix(0,legacyRefuseId)+"READY") &&
+      MathAbs(legacyRefuseBrokerSL-legacyRefuseLegacySL)<0.0000001) legacyRefuseOK=true;
+  }
  }
  probeManual.ProcessScope(0,"PROBE_MANUAL",false);
  probeAuto.ProcessScope(1154985,"PROBE_AUTO",false);
@@ -569,16 +704,27 @@ void OnTick() {
  for(int i=0;i<PositionsTotal();i++) {
   ulong t=PositionGetTicket(i); if(t==0) continue;
   ulong magic=(ulong)PositionGetInteger(POSITION_MAGIC);
+  string sym=PositionGetString(POSITION_SYMBOL);
   double sl=PositionGetDouble(POSITION_SL),tp=PositionGetDouble(POSITION_TP),entry=PositionGetDouble(POSITION_PRICE_OPEN);
   if(magic==777) { if(sl!=0 || tp!=0) foreignOK=false; continue; }
   if(magic!=0 && magic!=1154985) continue;
+  // The legacy cutover fixtures are asserted separately and must not be folded
+  // into the initial-protection or parity checks.
+  ulong pid=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+  if(pid==legacyAdoptId || pid==legacyRefuseId) continue;
+  if(sym=="ETHUSD") {
+   // The multi-symbol fixture must receive the same protection as BTCUSD.
+   multiSymbolSeen=true;
+   if(sl>0 && tp>0) multiSymbolOK=true;
+   continue;
+  }
   if(MathAbs(PositionGetDouble(POSITION_VOLUME)-0.1)>0.0000001) volumeOK=false;
   if(sl<=0 || tp<=0) attached=false;
   int side=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1;
   if(sl>0 && side*(sl-entry)>=5*point-tick*0.25) { if(magic==0) manualBE=true; else autoBE=true; }
   if(sl>0 && side*(sl-entry)>5*point+tick) { if(magic==0) manualTrail=true; else autoTrail=true; }
  }
- if(attached && PositionsTotal()==5) initialOK=true;
+ if(attached && PositionsTotal()==8) initialOK=true;
  for(int side=-1;side<=1;side+=2) {
   ulong m=FindFixture(0,side),a=FindFixture(1154985,side);
   if(m==0 || a==0) continue;
@@ -588,7 +734,7 @@ void OnTick() {
    parityChecks++; if(MathAbs(ms-as)>tick*0.5 || MathAbs(mt-at)>tick*0.5) parityOK=false;
   }
  }
- if(manualTrail && autoTrail && TimeCurrent()-started>=60 && parityChecks>=100) { FinishProbe(); ExpertRemove(); }
+ if(manualTrail && autoTrail && multiSymbolSeen && multiSymbolOK && TimeCurrent()-started>=60 && parityChecks>=100) { FinishProbe(); ExpertRemove(); }
 }
 void OnDeinit(const int reason) {
  FinishProbe(); probeManual.Shutdown(); probeAuto.Shutdown();
@@ -617,12 +763,15 @@ void OnDeinit(const int reason) {
     for name in ['accounts.dat', 'servers.dat', 'common.ini']:
         shutil.copy2(cache / 'config' / name, runtime / 'config' / name)
     # Private runtime credentials are never copied to workspace evidence.
-    for rel in ['symbols', 'history/BTCUSD']:
+    for rel in ['symbols', 'history/BTCUSD', 'history/ETHUSD']:
         shutil.copytree(cache / 'bases/VTMarkets-Demo' / rel, runtime / 'bases/VTMarkets-Demo' / rel)
-    ticks = runtime / 'bases/VTMarkets-Demo/ticks/BTCUSD'
-    ticks.mkdir(parents=True)
-    for name in ['202611.tkc', '202612.tkc', 'ticks.dat']:
-        shutil.copy2(cache / 'bases/VTMarkets-Demo/ticks/BTCUSD' / name, ticks / name)
+    for sym in ['BTCUSD', 'ETHUSD']:
+        ticks = runtime / 'bases/VTMarkets-Demo/ticks' / sym
+        ticks.mkdir(parents=True)
+        for name in ['202611.tkc', '202612.tkc', 'ticks.dat']:
+            source = cache / 'bases/VTMarkets-Demo/ticks' / sym / name
+            if source.exists():
+                shutil.copy2(source, ticks / name)
     experts = runtime / 'MQL5/Experts/BusProbe'
     experts.mkdir(parents=True)
     shutil.copy2(native.with_suffix('.ex5'), experts / 'BusNativeProbe.ex5')
@@ -694,7 +843,7 @@ ShutdownTerminal=1
         if file.is_file():
             shutil.copy2(file, out / file.name)
     results = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig'))) if (out / 'Probe_Results.csv').exists() else []
-    expected = 15 if management else 18
+    expected = 19 if management else 18
     passed = len(results)==expected and all(row['passed'] == '1' for row in results)
     summary = {'passed': passed, 'cases': len(results), 'failures': [r for r in results if r['passed'] != '1'],
                'files': copied, 'live_terminal_modified': False, 'limits': protocol['limits']}

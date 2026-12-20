@@ -1,0 +1,394 @@
+IL	0	00:23:54.944	Tester	Cloud servers switched off
+DP	0	00:23:59.274	Tester	Local network farm switched off
+NE	0	00:23:59.274	Tester	"BusProbe\BusNativeProbe.ex5" X64
+DP	0	00:23:59.831	Tester	BTCUSD: history check started
+EK	0	00:23:59.941	Tester	BTCUSD: preliminary downloading of M1 history started
+HS	0	00:24:00.050	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.437
+JS	0	00:24:00.610	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+EN	0	00:24:00.610	Tester	BTCUSD: preliminary downloading of history ticks completed
+NF	0	00:24:00.610	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+DM	0	00:24:00.610	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+OM	0	00:24:00.610	Tester	BTCUSD: preliminary downloading of history ticks completed
+LH	0	00:24:00.610	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+RP	0	00:24:00.802	Core 01	agent process started on 127.0.0.1:3000
+EF	0	00:24:00.802	Core 01	connecting to 127.0.0.1:3000
+PQ	0	00:24:01.840	Core 01	connected
+GH	0	00:24:01.864	Core 01	authorized (agent build 6410)
+IS	0	00:24:01.870	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00
+JR	0	00:24:01.881	Core 01	common synchronization completed
+KJ	0	00:24:02.106	Core 01	BTCUSD: history for 2025 year synchronized
+FQ	0	00:24:02.106	Core 01	BTCUSD: history synchronization completed [5702 Kb]
+JG	0	00:24:02.106	Core 01	BTCUSD: 5.57 Mb of history processed in 0:00:00.219
+OP	0	00:24:04.173	Core 01	BTCUSD: ticks synchronization started
+QO	0	00:24:11.250	Core 01	BTCUSD: ticks downloading completed
+DR	0	00:24:11.256	Core 01	BTCUSD: ticks synchronization completed [3195 Kb]
+KL	0	00:24:11.257	Core 01	MetaTester 5 started on 127.0.0.1:3000
+QF	0	00:24:11.257	Core 01	cloud network mode is off
+RR	0	00:24:11.257	Core 01	initialization finished
+CO	0	00:24:11.257	Core 01	login (build 6410)
+ED	0	00:24:11.257	Core 01	38288 bytes of account info loaded
+LP	0	00:24:11.257	Core 01	1478 bytes of tester parameters loaded
+GD	0	00:24:11.257	Core 01	31428 bytes of input parameters loaded
+QQ	0	00:24:11.257	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+HJ	0	00:24:11.257	Core 01	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 94816 bytes loaded
+DE	0	00:24:11.257	Core 01	initial deposit 10000.00 USD, leverage 1:500
+QP	0	00:24:11.257	Core 01	successfully initialized
+OE	0	00:24:11.257	Core 01	103 Kb of total initialization data received
+MR	0	00:24:11.257	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+QH	0	00:24:11.257	Core 01	BTCUSD: symbol to be synchronized
+CL	0	00:24:11.257	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+JE	0	00:24:11.257	Core 01	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.248
+QF	0	00:24:11.257	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+JR	0	00:24:11.257	Core 01	BTCUSD: ticks synchronization started
+RI	0	00:24:11.421	Core 01	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:09.156
+MH	0	00:24:11.421	Core 01	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+DM	0	00:24:11.421	Core 01	BTCUSD,M5: history cache allocated for 171059 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+ON	0	00:24:11.421	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+DE	0	00:24:11.421	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+MH	0	00:24:11.421	Core 01	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+RH	0	00:24:11.421	Core 01	  Adapter_InpSymbol=BTCUSD
+IQ	0	00:24:11.421	Core 01	  Adapter_InpSourceTag=BTC_H4RCL
+EK	0	00:24:11.421	Core 01	  Adapter_InpStrategyId=H4_RCL
+KR	0	00:24:11.421	Core 01	  Adapter_InpValiditySec=90
+FK	0	00:24:11.421	Core 01	  Adapter_InpHeartbeatTimerSec=10
+JP	0	00:24:11.421	Core 01	  Adapter_InpPopupAlert=false
+DF	0	00:24:11.421	Core 01	  Adapter_InpPushAlert=false
+MI	0	00:24:11.421	Core 01	  Adapter_InpAutoDstNY=false
+GN	0	00:24:11.421	Core 01	  Adapter_InpNYServerShift=-7
+CG	0	00:24:11.421	Core 01	  Adapter_InpATRBuffer=0.3
+HP	0	00:24:11.421	Core 01	  Adapter_InpMaxQuoteAgeSec=120
+KI	0	00:24:11.421	Core 01	  InpUseProducerRegistry=true
+DR	0	00:24:11.421	Core 01	  InpProducerRegistry=Signal_Producers.csv
+IF	0	00:24:11.421	Core 01	  InpUseExternalGate=false
+RN	0	00:24:11.421	Core 01	  InpHeartbeatMaxAgeSec=120
+RK	0	00:24:11.421	Core 01	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+MP	0	00:24:11.421	Core 01	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+GH	0	00:24:11.421	Core 01	  InpCsvCommonFolder=false
+IM	0	00:24:11.421	Core 01	  InpCsvPollSec=2
+KF	0	00:24:11.421	Core 01	  InpSymbolFilter=
+LI	0	00:24:11.421	Core 01	  InpStrategyFilter=
+ER	0	00:24:11.421	Core 01	  InpAllowedStatus=PRIME,GOOD
+HE	0	00:24:11.421	Core 01	  InpMinScore=70
+GR	0	00:24:11.421	Core 01	  InpMaxSignalAgeSec=0
+MS	0	00:24:11.421	Core 01	  InpFunnelLogCsv=true
+JJ	0	00:24:11.421	Core 01	  InpMaxSignalRetries=3
+LM	0	00:24:11.421	Core 01	  InpRetryMaxAgeSec=90
+JJ	0	00:24:11.421	Core 01	  InpWatermarkFutureTolSec=60
+QQ	0	00:24:11.421	Core 01	  InpFunnelTestOnInit=false
+CH	0	00:24:11.421	Core 01	  === Account & Risk (baseline $100 @ 1:100) ====
+NN	0	00:24:11.421	Core 01	  InpAccountBaselineUsd=100.0
+LK	0	00:24:11.421	Core 01	  InpRiskPercent=0.5
+MK	0	00:24:11.421	Core 01	  InpMaxMarginPct=30.0
+CS	0	00:24:11.421	Core 01	  InpMaxMinLotRiskPct=5.0
+PF	0	00:24:11.421	Core 01	  InpStrictMaxRiskUsd=1.0
+FP	0	00:24:11.421	Core 01	  InpMaxDailyLossUsd=3.0
+IF	0	00:24:11.421	Core 01	  InpMaxDailyTrades=4
+GG	0	00:24:11.421	Core 01	  InpDailyLossEaOnly=true
+PR	0	00:24:11.421	Core 01	  === Execution Guards ====
+IG	0	00:24:11.421	Core 01	  InpMagicNumber=1144985
+IL	0	00:24:11.421	Core 01	  InpSlippagePoints=15
+QI	0	00:24:11.421	Core 01	  InpMaxSpreadPoints=0
+KH	0	00:24:11.421	Core 01	  InpMaxOpenPositions=2
+GO	0	00:24:11.421	Core 01	  InpMaxPositionsPerSymbol=1
+PI	0	00:24:11.421	Core 01	  InpCountPendingOrders=true
+ER	0	00:24:11.421	Core 01	  === Shared TM100 Management (100% volume) ====
+DI	0	00:24:11.421	Core 01	  InpManagementDryRun=true
+IR	0	00:24:11.421	Core 01	  InpAdoptExisting=false
+NJ	0	00:24:11.421	Core 01	  InpHardTpR=2.0
+JO	0	00:24:11.421	Core 01	  InpPreserveExistingTP=true
+PP	0	00:24:11.421	Core 01	  InpBreakevenBufferPts=5.0
+PG	0	00:24:11.421	Core 01	  InpTrailTf=5
+FS	0	00:24:11.421	Core 01	  InpAtrPeriod=14
+JE	0	00:24:11.421	Core 01	  InpTrailAtrMult=1.25
+NI	0	00:24:11.421	Core 01	  InpTrailFallbackPts=150
+CQ	0	00:24:11.421	Core 01	  InpTrailMinDeltaPts=5.0
+OJ	0	00:24:11.421	Core 01	  InpTrailMinDeltaAtr=0.25
+RL	0	00:24:11.421	Core 01	  InpMaxQuoteAgeSec=10
+MD	0	00:24:11.421	Core 01	  InpRetrySeconds=3
+DI	0	00:24:11.421	Core 01	  InpPruneIntervalSec=300
+QN	0	00:24:11.421	Core 01	  InpAutoSymbolProfile=true
+DE	0	00:24:11.421	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+EH	0	00:24:11.421	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+ER	0	00:24:11.421	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+LQ	0	00:24:11.421	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+NH	0	00:24:11.421	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+QH	0	00:24:11.421	Core 01	XAUUSD-VIP: symbol to be synchronized
+PL	0	00:24:11.421	Core 01	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+NO	0	00:24:11.421	Core 01	final balance 10000.00 USD
+FL	0	00:24:11.421	Core 01	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:09.425. Test passed in 0:00:00.136.
+KO	0	00:24:11.421	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:09.561 (including 0:00:09.425 for history data synchronization)
+LI	0	00:24:11.421	Core 01	94 Mb memory used including 9 Mb of history data, 0 Mb of tick data
+CN	0	00:24:11.421	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175336670080Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+DH	0	00:24:11.462	Tester	automatic testing finished
+OS	0	00:24:11.463	Core 01	connection closed
+GP	0	00:24:19.153	Tester	Local network farm switched off
+GJ	0	00:24:19.153	Tester	Cloud servers switched off
+EO	0	00:24:21.785	Tester	"BusProbe\BusNativeProbe.ex5" X64
+NI	0	00:24:22.265	Tester	BTCUSD: history check started
+ON	0	00:24:24.694	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+QE	0	00:24:24.697	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+ND	0	00:24:24.697	Tester	BTCUSD: preliminary downloading of history ticks completed
+EP	0	00:24:24.697	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+FG	0	00:24:24.704	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+QK	0	00:24:24.704	Tester	BTCUSD: preliminary downloading of history ticks completed
+NR	0	00:24:24.704	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+HN	0	00:24:24.710	Core 01	agent process started on 127.0.0.1:3000
+KH	0	00:24:24.710	Core 01	connecting to 127.0.0.1:3000
+CO	0	00:24:25.241	Core 01	connected
+PN	0	00:24:25.252	Core 01	authorized (agent build 6410)
+PE	0	00:24:25.255	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00
+JD	0	00:24:25.263	Core 01	common synchronization completed
+RL	0	00:24:25.270	Core 01	BTCUSD: history for 2025 year synchronized
+IG	0	00:24:25.319	Core 01	BTCUSD: history for 2026 year synchronized
+KS	0	00:24:25.319	Core 01	BTCUSD: history synchronization completed [5128 Kb]
+KQ	0	00:24:25.319	Core 01	BTCUSD: 5.01 Mb of history processed in 0:00:00.047
+EE	0	00:24:25.359	Core 01	BTCUSD: ticks synchronized already [43 bytes]
+PR	0	00:24:25.881	Core 01	ETHUSD: history for 2025 year synchronized
+KI	0	00:24:25.881	Core 01	ETHUSD: history synchronization completed [4208 Kb]
+IO	0	00:24:25.881	Core 01	ETHUSD: 4.11 Mb of history processed in 0:00:00.265
+QO	0	00:24:28.179	Core 01	ETHUSD: ticks synchronization started
+KG	0	00:24:29.189	Core 01	ETHUSD: ticks downloading completed
+HM	0	00:24:29.193	Core 01	ETHUSD: ticks synchronization completed [1693 Kb]
+FI	0	00:24:29.466	Core 01	EURUSD-VIP: history synchronization started
+ER	0	00:24:42.743	Core 01	EURUSD-VIP: history downloading completed
+JE	0	00:24:42.779	Core 01	EURUSD-VIP: history for 2025 year synchronized
+QR	0	00:24:42.807	Core 01	EURUSD-VIP: history for 2026 year synchronized
+FG	0	00:24:42.807	Core 01	EURUSD-VIP: history synchronization completed [3446 Kb]
+GF	0	00:24:42.807	Core 01	EURUSD-VIP: 3.37 Mb of history processed in 0:00:13.547
+KR	0	00:24:44.859	Core 01	EURUSD-VIP: ticks synchronization started
+EJ	0	00:24:44.859	Tester	EURUSD-VIP: "bases\VTMarkets-Demo\ticks\EURUSD-VIP\202612.tkc" download
+FO	0	00:24:45.868	Core 01	EURUSD-VIP: ticks downloading completed
+RF	0	00:24:45.869	Core 01	EURUSD-VIP: ticks synchronization completed [534 Kb]
+OD	0	00:24:47.203	Core 01	MetaTester 5 started on 127.0.0.1:3000
+EM	0	00:24:47.203	Core 01	cloud network mode is off
+JJ	0	00:24:47.203	Core 01	initialization finished
+OF	0	00:24:47.203	Core 01	login (build 6410)
+IL	0	00:24:47.203	Core 01	38288 bytes of account info loaded
+HH	0	00:24:47.203	Core 01	1478 bytes of tester parameters loaded
+CL	0	00:24:47.203	Core 01	31428 bytes of input parameters loaded
+EH	0	00:24:47.203	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+LR	0	00:24:47.203	Core 01	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 94816 bytes loaded
+EQ	0	00:24:47.203	Core 01	941 Mb available, 11 blocks set for ticks generating
+HK	0	00:24:47.203	Core 01	initial deposit 10000.00 USD, leverage 1:500
+MR	0	00:24:47.203	Core 01	successfully initialized
+KK	0	00:24:47.203	Core 01	103 Kb of total initialization data received
+QL	0	00:24:47.203	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+EE	0	00:24:47.203	Core 01	BTCUSD: symbol to be synchronized
+KR	0	00:24:47.203	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+JR	0	00:24:47.203	Core 01	BTCUSD: load 5.01 Mb of history data to synchronize in 0:00:00.089
+LH	0	00:24:47.203	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+NP	0	00:24:47.203	Core 01	BTCUSD: ticks synchronization started
+GG	0	00:24:47.203	Core 01	BTCUSD: load 34 bytes of tick data to synchronize in 0:00:00.000
+JK	0	00:24:47.203	Core 01	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+CO	0	00:24:47.203	Core 01	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+DH	0	00:24:47.203	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+OP	0	00:24:47.203	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+JG	0	00:24:47.203	Core 01	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+EJ	0	00:24:47.203	Core 01	  Adapter_InpSymbol=BTCUSD
+NL	0	00:24:47.203	Core 01	  Adapter_InpSourceTag=BTC_H4RCL
+RE	0	00:24:47.203	Core 01	  Adapter_InpStrategyId=H4_RCL
+HM	0	00:24:47.203	Core 01	  Adapter_InpValiditySec=90
+QI	0	00:24:47.203	Core 01	  Adapter_InpHeartbeatTimerSec=10
+MR	0	00:24:47.203	Core 01	  Adapter_InpPopupAlert=false
+OD	0	00:24:47.203	Core 01	  Adapter_InpPushAlert=false
+JO	0	00:24:47.203	Core 01	  Adapter_InpAutoDstNY=false
+LH	0	00:24:47.203	Core 01	  Adapter_InpNYServerShift=-7
+PE	0	00:24:47.203	Core 01	  Adapter_InpATRBuffer=0.3
+KR	0	00:24:47.203	Core 01	  Adapter_InpMaxQuoteAgeSec=120
+HG	0	00:24:47.203	Core 01	  InpUseProducerRegistry=true
+OM	0	00:24:47.203	Core 01	  InpProducerRegistry=Signal_Producers.csv
+NH	0	00:24:47.203	Core 01	  InpUseExternalGate=false
+EP	0	00:24:47.203	Core 01	  InpHeartbeatMaxAgeSec=120
+EH	0	00:24:47.203	Core 01	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+JN	0	00:24:47.203	Core 01	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+LJ	0	00:24:47.203	Core 01	  InpCsvCommonFolder=false
+NR	0	00:24:47.203	Core 01	  InpCsvPollSec=2
+HE	0	00:24:47.203	Core 01	  InpSymbolFilter=
+GO	0	00:24:47.203	Core 01	  InpStrategyFilter=
+RP	0	00:24:47.203	Core 01	  InpAllowedStatus=PRIME,GOOD
+KK	0	00:24:47.203	Core 01	  InpMinScore=70
+LQ	0	00:24:47.203	Core 01	  InpMaxSignalAgeSec=0
+JE	0	00:24:47.203	Core 01	  InpFunnelLogCsv=true
+MH	0	00:24:47.203	Core 01	  InpMaxSignalRetries=3
+GP	0	00:24:47.203	Core 01	  InpRetryMaxAgeSec=90
+MD	0	00:24:47.203	Core 01	  InpWatermarkFutureTolSec=60
+FS	0	00:24:47.203	Core 01	  InpFunnelTestOnInit=false
+PJ	0	00:24:47.203	Core 01	  === Account & Risk (baseline $100 @ 1:100) ====
+IS	0	00:24:47.203	Core 01	  InpAccountBaselineUsd=100.0
+GH	0	00:24:47.203	Core 01	  InpRiskPercent=0.5
+JL	0	00:24:47.203	Core 01	  InpMaxMarginPct=30.0
+PQ	0	00:24:47.203	Core 01	  InpMaxMinLotRiskPct=5.0
+CK	0	00:24:47.203	Core 01	  InpStrictMaxRiskUsd=1.0
+QN	0	00:24:47.203	Core 01	  InpMaxDailyLossUsd=3.0
+NE	0	00:24:47.203	Core 01	  InpMaxDailyTrades=4
+LP	0	00:24:47.203	Core 01	  InpDailyLossEaOnly=true
+CG	0	00:24:47.203	Core 01	  === Execution Guards ====
+NE	0	00:24:47.203	Core 01	  InpMagicNumber=1144985
+NS	0	00:24:47.203	Core 01	  InpSlippagePoints=15
+FK	0	00:24:47.203	Core 01	  InpMaxSpreadPoints=0
+HN	0	00:24:47.203	Core 01	  InpMaxOpenPositions=2
+LJ	0	00:24:47.203	Core 01	  InpMaxPositionsPerSymbol=1
+CJ	0	00:24:47.203	Core 01	  InpCountPendingOrders=true
+RO	0	00:24:47.203	Core 01	  === Shared TM100 Management (100% volume) ====
+OK	0	00:24:47.203	Core 01	  InpManagementDryRun=true
+NP	0	00:24:47.203	Core 01	  InpAdoptExisting=false
+IE	0	00:24:47.203	Core 01	  InpHardTpR=2.0
+MM	0	00:24:47.203	Core 01	  InpPreserveExistingTP=true
+CF	0	00:24:47.203	Core 01	  InpBreakevenBufferPts=5.0
+CR	0	00:24:47.203	Core 01	  InpTrailTf=5
+QM	0	00:24:47.203	Core 01	  InpAtrPeriod=14
+MF	0	00:24:47.203	Core 01	  InpTrailAtrMult=1.25
+IO	0	00:24:47.203	Core 01	  InpTrailFallbackPts=150
+PD	0	00:24:47.203	Core 01	  InpTrailMinDeltaPts=5.0
+DH	0	00:24:47.203	Core 01	  InpTrailMinDeltaAtr=0.25
+ER	0	00:24:47.203	Core 01	  InpMaxQuoteAgeSec=10
+JF	0	00:24:47.203	Core 01	  InpRetrySeconds=3
+OO	0	00:24:47.203	Core 01	  InpPruneIntervalSec=300
+FK	0	00:24:47.203	Core 01	  InpAutoSymbolProfile=true
+OF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+RK	0	00:24:47.203	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+RQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+GL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+IO	0	00:24:47.203	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+FJ	0	00:24:47.203	Core 01	XAUUSD-VIP: symbol to be synchronized
+CN	0	00:24:47.203	Core 01	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+HR	0	00:24:47.203	Core 01	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+QK	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+IQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #2 buy 0.1 BTCUSD at 59017.54 done (based on order #2)
+KL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 59017.54]
+NR	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#2 buy 0.1 BTCUSD at 59017.54]
+IP	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+OE	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market sell 0.1 BTCUSD (59000.59 / 59017.54)
+DH	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #3 sell 0.1 BTCUSD at 59000.59 done (based on order #3)
+GQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#3 sell 0.1 BTCUSD at 59000.59]
+MP	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#3 sell 0.1 BTCUSD at 59000.59]
+DM	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD [done at 59000.59]
+FR	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PREVIEW_INITIAL_PLAN; volume=100%
+CG	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PREVIEW_INITIAL_PLAN; volume=100%
+QD	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PLAN_FROZEN; volume=100%
+IO	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_REQUEST
+GP	0	00:24:47.203	Core 01	2026.12.01 00:00:00   position modified [#3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08]
+OL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: modify position #3 BTCUSD (sl: 59100.54, tp: 58001.08) [done]
+QQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_OK retcode=10009
+RE	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 WAIT_VIRTUAL_1R
+PG	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PLAN_FROZEN; volume=100%
+HL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_REQUEST
+QL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 58917.55 tp: 60017.44]
+JM	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 58917.55, tp: 60017.44) [done]
+RP	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_OK retcode=10009
+QF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 WAIT_VIRTUAL_1R
+LF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58917.55 tp: 60017.44 (59000.59 / 59017.54)
+CQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #4 buy 0.1 BTCUSD at 59017.54 done (based on order #4)
+GL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#4 buy 0.1 BTCUSD at 59017.54]
+JR	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#4 buy 0.1 BTCUSD at 59017.54]
+DF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58917.55 tp: 60017.44 [done at 59017.54]
+PQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market sell 0.1 BTCUSD sl: 59100.54 tp: 58001.08 (59000.59 / 59017.54)
+JF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #5 sell 0.1 BTCUSD at 59000.59 done (based on order #5)
+OK	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#5 sell 0.1 BTCUSD at 59000.59]
+QJ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#5 sell 0.1 BTCUSD at 59000.59]
+OF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 59100.54 tp: 58001.08 [done at 59000.59]
+CF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+OS	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #6 buy 0.1 BTCUSD at 59017.54 done (based on order #6)
+MS	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#6 buy 0.1 BTCUSD at 59017.54]
+LE	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#6 buy 0.1 BTCUSD at 59017.54]
+OE	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+CH	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PREVIEW_INITIAL_PLAN; volume=100%
+JK	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PREVIEW_INITIAL_PLAN; volume=100%
+ON	0	00:24:47.203	Core 01	ETHUSD: symbol to be synchronized
+EK	0	00:24:47.203	Core 01	ETHUSD: symbol synchronized, 3880 bytes of symbol info received
+HK	0	00:24:47.203	Core 01	ETHUSD: load 4.11 Mb of history data to synchronize in 0:00:00.296
+GO	0	00:24:47.203	Core 01	ETHUSD: history synchronized from 2025.01.01 to 2025.12.31
+HI	0	00:24:47.203	Core 01	ETHUSD: ticks synchronization started
+OR	0	00:24:47.203	Core 01	ETHUSD: load 1.65 Mb of tick data to synchronize in 0:00:03.297
+RR	0	00:24:47.203	Core 01	ETHUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+JJ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   market buy 0.1 ETHUSD (1645.71 / 1648.18)
+FE	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal #7 buy 0.1 ETHUSD at 1648.18 done (based on order #7)
+IL	0	00:24:47.203	Core 01	2026.12.01 00:00:00   deal performed [#7 buy 0.1 ETHUSD at 1648.18]
+QQ	0	00:24:47.203	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 1648.18 [#7 buy 0.1 ETHUSD at 1648.18]
+NS	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 ETHUSD [done at 1648.18]
+DJ	0	00:24:47.203	Core 01	EURUSD-VIP: symbol to be synchronized
+EN	0	00:24:47.203	Core 01	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+NN	0	00:24:47.203	Core 01	EURUSD-VIP: load 3.37 Mb of history data to synchronize in 0:00:13.582
+LE	0	00:24:47.203	Core 01	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.02
+KI	0	00:24:47.203	Core 01	EURUSD-VIP: ticks synchronization started
+LS	0	00:24:47.203	Core 01	EURUSD-VIP: load 533 Kb of tick data to synchronize in 0:00:03.047
+GI	0	00:24:47.203	Core 01	EURUSD-VIP: history ticks synchronized from 2026.12.01 to 2026.12.01
+CD	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 PLAN_FROZEN; volume=100%
+KO	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 INITIAL_ATTACH_REQUEST
+CO	0	00:24:47.203	Core 01	2026.12.01 00:00:00   position modified [#7 buy 0.1 ETHUSD 1648.18 sl: 1548.25 tp: 2647.48]
+QM	0	00:24:47.203	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: modify position #7 ETHUSD (sl: 1548.25, tp: 2647.48) [done]
+KP	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 INITIAL_ATTACH_OK retcode=10009
+PF	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #7 WAIT_VIRTUAL_1R
+PG	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PLAN_FROZEN; volume=100%
+GN	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 WAIT_VIRTUAL_1R
+MI	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PLAN_FROZEN; volume=100%
+NH	0	00:24:47.203	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 WAIT_VIRTUAL_1R
+OR	0	00:24:47.203	Core 01	EURUSD-VIP : real ticks begin from 2026.12.01 00:00:00
+PG	0	00:24:47.203	Core 01	2026.12.01 00:00:11   TM100 PROBE_MANUAL #7 WAIT_FRESH_QUOTE
+JI	0	00:24:47.203	Core 01	2026.12.01 00:03:48   stop loss triggered #3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#8 buy 0.1 BTCUSD at 59100.54]
+DK	0	00:24:47.203	Core 01	2026.12.01 00:03:48   deal #8 buy 0.1 BTCUSD at 59102.59 done (based on order #8)
+HJ	0	00:24:47.203	Core 01	2026.12.01 00:03:48   deal performed [#8 buy 0.1 BTCUSD at 59102.59]
+DL	0	00:24:47.203	Core 01	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#8 buy 0.1 BTCUSD at 59100.54]
+MM	0	00:24:47.203	Core 01	2026.12.01 00:03:48   stop loss triggered #5 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#9 buy 0.1 BTCUSD at 59100.54]
+JG	0	00:24:47.203	Core 01	2026.12.01 00:03:48   deal #9 buy 0.1 BTCUSD at 59102.59 done (based on order #9)
+QN	0	00:24:47.203	Core 01	2026.12.01 00:03:48   deal performed [#9 buy 0.1 BTCUSD at 59102.59]
+MP	0	00:24:47.203	Core 01	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#9 buy 0.1 BTCUSD at 59100.54]
+KQ	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 VIRTUAL_TP1_ARMED; volume=100%
+NJ	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_REQUEST
+KD	0	00:24:47.203	Core 01	2026.12.01 00:03:49   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+LE	0	00:24:47.203	Core 01	2026.12.01 00:03:49   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+RD	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_OK retcode=10009
+DL	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 VIRTUAL_TP1_ARMED; volume=100%
+QL	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_REQUEST
+KI	0	00:24:47.203	Core 01	2026.12.01 00:03:49   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+DI	0	00:24:47.203	Core 01	2026.12.01 00:03:49   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+MH	0	00:24:47.203	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_OK retcode=10009
+OD	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_REQUEST
+NQ	0	00:24:47.203	Core 01	2026.12.01 00:03:52   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+EN	0	00:24:47.203	Core 01	2026.12.01 00:03:52   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+KN	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_OK retcode=10009
+LL	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_REQUEST
+NH	0	00:24:47.203	Core 01	2026.12.01 00:03:52   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+MI	0	00:24:47.203	Core 01	2026.12.01 00:03:52   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+PH	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_OK retcode=10009
+EE	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 WAIT_CLOSED_TRAIL_BAR
+NP	0	00:24:47.203	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 WAIT_CLOSED_TRAIL_BAR
+PP	0	00:24:47.203	Core 01	2026.12.01 00:04:06   stop loss triggered #2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#10 sell 0.1 BTCUSD at 59117.08]
+DM	0	00:24:47.203	Core 01	2026.12.01 00:04:06   deal #10 sell 0.1 BTCUSD at 59117.03 done (based on order #10)
+MO	0	00:24:47.203	Core 01	2026.12.01 00:04:06   deal performed [#10 sell 0.1 BTCUSD at 59117.03]
+PF	0	00:24:47.203	Core 01	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#10 sell 0.1 BTCUSD at 59117.08]
+IE	0	00:24:47.203	Core 01	2026.12.01 00:04:06   stop loss triggered #4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#11 sell 0.1 BTCUSD at 59117.08]
+PQ	0	00:24:47.203	Core 01	2026.12.01 00:04:06   deal #11 sell 0.1 BTCUSD at 59117.03 done (based on order #11)
+JK	0	00:24:47.203	Core 01	2026.12.01 00:04:06   deal performed [#11 sell 0.1 BTCUSD at 59117.03]
+KK	0	00:24:47.203	Core 01	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#11 sell 0.1 BTCUSD at 59117.08]
+EF	0	00:24:47.203	Core 01	2026.12.01 23:59:58   position closed due end of test at 1645.71 [#7 buy 0.1 ETHUSD 1648.18 sl: 1548.25 tp: 2647.48]
+JF	0	00:24:47.203	Core 01	2026.12.01 23:59:58   deal #12 sell 0.1 ETHUSD at 1645.71 done (based on order #12)
+CG	0	00:24:47.203	Core 01	2026.12.01 23:59:58   deal performed [#12 sell 0.1 ETHUSD at 1645.71]
+QN	0	00:24:47.203	Core 01	2026.12.01 23:59:58   order performed sell 0.1 at 1645.71 [#12 sell 0.1 ETHUSD at 1645.71]
+NQ	0	00:24:47.203	Core 01	2026.12.01 23:59:58   position closed due end of test at 60388.92 [#6 buy 0.1 BTCUSD 59017.54]
+HM	0	00:24:47.203	Core 01	2026.12.01 23:59:58   deal #13 sell 0.1 BTCUSD at 60388.92 done (based on order #13)
+PO	0	00:24:47.203	Core 01	2026.12.01 23:59:58   deal performed [#13 sell 0.1 BTCUSD at 60388.92]
+JF	0	00:24:47.203	Core 01	2026.12.01 23:59:58   order performed sell 0.1 at 60388.92 [#13 sell 0.1 BTCUSD at 60388.92]
+GJ	0	00:24:47.203	Core 01	final balance 10136.39 USD
+EP	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE fixture_positions_created_in_tester_only PASS 
+CP	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE preview_does_not_attach_or_freeze PASS 
+MK	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE both_modes_attach_initial_sl_and_hard_tp PASS 
+GG	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_secures_be_buffer_at_virtual_1r PASS 
+DH	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_secures_be_buffer_at_virtual_1r PASS 
+IK	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_trails_beyond_be PASS 
+HN	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_trails_beyond_be PASS 
+NQ	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE 100_percent_volume_no_partial_reductions PASS 
+IG	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_auto_stop_and_tp_parity PASS comparisons=2663
+RK	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE foreign_magic_remains_unmodified PASS 
+DD	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE multi_symbol_scope_manages_every_symbol FAIL symbols=true xauAge=0.0 ethAge=0.0 fxAge=121.0
+OS	0	00:24:47.203	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE_COMPLETE failures=1
+IK	0	00:24:47.203	Core 01	BTCUSD,M5: 515874 ticks, 288 bars generated. Environment synchronized in 0:00:00.103. Test passed in 0:00:21.849.
+DD	0	00:24:47.203	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:21.952 (including 0:00:20.332 for history data synchronization)
+CJ	0	00:24:47.203	Core 01	667917 total ticks for all symbols
+NL	0	00:24:47.203	Core 01	BTCUSD: generate 515879 ticks in 0:00:00.000, passed to tester 515874 ticks
+CN	0	00:24:47.203	Core 01	ETHUSD: passed to tester 0 ticks
+QG	0	00:24:47.203	Core 01	EURUSD-VIP: generate 152043 ticks in 0:00:00.000, passed to tester 152044 ticks
+HK	0	00:24:47.203	Core 01	315 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+NO	0	00:24:47.203	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T175336670080Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+EK	0	00:24:47.259	Tester	automatic testing finished
+ER	0	00:24:47.259	Core 01	connection closed

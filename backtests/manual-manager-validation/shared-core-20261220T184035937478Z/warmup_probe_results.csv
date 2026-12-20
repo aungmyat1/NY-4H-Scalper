@@ -1,0 +1,6 @@
+case,passed,detail
+manual_core_initializes,1,
+auto_core_initializes,1,
+manual_rejects_bus_magic_scope,1,
+auto_rejects_manual_magic_scope,1,
+auto_rejects_foreign_magic_scope,1,

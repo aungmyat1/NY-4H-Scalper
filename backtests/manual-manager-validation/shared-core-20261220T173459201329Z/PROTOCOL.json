@@ -1,0 +1,11 @@
+{
+  "classification": "ISOLATED_SHARED_MANAGEMENT_PROBE",
+  "adapter_sha256": "da9eb1a29cea3978dd646f2fbf17f8e61fe3a809e0ff73aa74917af808222967",
+  "consumer_sha256": "fa2c5a24395431ee527e6d17eb2b32c945a450ad31319727854d70405ae5fec3",
+  "fixture_sha256": "5ac32078342daaf51ec36be7ae35723f54d343a4f98ac020d036fbf83749013f",
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\BUS_PROBE_20261220T173459201329Z",
+  "shared_core_sha256": "666d4e15d34165c440ba10423fc65296b4fdf17ec7ee341b066f98a05d0ba8d2",
+  "live_terminal_modified": false,
+  "auto_trading_hard_disabled": true,
+  "limits": "Tester-only fixture entries, USD10 initial price risk, 10R hard TP, diagnostic M5/14/0.25 ATR with zero ATR minimum delta to exercise ratchets, BE5 points. Production defaults remain 1.25 ATR/0.25 delta. Not strategy profitability or live chart validation."
+}

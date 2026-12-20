@@ -1,0 +1,361 @@
+LL	0	00:14:40.676	Tester	Cloud servers switched off
+QP	0	00:14:44.042	Tester	Local network farm switched off
+GE	0	00:14:44.042	Tester	"BusProbe\BusNativeProbe.ex5" X64
+JP	0	00:14:45.072	Tester	BTCUSD: history check started
+PK	0	00:14:45.183	Tester	BTCUSD: preliminary downloading of M1 history started
+LS	0	00:14:45.397	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.547
+GS	0	00:14:46.306	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+DN	0	00:14:46.306	Tester	BTCUSD: preliminary downloading of history ticks completed
+KF	0	00:14:46.306	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+EM	0	00:14:46.306	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+RM	0	00:14:46.306	Tester	BTCUSD: preliminary downloading of history ticks completed
+MH	0	00:14:46.306	Tester	BTCUSD: ticks data begins from 2026.11.01 00:00
+HP	0	00:14:46.472	Core 01	agent process started on 127.0.0.1:3000
+KF	0	00:14:46.472	Core 01	connecting to 127.0.0.1:3000
+OQ	0	00:14:47.509	Core 01	connected
+LH	0	00:14:47.547	Core 01	authorized (agent build 6410)
+KS	0	00:14:47.550	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00
+FR	0	00:14:47.576	Core 01	common synchronization completed
+QJ	0	00:14:51.646	Core 01	BTCUSD: history for 2025 year synchronized
+OM	0	00:14:51.724	Core 01	BTCUSD: history for 2026 year synchronized
+IJ	0	00:14:51.724	Core 01	BTCUSD: history synchronization completed [10830 Kb]
+KL	0	00:14:51.725	Core 01	BTCUSD: 10.58 Mb of history processed in 0:00:04.125
+RM	0	00:14:51.923	Core 01	BTCUSD: ticks synchronization completed [3195 Kb]
+ND	0	00:14:52.667	Core 01	XAUUSD-VIP: history for 2025 year synchronized
+PQ	0	00:14:52.667	Core 01	XAUUSD-VIP: history synchronization completed [2528 Kb]
+HH	0	00:14:52.667	Core 01	XAUUSD-VIP: 2.47 Mb of history processed in 0:00:00.265
+MJ	0	00:14:55.627	Core 01	XAUUSD-VIP: ticks synchronization completed [3138 Kb]
+LO	0	00:14:57.277	Core 01	MetaTester 5 started on 127.0.0.1:3000
+RE	0	00:14:57.277	Core 01	cloud network mode is off
+ES	0	00:14:57.277	Core 01	initialization finished
+DN	0	00:14:57.277	Core 01	login (build 6410)
+FE	0	00:14:57.277	Core 01	38288 bytes of account info loaded
+KQ	0	00:14:57.277	Core 01	1478 bytes of tester parameters loaded
+HE	0	00:14:57.277	Core 01	31428 bytes of input parameters loaded
+RP	0	00:14:57.277	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+NK	0	00:14:57.277	Core 01	expert file added: Experts\BusProbe\BusNativeProbe.ex5. 92868 bytes loaded
+CJ	0	00:14:57.277	Core 01	initial deposit 10000.00 USD, leverage 1:500
+RQ	0	00:14:57.277	Core 01	successfully initialized
+RD	0	00:14:57.277	Core 01	101 Kb of total initialization data received
+NM	0	00:14:57.277	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+RG	0	00:14:57.277	Core 01	BTCUSD: symbol to be synchronized
+PS	0	00:14:57.277	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+OG	0	00:14:57.277	Core 01	BTCUSD: load 10.58 Mb of history data to synchronize in 0:00:04.319
+MG	0	00:14:57.277	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.02
+KQ	0	00:14:57.277	Core 01	BTCUSD: ticks synchronization started
+DJ	0	00:14:57.277	Core 01	BTCUSD: load 3.12 Mb of tick data to synchronize in 0:00:00.094
+EJ	0	00:14:57.277	Core 01	BTCUSD: history ticks synchronized from 2026.12.01 to 2026.12.01
+HL	0	00:14:57.277	Core 01	BTCUSD,M5: history cache allocated for 196776 bars and contains 196570 bars from 2025.01.01 00:00 to 2026.11.30 23:55
+GO	0	00:14:57.277	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+LS	0	00:14:57.277	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+MI	0	00:14:57.277	Core 01	BTCUSD,M5: testing of Experts\BusProbe\BusNativeProbe.ex5 from 2026.12.01 00:00 to 2026.12.02 00:00 started with inputs:
+RK	0	00:14:57.277	Core 01	  Adapter_InpSymbol=BTCUSD
+QO	0	00:14:57.277	Core 01	  Adapter_InpSourceTag=BTC_H4RCL
+MD	0	00:14:57.277	Core 01	  Adapter_InpStrategyId=H4_RCL
+KS	0	00:14:57.277	Core 01	  Adapter_InpValiditySec=90
+NH	0	00:14:57.277	Core 01	  Adapter_InpHeartbeatTimerSec=10
+JS	0	00:14:57.277	Core 01	  Adapter_InpPopupAlert=false
+DG	0	00:14:57.277	Core 01	  Adapter_InpPushAlert=false
+MN	0	00:14:57.277	Core 01	  Adapter_InpAutoDstNY=false
+GO	0	00:14:57.277	Core 01	  Adapter_InpNYServerShift=-7
+KD	0	00:14:57.277	Core 01	  Adapter_InpATRBuffer=0.3
+HQ	0	00:14:57.277	Core 01	  Adapter_InpMaxQuoteAgeSec=120
+CF	0	00:14:57.277	Core 01	  InpUseProducerRegistry=true
+DS	0	00:14:57.277	Core 01	  InpProducerRegistry=Signal_Producers.csv
+QI	0	00:14:57.277	Core 01	  InpUseExternalGate=false
+RO	0	00:14:57.277	Core 01	  InpHeartbeatMaxAgeSec=120
+JI	0	00:14:57.277	Core 01	  === Signal Source (Scalp_MultiSymbol_Scanner CSV) ====
+EO	0	00:14:57.277	Core 01	  InpCsvBaseName=Scalp_Scanner_Signals.csv
+GI	0	00:14:57.277	Core 01	  InpCsvCommonFolder=false
+QS	0	00:14:57.277	Core 01	  InpCsvPollSec=2
+KG	0	00:14:57.277	Core 01	  InpSymbolFilter=
+DH	0	00:14:57.277	Core 01	  InpStrategyFilter=
+MS	0	00:14:57.277	Core 01	  InpAllowedStatus=PRIME,GOOD
+PJ	0	00:14:57.277	Core 01	  InpMinScore=70
+OP	0	00:14:57.277	Core 01	  InpMaxSignalAgeSec=0
+MD	0	00:14:57.277	Core 01	  InpFunnelLogCsv=true
+RI	0	00:14:57.277	Core 01	  InpMaxSignalRetries=3
+DS	0	00:14:57.277	Core 01	  InpRetryMaxAgeSec=90
+JK	0	00:14:57.277	Core 01	  InpWatermarkFutureTolSec=60
+QR	0	00:14:57.277	Core 01	  InpFunnelTestOnInit=false
+CI	0	00:14:57.277	Core 01	  === Account & Risk (baseline $100 @ 1:100) ====
+NM	0	00:14:57.277	Core 01	  InpAccountBaselineUsd=100.0
+DI	0	00:14:57.277	Core 01	  InpRiskPercent=0.5
+EM	0	00:14:57.277	Core 01	  InpMaxMarginPct=30.0
+CP	0	00:14:57.277	Core 01	  InpMaxMinLotRiskPct=5.0
+PI	0	00:14:57.277	Core 01	  InpStrictMaxRiskUsd=1.0
+NQ	0	00:14:57.277	Core 01	  InpMaxDailyLossUsd=3.0
+QD	0	00:14:57.277	Core 01	  InpMaxDailyTrades=4
+OQ	0	00:14:57.277	Core 01	  InpDailyLossEaOnly=true
+PQ	0	00:14:57.277	Core 01	  === Execution Guards ====
+QF	0	00:14:57.277	Core 01	  InpMagicNumber=1144985
+QR	0	00:14:57.277	Core 01	  InpSlippagePoints=15
+QJ	0	00:14:57.277	Core 01	  InpMaxSpreadPoints=0
+CO	0	00:14:57.277	Core 01	  InpMaxOpenPositions=2
+OM	0	00:14:57.277	Core 01	  InpMaxPositionsPerSymbol=1
+HK	0	00:14:57.277	Core 01	  InpCountPendingOrders=true
+ML	0	00:14:57.277	Core 01	  === Shared TM100 Management (100% volume) ====
+LJ	0	00:14:57.277	Core 01	  InpManagementDryRun=true
+IS	0	00:14:57.277	Core 01	  InpAdoptExisting=false
+NK	0	00:14:57.277	Core 01	  InpHardTpR=2.0
+JN	0	00:14:57.277	Core 01	  InpPreserveExistingTP=true
+PG	0	00:14:57.277	Core 01	  InpBreakevenBufferPts=5.0
+HE	0	00:14:57.277	Core 01	  InpTrailTf=5
+FL	0	00:14:57.277	Core 01	  InpAtrPeriod=14
+RG	0	00:14:57.277	Core 01	  InpTrailAtrMult=1.25
+NN	0	00:14:57.277	Core 01	  InpTrailFallbackPts=150
+CR	0	00:14:57.277	Core 01	  InpTrailMinDeltaPts=5.0
+GK	0	00:14:57.277	Core 01	  InpTrailMinDeltaAtr=0.25
+RS	0	00:14:57.277	Core 01	  InpMaxQuoteAgeSec=10
+EG	0	00:14:57.277	Core 01	  InpRetrySeconds=3
+DN	0	00:14:57.277	Core 01	  InpPruneIntervalSec=300
+IL	0	00:14:57.277	Core 01	  InpAutoSymbolProfile=true
+DD	0	00:14:57.277	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_core_initializes PASS 
+MJ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_core_initializes PASS 
+ES	0	00:14:57.277	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE manual_rejects_bus_magic_scope PASS 
+LR	0	00:14:57.277	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_manual_magic_scope PASS 
+FN	0	00:14:57.277	Core 01	2026.12.01 00:00:00   SHARED_CORE_PROBE auto_rejects_foreign_magic_scope PASS 
+QI	0	00:14:57.277	Core 01	XAUUSD-VIP: symbol to be synchronized
+PM	0	00:14:57.277	Core 01	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+KQ	0	00:14:57.277	Core 01	BTCUSD : real ticks begin from 2026.12.01 00:00:00
+ND	0	00:14:57.277	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+FP	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal #2 buy 0.1 BTCUSD at 59017.54 done (based on order #2)
+HM	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal performed [#2 buy 0.1 BTCUSD at 59017.54]
+IS	0	00:14:57.277	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#2 buy 0.1 BTCUSD at 59017.54]
+NF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+LD	0	00:14:57.277	Core 01	2026.12.01 00:00:00   market sell 0.1 BTCUSD (59000.59 / 59017.54)
+OI	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal #3 sell 0.1 BTCUSD at 59000.59 done (based on order #3)
+DP	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal performed [#3 sell 0.1 BTCUSD at 59000.59]
+JQ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#3 sell 0.1 BTCUSD at 59000.59]
+GN	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD [done at 59000.59]
+IE	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PREVIEW_INITIAL_PLAN; volume=100%
+HF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PREVIEW_INITIAL_PLAN; volume=100%
+FG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 PLAN_FROZEN; volume=100%
+NL	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_REQUEST
+DS	0	00:14:57.277	Core 01	2026.12.01 00:00:00   position modified [#3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08]
+DM	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: modify position #3 BTCUSD (sl: 59100.54, tp: 58001.08) [done]
+NP	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 INITIAL_ATTACH_OK retcode=10009
+MF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #3 WAIT_VIRTUAL_1R
+CF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 PLAN_FROZEN; volume=100%
+KM	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_REQUEST
+NM	0	00:14:57.277	Core 01	2026.12.01 00:00:00   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 58917.55 tp: 60017.44]
+MJ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: modify position #2 BTCUSD (sl: 58917.55, tp: 60017.44) [done]
+MG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 INITIAL_ATTACH_OK retcode=10009
+NG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_MANUAL #2 WAIT_VIRTUAL_1R
+GQ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD sl: 58917.55 tp: 60017.44 (59000.59 / 59017.54)
+PP	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal #4 buy 0.1 BTCUSD at 59017.54 done (based on order #4)
+LR	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal performed [#4 buy 0.1 BTCUSD at 59017.54]
+MD	0	00:14:57.277	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#4 buy 0.1 BTCUSD at 59017.54]
+GG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD sl: 58917.55 tp: 60017.44 [done at 59017.54]
+KF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   market sell 0.1 BTCUSD sl: 59100.54 tp: 58001.08 (59000.59 / 59017.54)
+EG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal #5 sell 0.1 BTCUSD at 59000.59 done (based on order #5)
+DJ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal performed [#5 sell 0.1 BTCUSD at 59000.59]
+FK	0	00:14:57.277	Core 01	2026.12.01 00:00:00   order performed sell 0.1 at 59000.59 [#5 sell 0.1 BTCUSD at 59000.59]
+DQ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market sell 0.10 BTCUSD sl: 59100.54 tp: 58001.08 [done at 59000.59]
+PG	0	00:14:57.277	Core 01	2026.12.01 00:00:00   market buy 0.1 BTCUSD (59000.59 / 59017.54)
+LR	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal #6 buy 0.1 BTCUSD at 59017.54 done (based on order #6)
+RP	0	00:14:57.277	Core 01	2026.12.01 00:00:00   deal performed [#6 buy 0.1 BTCUSD at 59017.54]
+OF	0	00:14:57.277	Core 01	2026.12.01 00:00:00   order performed buy 0.1 at 59017.54 [#6 buy 0.1 BTCUSD at 59017.54]
+DD	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 BTCUSD [done at 59017.54]
+HI	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PREVIEW_INITIAL_PLAN; volume=100%
+MM	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PREVIEW_INITIAL_PLAN; volume=100%
+QO	0	00:14:57.277	Core 01	XAUUSD-VIP: load 2.47 Mb of history data to synchronize in 0:00:00.339
+PS	0	00:14:57.277	Core 01	XAUUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+RK	0	00:14:57.277	Core 01	XAUUSD-VIP: ticks synchronization started
+NP	0	00:14:57.277	Core 01	XAUUSD-VIP: load 3.06 Mb of tick data to synchronize in 0:00:02.906
+HH	0	00:14:57.277	Core 01	XAUUSD-VIP: history ticks synchronized from 2026.12.01 to 2026.12.01
+KJ	2	00:14:57.277	Core 01	2026.12.01 00:00:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KD	0	00:14:57.277	Core 01	2026.12.01 00:00:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MR	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 PLAN_FROZEN; volume=100%
+NS	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #5 WAIT_VIRTUAL_1R
+DK	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 PLAN_FROZEN; volume=100%
+CJ	0	00:14:57.277	Core 01	2026.12.01 00:00:00   TM100 PROBE_AUTO #4 WAIT_VIRTUAL_1R
+RS	2	00:14:57.277	Core 01	2026.12.01 00:01:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+JJ	0	00:14:57.277	Core 01	2026.12.01 00:01:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+ME	2	00:14:57.277	Core 01	2026.12.01 00:02:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+ME	0	00:14:57.277	Core 01	2026.12.01 00:02:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+LO	2	00:14:57.277	Core 01	2026.12.01 00:03:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LO	0	00:14:57.277	Core 01	2026.12.01 00:03:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+DR	0	00:14:57.277	Core 01	2026.12.01 00:03:48   stop loss triggered #3 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#7 buy 0.1 BTCUSD at 59100.54]
+KR	0	00:14:57.277	Core 01	2026.12.01 00:03:48   deal #7 buy 0.1 BTCUSD at 59102.59 done (based on order #7)
+FS	0	00:14:57.277	Core 01	2026.12.01 00:03:48   deal performed [#7 buy 0.1 BTCUSD at 59102.59]
+JE	0	00:14:57.277	Core 01	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#7 buy 0.1 BTCUSD at 59100.54]
+EG	0	00:14:57.277	Core 01	2026.12.01 00:03:48   stop loss triggered #5 sell 0.1 BTCUSD 59000.59 sl: 59100.54 tp: 58001.08 [#8 buy 0.1 BTCUSD at 59100.54]
+QN	0	00:14:57.277	Core 01	2026.12.01 00:03:48   deal #8 buy 0.1 BTCUSD at 59102.59 done (based on order #8)
+ID	0	00:14:57.277	Core 01	2026.12.01 00:03:48   deal performed [#8 buy 0.1 BTCUSD at 59102.59]
+EJ	0	00:14:57.277	Core 01	2026.12.01 00:03:48   order performed buy 0.1 at 59102.59 [#8 buy 0.1 BTCUSD at 59100.54]
+DH	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 VIRTUAL_TP1_ARMED; volume=100%
+EQ	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_REQUEST
+DM	0	00:14:57.277	Core 01	2026.12.01 00:03:49   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+CJ	0	00:14:57.277	Core 01	2026.12.01 00:03:49   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+IJ	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_MANUAL #2 BE_BUFFER_OK retcode=10009
+KJ	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 VIRTUAL_TP1_ARMED; volume=100%
+JE	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_REQUEST
+DN	0	00:14:57.277	Core 01	2026.12.01 00:03:49   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59017.59 tp: 60017.44]
+KO	0	00:14:57.277	Core 01	2026.12.01 00:03:49   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59017.59, tp: 60017.44) [done]
+FN	0	00:14:57.277	Core 01	2026.12.01 00:03:49   TM100 PROBE_AUTO #4 BE_BUFFER_OK retcode=10009
+HJ	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_REQUEST
+EG	0	00:14:57.277	Core 01	2026.12.01 00:03:52   position modified [#2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+NG	0	00:14:57.277	Core 01	2026.12.01 00:03:52   CTrade::OrderSend: modify position #2 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+DG	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 FULL_VOLUME_TRAIL_OK retcode=10009
+CR	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_REQUEST
+EN	0	00:14:57.277	Core 01	2026.12.01 00:03:52   position modified [#4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44]
+FO	0	00:14:57.277	Core 01	2026.12.01 00:03:52   CTrade::OrderSend: modify position #4 BTCUSD (sl: 59117.08, tp: 60017.44) [done]
+GO	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 FULL_VOLUME_TRAIL_OK retcode=10009
+NL	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_MANUAL #2 WAIT_CLOSED_TRAIL_BAR
+EF	0	00:14:57.277	Core 01	2026.12.01 00:03:52   TM100 PROBE_AUTO #4 WAIT_CLOSED_TRAIL_BAR
+CN	2	00:14:57.277	Core 01	2026.12.01 00:04:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KO	0	00:14:57.277	Core 01	2026.12.01 00:04:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+QR	0	00:14:57.277	Core 01	2026.12.01 00:04:06   stop loss triggered #2 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#9 sell 0.1 BTCUSD at 59117.08]
+KM	0	00:14:57.277	Core 01	2026.12.01 00:04:06   deal #9 sell 0.1 BTCUSD at 59117.03 done (based on order #9)
+JL	0	00:14:57.277	Core 01	2026.12.01 00:04:06   deal performed [#9 sell 0.1 BTCUSD at 59117.03]
+IE	0	00:14:57.277	Core 01	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#9 sell 0.1 BTCUSD at 59117.08]
+IE	0	00:14:57.277	Core 01	2026.12.01 00:04:06   stop loss triggered #4 buy 0.1 BTCUSD 59017.54 sl: 59117.08 tp: 60017.44 [#10 sell 0.1 BTCUSD at 59117.08]
+OQ	0	00:14:57.277	Core 01	2026.12.01 00:04:06   deal #10 sell 0.1 BTCUSD at 59117.03 done (based on order #10)
+JK	0	00:14:57.277	Core 01	2026.12.01 00:04:06   deal performed [#10 sell 0.1 BTCUSD at 59117.03]
+KK	0	00:14:57.277	Core 01	2026.12.01 00:04:06   order performed sell 0.1 at 59117.03 [#10 sell 0.1 BTCUSD at 59117.08]
+DK	2	00:14:57.277	Core 01	2026.12.01 00:05:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LR	0	00:14:57.277	Core 01	2026.12.01 00:05:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CM	2	00:14:57.277	Core 01	2026.12.01 00:06:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KL	0	00:14:57.277	Core 01	2026.12.01 00:06:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+JG	2	00:14:57.277	Core 01	2026.12.01 00:07:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+JF	0	00:14:57.277	Core 01	2026.12.01 00:07:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MI	2	00:14:57.277	Core 01	2026.12.01 00:08:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+MP	0	00:14:57.277	Core 01	2026.12.01 00:08:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+HS	2	00:14:57.277	Core 01	2026.12.01 00:09:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+PJ	0	00:14:57.277	Core 01	2026.12.01 00:09:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+RE	2	00:14:57.277	Core 01	2026.12.01 00:10:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+JD	0	00:14:57.277	Core 01	2026.12.01 00:10:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+KO	2	00:14:57.277	Core 01	2026.12.01 00:11:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KO	0	00:14:57.277	Core 01	2026.12.01 00:11:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+LQ	2	00:14:57.277	Core 01	2026.12.01 00:12:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LI	0	00:14:57.277	Core 01	2026.12.01 00:12:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+IJ	2	00:14:57.277	Core 01	2026.12.01 00:13:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+QS	0	00:14:57.277	Core 01	2026.12.01 00:13:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+FL	2	00:14:57.277	Core 01	2026.12.01 00:14:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+NM	0	00:14:57.277	Core 01	2026.12.01 00:14:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+GF	2	00:14:57.277	Core 01	2026.12.01 00:15:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+GG	0	00:14:57.277	Core 01	2026.12.01 00:15:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+HH	2	00:14:57.277	Core 01	2026.12.01 00:16:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+HQ	0	00:14:57.277	Core 01	2026.12.01 00:16:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MR	2	00:14:57.277	Core 01	2026.12.01 00:17:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+EK	0	00:14:57.277	Core 01	2026.12.01 00:17:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+JD	2	00:14:57.277	Core 01	2026.12.01 00:18:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+RE	0	00:14:57.277	Core 01	2026.12.01 00:18:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CN	2	00:14:57.277	Core 01	2026.12.01 00:19:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CP	0	00:14:57.277	Core 01	2026.12.01 00:19:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+KP	2	00:14:57.277	Core 01	2026.12.01 00:20:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KJ	0	00:14:57.277	Core 01	2026.12.01 00:20:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+JE	2	00:14:57.277	Core 01	2026.12.01 00:21:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+RD	0	00:14:57.277	Core 01	2026.12.01 00:21:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+IO	2	00:14:57.277	Core 01	2026.12.01 00:22:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+QN	0	00:14:57.277	Core 01	2026.12.01 00:22:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+DQ	2	00:14:57.277	Core 01	2026.12.01 00:23:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+DH	0	00:14:57.277	Core 01	2026.12.01 00:23:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+GK	2	00:14:57.277	Core 01	2026.12.01 00:24:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+GR	0	00:14:57.277	Core 01	2026.12.01 00:24:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+NM	2	00:14:57.277	Core 01	2026.12.01 00:25:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+FL	0	00:14:57.277	Core 01	2026.12.01 00:25:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MG	2	00:14:57.277	Core 01	2026.12.01 00:26:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+EF	0	00:14:57.277	Core 01	2026.12.01 00:26:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+PI	2	00:14:57.277	Core 01	2026.12.01 00:27:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+PQ	0	00:14:57.277	Core 01	2026.12.01 00:27:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CS	2	00:14:57.277	Core 01	2026.12.01 00:28:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CK	0	00:14:57.277	Core 01	2026.12.01 00:28:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+RD	2	00:14:57.277	Core 01	2026.12.01 00:29:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+JE	0	00:14:57.277	Core 01	2026.12.01 00:29:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+HN	2	00:14:57.277	Core 01	2026.12.01 00:30:00   failed market buy 0.1 XAUUSD-VIP [Market closed]
+PO	0	00:14:57.277	Core 01	2026.12.01 00:30:00   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+FP	2	00:14:57.277	Core 01	2026.12.01 00:31:01   failed market buy 0.1 XAUUSD-VIP [Market closed]
+FI	0	00:14:57.277	Core 01	2026.12.01 00:31:01   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CJ	2	00:14:57.277	Core 01	2026.12.01 00:32:03   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CS	0	00:14:57.277	Core 01	2026.12.01 00:32:03   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+KL	2	00:14:57.277	Core 01	2026.12.01 00:33:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CM	0	00:14:57.277	Core 01	2026.12.01 00:33:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+PF	2	00:14:57.277	Core 01	2026.12.01 00:34:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+HG	0	00:14:57.277	Core 01	2026.12.01 00:34:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MH	2	00:14:57.277	Core 01	2026.12.01 00:35:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+MR	0	00:14:57.277	Core 01	2026.12.01 00:35:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+NR	2	00:14:57.277	Core 01	2026.12.01 00:36:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+NL	0	00:14:57.277	Core 01	2026.12.01 00:36:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+GG	2	00:14:57.277	Core 01	2026.12.01 00:37:04   failed market buy 0.1 XAUUSD-VIP [Market closed]
+OF	0	00:14:57.277	Core 01	2026.12.01 00:37:04   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MI	2	00:14:57.277	Core 01	2026.12.01 00:38:07   failed market buy 0.1 XAUUSD-VIP [Market closed]
+EP	0	00:14:57.277	Core 01	2026.12.01 00:38:07   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MS	2	00:14:57.277	Core 01	2026.12.01 00:39:11   failed market buy 0.1 XAUUSD-VIP [Market closed]
+MJ	0	00:14:57.277	Core 01	2026.12.01 00:39:11   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+HE	2	00:14:57.277	Core 01	2026.12.01 00:40:12   failed market buy 0.1 XAUUSD-VIP [Market closed]
+HD	0	00:14:57.277	Core 01	2026.12.01 00:40:12   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+PO	2	00:14:57.277	Core 01	2026.12.01 00:41:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+HN	0	00:14:57.277	Core 01	2026.12.01 00:41:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+OQ	2	00:14:57.277	Core 01	2026.12.01 00:42:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+GH	0	00:14:57.277	Core 01	2026.12.01 00:42:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+NK	2	00:14:57.277	Core 01	2026.12.01 00:43:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+NS	0	00:14:57.277	Core 01	2026.12.01 00:43:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+QM	2	00:14:57.277	Core 01	2026.12.01 00:44:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+QM	0	00:14:57.277	Core 01	2026.12.01 00:44:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+DF	2	00:14:57.277	Core 01	2026.12.01 00:45:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LG	0	00:14:57.277	Core 01	2026.12.01 00:45:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+CH	2	00:14:57.277	Core 01	2026.12.01 00:46:15   failed market buy 0.1 XAUUSD-VIP [Market closed]
+KQ	0	00:14:57.277	Core 01	2026.12.01 00:46:15   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+GR	2	00:14:57.277	Core 01	2026.12.01 00:47:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+GK	0	00:14:57.277	Core 01	2026.12.01 00:47:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+LD	2	00:14:57.277	Core 01	2026.12.01 00:48:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LE	0	00:14:57.277	Core 01	2026.12.01 00:48:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+IN	2	00:14:57.277	Core 01	2026.12.01 00:49:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+QO	0	00:14:57.277	Core 01	2026.12.01 00:49:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+OP	2	00:14:57.277	Core 01	2026.12.01 00:50:16   failed market buy 0.1 XAUUSD-VIP [Market closed]
+GI	0	00:14:57.277	Core 01	2026.12.01 00:50:16   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+MJ	2	00:14:57.277	Core 01	2026.12.01 00:51:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+MD	0	00:14:57.277	Core 01	2026.12.01 00:51:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+NL	2	00:14:57.277	Core 01	2026.12.01 00:52:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+NN	0	00:14:57.277	Core 01	2026.12.01 00:52:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+GQ	2	00:14:57.277	Core 01	2026.12.01 00:53:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+OH	0	00:14:57.277	Core 01	2026.12.01 00:53:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+DK	2	00:14:57.277	Core 01	2026.12.01 00:54:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+LR	0	00:14:57.277	Core 01	2026.12.01 00:54:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+IM	2	00:14:57.277	Core 01	2026.12.01 00:55:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+IL	0	00:14:57.277	Core 01	2026.12.01 00:55:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+JG	2	00:14:57.277	Core 01	2026.12.01 00:56:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+JF	0	00:14:57.277	Core 01	2026.12.01 00:56:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+KI	2	00:14:57.277	Core 01	2026.12.01 00:57:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+CP	0	00:14:57.277	Core 01	2026.12.01 00:57:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+HS	2	00:14:57.277	Core 01	2026.12.01 00:58:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+PJ	0	00:14:57.277	Core 01	2026.12.01 00:58:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+EE	2	00:14:57.277	Core 01	2026.12.01 00:59:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+EE	0	00:14:57.277	Core 01	2026.12.01 00:59:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+PO	2	00:14:57.277	Core 01	2026.12.01 01:00:17   failed market buy 0.1 XAUUSD-VIP [Market closed]
+PO	0	00:14:57.277	Core 01	2026.12.01 01:00:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [market closed]
+IQ	0	00:14:57.277	Core 01	2026.12.01 01:01:17   market buy 0.1 XAUUSD-VIP (4318.64 / 4318.90)
+IF	0	00:14:57.277	Core 01	2026.12.01 01:01:17   deal #11 buy 0.1 XAUUSD-VIP at 4318.90 done (based on order #11)
+CE	0	00:14:57.277	Core 01	2026.12.01 01:01:17   deal performed [#11 buy 0.1 XAUUSD-VIP at 4318.90]
+JP	0	00:14:57.277	Core 01	2026.12.01 01:01:17   order performed buy 0.1 at 4318.90 [#11 buy 0.1 XAUUSD-VIP at 4318.90]
+QR	0	00:14:57.277	Core 01	2026.12.01 01:01:17   CTrade::OrderSend: market buy 0.10 XAUUSD-VIP [done at 4318.90]
+LO	0	00:14:57.277	Core 01	2026.12.01 01:01:17   TM100 PROBE_MANUAL #11 WAIT_FRESH_QUOTE
+NF	0	00:14:57.277	Core 01	2026.12.01 23:59:58   position closed due end of test at 4318.64 [#11 buy 0.1 XAUUSD-VIP 4318.90]
+HJ	0	00:14:57.277	Core 01	2026.12.01 23:59:58   deal #12 sell 0.1 XAUUSD-VIP at 4318.64 done (based on order #12)
+MD	0	00:14:57.277	Core 01	2026.12.01 23:59:58   deal performed [#12 sell 0.1 XAUUSD-VIP at 4318.64]
+CE	0	00:14:57.277	Core 01	2026.12.01 23:59:58   order performed sell 0.1 at 4318.64 [#12 sell 0.1 XAUUSD-VIP at 4318.64]
+MD	0	00:14:57.277	Core 01	2026.12.01 23:59:58   position closed due end of test at 60388.92 [#6 buy 0.1 BTCUSD 59017.54]
+GH	0	00:14:57.277	Core 01	2026.12.01 23:59:58   deal #13 sell 0.1 BTCUSD at 60388.92 done (based on order #13)
+OR	0	00:14:57.277	Core 01	2026.12.01 23:59:58   deal performed [#13 sell 0.1 BTCUSD at 60388.92]
+IS	0	00:14:57.277	Core 01	2026.12.01 23:59:58   order performed sell 0.1 at 60388.92 [#13 sell 0.1 BTCUSD at 60388.92]
+LM	0	00:14:57.277	Core 01	final balance 10134.04 USD
+CD	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE fixture_positions_created_in_tester_only FAIL 
+DM	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE preview_does_not_attach_or_freeze PASS 
+KQ	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE both_modes_attach_initial_sl_and_hard_tp FAIL 
+HP	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_secures_be_buffer_at_virtual_1r PASS 
+CS	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_secures_be_buffer_at_virtual_1r PASS 
+JD	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_trails_beyond_be PASS 
+GI	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE auto_trails_beyond_be PASS 
+MN	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE 100_percent_volume_no_partial_reductions PASS 
+JL	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE manual_auto_stop_and_tp_parity PASS comparisons=2663
+QN	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE foreign_magic_remains_unmodified PASS 
+LN	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE multi_symbol_scope_manages_every_symbol FAIL symbols=true
+FS	0	00:14:57.277	Core 01	2026.12.01 23:59:58   SHARED_CORE_PROBE_COMPLETE failures=3
+LG	0	00:14:57.277	Core 01	BTCUSD,M5: 515874 ticks, 288 bars generated. Environment synchronized in 0:00:04.435. Test passed in 0:00:05.298 (including ticks preprocessing 0:00:00.031).
+NR	0	00:14:57.277	Core 01	BTCUSD,M5: total time from login to stop testing 0:00:09.733 (including 0:00:07.685 for history data synchronization)
+IO	0	00:14:57.277	Core 01	283 Mb memory used including 11 Mb of history data, 64 Mb of tick data
+OR	0	00:14:57.277	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\BUS_PROBE_20261220T174424617482Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+RL	0	00:14:57.353	Tester	automatic testing finished
+CF	0	00:14:57.354	Core 01	connection closed

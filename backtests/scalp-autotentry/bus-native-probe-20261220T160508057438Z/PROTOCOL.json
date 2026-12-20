@@ -1,0 +1,11 @@
+{
+  "classification": "ISOLATED_MECHANICAL_PROBE_NOT_STRATEGY_BACKTEST",
+  "adapter_sha256": "da9eb1a29cea3978dd646f2fbf17f8e61fe3a809e0ff73aa74917af808222967",
+  "consumer_sha256": "fa2c5a24395431ee527e6d17eb2b32c945a450ad31319727854d70405ae5fec3",
+  "fixture_sha256": "83093ae532f764f9f0fadfc5c4b4db9881a6202627ff81a2494a0114bce9a321",
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\BUS_PROBE_20261220T160508057438Z",
+  "shared_core_sha256": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979",
+  "live_terminal_modified": false,
+  "auto_trading_hard_disabled": true,
+  "limits": "Native same-program file handle contention/reopen; not two charts or an OS crash. Synthetic entry, not real strategy detection or execution."
+}

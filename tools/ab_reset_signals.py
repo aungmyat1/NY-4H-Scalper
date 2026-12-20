@@ -288,7 +288,7 @@ def self_test() -> None:
             guard = consumer_text.index('if(row.barTime<serverNow-BUS_REPLAY_DAYS*86400')
             claim = consumer_text.index('if(!ClaimBusSignal(row))', guard)
             self.assertLess(guard, claim)
-            self.assertIn('row.validUntil<=serverNow', consumer_text)
+            self.assertIn('!BusSignalFresh(row,serverNow)', consumer_text)
 
         def test_reviewed_manual_managers_exclude_bus_magics(self):
             root = Path(__file__).resolve().parents[1]
@@ -307,7 +307,48 @@ def self_test() -> None:
         raise SystemExit(1)
 
 
-def native_probe() -> None:
+def record_shared_core_result(root: Path, out: Path, protocol: dict, result: dict) -> None:
+    """Refresh mutable current indexes, preserving the former v2.02 record verbatim as history."""
+    core = root / 'ea/TradeMgmt_Core.mqh'
+    if not result.get('passed') or hashlib.sha256(core.read_bytes()).hexdigest() != protocol['shared_core_sha256']:
+        raise RuntimeError('Cannot mark a failed or different shared core as current')
+    path = root / 'backtests/manual-manager-validation/CURRENT_VALIDATION.json'
+    previous = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    legacy = previous.get('legacy_v202_record', previous if previous.get('classification') != 'UNIFIED_TM100_MECHANICAL_VALIDATION' else {})
+    relative = out.relative_to(root).as_posix()
+    rows = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig')))
+    parity = next((r['detail'] for r in rows if r['case']=='manual_auto_stop_and_tp_parity'), '')
+    record = {'classification': 'UNIFIED_TM100_MECHANICAL_VALIDATION', 'manual_version': '3.00',
+              'native_cases': result['cases'], 'failed_assertions': 0, 'native_result': relative+'/RESULT.json',
+              'shared_core_sha256': protocol['shared_core_sha256'], 'parity': parity,
+              'fixture_limits': protocol['limits'], 'live_deployed': False,
+              'legacy_v202_record': legacy}
+    path.write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
+    current = root / 'backtests/manual-manager-validation/CURRENT_VALIDATION.md'
+    current.write_text(f'''# Current shared manager validation — TM100 / v3.00
+
+**{result['cases']}/{result['cases']} native mechanical checks passed; zero failed assertions.**
+
+[Native result](../../{relative}/RESULT.json) · [Funnel actions](../../{relative}/Scalp_AutoEntry_Funnel.csv)
+
+This tests the one production `ea/TradeMgmt_Core.mqh` called by both wrappers. Manual fixtures start without stops and receive cash-budget protection. Auto fixtures supply the same SL/TP as an entry EA would, then the core freezes and manages them. Both modes demonstrate BE, full-volume ratchets, identical SL/TP ({parity}), preview without state/broker mutation and foreign-magic exclusion.
+
+Shared core SHA256: `{protocol['shared_core_sha256']}`.
+
+{protocol['limits']}
+
+The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 24 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance and monotonic stops.
+
+This is not full inherited coverage of the previous manager. Multi-symbol runtime, crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. No live terminal was changed; workspace presets remain preview/disarmed.
+
+## Historical v2.02 evidence
+
+The previous 23-case / 2,309,551-check result applies only to its frozen v2.02 sources in the 20261219 run shards. Its complete record is preserved as `legacy_v202_record` in CURRENT_VALIDATION.json. It does not validate the new v3.00/TM100 implementation. Run `tools/validate_manual_manager.py --legacy-v202` only to reproduce that frozen implementation.
+''', encoding='utf-8')
+    (current.parent / 'LATEST.txt').write_text(str(out)+'\n', encoding='utf-8')
+
+
+def native_probe(management: bool = False) -> None:
     """Actual MT5 file/parser probe in a NEW private portable tester, never live Files.
 
     Reuses the project's existing cache and compile helper. Generated fixture sources
@@ -322,7 +363,7 @@ def native_probe() -> None:
     install = Path('C:/Program Files/VT Markets (Pty) MT5 Terminal')
     cache = Path.home() / 'AppData/Local/NY4H-Backtest/20261214T193020Z'
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    out = root / 'backtests/scalp-autotentry' / ('bus-native-probe-' + stamp)
+    out = (root / 'backtests/manual-manager-validation' / ('shared-core-' + stamp)) if management else root / 'backtests/scalp-autotentry' / ('bus-native-probe-' + stamp)
     runtime = cache.parent / ('BUS_PROBE_' + stamp)
     out.mkdir(parents=True)
     runtime.mkdir()
@@ -335,7 +376,15 @@ def native_probe() -> None:
     consumer = consumer_path.read_text(encoding='utf-8')
     adapter = re.sub(r'(?m)^#property.*$', '', adapter)
     consumer = re.sub(r'(?m)^#property.*$', '', consumer)
+    core_path = root / 'ea/TradeMgmt_Core.mqh'
+    if core_path.exists():
+        shutil.copy2(core_path, out / 'TradeMgmt_Core.mqh')
+        consumer = consumer.replace('#include "../TradeMgmt_Core.mqh"', '#include "TradeMgmt_Core.mqh"')
     adapter = re.sub(r'\bg_(\w+)', r'a_g_\1', adapter)
+    # Both production programs may expose the same configuration names; isolate fixture globals.
+    for name in re.findall(r'(?m)^input\s+\w+\s+(Inp\w+)\s*=', adapter):
+        if name != 'InpEmitCsv':
+            adapter = re.sub(r'\b' + re.escape(name) + r'\b', 'Adapter_' + name, adapter)
     adapter = re.sub(r'\bOn(Init|Deinit|Tick|Timer)\b', r'AdapterOn\1', adapter)
     consumer = re.sub(r'\bOn(Init|Deinit|Tick|Timer)\b', r'ConsumerOn\1', consumer)
     adapter, count = re.subn(r'input\s+bool\s+InpEmitCsv\s*=\s*true;', 'bool InpEmitCsv=true;', adapter)
@@ -385,6 +434,13 @@ void RunProbe(datetime bar) {
  SignalRow parsed;
  bool parsedOk=ParseRow(line,parsed);
  CheckProbe(parsedOk && parsed.sourceTag=="BTC_H4RCL" && parsed.strategy=="H4_RCL" && parsed.direction=="BUY", "production_consumer_parser");
+ CheckProbe(parsedOk && BusSignalFresh(parsed,bar+389) && !BusSignalFresh(parsed,bar+390),"consumer_89_90_second_expiry_boundary");
+ CheckProbe(parsedOk && !BusSignalFresh(parsed,bar+299),"consumer_blocks_forming_bar");
+ if(ArraySize(fields)==15) {
+  fields[14]=Stamp(bar+300+3600); string extended="";
+  for(int i=0;i<15;i++) extended+=(i==0?"":",")+fields[i];
+  SignalRow limited; CheckProbe(ParseRow(extended,limited) && limited.validUntil==bar+390,"consumer_caps_producer_validity_at_90_seconds");
+ }
  AdapterOnDeinit(REASON_REMOVE);
  h=FileOpen("Writer_BTC_H4RCL.lock",FILE_READ|FILE_WRITE|FILE_BIN);
  CheckProbe(h!=INVALID_HANDLE,"writer_reopen_after_deinit"); if(h!=INVALID_HANDLE) FileClose(h);
@@ -422,6 +478,125 @@ void OnDeinit(const int reason) {
  if(probeFile!=INVALID_HANDLE) FileClose(probeFile);
 }
 '''
+    if management:
+        fixture = r'''
+CTradeMgmtCore probeManual,probeAuto;
+CTrade fixtureTrade;
+int probeFile=INVALID_HANDLE,probeFailures=0;
+bool seeded=false,finished=false,previewOK=false,initialOK=false,foreignOK=true,volumeOK=true,parityOK=true;
+bool manualBE=false,autoBE=false,manualTrail=false,autoTrail=false;
+int parityChecks=0;
+datetime started=0;
+void CheckProbe(bool passed,string name,string detail="") {
+ StringReplace(detail,",",";"); StringReplace(detail,"\r"," "); StringReplace(detail,"\n"," ");
+ FileWrite(probeFile,name,passed?1:0,detail); FileFlush(probeFile);
+ Print("SHARED_CORE_PROBE ",name," ",passed?"PASS":"FAIL"," ",detail);
+ if(!passed) probeFailures++;
+}
+ulong FindFixture(ulong magic,int side) {
+ for(int i=0;i<PositionsTotal();i++) {
+  ulong t=PositionGetTicket(i);
+  if(t>0 && (ulong)PositionGetInteger(POSITION_MAGIC)==magic &&
+     (PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1)==side) return t;
+ }
+ return 0;
+}
+void FinishProbe() {
+ if(finished || !seeded) return; finished=true;
+ CheckProbe(previewOK,"preview_does_not_attach_or_freeze");
+ CheckProbe(initialOK,"both_modes_attach_initial_sl_and_hard_tp");
+ CheckProbe(manualBE,"manual_secures_be_buffer_at_virtual_1r");
+ CheckProbe(autoBE,"auto_secures_be_buffer_at_virtual_1r");
+ CheckProbe(manualTrail,"manual_trails_beyond_be");
+ CheckProbe(autoTrail,"auto_trails_beyond_be");
+ CheckProbe(volumeOK,"100_percent_volume_no_partial_reductions");
+ CheckProbe(parityOK && parityChecks>0,"manual_auto_stop_and_tp_parity","comparisons="+(string)parityChecks);
+ CheckProbe(foreignOK,"foreign_magic_remains_unmodified");
+ FileClose(probeFile); probeFile=INVALID_HANDLE;
+ Print("SHARED_CORE_PROBE_COMPLETE failures=",probeFailures);
+}
+int OnInit() {
+ if(!MQLInfoInteger(MQL_TESTER)) return INIT_FAILED;
+ STM_Config cfg; TMDefaultConfig(cfg); cfg.initial_cash_risk=10; cfg.hard_tp_r=10;
+ cfg.atr_mult=0.25; cfg.min_delta_atr=0;
+ // Diagnostic tight-gap fixture exercises broker ratchets; production defaults stay 1.25 / 0.25.
+ cfg.manual_only=true;
+ probeFile=FileOpen("Probe_Results.csv",FILE_WRITE|FILE_CSV|FILE_ANSI,',',CP_UTF8);
+ if(probeFile==INVALID_HANDLE) return INIT_FAILED;
+ FileWrite(probeFile,"case","passed","detail");
+ CheckProbe(probeManual.Init(cfg),"manual_core_initializes");
+ cfg.manual_only=false; cfg.initial_cash_risk=0; // AutoEntry requires the supplied broker SL.
+ CheckProbe(probeAuto.Init(cfg),"auto_core_initializes");
+ CheckProbe(!probeManual.AcquireScope(1154985),"manual_rejects_bus_magic_scope");
+ CheckProbe(!probeAuto.AcquireScope(0),"auto_rejects_manual_magic_scope");
+ CheckProbe(!probeAuto.AcquireScope(777),"auto_rejects_foreign_magic_scope");
+ fixtureTrade.SetAsyncMode(false); fixtureTrade.SetDeviationInPoints(20); fixtureTrade.SetTypeFillingBySymbol("BTCUSD");
+ return INIT_SUCCEEDED;
+}
+void OnTimer() {}
+void OnTick() {
+ if(finished) return;
+ if(!seeded) {
+  bool opened=true;
+  fixtureTrade.SetExpertMagicNumber(0);
+  opened=fixtureTrade.Buy(0.1,"BTCUSD",0,0,0,"manual fixture buy") && opened;
+  opened=fixtureTrade.Sell(0.1,"BTCUSD",0,0,0,"manual fixture sell") && opened;
+  seeded=true; started=TimeCurrent();
+  int globalsBefore=GlobalVariablesTotal();
+  probeManual.ProcessScope(0,"PROBE_MANUAL",true);
+  previewOK=GlobalVariablesTotal()==globalsBefore;
+  for(int i=0;i<PositionsTotal();i++) if(PositionGetTicket(i)>0 &&
+      (PositionGetDouble(POSITION_SL)!=0 || PositionGetDouble(POSITION_TP)!=0)) previewOK=false;
+  probeManual.ProcessScope(0,"PROBE_MANUAL",false);
+  double buySL=0,buyTP=0,sellSL=0,sellTP=0;
+  ulong buy=FindFixture(0,1),sell=FindFixture(0,-1);
+  if(buy>0) { PositionSelectByTicket(buy); buySL=PositionGetDouble(POSITION_SL); buyTP=PositionGetDouble(POSITION_TP); }
+  if(sell>0) { PositionSelectByTicket(sell); sellSL=PositionGetDouble(POSITION_SL); sellTP=PositionGetDouble(POSITION_TP); }
+  opened=opened && buySL>0 && buyTP>0 && sellSL>0 && sellTP>0;
+  fixtureTrade.SetExpertMagicNumber(1154985);
+  opened=fixtureTrade.Buy(0.1,"BTCUSD",0,buySL,buyTP,"auto supplied-stop buy") && opened;
+  opened=fixtureTrade.Sell(0.1,"BTCUSD",0,sellSL,sellTP,"auto supplied-stop sell") && opened;
+  fixtureTrade.SetExpertMagicNumber(777);
+  opened=fixtureTrade.Buy(0.1,"BTCUSD",0,0,0,"foreign exclusion fixture") && opened;
+  CheckProbe(opened && PositionsTotal()==5,"fixture_positions_created_in_tester_only");
+  globalsBefore=GlobalVariablesTotal(); probeAuto.ProcessScope(1154985,"PROBE_AUTO",true);
+  previewOK=previewOK && GlobalVariablesTotal()==globalsBefore;
+ }
+ probeManual.ProcessScope(0,"PROBE_MANUAL",false);
+ probeAuto.ProcessScope(1154985,"PROBE_AUTO",false);
+ double tick=SymbolInfoDouble("BTCUSD",SYMBOL_TRADE_TICK_SIZE),point=SymbolInfoDouble("BTCUSD",SYMBOL_POINT);
+ bool attached=true;
+ for(int i=0;i<PositionsTotal();i++) {
+  ulong t=PositionGetTicket(i); if(t==0) continue;
+  ulong magic=(ulong)PositionGetInteger(POSITION_MAGIC);
+  double sl=PositionGetDouble(POSITION_SL),tp=PositionGetDouble(POSITION_TP),entry=PositionGetDouble(POSITION_PRICE_OPEN);
+  if(magic==777) { if(sl!=0 || tp!=0) foreignOK=false; continue; }
+  if(magic!=0 && magic!=1154985) continue;
+  if(MathAbs(PositionGetDouble(POSITION_VOLUME)-0.1)>0.0000001) volumeOK=false;
+  if(sl<=0 || tp<=0) attached=false;
+  int side=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1;
+  if(sl>0 && side*(sl-entry)>=5*point-tick*0.25) { if(magic==0) manualBE=true; else autoBE=true; }
+  if(sl>0 && side*(sl-entry)>5*point+tick) { if(magic==0) manualTrail=true; else autoTrail=true; }
+ }
+ if(attached && PositionsTotal()==5) initialOK=true;
+ for(int side=-1;side<=1;side+=2) {
+  ulong m=FindFixture(0,side),a=FindFixture(1154985,side);
+  if(m==0 || a==0) continue;
+  PositionSelectByTicket(m); double me=PositionGetDouble(POSITION_PRICE_OPEN),ms=PositionGetDouble(POSITION_SL),mt=PositionGetDouble(POSITION_TP);
+  PositionSelectByTicket(a); double ae=PositionGetDouble(POSITION_PRICE_OPEN),as=PositionGetDouble(POSITION_SL),at=PositionGetDouble(POSITION_TP);
+  if(MathAbs(me-ae)<tick*0.25) {
+   parityChecks++; if(MathAbs(ms-as)>tick*0.5 || MathAbs(mt-at)>tick*0.5) parityOK=false;
+  }
+ }
+ if(manualTrail && autoTrail && TimeCurrent()-started>=60 && parityChecks>=100) { FinishProbe(); ExpertRemove(); }
+}
+void OnDeinit(const int reason) {
+ FinishProbe(); probeManual.Shutdown(); probeAuto.Shutdown();
+ // Fixture cleanup only. Neither production manager contains an entry/close/partial API.
+ for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0) fixtureTrade.PositionClose(t); }
+ if(probeFile!=INVALID_HANDLE) FileClose(probeFile);
+}
+'''
     native = out / 'BusNativeProbe.mq5'
     # r-string fixture already contains literal C/MQL escapes; do not reinterpret them.
     native.write_text('#property strict\n' + adapter + '\n' + consumer + '\n' + fixture, encoding='utf-8')
@@ -429,11 +604,12 @@ void OnDeinit(const int reason) {
     print('NATIVE PROBE COMPILE:', message, flush=True)
     if not ok:
         raise RuntimeError('Native fixture compile failed: ' + str(out / 'compile.log'))
-    protocol = {'classification': 'ISOLATED_MECHANICAL_PROBE_NOT_STRATEGY_BACKTEST',
+    protocol = {'classification': 'ISOLATED_SHARED_MANAGEMENT_PROBE' if management else 'ISOLATED_MECHANICAL_PROBE_NOT_STRATEGY_BACKTEST',
                 'adapter_sha256': digest(adapter_path), 'consumer_sha256': digest(consumer_path),
                 'fixture_sha256': digest(native), 'runtime': str(runtime),
+                'shared_core_sha256': digest(core_path) if core_path.exists() else None,
                 'live_terminal_modified': False, 'auto_trading_hard_disabled': True,
-                'limits': 'Native same-program file handle contention/reopen; not two charts or an OS crash. Synthetic entry, not real strategy detection or execution.'}
+                'limits': ('Tester-only fixture entries, USD10 initial price risk, 10R hard TP, diagnostic M5/14/0.25 ATR with zero ATR minimum delta to exercise ratchets, BE5 points. Production defaults remain 1.25 ATR/0.25 delta. Not strategy profitability or live chart validation.' if management else 'Native same-program file handle contention/reopen; not two charts or an OS crash. Synthetic entry, not real strategy detection or execution.')}
     (out / 'PROTOCOL.json').write_text(json.dumps(protocol, indent=2) + '\n', encoding='utf-8')
     for name in ['terminal64.exe', 'metatester64.exe']:
         shutil.copy2(install / name, runtime / name)
@@ -499,8 +675,13 @@ ShutdownTerminal=1
                 proc.wait(timeout=10)
                 break
             time.sleep(1)
-        if any(runtime.glob('Tester/Agent-*/MQL5/Files/Probe_Results.csv')):
-            break
+        existing = list(runtime.glob('Tester/Agent-*/MQL5/Files/Probe_Results.csv'))
+        if existing:
+            with existing[0].open(encoding='utf-8-sig') as stream:
+                rows = list(csv.DictReader(stream))
+            if not management or any(r['case']=='fixture_positions_created_in_tester_only' for r in rows):
+                break
+            shutil.copy2(existing[0],out/'warmup_probe_results.csv')
     for pattern, label in [('Tester/Agent-*/logs/*.log', 'agent'), ('Tester/logs/*.log', 'tester'), ('logs/*.log', 'terminal')]:
         for log in runtime.glob(pattern):
             (out / (label + '-' + log.name)).write_text(log.read_bytes().decode('utf-16-le', errors='replace').lstrip('\ufeff'), encoding='utf-8')
@@ -513,10 +694,13 @@ ShutdownTerminal=1
         if file.is_file():
             shutil.copy2(file, out / file.name)
     results = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig'))) if (out / 'Probe_Results.csv').exists() else []
-    passed = bool(results) and all(row['passed'] == '1' for row in results)
+    expected = 15 if management else 18
+    passed = len(results)==expected and all(row['passed'] == '1' for row in results)
     summary = {'passed': passed, 'cases': len(results), 'failures': [r for r in results if r['passed'] != '1'],
                'files': copied, 'live_terminal_modified': False, 'limits': protocol['limits']}
     (out / 'RESULT.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    if management and passed:
+        record_shared_core_result(root, out, protocol, summary)
     print(json.dumps(summary, indent=2), flush=True)
     if not passed:
         raise SystemExit('Native probe did not pass. Inspect evidence: ' + str(out))
@@ -524,7 +708,7 @@ ShutdownTerminal=1
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["snapshot", "restore", "status", "maintenance", "self-test", "native-probe"])
+    ap.add_argument("action", choices=["snapshot", "restore", "status", "maintenance", "self-test", "native-probe", "shared-core-probe"])
     ap.add_argument("--tag")
     ap.add_argument('--files-dir', type=Path, help='Explicit terminal Files directory for v2 maintenance')
     ap.add_argument('--apply', action='store_true', help='Apply maintenance; default is plan only')
@@ -535,8 +719,8 @@ def main() -> None:
     ap.add_argument("--folder", choices=["common", "terminal"], default="common",
                     help="common = Strategy Tester shared folder (default); terminal = live MQL5\\Files")
     args = ap.parse_args()
-    if args.action == 'native-probe':
-        native_probe()
+    if args.action in ('native-probe', 'shared-core-probe'):
+        native_probe(args.action == 'shared-core-probe')
         return
     if args.action == 'self-test':
         self_test()

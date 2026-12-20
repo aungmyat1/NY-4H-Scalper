@@ -7,8 +7,8 @@
   "inputs_per_preset": 52,
   "canonical_source_and_helper_match": true,
   "sha256": {
-    "Scalp_MultiSymbol_Scanner.mq5": "18b5542a064e9bdcd9950742bae61e53ab522c4e9bbd63ba698905d1a3b308aa",
-    "Scalp_MultiSymbol_Scanner.ex5": "8d51f4760b9d9f61cc07194e8683d5f358aa80dbe7ef032fbd1a0114ef778f96",
+    "Scalp_MultiSymbol_Scanner.mq5": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec",
+    "Scalp_MultiSymbol_Scanner.ex5": "6cfc3e6f6e8e842826f3f40e191cc111051e2db60576752c66c3697100285f61",
     "Scalp_Scanner_Reclaim.mqh": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
   },
   "ea_auto_trading": false,
@@ -20,6 +20,7 @@
     "h4_adapter": 16,
     "registry": 12,
     "gate_timestamps": 10,
+    "shared_tm100": 24,
     "python_tests": 4
   },
   "btc_h4rcl_enabled": false,
@@ -27,14 +28,27 @@
   "signal_bus_compile_errors": 0,
   "signal_bus_compile_warnings": 0,
   "signal_bus_source_sha256": {
-    "ea\\families_v1\\H4RangeReclaim_v1_00_SignalBus.mq5": "fd1d781d1461829056a9d2d7e545e88fc75576293bf321b5396bd6b60a53829e",
-    "ea\\Scalp_AutoEntry_100USD\\Scalp_AutoEntry_100USD_EA.mq5": "41ba9c8f1d8c03e944b46be47654cc6487b8154f97ae0bb58c2a49fcafb7d89e"
+    "ea\\families_v1\\H4RangeReclaim_v1_00_SignalBus.mq5": "da9eb1a29cea3978dd646f2fbf17f8e61fe3a809e0ff73aa74917af808222967",
+    "ea\\Scalp_AutoEntry_100USD\\Scalp_AutoEntry_100USD_EA.mq5": "f7fb466919f2db9825df7e60baab84aeed6b3b688a951f3dddda27ed9b2c748b",
+    "ea\\TradeMgmt_Core.mqh": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979"
   },
   "native_tester_bus_probe": {
     "passed": true,
-    "cases": 15,
-    "result": "backtests\\scalp-autotentry\\bus-native-probe-20261220T150734727763Z\\RESULT.json",
+    "cases": 18,
+    "result": "backtests\\scalp-autotentry\\bus-native-probe-20261220T155604204966Z\\RESULT.json",
     "two_chart_or_os_crash_tested": false,
     "real_strategy_detection_tested": false
+  },
+  "scanner_version": "1.26",
+  "auto_entry_version": "2.00",
+  "manual_wrapper_version": "3.00",
+  "shared_core_sha256": "205e2263dc88891364132881e1952ab19fb09b75ef54eb9c1cafee12fd7ee979",
+  "native_shared_management_probe": {
+    "passed": true,
+    "cases": 15,
+    "result": "backtests\\manual-manager-validation\\shared-core-20261220T155851383207Z\\RESULT.json",
+    "sl_tp_comparisons": 2550,
+    "diagnostic_atr_multiplier": 0.25,
+    "production_default_atr_multiplier": 1.25
   }
 }

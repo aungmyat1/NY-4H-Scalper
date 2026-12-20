@@ -27,7 +27,14 @@ def main():
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--scalper', action='store_true')
     parser.add_argument('--only', default='', help='Comma-separated case-name substrings to run')
+    parser.add_argument('--legacy-v202', action='store_true', help='Reproduce the frozen v2.02 suite, not the active shared engine')
     args = parser.parse_args()
+    if not args.legacy_v202:
+        if args.pilot or args.scalper or args.only:
+            parser.error('Legacy case filters require --legacy-v202. The default validates the current shared TM100 engine.')
+        from ab_reset_signals import native_probe
+        native_probe(management=True)
+        return
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out = ROOT / 'backtests/manual-manager-validation' / stamp
     out.mkdir(parents=True)
@@ -36,7 +43,7 @@ def main():
     runtime.mkdir()
     print('OUTPUT', out, flush=True)
     sources = {
-        'v202': ROOT / 'manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2',
+        'v202': ROOT / 'backtests/manual-manager-validation/20261219T214311008998Z/source/v202',
     }
     wrapper = '''#property strict
 input int TestCalcFailure=0;
@@ -72,8 +79,8 @@ bool ManagerOrderCalcProfit(ENUM_ORDER_TYPE type,const string symbol,double volu
         folder.mkdir(parents=True)
         for name in ['MST2_Policy.mqh', 'MM131_Policy.mqh']:
             shutil.copy2(origin / name, folder / name)
-        shutil.copy2(origin / 'ManualSLTP_1R_PlusCost_Trail_v2.mq5', folder / 'Manager.mq5')
-        shutil.copy2(out.parent / 'HarnessBody.mqh', folder / 'HarnessBody.mqh')
+        shutil.copy2(origin / 'Manager.mq5', folder / 'Manager.mq5')
+        shutil.copy2(origin / 'HarnessBody.mqh', folder / 'HarnessBody.mqh')
         (folder / 'Validation.mq5').write_text(wrapper, encoding='utf-8')
         ok, message = compile_ea(INSTALL / 'MetaEditor64.exe', folder / 'Validation.mq5', folder / 'compile.log')
         print('COMPILE', variant, ok, message, flush=True)
@@ -323,7 +330,7 @@ ShutdownTerminal=1
                                    'missing': missing, 'complete': not missing})
     if missing:
         print(f'INCOMPLETE {len(produced)}/{len(cases)} cases; missing: {", ".join(missing)}', flush=True)
-        print(f'Resume with: python tools/validate_manual_manager.py --only {",".join(missing)}', flush=True)
+        print(f'Resume with: python tools/validate_manual_manager.py --legacy-v202 --only {",".join(missing)}', flush=True)
         raise SystemExit(2)
     print('FINISHED', out, flush=True)
 

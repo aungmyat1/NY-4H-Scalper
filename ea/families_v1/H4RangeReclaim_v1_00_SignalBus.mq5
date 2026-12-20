@@ -1,5 +1,5 @@
 #property strict
-#property version "1.00"
+#property version "1.01"
 #property description "Signal-only H4RangeReclaim v1.00 adapter; no order or position management."
 
 input string InpSymbol="BTCUSD";             // Empty uses chart symbol; this adapter requires BTCUSD.
@@ -8,6 +8,8 @@ input string InpStrategyId="H4_RCL";
 input int InpValiditySec=90;                  // Seconds after closed M5 candle ends.
 input int InpHeartbeatTimerSec=10;
 input bool InpEmitCsv=true;
+input bool InpPopupAlert=false;
+input bool InpPushAlert=false;
 input bool InpAutoDstNY=false;                // false preserves the measured v1.00 fixed-offset baseline.
 input int InpNYServerShift=-7;
 input double InpATRBuffer=0.30;               // v1.00 structural buffer plus current spread.
@@ -109,10 +111,22 @@ void Heartbeat()
    if(h==INVALID_HANDLE) { Print("HEARTBEAT_WRITE_FAILED ",GetLastError()); return; }
    FileWriteString(h,IntegerToString((long)TimeLocal())); FileFlush(h); FileClose(h);
   }
+void AlertPublishedSignal(const bool preview)
+  {
+   int digits=(int)SymbolInfoInteger(g_symbol,SYMBOL_DIGITS);
+   string status=g_pendingScore>=78?"PRIME":g_pendingScore>=60?"GOOD":"WATCH";
+   string msg=StringFormat("[%s] %s %s | score=%d status=%s | entry=%s SL=%s TP=%s | expires=%s",
+                          g_symbol,InpStrategyId,g_pendingDirection,g_pendingScore,status,
+                          DoubleToString(g_pendingEntry,digits),DoubleToString(g_pendingSl,digits),DoubleToString(g_pendingTp,digits),
+                          Stamp(g_pendingBar+300+InpValiditySec));
+   Print(preview?"H4_SIGNAL_PREVIEW ":"H4_SIGNAL_ALERT ",msg);
+   if(InpPopupAlert) Alert(msg);
+   if(InpPushAlert && !SendNotification(msg)) PrintFormat("H4_NOTIFICATION_FAILED err=%d; CSV delivery unaffected",GetLastError());
+  }
 bool EmitRow()
   {
    if(ServerNow()>=g_pendingBar+300+InpValiditySec) return false;
-   if(!InpEmitCsv) { Print("H4_SIGNAL_PREVIEW ",Stamp(g_pendingBar)); return true; }
+   if(!InpEmitCsv) { AlertPublishedSignal(true); return true; }
    string name="Signals_"+InpSourceTag+"_"+NyDate(g_pendingBar)+".csv";
    ResetLastError();
    int h=FileOpen(name,FILE_READ|FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_SHARE_READ,',',CP_UTF8);
@@ -132,6 +146,7 @@ bool EmitRow()
                         DoubleToString(g_pendingTp,digits),Stamp(g_pendingBar+300+InpValiditySec));
    FileFlush(h); int err=GetLastError(); FileClose(h);
    if(bytes==0 || err!=0) { PrintFormat("H4_CSV_WRITE_FAILED id=%s err=%d",id,err); return false; }
+   AlertPublishedSignal(false);
    PrintFormat("H4_SIGNAL_PUBLISHED id=%s score=%d entry=%.8f sl=%.8f tp=%.8f",id,g_pendingScore,g_pendingEntry,g_pendingSl,g_pendingTp);
    return true;
   }
@@ -230,7 +245,7 @@ int OnInit()
   {
    g_symbol=InpSymbol==""?_Symbol:InpSymbol;
    if(g_symbol!="BTCUSD" || InpSourceTag!="BTC_H4RCL" || InpStrategyId!="H4_RCL" ||
-      InpValiditySec<1 || InpValiditySec>300 || InpHeartbeatTimerSec<1 || InpHeartbeatTimerSec>60 ||
+      InpValiditySec<1 || InpValiditySec>90 || InpHeartbeatTimerSec<1 || InpHeartbeatTimerSec>60 ||
       InpMaxQuoteAgeSec<1 || InpNYServerShift< -18 || InpNYServerShift>18 ||
       !MathIsValidNumber(InpATRBuffer) || InpATRBuffer<0 || !SymbolSelect(g_symbol,true))
       return INIT_PARAMETERS_INCORRECT;

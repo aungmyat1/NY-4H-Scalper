@@ -1,6 +1,8 @@
-; Reconciled to the verified audit baseline (New_LivePresets_7.ps1).
-; Was drifted: risk 2.0%, strict cap DISABLED, daily loss $15.00, armed=true.
-; This is the generic/all-symbol preset - prefer the per-symbol LIVE_*.set files.
+; Unified AutoEntry v2.00 - entries and management disarmed.
+InpUseProducerRegistry=true
+InpProducerRegistry=Signal_Producers.csv
+InpUseExternalGate=false
+InpHeartbeatMaxAgeSec=120
 InpCsvBaseName=Scalp_Scanner_Signals.csv
 InpCsvCommonFolder=false
 InpCsvPollSec=2
@@ -29,16 +31,18 @@ InpMaxOpenPositions=1
 InpMaxPositionsPerSymbol=1
 InpCountPendingOrders=true
 InpAllowAutoTrading=false
-InpEnablePartial1R=true
-InpUsePartialAt1R=false
-InpPartialClosePct=50.0
-InpEnableBreakeven1R=true
+InpManagementDryRun=true
+InpAdoptExisting=false
+InpHardTpR=2.0
+InpPreserveExistingTP=true
 InpBreakevenBufferPts=8
-InpEnableRunnerAtrTrail=true
-InpClearTpOnTrailArm=false
-InpTrailMinDeltaAtr=0.25
-InpTrailMinDeltaTicks=5
-InpTrailAtrPeriod=14
+InpTrailTf=5
+InpAtrPeriod=14
 InpTrailAtrMult=1.25
-InpTrailStepPoints=8
+InpTrailFallbackPts=150
+InpTrailMinDeltaPts=5
+InpTrailMinDeltaAtr=0.25
+InpMaxQuoteAgeSec=10
+InpRetrySeconds=3
+InpPruneIntervalSec=300
 InpAutoSymbolProfile=true

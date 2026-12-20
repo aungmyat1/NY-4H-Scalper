@@ -1,3 +1,11 @@
+# Unified MT5 workspace
+
+The active development objectives are signal-only collectors with human alerts, the registry-driven AutoEntry consumer, and a magic-0 manual manager sharing one canonical [trade-management engine](ea/TradeMgmt_Core.mqh).
+
+The [master architecture, presets, validation and rollout status](ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md) defines virtual +1R -> BE plus buffer -> 100%-volume trailing with a separate hard TP above +1R. Workspace defaults are disarmed/preview; no live rollout has been performed. Check [AGENTS.md](AGENTS.md) before creating new artifacts.
+
+The research catalog and historical evidence below remain separate from readiness of this new shared engine.
+
 ﻿# MT5 strategy database review
 
 Private research project for independent source/database review.

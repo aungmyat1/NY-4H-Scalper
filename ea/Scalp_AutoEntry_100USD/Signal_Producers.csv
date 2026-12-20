@@ -1,3 +1,3 @@
 enabled,source_tag,file_pattern,symbols,allowed_strategies,min_score,producer_version,allowed_status,magic_offset,risk_pct_override,max_spread_sl_pct,shadow
-1,GOLD,Signals_GOLD_*.csv,XAUUSD-VIP,TREND_PB;NY4H_RECL,70,Scalp_MultiSymbol_Scanner_v1.25,PRIME;GOOD,0,0.50,15,1
-0,BTC_H4RCL,Signals_BTC_H4RCL_*.csv,BTCUSD,H4_RCL,70,H4RangeReclaim_v1_00_SignalBus_1.00,PRIME;GOOD,10000,0.25,15,1
+1,GOLD,Signals_GOLD_*.csv,XAUUSD-VIP,TREND_PB;NY4H_RECL,70,Scalp_MultiSymbol_Scanner_v1.26,PRIME;GOOD,0,0.50,15,1
+0,BTC_H4RCL,Signals_BTC_H4RCL_*.csv,BTCUSD,H4_RCL,70,H4RangeReclaim_v1_00_SignalBus_1.01,PRIME;GOOD,10000,0.25,15,1

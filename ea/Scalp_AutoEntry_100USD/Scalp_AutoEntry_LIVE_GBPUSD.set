@@ -1,7 +1,8 @@
-; Live preset for GBPUSD-VIP - DISARMED (InpAllowAutoTrading=false)
-; Scanner writes to the TERMINAL MQL5\Files folder -> InpCsvCommonFolder=false
-; Risk cap 2.00 USD is derived from measured scanner SL distances,
-; not a round number: a 1.00 cap rejects every real row on this basket.
+; Unified AutoEntry v2.00 - entries and management disarmed.
+InpUseProducerRegistry=true
+InpProducerRegistry=Signal_Producers.csv
+InpUseExternalGate=false
+InpHeartbeatMaxAgeSec=120
 InpCsvBaseName=Scalp_Scanner_Signals.csv
 InpCsvCommonFolder=false
 InpCsvPollSec=2
@@ -30,16 +31,18 @@ InpMaxOpenPositions=1
 InpMaxPositionsPerSymbol=1
 InpCountPendingOrders=true
 InpAllowAutoTrading=false
-InpEnablePartial1R=true
-InpUsePartialAt1R=false
-InpPartialClosePct=50.0
-InpEnableBreakeven1R=true
+InpManagementDryRun=true
+InpAdoptExisting=false
+InpHardTpR=2.0
+InpPreserveExistingTP=true
 InpBreakevenBufferPts=8
-InpEnableRunnerAtrTrail=true
-InpClearTpOnTrailArm=false
-InpTrailAtrPeriod=14
+InpTrailTf=5
+InpAtrPeriod=14
 InpTrailAtrMult=1.35
-InpTrailStepPoints=8
+InpTrailFallbackPts=150
+InpTrailMinDeltaPts=5
 InpTrailMinDeltaAtr=0.25
-InpTrailMinDeltaTicks=5
+InpMaxQuoteAgeSec=10
+InpRetrySeconds=3
+InpPruneIntervalSec=300
 InpAutoSymbolProfile=true

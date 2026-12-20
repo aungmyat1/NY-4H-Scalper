@@ -9,3 +9,5 @@ InpAutoDstNY=false
 InpNYServerShift=-7
 InpATRBuffer=0.30
 InpMaxQuoteAgeSec=120
+InpPopupAlert=false
+InpPushAlert=false

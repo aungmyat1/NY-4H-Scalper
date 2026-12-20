@@ -1,3 +1,13 @@
+# ManualSLTP workspace alias ? unified v3.00
+
+The MQ5/EX5 here now use the single [TM100 core](../../TradeMgmt_Core.mqh), exactly as the canonical manual wrapper and AutoEntry EA. The historical folder name does not select a separate hard-TP or partial-close policy. All current SET files are disarmed preview and use virtual +1R, BE+buffer, 100%-volume trailing, and a separate hard TP above +1R. The source includes the canonical core; keep the workspace layout when compiling, or install the compiled EX5.
+
+[Unified specification](../../Scalp_AutoEntry_100USD/SIGNAL_BUS.md) ? [Manual wrapper notes](../../../manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2/README.md)
+
+No terminal deployment or live chart change was performed. The notes below describe earlier versions only.
+
+## Historical reference
+
 # ManualSLTP cash-risk manager - v2.03
 
 ## v2.03 changes

@@ -6,7 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.25"
+#property version   "1.26"
 #include "Scalp_Scanner_Reclaim.mqh"
 #property indicator_chart_window
 #property indicator_plots 0
@@ -494,32 +494,14 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
    g_lastAlert.tp        = tp;
    g_lastAlert.digits    = digits;
 
-   string msg = StringFormat("[%s] %s %s (%s) | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
-                             it.symbol,
-                             stratTag,
-                             dirTag,
-                             FormatHhMm(barTime),
-                             DoubleToString(entry, digits),
-                             DoubleToString(sl, digits),
-                             DoubleToString(tp, digits),
-                             it.spreadRatio * 100.0);
-   if(InpPopupAlert)
-      Alert(msg);
-   if(InpPushAlert)
-      SendNotification(msg);
+   string msg=StringFormat("[%s] %s %s | score=%d status=%s | entry=%s SL=%s TP=%s | expires=%s",
+                           it.symbol,stratTag,dirTag,it.score,it.statusTag,
+                           DoubleToString(entry,digits),DoubleToString(sl,digits),DoubleToString(tp,digits),
+                           TimeToString(barTime+PeriodSeconds(InpExecTf)+InpSignalValidSec,TIME_DATE|TIME_SECONDS));
+   Print(msg);
+   if(InpPopupAlert) Alert(msg);
+   if(InpPushAlert && !SendNotification(msg)) PrintFormat("SIGNAL_NOTIFICATION_FAILED err=%d; CSV remains published",GetLastError());
 
-   PrintFormat("[%s] %s %s (%s) score=%d %s/%s | E:%s SL:%s TP:%s | Spr/SL:%.1f%%",
-               it.symbol,
-               stratTag,
-               dirTag,
-               FormatHhMm(barTime),
-               it.score,
-               it.statusTag,
-               it.regimeTag,
-               DoubleToString(entry, digits),
-               DoubleToString(sl, digits),
-               DoubleToString(tp, digits),
-               it.spreadRatio * 100.0);
   }
 
 //+------------------------------------------------------------------+
@@ -1026,7 +1008,7 @@ int OnInit()
   {
    if(PeriodSeconds(InpExecTf)<=0 || InpAtrPeriod<1 || InpAtrBaselineBars<2 ||
       InpEmaPeriod<1 || InpAdxPeriod<1 || InpPbEmaPeriod<1 || InpRangeBars<5 ||
-      InpBreakoutBars<5 || InpMaxReclaimBars<1 || InpSignalValidSec<1 ||
+      InpBreakoutBars<5 || InpMaxReclaimBars<1 || InpSignalValidSec<1 || InpSignalValidSec>90 ||
       InpMaxQuoteAgeSec<1 || PeriodSeconds(InpBiasTf)<=0 || PeriodSeconds(InpAdxTf)<=0 ||
       InpAdxRangeMax>=InpAdxTrendMin || InpSlAtrMult<=0 || InpPbAtrStopMult<0 ||
       InpNy4hAtrMult<0 || InpBrkAtrStopMult<=0 || InpPbTargetR<=0 ||

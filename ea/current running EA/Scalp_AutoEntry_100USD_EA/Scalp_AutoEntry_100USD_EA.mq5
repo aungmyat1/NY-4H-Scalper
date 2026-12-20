@@ -4,21 +4,26 @@
 //|   Reads the scanner's NY-dated CSV, risk-sizes, and places orders |
 //|   Sizing/guards tuned for a $100 account at 1:100 leverage        |
 //|                                                                  |
-//|   Exit path is a 3-phase 100% trailing model:                     |
+//|   Exit path uses the canonical TM100 management core:                     |
 //|     1. initial protection  - scanner SL untouched below +1R       |
-//|     2. arming gate at +1R  - optional partial, SL to BE + buffer, |
+//|     2. virtual +1R gate - full volume, SL to BE + buffer, |
 //|                              trailArmed latched in GV state       |
-//|     3. runner phase        - closed-M5-bar ATR trail on the full  |
+//|     3. runner phase - configured closed-bar ATR trail on the full  |
 //|                              remaining position                   |
 //+------------------------------------------------------------------+
 #property copyright "AG EdgeLab / Trading Workstation"
-#property version   "1.10"
+#property version   "2.00"
 #property strict
 
 #include <Trade\Trade.mqh>
 #include "TradeMgmt_Core.mqh"
 
 //--- Signal source: Scalp_MultiSymbol_Scanner CSV (MQL5\Files)
+input bool InpUseProducerRegistry = true;
+input string InpProducerRegistry = "Signal_Producers.csv";
+input bool InpUseExternalGate = false; // Gate_<symbol>=1 plus explicit Gate_<symbol>_updated epoch.
+input int InpHeartbeatMaxAgeSec = 120;
+
 input group "=== Signal Source (Scalp_MultiSymbol_Scanner CSV) ==="
 input string InpCsvBaseName     = "Scalp_Scanner_Signals.csv"; // Base CSV name (matches scanner InpCsvFileName)
 input bool   InpCsvCommonFolder = false;                        // Read from the terminal Common folder instead
@@ -53,39 +58,38 @@ input int    InpMaxPositionsPerSymbol = 1;    // Max positions per symbol (0 = u
 input bool   InpCountPendingOrders = true;    // Count pending orders toward the per-symbol cap
 input bool   InpAllowAutoTrading   = false;   // SAFETY ARM SWITCH - set true only when ready
 
-input group "=== Trade Management (1:1 Partial & Breakeven) ==="
-input bool   InpEnablePartial1R    = true;    // Close 50% at 1:1 R:R (when volume permits)
-input bool   InpUsePartialAt1R     = false;   // 100% trailing mode: false keeps the full position (no 50% partial)
-input double InpPartialClosePct    = 50.0;    // Percent of initial position to close at 1:1
-input bool   InpEnableBreakeven1R  = true;    // Move SL to entry + buffer at 1:1 R:R
-input int    InpBreakevenBufferPts = 5;       // Extra points beyond entry for spread/commission buffer
+input group "=== Shared TM100 Management (100% volume) ==="
+input bool InpManagementDryRun=true; // Must be false before entries can be armed.
+input bool InpAdoptExisting=false;
+input double InpHardTpR=2.0;
+input bool InpPreserveExistingTP=true;
+input double InpBreakevenBufferPts=5;
+input ENUM_TIMEFRAMES InpTrailTf=PERIOD_M5;
+input int InpAtrPeriod=14;
+input double InpTrailAtrMult=1.25;
+input int InpTrailFallbackPts=150;
+input double InpTrailMinDeltaPts=5;
+input double InpTrailMinDeltaAtr=0.25;
+input int InpMaxQuoteAgeSec=10;
+input int InpRetrySeconds=3;
+input int InpPruneIntervalSec=300;
+input bool InpAutoSymbolProfile=true; // Entry spread guards only; shared trailing uses the explicit preset.
 
-input group "=== Runner ATR Trailing (Post-1:1 BE) ==="
-input bool   InpEnableRunnerAtrTrail = true;  // Trail SL with M5 ATR after 1:1 breakeven is done
-input bool   InpClearTpOnTrailArm  = false;   // Clear TP when trailing arms (uncapped runner)
-input int    InpTrailAtrPeriod     = 14;      // ATR period on M5 for runner trailing stop
-input double InpTrailAtrMult       = 1.25;    // Trailing distance in ATR multiples (e.g. 1.25 * ATR)
-input int    InpTrailStepPoints    = 5;       // Minimum improvement in points before sending PositionModify
-input double InpTrailMinDeltaAtr   = 0.25;    // Min SL improvement as an ATR fraction (ratchet guard)
-input int    InpTrailMinDeltaTicks = 5;       // Min SL improvement in tick sizes (ratchet guard)
-input bool   InpAutoSymbolProfile  = true;    // Auto-scale spread cap, BE buffer and trail step per symbol
+CTradeMgmtCore g_management;
+bool g_managementReady=false;
+string g_managementSource="AUTO";
+ulong g_managementMagics[];
+string g_managementTags[];
 
-input group "=== External Ladder Management (Opt-In) ==="
-input bool            InpUseExternalLadder  = false;                   // false = keep 50%@1:1 + BE + 1.25xATR (internal path)
-input ENUM_TM_PROFILE InpExternalProfile    = TM_PROFILE_30_30_40_ATR; // Active profile when the external ladder is enabled
-input ENUM_TIMEFRAMES InpExtAtrTf           = PERIOD_M5;               // External ATR timeframe
-input int             InpExtAtrPeriod       = 14;                      // External ATR period
-input double          InpExtBeBufferPts     = 20.0;                    // External BE buffer (points)
-input double          InpExtMinDeltaFrac    = 0.15;                    // External ratchet min delta (x ATR)
-input bool            InpExtTrailNewBarOnly = true;                    // Ratchet SL on closed ATR bars only
-input bool            InpExtEnableAtrTrail  = true;                    // false = ladder partials + BE only (no ATR ratchet)
+ulong g_activeMagic;
+double g_activeRisk;
+double g_spreadLimit = 15.0;
+bool g_producerShadow = true;
+const int BUS_REPLAY_DAYS=14; // Must remain shorter than the maintenance ledger retention (21 days).
 
+datetime BusServerNow()
+  { datetime now=TimeTradeServer(); return now>0?now:TimeCurrent(); }
 CTrade   g_trade;
-
-//--- External ladder module state (inert unless InpUseExternalLadder=true)
-CTradeMgmtCore g_tm;
-bool           g_tm_ready = false;
-string         g_tm_basket[];
 
 //--- Daily counters
 datetime g_lastDayStart    = 0;
@@ -101,6 +105,9 @@ datetime g_csvWatermark    = 0;   // last processed server_time (append-only fil
 //+------------------------------------------------------------------+
 struct SignalRow
   {
+   datetime validUntil;
+   datetime barCloseTime;
+   string signalId;
    datetime serverTime;
    datetime barTime;
    string   sourceTag;   // which scanner instance produced the row
@@ -143,19 +150,6 @@ int GetDigits(const string sym)
 //| accepting stops only on a coarser tick, which the server rejects |
 //| with 10016 INVALID_STOPS.                                        |
 //+------------------------------------------------------------------+
-double NormalizeToTick(const string sym, const double price)
-  {
-   double tick = SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_SIZE);
-   if(tick <= 0.0)
-      tick = SymbolInfoDouble(sym, SYMBOL_POINT);
-   if(tick <= 0.0)
-      return price;
-   return NormalizeDouble(MathRound(price / tick) * tick, GetDigits(sym));
-  }
-
-//+------------------------------------------------------------------+
-//| Clamp a raw lot to the symbol's min / max / step                 |
-//+------------------------------------------------------------------+
 double NormalizeLot(const string sym, double rawLot)
   {
    double minLot  = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
@@ -186,26 +180,6 @@ double NormalizeLot(const string sym, double rawLot)
 //+------------------------------------------------------------------+
 //| Floor a raw volume down to the symbol's volume step              |
 //+------------------------------------------------------------------+
-double FloorToVolumeStep(const string sym, double rawVol)
-  {
-   double stepLot = SymbolInfoDouble(sym, SYMBOL_VOLUME_STEP);
-   if(stepLot <= 0.0)
-      stepLot = 0.01;
-   int digits = 2;
-   if(stepLot >= 1.0)
-      digits = 0;
-   else if(stepLot >= 0.1)
-      digits = 1;
-   else if(stepLot >= 0.01)
-      digits = 2;
-   else
-      digits = 3;
-   return NormalizeDouble(MathFloor(rawVol / stepLot + 1e-9) * stepLot, digits);
-  }
-
-//+------------------------------------------------------------------+
-//| Money risked per 1.0 lot if price travels entry -> slPrice        |
-//+------------------------------------------------------------------+
 double LossPerLot(const string sym, const ENUM_ORDER_TYPE orderType,
                   const double entryPrice, const double slPrice)
   {
@@ -225,7 +199,7 @@ double CalcRiskBasedLot(const string sym, const ENUM_ORDER_TYPE orderType,
    if(equity <= 0.0)
       equity = InpAccountBaselineUsd;
 
-   double riskMoney = equity * (InpRiskPercent / 100.0);
+   double riskMoney = equity * (g_activeRisk / 100.0);
    if(riskMoney <= 0.0)
       return 0.0;
 
@@ -252,7 +226,7 @@ double CalcRiskBasedLot(const string sym, const ENUM_ORDER_TYPE orderType,
    //--- Min-lot clamp guard: never let the broker minimum exceed the risk budget
    double minLot      = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
    double minLotRisk  = LossPerLot(sym, orderType, entryPrice, slPrice) * minLot;
-   double maxMinRisk  = equity * (InpMaxMinLotRiskPct / 100.0);
+   double maxMinRisk  = equity * (MathMin(InpMaxMinLotRiskPct, g_activeRisk) / 100.0);
    if(minLotRisk > maxMinRisk)
      {
       PrintFormat("SKIP %s: min-lot %.2f would risk %.2f (%.1f%% of equity) > cap %.1f%%",
@@ -293,7 +267,7 @@ int OwnedPositions(const string sym = "")
       ulong ticket = PositionGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagicNumber)
+      if((ulong)PositionGetInteger(POSITION_MAGIC) != g_activeMagic)
          continue;
       if(StringLen(sym) > 0 && PositionGetString(POSITION_SYMBOL) != sym)
          continue;
@@ -305,490 +279,45 @@ int OwnedPositions(const string sym = "")
 //+------------------------------------------------------------------+
 //| Per-ticket management state for 1:1 partial / breakeven          |
 //+------------------------------------------------------------------+
-struct ManagedPosState
+bool InitSharedManagement()
   {
-   ulong  ticket;
-   double entryPrice;    // Original fill price, persisted so R is measurable after restart
-   double initialRisk;   // Original |entry - initialSL|
-   bool   partialDone;
-   bool   beDone;
-   bool   trailArmed;    // Latched once +1R is reached; never cleared on pullback
-   datetime lastTrailBar; // Last closed M5 bar already evaluated for trailing
-   double lastSlSent;    // Last SL actually accepted by the broker
-  };
-
-ManagedPosState g_posStates[];
-
-//+------------------------------------------------------------------+
-//| Durable per-position state                                       |
-//|                                                                  |
-//| In-memory state is lost on EA/terminal restart, which would      |
-//| re-trigger a partial close or mis-measure R multiples. State is  |
-//| mirrored into GlobalVariables keyed by account + magic +         |
-//| POSITION_IDENTIFIER so it survives a restart.                    |
-//+------------------------------------------------------------------+
-string GvPrefix(const ulong posId)
-  {
-   long login = AccountInfoInteger(ACCOUNT_LOGIN);
-   return StringFormat("SA100_%I64d_%I64u_%I64u_", login, InpMagicNumber, posId);
+   STM_Config cfg; TMDefaultConfig(cfg); cfg.base_magic=InpMagicNumber; cfg.initial_cash_risk=0;
+   cfg.adopt_existing=InpAdoptExisting; cfg.hard_tp_r=InpHardTpR; cfg.preserve_existing_tp=InpPreserveExistingTP;
+   cfg.be_buffer_points=InpBreakevenBufferPts; cfg.atr_tf=InpTrailTf; cfg.atr_period=InpAtrPeriod;
+   cfg.atr_mult=InpTrailAtrMult; cfg.fallback_points=InpTrailFallbackPts; cfg.min_delta_points=InpTrailMinDeltaPts;
+   cfg.min_delta_atr=InpTrailMinDeltaAtr; cfg.quote_age_seconds=InpMaxQuoteAgeSec;
+   cfg.retry_seconds=InpRetrySeconds; cfg.prune_seconds=InpPruneIntervalSec;
+   g_managementReady=g_management.Init(cfg); return g_managementReady;
   }
-
-void SavePosState(const ulong posId, const ManagedPosState &st)
-  {
-   string p = GvPrefix(posId);
-   GlobalVariableSet(p + "px",    st.entryPrice);
-   GlobalVariableSet(p + "entry", st.initialRisk > 0.0 ? st.initialRisk : 0.0);
-   GlobalVariableSet(p + "part",  st.partialDone ? 1.0 : 0.0);
-   GlobalVariableSet(p + "be",    st.beDone ? 1.0 : 0.0);
-   GlobalVariableSet(p + "armed", st.trailArmed ? 1.0 : 0.0);
-   GlobalVariableSet(p + "bar",   (double)(long)st.lastTrailBar);
-   GlobalVariableSet(p + "sl",    st.lastSlSent);
-  }
-
-//--- Returns true when persisted state was found and applied.
-bool LoadPosState(const ulong posId, const double fallbackEntry, const double fallbackRisk,
-                  const double currentSl, ManagedPosState &st)
-  {
-   string p = GvPrefix(posId);
-   if(!GlobalVariableCheck(p + "entry"))
-     {
-      st.entryPrice   = fallbackEntry;
-      st.initialRisk  = fallbackRisk;
-      st.partialDone  = false;
-      st.beDone       = false;
-      st.trailArmed   = false;
-      st.lastTrailBar = 0;
-      st.lastSlSent   = currentSl;
-      return false;
-     }
-
-   double px   = GlobalVariableGet(p + "px");
-   double risk = GlobalVariableGet(p + "entry");
-   st.entryPrice   = (px > 0.0) ? px : fallbackEntry;
-   st.initialRisk  = (risk > 0.0) ? risk : fallbackRisk;
-   st.partialDone  = (GlobalVariableGet(p + "part")  > 0.5);
-   st.beDone       = (GlobalVariableGet(p + "be")    > 0.5);
-   st.trailArmed   = (GlobalVariableGet(p + "armed") > 0.5);
-   st.lastTrailBar = (datetime)(long)GlobalVariableGet(p + "bar");
-   st.lastSlSent   = GlobalVariableGet(p + "sl");
-   return true;
-  }
-
-//--- Drop persisted state for tickets that are no longer open.
-void PruneClosedGvStates()
-  {
-   string prefix = StringFormat("SA100_%I64d_%I64u_", (long)AccountInfoInteger(ACCOUNT_LOGIN), InpMagicNumber);
-   for(int i = GlobalVariablesTotal() - 1; i >= 0; i--)
-     {
-      string name = GlobalVariableName(i);
-      if(StringFind(name, prefix) != 0)
-         continue;
-
-      string rest = StringSubstr(name, StringLen(prefix));
-      int sep = StringFind(rest, "_");
-      if(sep <= 0)
-         continue;
-
-      ulong posId = (ulong)StringToInteger(StringSubstr(rest, 0, sep));
-      bool stillOpen = false;
-      for(int p = PositionsTotal() - 1; p >= 0; p--)
-        {
-         ulong ticket = PositionGetTicket(p);
-         if(ticket == 0)
-            continue;
-         if((ulong)PositionGetInteger(POSITION_MAGIC) == InpMagicNumber &&
-            (ulong)PositionGetInteger(POSITION_IDENTIFIER) == posId)
-           {
-            stillOpen = true;
-            break;
-           }
-        }
-      if(!stillOpen)
-         GlobalVariableDel(name);
-     }
-  }
-
-//+------------------------------------------------------------------+
-//| Runner ATR multiplier, widened for metals and crypto             |
-//|                                                                  |
-//| The preset value acts as a floor per symbol class, so the trail  |
-//| distance stays at or above a sane minimum:                       |
-//|   major FX  1.25 x M5 ATR(14)                                    |
-//|   gold      1.50 x M5 ATR(14)                                    |
-//|   crypto    1.60 x M5 ATR(14)                                    |
-//+------------------------------------------------------------------+
-double RunnerAtrMultForSymbol(const string sym)
-  {
-   double base = MathMax(0.1, InpTrailAtrMult);
-   if(!InpAutoSymbolProfile)
-      return base;
-
-   switch(SymbolClass(sym))
-     {
-      case 1:  return MathMax(base, 1.50);   // gold
-      case 2:  return MathMax(base, 1.60);   // crypto
-      default: return MathMax(base, 1.25);   // FX
-     }
-  }
-
-//+------------------------------------------------------------------+
-//| Minimum SL improvement before a PositionModify is worth sending  |
-//|                                                                  |
-//| A one-way ratchet that only fires on a real improvement avoids   |
-//| 10025 NO_CHANGES journal spam and pointless server round-trips.  |
-//| The floor is the larger of the ATR fraction, the tick multiple   |
-//| and the per-symbol trail step already used by the presets.       |
-//+------------------------------------------------------------------+
-double MinTrailDelta(const string sym, const double atr)
-  {
-   double tick = SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_SIZE);
-   if(tick <= 0.0)
-      tick = SymbolInfoDouble(sym, SYMBOL_POINT);
-   if(tick <= 0.0)
-      tick = _Point;
-
-   double pt = SymbolInfoDouble(sym, SYMBOL_POINT);
-   if(pt <= 0.0)
-      pt = _Point;
-
-   double byAtr   = MathMax(0.0, InpTrailMinDeltaAtr) * MathMax(0.0, atr);
-   double byTicks = MathMax(0, InpTrailMinDeltaTicks) * tick;
-   double byStep  = EffTrailStepPoints(sym) * pt;
-   return MathMax(byAtr, MathMax(byTicks, byStep));
-  }
-
-int FindOrCreatePosState(const ulong ticket, const double entry, const double currentSl)
-  {
-   for(int i = 0; i < ArraySize(g_posStates); i++)
-     {
-      if(g_posStates[i].ticket == ticket)
-         return i;
-     }
-
-   int idx = ArraySize(g_posStates);
-   ArrayResize(g_posStates, idx + 1);
-   g_posStates[idx].ticket      = ticket;
-   g_posStates[idx].entryPrice  = entry;
-   g_posStates[idx].initialRisk = (currentSl > 0.0) ? MathAbs(entry - currentSl) : 0.0;
-   g_posStates[idx].partialDone = false;
-   g_posStates[idx].beDone      = false;
-   g_posStates[idx].trailArmed  = false;
-   g_posStates[idx].lastTrailBar = 0;
-   g_posStates[idx].lastSlSent  = currentSl;
-
-   //--- restore anything persisted from a previous session
-   ulong posId = (ulong)PositionGetInteger(POSITION_IDENTIFIER);
-   LoadPosState(posId, entry, g_posStates[idx].initialRisk, currentSl, g_posStates[idx]);
-   g_posStates[idx].ticket = ticket;
-   return idx;
-  }
-
-void PruneClosedPosStates()
-  {
-   int n = ArraySize(g_posStates);
-   for(int i = n - 1; i >= 0; i--)
-     {
-      if(!PositionSelectByTicket(g_posStates[i].ticket))
-        {
-         for(int j = i; j < n - 1; j++)
-            g_posStates[j] = g_posStates[j + 1];
-         n--;
-         ArrayResize(g_posStates, n);
-        }
-     }
-  }
-
-//+------------------------------------------------------------------+
-//| Per-symbol M5 ATR handle cache for runner trailing               |
-//+------------------------------------------------------------------+
-struct SymTrailHandle
-  {
-   string symbol;
-   int    atrHandle;
-  };
-
-SymTrailHandle g_trailHandles[];
-
-int GetRunnerAtrHandle(const string sym)
-  {
-   if(!InpEnableRunnerAtrTrail)
-      return INVALID_HANDLE;
-
-   for(int i = 0; i < ArraySize(g_trailHandles); i++)
-     {
-      if(g_trailHandles[i].symbol == sym)
-         return g_trailHandles[i].atrHandle;
-     }
-
-   int h = iATR(sym, PERIOD_M5, MathMax(1, InpTrailAtrPeriod));
-   int idx = ArraySize(g_trailHandles);
-   ArrayResize(g_trailHandles, idx + 1);
-   g_trailHandles[idx].symbol    = sym;
-   g_trailHandles[idx].atrHandle = h;
-   return h;
-  }
-
-void ReleaseRunnerAtrHandles()
-  {
-   for(int i = 0; i < ArraySize(g_trailHandles); i++)
-     {
-      if(g_trailHandles[i].atrHandle != INVALID_HANDLE)
-         IndicatorRelease(g_trailHandles[i].atrHandle);
-     }
-   ArrayResize(g_trailHandles, 0);
-  }
-
-//+------------------------------------------------------------------+
-//| 1:1 management: optional 50% partial, breakeven, then 100% trail |
-//|                                                                  |
-//| Three phases, all gated on the same +1R trigger:                 |
-//|   1. initial protection - the scanner SL is left untouched       |
-//|   2. arming gate       - at +1R: optional partial, SL to BE +    |
-//|                          buffer, trailArmed latched in GV state  |
-//|   3. runner phase      - closed-M5-bar ATR trail on the full     |
-//|                          remaining position                      |
-//| Applies strictly to positions carrying InpMagicNumber            |
-//+------------------------------------------------------------------+
 void ManageOpenPositions1R()
   {
-   if(!InpEnablePartial1R && !InpEnableBreakeven1R && !InpEnableRunnerAtrTrail)
-      return;
-
-   PruneClosedPosStates();
-
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   if(g_managementReady) g_management.ProcessScope(g_activeMagic,g_managementSource,InpManagementDryRun);
+  }
+void RememberManagementScope(ulong magic,string tag)
+  {
+   for(int i=0;i<ArraySize(g_managementMagics);i++)
+      if(g_managementMagics[i]==magic) { g_managementTags[i]=tag; return; }
+   int n=ArraySize(g_managementMagics); ArrayResize(g_managementMagics,n+1); ArrayResize(g_managementTags,n+1);
+   g_managementMagics[n]=magic; g_managementTags[n]=tag;
+  }
+void ServiceOwnedManagement()
+  {
+   string owner="SB_OWNER_"+(string)AccountInfoInteger(ACCOUNT_LOGIN)+"_"+(string)InpMagicNumber+"_";
+   ulong serviced[];
+   for(int i=PositionsTotal()-1;i>=0;i--)
      {
-      ulong ticket = PositionGetTicket(i);
-      if(ticket == 0 || !PositionSelectByTicket(ticket))
-         continue;
-
-      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagicNumber)
-         continue;
-
-      string sym     = PositionGetString(POSITION_SYMBOL);
-      long   posType = PositionGetInteger(POSITION_TYPE);
-      double entry   = PositionGetDouble(POSITION_PRICE_OPEN);
-      double sl      = PositionGetDouble(POSITION_SL);
-      double vol     = PositionGetDouble(POSITION_VOLUME);
-
-      int idx = FindOrCreatePosState(ticket, entry, sl);
-      if(g_posStates[idx].initialRisk <= 0.0)
-         continue;
-
-      double pt = SymbolInfoDouble(sym, SYMBOL_POINT);
-      if(pt <= 0.0)
-         pt = _Point;
-      int digits = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
-      if(digits <= 0)
-         digits = 5;
-
-      double bid = SymbolInfoDouble(sym, SYMBOL_BID);
-      double ask = SymbolInfoDouble(sym, SYMBOL_ASK);
-      if(bid <= 0.0 || ask <= 0.0)
-         continue;
-
-      bool   isBuy    = (posType == POSITION_TYPE_BUY);
-      double riskDist = g_posStates[idx].initialRisk;
-      double favMove  = isBuy ? (bid - entry) : (entry - ask);
-
-      //--- Phase 1: below +1R the initial scanner SL is left alone, so normal
-      //--- M5 noise cannot scratch a valid setup.
-      if(favMove + 1e-9 < riskDist)
-         continue;
-
-      g_trade.SetExpertMagicNumber(InpMagicNumber);
-      g_trade.SetDeviationInPoints(InpSlippagePoints);
-      g_trade.SetTypeFillingBySymbol(sym);
-
-      //--- Phase 2a: partial close, only when the volume can be split legally.
-      //--- InpUsePartialAt1R=false keeps 100% of the position riding, which is
-      //--- what already happens on 0.01-lot trades that cannot be split.
-      if(InpEnablePartial1R && InpUsePartialAt1R && !g_posStates[idx].partialDone)
-        {
-         double minLot = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
-         if(minLot <= 0.0)
-            minLot = 0.01;
-
-         double targetClose = vol * (InpPartialClosePct / 100.0);
-         double closeVol    = FloorToVolumeStep(sym, targetClose);
-         double remainVol   = vol - closeVol;
-
-         if(closeVol >= minLot && remainVol >= minLot)
-           {
-            if(g_trade.PositionClosePartial(ticket, closeVol, InpSlippagePoints))
-              {
-               g_posStates[idx].partialDone = true;
-               SavePosState((ulong)PositionGetInteger(POSITION_IDENTIFIER), g_posStates[idx]);
-               PrintFormat("PARTIAL_1R %s #%I64u closed %.2f lots (remain %.2f)",
-                           sym, ticket, closeVol, remainVol);
-              }
-            else
-              {
-               PrintFormat("PARTIAL_1R FAILED %s #%I64u ret=%d (%s)",
-                           sym, ticket, g_trade.ResultRetcode(), g_trade.ResultRetcodeDescription());
-              }
-           }
-         else
-           {
-            //--- min lot cannot be split (e.g. 0.01); skip cleanly, still allow breakeven
-            g_posStates[idx].partialDone = true;
-            SavePosState((ulong)PositionGetInteger(POSITION_IDENTIFIER), g_posStates[idx]);
-            PrintFormat("PARTIAL_1R_SKIP %s #%I64u vol=%.2f too small for %.0f%% split; BE only",
-                        sym, ticket, vol, InpPartialClosePct);
-           }
-        }
-
-      //--- Phase 2b: stop-loss to breakeven + symbol-adjusted buffer
-      if(InpEnableBreakeven1R && !g_posStates[idx].beDone)
-        {
-         if(!PositionSelectByTicket(ticket))
-            continue;
-
-         double curSl = PositionGetDouble(POSITION_SL);
-         double curTp = PositionGetDouble(POSITION_TP);
-         double beSl  = isBuy
-                                 ? NormalizeToTick(sym, entry + EffBreakevenBufferPts(sym) * pt)
-                                 : NormalizeToTick(sym, entry - EffBreakevenBufferPts(sym) * pt);
-
-         //--- respect the broker's minimum stop distance
-         int    stopsLevel = (int)SymbolInfoInteger(sym, SYMBOL_TRADE_STOPS_LEVEL);
-         double minDist    = stopsLevel * pt;
-         if(minDist > 0.0)
-           {
-            double curPrice = isBuy ? bid : ask;
-            if(isBuy && (curPrice - beSl) < minDist)
-               beSl = NormalizeToTick(sym, curPrice - minDist);
-            if(!isBuy && (beSl - curPrice) < minDist)
-               beSl = NormalizeToTick(sym, curPrice + minDist);
-           }
-
-         bool needModify = isBuy ? (curSl < beSl - pt * 0.5) : (curSl == 0.0 || curSl > beSl + pt * 0.5);
-         if(needModify)
-           {
-            if(g_trade.PositionModify(ticket, beSl, curTp))
-              {
-               g_posStates[idx].beDone = true;
-               g_posStates[idx].lastSlSent = beSl;
-               SavePosState((ulong)PositionGetInteger(POSITION_IDENTIFIER), g_posStates[idx]);
-               PrintFormat("BE_1R %s #%I64u SL moved to %s", sym, ticket, DoubleToString(beSl, digits));
-              }
-            else
-              {
-               PrintFormat("BE_1R FAILED %s #%I64u ret=%d (%s)",
-                           sym, ticket, g_trade.ResultRetcode(), g_trade.ResultRetcodeDescription());
-              }
-           }
-         else
-           {
-            g_posStates[idx].beDone = true;
-           }
-        }
-
-      //--- Phase 3: ATR trailing stop for the runner, only after 1:1 BE
-      if(InpEnableRunnerAtrTrail && (!InpEnableBreakeven1R || g_posStates[idx].beDone))
-        {
-         if(PositionSelectByTicket(ticket))
-           {
-            //--- Latch trailing once +1R is reached. Without the latch a fast
-            //--- spike that tags +1R and pulls back stops being trailed. The
-            //--- latch is set before the ATR read so a missing ATR buffer
-            //--- cannot leave the position permanently untrailed.
-            double reach1R = isBuy ? (bid - entry) : (entry - ask);
-            if(reach1R >= g_posStates[idx].initialRisk)
-               g_posStates[idx].trailArmed = true;
-
-            int atrH = GetRunnerAtrHandle(sym);
-            double atrBuf[];
-            ArraySetAsSeries(atrBuf, true);
-
-            if(atrH != INVALID_HANDLE && CopyBuffer(atrH, 0, 1, 1, atrBuf) > 0 && atrBuf[0] > 0.0)
-              {
-               double atr          = atrBuf[0];
-               double curSl        = PositionGetDouble(POSITION_SL);
-               double curTp        = PositionGetDouble(POSITION_TP);
-               long   stopsLvlPts  = SymbolInfoInteger(sym, SYMBOL_TRADE_STOPS_LEVEL);
-               long   freezeLvlPts = SymbolInfoInteger(sym, SYMBOL_TRADE_FREEZE_LEVEL);
-               double spreadNow    = MathMax(0.0, ask - bid);
-               //--- MT5 validates a SELL stop against ask and a BUY stop against
-               //--- bid, so the required clearance is stops + spread, not the max.
-               double minStopDist  = (double)stopsLvlPts * pt + spreadNow + pt;
-               double minDelta     = MinTrailDelta(sym, atr);
-               double trailDist    = atr * RunnerAtrMultForSymbol(sym);
-               double effDist      = MathMax(trailDist, minStopDist);
-
-               //--- Evaluate only on a newly closed M5 bar to avoid modify churn.
-               datetime closedBar = iTime(sym, PERIOD_M5, 1);
-               bool newBar = (closedBar > 0 && closedBar != g_posStates[idx].lastTrailBar);
-
-               if(g_posStates[idx].trailArmed && newBar)
-                 {
-                  g_posStates[idx].lastTrailBar = closedBar;
-                  double lastSent = g_posStates[idx].lastSlSent;
-                  bool   tighten  = false;
-                  double candidateSl = curSl;
-
-                  if(isBuy)
-                    {
-                     double rawTrail     = bid - effDist;
-                     double maxAllowedSl = bid - minStopDist;
-                     candidateSl = NormalizeToTick(sym, MathMin(rawTrail, maxAllowedSl));
-                     bool movesEnough = (lastSent <= 0.0) || ((candidateSl - lastSent) >= minDelta);
-                     if(candidateSl > curSl && movesEnough)
-                        tighten = true;
-                    }
-                  else
-                    {
-                     double rawTrail     = ask + effDist;
-                     double minAllowedSl = ask + minStopDist;
-                     candidateSl = NormalizeToTick(sym, MathMax(rawTrail, minAllowedSl));
-                     bool movesEnough = (lastSent <= 0.0) || ((lastSent - candidateSl) >= minDelta);
-                     if((curSl <= 0.0 || candidateSl < curSl) && movesEnough)
-                        tighten = true;
-                    }
-
-                  //--- Inside the freeze zone the server rejects the modify with
-                  //--- 10029 FROZEN; skip the tick instead of retrying into it.
-                  double freezeDist = (double)freezeLvlPts * pt;
-                  bool   frozen     = (freezeDist > 0.0)
-                                      && (isBuy ? (bid - candidateSl) : (candidateSl - ask)) < freezeDist;
-
-                  if(tighten && frozen)
-                    {
-                     PrintFormat("TRAIL_SKIP_FROZEN %s #%I64u cand=%s freeze=%.*f",
-                                 sym, ticket, DoubleToString(candidateSl, digits), digits, freezeDist);
-                    }
-                  else if(tighten)
-                    {
-                     //--- InpClearTpOnTrailArm=true turns the runner into an
-                     //--- uncapped position; false keeps the scanner TP intact.
-                     double newTp = (InpClearTpOnTrailArm ? 0.0 : curTp);
-                     if(g_trade.PositionModify(ticket, candidateSl, newTp))
-                       {
-                        g_posStates[idx].lastSlSent = candidateSl;
-                        PrintFormat("TRAIL_1R_%s %s #%I64u SL -> %s (ATR=%.5f mult=%.2f tp=%s)",
-                                    (isBuy ? "BUY" : "SELL"), sym, ticket,
-                                    DoubleToString(candidateSl, digits), atr,
-                                    RunnerAtrMultForSymbol(sym),
-                                    (newTp > 0.0 ? DoubleToString(newTp, digits) : "none"));
-                       }
-                     else
-                       {
-                        PrintFormat("TRAIL_1R FAILED %s #%I64u ret=%d (%s)",
-                                    sym, ticket, g_trade.ResultRetcode(), g_trade.ResultRetcodeDescription());
-                       }
-                    }
-                 }
-
-               SavePosState((ulong)PositionGetInteger(POSITION_IDENTIFIER), g_posStates[idx]);
-              }
-           }
-        }
+      if(PositionGetTicket(i)==0) continue;
+      ulong magic=(ulong)PositionGetInteger(POSITION_MAGIC);
+      if(magic<InpMagicNumber || magic-InpMagicNumber>29999 || !GlobalVariableCheck(owner+(string)magic)) continue;
+      bool seen=false; for(int j=0;j<ArraySize(serviced);j++) if(serviced[j]==magic) seen=true;
+      if(seen) continue;
+      int n=ArraySize(serviced); ArrayResize(serviced,n+1); serviced[n]=magic;
+      g_activeMagic=magic; g_managementSource="AUTO_"+(string)magic;
+      for(int j=0;j<ArraySize(g_managementMagics);j++) if(g_managementMagics[j]==magic) g_managementSource=g_managementTags[j];
+      ManageOpenPositions1R();
      }
   }
 
-//+------------------------------------------------------------------+
-//| Count pending orders owned by this EA (optionally one symbol)    |
-//+------------------------------------------------------------------+
 int OwnedPendingOrders(const string sym = "")
   {
    int count = 0;
@@ -797,7 +326,7 @@ int OwnedPendingOrders(const string sym = "")
       ulong ticket = OrderGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)OrderGetInteger(ORDER_MAGIC) != InpMagicNumber)
+      if((ulong)OrderGetInteger(ORDER_MAGIC) != g_activeMagic)
          continue;
       if(StringLen(sym) > 0 && OrderGetString(ORDER_SYMBOL) != sym)
          continue;
@@ -839,7 +368,7 @@ double EaRealizedPnlToday()
       ulong ticket = HistoryDealGetTicket(i);
       if(ticket == 0)
          continue;
-      if((ulong)HistoryDealGetInteger(ticket, DEAL_MAGIC) != InpMagicNumber)
+      if((ulong)HistoryDealGetInteger(ticket, DEAL_MAGIC) != g_activeMagic)
          continue;
       if(HistoryDealGetInteger(ticket, DEAL_ENTRY) != DEAL_ENTRY_OUT
          && HistoryDealGetInteger(ticket, DEAL_ENTRY) != DEAL_ENTRY_OUT_BY)
@@ -881,7 +410,7 @@ bool PassesAccountGuards(const string sym, const double entryPrice, const double
                          string &reason)
   {
    reason = "";
-   if(!InpAllowAutoTrading)
+   if(!InpAllowAutoTrading || (InpUseProducerRegistry && g_producerShadow))
      {
       reason = "DISARMED";
       return false;
@@ -969,48 +498,6 @@ bool PassesAccountGuards(const string sym, const double entryPrice, const double
   }
 
 //+------------------------------------------------------------------+
-//| Resolve POSITION_IDENTIFIER for a just-filled order.             |
-//| TradeMgmt_Core keys its GlobalVariables on POSITION_IDENTIFIER,  |
-//| which is stable across partial closes (ticket is not).           |
-//+------------------------------------------------------------------+
-ulong ResolvePositionIdFromOrder(const ulong order_ticket, const string sym)
-  {
-   if(order_ticket > 0 && PositionSelectByTicket(order_ticket))
-      return (ulong)PositionGetInteger(POSITION_IDENTIFIER);
-
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-     {
-      ulong pos_ticket = PositionGetTicket(i);
-      if(pos_ticket == 0)
-         continue;
-      if(PositionGetString(POSITION_SYMBOL) == sym &&
-         (ulong)PositionGetInteger(POSITION_MAGIC) == InpMagicNumber)
-         return (ulong)PositionGetInteger(POSITION_IDENTIFIER);
-     }
-   return 0;
-  }
-
-//+------------------------------------------------------------------+
-//| Seed the external ladder's R_DIST from the planned entry and the |
-//| initial SL. Must run before any ratchet, so R is never measured  |
-//| against an already-trailed stop.                                 |
-//+------------------------------------------------------------------+
-void SeedExternalLadderRisk(const string sym, const double plannedEntry,
-                            const double initialSl, const double lotVol)
-  {
-   if(!g_tm_ready)
-      return;
-
-   ulong pos_id = ResolvePositionIdFromOrder(g_trade.ResultOrder(), sym);
-   if(pos_id == 0)
-     {
-      PrintFormat("[TM] Seed skipped: no POSITION_IDENTIFIER for %s (order=%I64u)", sym, g_trade.ResultOrder());
-      return;
-     }
-   g_tm.SeedPositionRisk(pos_id, plannedEntry, initialSl, lotVol);
-  }
-
-//+------------------------------------------------------------------+
 //| Place one market order with SL/TP                                |
 //+------------------------------------------------------------------+
 bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn,
@@ -1018,6 +505,11 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
                          string &outcome)
   {
    outcome = "";
+   if(InpAllowAutoTrading && (!InpUseProducerRegistry || !g_producerShadow) &&
+      (InpManagementDryRun || !g_managementReady || !g_management.AcquireScope(g_activeMagic)))
+     { outcome="GUARD:MANAGEMENT_NOT_ARMED"; return false; }
+   if(InpUseProducerRegistry && AccountInfoInteger(ACCOUNT_MARGIN_MODE)!=ACCOUNT_MARGIN_MODE_RETAIL_HEDGING && PositionSelect(sym))
+     { outcome="GUARD:netting_symbol_owned"; return false; }
    if(dir != +1 && dir != -1)
      {
       outcome = "BAD_DIRECTION";
@@ -1087,6 +579,8 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
             tpPrice = 0.0;   // too close to be accepted; drop TP rather than fail the entry
         }
 
+   if(spreadNow / slDist * 100.0 > g_spreadLimit)
+     { outcome="GUARD:spread_to_sl"; return false; }
    string guardReason = "";
    if(!PassesAccountGuards(sym, entry, slPrice, guardReason))
      {
@@ -1110,7 +604,7 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
       if(tpNorm > 0.0 && ((dir > 0 && tpNorm <= entry) || (dir < 0 && tpNorm >= entry)))
          tpNorm = 0.0;
 
-   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_trade.SetExpertMagicNumber(g_activeMagic);
    g_trade.SetDeviationInPoints(InpSlippagePoints);
    g_trade.SetTypeFillingBySymbol(sym);
 
@@ -1146,7 +640,6 @@ bool TryPlaceSignalOrder(const string sym, const int dir, const double slPriceIn
    if(ok)
      {
       g_dailyTrades++;
-      SeedExternalLadderRisk(sym, entry, slPrice, lot);
       double riskMoney = LossPerLot(sym, ordType, entry, slPrice) * lot;
       double slipPts   = (dir > 0) ? (g_trade.ResultPrice() - ask) / point
                                    : (bid - g_trade.ResultPrice()) / point;
@@ -1177,7 +670,7 @@ bool IsPlausibleStamp(const datetime stamp)
       return false;
    if(InpWatermarkFutureTolSec <= 0)
       return true;
-   return (stamp <= TimeCurrent() + InpWatermarkFutureTolSec);
+   return (stamp <= (InpUseProducerRegistry?BusServerNow():TimeCurrent()) + InpWatermarkFutureTolSec);
   }
 
 //+------------------------------------------------------------------+
@@ -1281,6 +774,18 @@ int CollectCsvFiles(string &names[], const int maxFiles)
 //+------------------------------------------------------------------+
 //| Parse one CSV line into a SignalRow                              |
 //+------------------------------------------------------------------+
+int BusTfSeconds(string name)
+  {
+   StringReplace(name,"PERIOD_","");
+   ENUM_TIMEFRAMES frames[]={PERIOD_M1,PERIOD_M2,PERIOD_M3,PERIOD_M4,PERIOD_M5,PERIOD_M6,
+      PERIOD_M10,PERIOD_M12,PERIOD_M15,PERIOD_M20,PERIOD_M30,PERIOD_H1,PERIOD_H2,
+      PERIOD_H3,PERIOD_H4,PERIOD_H6,PERIOD_H8,PERIOD_H12,PERIOD_D1,PERIOD_W1,PERIOD_MN1};
+   for(int i=0;i<ArraySize(frames);i++)
+     { string label=EnumToString(frames[i]); StringReplace(label,"PERIOD_",""); if(name==label) return PeriodSeconds(frames[i]); }
+   return 0;
+  }
+bool BusSignalFresh(const SignalRow &row,const datetime now)
+  { return row.barCloseTime>0 && now>=row.barCloseTime && now<row.validUntil; }
 bool ParseRow(const string line, SignalRow &row)
   {
    if(StringLen(line) == 0)
@@ -1288,6 +793,29 @@ bool ParseRow(const string line, SignalRow &row)
 
    string parts[];
    int n = StringSplit(line, ',', parts);
+   ZeroMemory(row);
+   if(n == 15 && parts[0] == "2")
+     {
+      int tfSeconds=BusTfSeconds(parts[5]); if(tfSeconds<=0) return false;
+      if(!RegistryNumber(parts[10],false) || StringLen(parts[10])>3 ||
+         !RegistryNumber(parts[11],true) || !RegistryNumber(parts[12],true) || !RegistryNumber(parts[13],true)) return false;
+      row.signalId=parts[1]; row.serverTime=StringToTime(parts[2]);
+      row.barTime=StringToTime(parts[3]); row.symbol=parts[4];
+      row.strategy=parts[6]; row.sourceTag=parts[7]; row.direction=parts[8];
+      row.status=parts[9]; row.score=(int)StringToInteger(parts[10]);
+      row.entry=StringToDouble(parts[11]); row.sl=StringToDouble(parts[12]);
+      row.tp=StringToDouble(parts[13]); row.validUntil=StringToTime(parts[14]);
+      row.barCloseTime=row.barTime+tfSeconds;
+      row.validUntil=(datetime)MathMin((long)row.validUntil,(long)row.barCloseTime+90);
+      string key=row.symbol+"|"+row.strategy+"|"+IntegerToString((long)row.barTime)+"|"+row.direction;
+      bool buy=row.direction=="BUY",sell=row.direction=="SELL";
+      return row.signalId==key && row.barTime>0 && IsPlausibleStamp(row.serverTime) && row.serverTime>=row.barCloseTime &&
+             row.validUntil>row.barCloseTime && row.symbol!="" && row.strategy!="" && row.sourceTag!="" &&
+             row.score>=0 && row.score<=100 && MathIsValidNumber(row.entry) && MathIsValidNumber(row.sl) &&
+             MathIsValidNumber(row.tp) && row.entry>0 && row.sl>0 && row.tp>=0 &&
+             ((buy && row.sl<row.entry && (row.tp==0 || row.tp>row.entry)) ||
+              (sell && row.sl>row.entry && (row.tp==0 || row.tp<row.entry)));
+     }
    if(n < 15)
       return false;
    if(StringCompare(parts[0], "server_time", false) == 0)
@@ -1430,41 +958,6 @@ bool ListContains(const string csvList, const string token)
         }
      }
 
-   //+------------------------------------------------------------------+
-   //| Auto-scaled breakeven buffer.                                    |
-   //| A buffer in raw points is unfair across instruments: 5 pts is    |
-   //| 0.5 pip on 5-digit FX but only $0.05 on gold.                    |
-   //+------------------------------------------------------------------+
-   double EffBreakevenBufferPts(const string sym)
-     {
-      if(!InpAutoSymbolProfile)
-         return (double)InpBreakevenBufferPts;
-
-      switch(SymbolClass(sym))
-        {
-         case 1:  return MathMax(20.0, (double)InpBreakevenBufferPts);
-         case 2:  return MathMax(100.0, (double)InpBreakevenBufferPts);
-         default: return MathMax(8.0, (double)InpBreakevenBufferPts);
-        }
-     }
-
-   //+------------------------------------------------------------------+
-   //| Auto-scaled minimum trail step, so PositionModify is not spammed  |
-   //| on instruments whose point size is tiny relative to volatility.   |
-   //+------------------------------------------------------------------+
-   double EffTrailStepPoints(const string sym)
-     {
-      if(!InpAutoSymbolProfile)
-         return (double)MathMax(1, InpTrailStepPoints);
-
-      switch(SymbolClass(sym))
-        {
-         case 1:  return MathMax(20.0, (double)InpTrailStepPoints);
-         case 2:  return MathMax(100.0, (double)InpTrailStepPoints);
-         default: return MathMax(8.0, (double)InpTrailStepPoints);
-        }
-     }
-//+------------------------------------------------------------------+
 bool IsTerminalOutcome(const string outcome)
   {
    return (StringFind(outcome, "FILTER:")   == 0
@@ -1482,7 +975,7 @@ bool IsTerminalOutcome(const string outcome)
 //+------------------------------------------------------------------+
 void QueuePending(const SignalRow &row)
   {
-   if(InpMaxSignalRetries <= 0)
+   if(InpUseProducerRegistry || InpMaxSignalRetries <= 0)
       return;
    for(int i = 0; i < ArraySize(g_pending); i++)
       if(g_pending[i].row.serverTime == row.serverTime
@@ -1561,7 +1054,7 @@ void AppendFunnelCsv(const SignalRow &row, const string outcome)
 
    int dg = GetDigits(row.symbol);
    FileWrite(h,
-             TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS),
+             TimeToString(InpUseProducerRegistry?BusServerNow():TimeCurrent(), TIME_DATE | TIME_SECONDS),
              TimeToString(row.serverTime, TIME_DATE | TIME_SECONDS),
              row.sourceTag,
              row.symbol, row.strategy, row.direction,
@@ -1677,6 +1170,8 @@ void PollScannerCsv()
 //+------------------------------------------------------------------+
 int OnInit()
   {
+   if(InpUseProducerRegistry && (InpMagicNumber==0 || InpHeartbeatMaxAgeSec<1))
+      return INIT_PARAMETERS_INCORRECT;
    if(InpRiskPercent <= 0.0 || InpRiskPercent > 100.0)
       return INIT_PARAMETERS_INCORRECT;
    if(InpMaxMarginPct <= 0.0 || InpMaxMarginPct > 100.0)
@@ -1695,15 +1190,9 @@ int OnInit()
       return INIT_PARAMETERS_INCORRECT;
    if(InpWatermarkFutureTolSec < 0)
       return INIT_PARAMETERS_INCORRECT;
-   if(InpPartialClosePct <= 0.0 || InpPartialClosePct >= 100.0)
-      return INIT_PARAMETERS_INCORRECT;
-   if(InpBreakevenBufferPts < 0)
-      return INIT_PARAMETERS_INCORRECT;
-   if(InpTrailAtrPeriod < 1 || InpTrailAtrMult <= 0.0 || InpTrailStepPoints < 1)
-      return INIT_PARAMETERS_INCORRECT;
-   if(InpTrailMinDeltaAtr < 0.0 || InpTrailMinDeltaTicks < 0)
-      return INIT_PARAMETERS_INCORRECT;
-
+   g_activeMagic=InpMagicNumber;
+   g_activeRisk=InpRiskPercent;
+   EventSetTimer(1); // Management cadence is independent of slower monotonic CSV polling.
    g_lastDayStart   = 0;
    g_dayStartEquity = AccountInfoDouble(ACCOUNT_EQUITY);
    g_dailyTrades    = 0;
@@ -1713,57 +1202,20 @@ int OnInit()
 
    //--- Drop persisted per-position state for tickets that are no longer open,
    //--- so a restart cannot re-trigger a partial close or mis-measure R.
-   PruneClosedGvStates();
+   if(!InitSharedManagement()) return INIT_PARAMETERS_INCORRECT;
 
-   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_trade.SetExpertMagicNumber(g_activeMagic);
    g_trade.SetDeviationInPoints(InpSlippagePoints);
    g_trade.SetMarginMode();
 
-   //--- External ladder module: opt-in, default OFF so the internal
-   //--- 50%@1:1 + BE + 1.25xATR path stays the control.
-   g_tm_ready = false;
-   ArrayResize(g_tm_basket, 0);
-   if(InpUseExternalLadder)
-     {
-      STM_Config tm_cfg;
-      ZeroMemory(tm_cfg);
-      tm_cfg.magic              = InpMagicNumber;
-      tm_cfg.profile            = InpExternalProfile;
-      tm_cfg.atr_tf             = InpExtAtrTf;
-      tm_cfg.atr_period         = InpExtAtrPeriod;
-      tm_cfg.be_buffer_points   = InpExtBeBufferPts;
-      tm_cfg.min_delta_atr_frac = InpExtMinDeltaFrac;
-      tm_cfg.trail_on_new_bar   = InpExtTrailNewBarOnly;
-      tm_cfg.clear_tp_on_ladder = InpClearTpOnTrailArm;
-      tm_cfg.enable_atr_trail   = InpExtEnableAtrTrail;
-      tm_cfg.allow_manual_zero  = false;
-
-      g_tm_ready = g_tm.Init(g_trade, tm_cfg, _Symbol);
-      if(!g_tm_ready)
-         PrintFormat("[TM] Init failed for magic=%I64u - falling back to internal 1:1 manager.", InpMagicNumber);
-      else
-        {
-         ArrayResize(g_tm_basket, 1);
-         g_tm_basket[0] = _Symbol;
-         PrintFormat("[TM] External ladder ACTIVE | profile=%s atr=%s(%d) clearTp=%s trailNewBarOnly=%s atrTrail=%s",
-                     EnumToString(InpExternalProfile), EnumToString(InpExtAtrTf), InpExtAtrPeriod,
-                     (InpClearTpOnTrailArm ? "YES" : "NO"), (InpExtTrailNewBarOnly ? "YES" : "NO"),
-                     (InpExtEnableAtrTrail ? "YES" : "NO"));
-        }
-     }
-
    PrintFormat("Scalp_AutoEntry ready | magic=%I64u armed=%s risk=%.2f%% watermark=%s",
-               InpMagicNumber, (InpAllowAutoTrading ? "YES" : "NO"), InpRiskPercent,
+               g_activeMagic, (InpAllowAutoTrading ? "YES" : "NO"), g_activeRisk,
                (g_csvWatermark > 0 ? TimeToString(g_csvWatermark, TIME_DATE | TIME_SECONDS) : "none"));
 
-   PrintFormat("EXIT MODE | partial=%s(%.0f%%) be=%s trail=%s clearTpOnArm=%s minDelta=%.2fATR/%dticks",
-               (InpEnablePartial1R && InpUsePartialAt1R ? "ON" : "OFF"), InpPartialClosePct,
-               (InpEnableBreakeven1R ? "ON" : "OFF"),
-               (InpEnableRunnerAtrTrail ? "ON" : "OFF"),
-               (InpClearTpOnTrailArm ? "YES" : "NO"),
-               InpTrailMinDeltaAtr, InpTrailMinDeltaTicks);
+   PrintFormat("TM100 | virtual TP1=1R; BE=%.1f points; 100%% volume; ATR=%.2f; hard TP=%.2fR; management preview=%s",
+               InpBreakevenBufferPts,InpTrailAtrMult,InpHardTpR,InpManagementDryRun?"YES":"NO");
 
-   if(!InpAllowAutoTrading)
+   if(!InpAllowAutoTrading || (InpUseProducerRegistry && g_producerShadow))
       Print("SAFETY: InpAllowAutoTrading=false - signals will be evaluated but no orders sent.");
 
    if(InpFunnelTestOnInit)
@@ -1794,66 +1246,10 @@ int OnInit()
 //+------------------------------------------------------------------+
 void OnDeinit(const int reason)
   {
+   EventKillTimer();
    SaveWatermark(g_csvWatermark);
-   ReleaseRunnerAtrHandles();
+   g_management.Shutdown(); g_managementReady=false;
    ArrayResize(g_pending, 0);
-
-   if(g_tm_ready)
-     {
-      g_tm.Deinit();
-      g_tm_ready = false;
-     }
-   ArrayResize(g_tm_basket, 0);
-  }
-
-//+------------------------------------------------------------------+
-//| Trade transaction: clean up ladder GlobalVariables as soon as a  |
-//| position closes, without waiting on the tick throttle.           |
-//+------------------------------------------------------------------+
-void OnTradeTransaction(const MqlTradeTransaction &trans,
-                        const MqlTradeRequest &request,
-                        const MqlTradeResult &result)
-  {
-   if(!g_tm_ready)
-      return;
-   if(trans.type == TRADE_TRANSACTION_DEAL_ADD)
-      g_tm.CleanupClosedPositions(_Symbol, 0);
-  }
-
-//+------------------------------------------------------------------+
-//| Strategy Tester scoring hook for the management A/B.             |
-//|                                                                  |
-//| Returns a Recovery-Factor-anchored fitness score and emits one   |
-//| structured line so an offline parser can attribute the run to a  |
-//| specific management arm. Only meaningful under the Strategy      |
-//| Tester; live terminals never call it.                            |
-//+------------------------------------------------------------------+
-double OnTester()
-  {
-   const double net_profit = TesterStatistics(STAT_PROFIT);
-   const double max_dd     = TesterStatistics(STAT_EQUITY_DD);
-   const double trades     = TesterStatistics(STAT_TRADES);
-   const double pf         = TesterStatistics(STAT_PROFIT_FACTOR);
-
-   //--- Too few trades or no drawdown means the score is not comparable.
-   if(trades < 5.0 || max_dd <= 0.0)
-      return -1.0e9;
-
-   const double recovery_factor = net_profit / max_dd;
-   const double pf_clamped      = MathMin(pf, 5.0);
-
-   //--- Recovery Factor weighted by profit factor; net losses score on RF alone.
-   double score = (net_profit >= 0.0)
-                  ? (recovery_factor * (0.70 + 0.30 * (pf_clamped / 2.0)))
-                  : recovery_factor;
-
-   PrintFormat("[AB_TESTER] arm=%s ladder=%d atr_trail=%d net=%.2f max_dd=%.2f pf=%.2f trades=%.0f score=%.4f",
-               InpUseExternalLadder ? (InpExtEnableAtrTrail ? "VAR_B_TRAIL" : "VAR_A_NO_TRAIL") : "BASELINE",
-               InpUseExternalLadder ? 1 : 0,
-               InpExtEnableAtrTrail ? 1 : 0,
-               net_profit, max_dd, pf, trades, score);
-
-   return score;
   }
 
 //+------------------------------------------------------------------+
@@ -1861,19 +1257,173 @@ double OnTester()
 //+------------------------------------------------------------------+
 void OnTick()
   {
-   //--- Single-owner rule: exactly one state machine may mutate SL or
-   //--- volume on this EA's tickets.
-   if(InpUseExternalLadder && g_tm_ready)
-     {
-      g_tm.ManageBasket(g_tm_basket);
-      g_tm.CleanupClosedPositions(_Symbol, 15);
-     }
-   else
-     {
-      //--- manage 1:1 partial / breakeven on every tick, before any bar gate
-      ManageOpenPositions1R();
-     }
-
+   if(InpUseProducerRegistry) { PollProducerRegistry(); ServiceOwnedManagement(); return; }
+   g_activeMagic=InpMagicNumber; g_activeRisk=InpRiskPercent;
+   ManageOpenPositions1R();
    PollScannerCsv();
   }
 //+------------------------------------------------------------------+
+
+void OnTimer() { OnTick(); }
+
+// Exclusive ledger claim before evaluation: fail closed, at-most-once even after crash.
+bool ClaimBusSignal(const SignalRow &row)
+  {
+   int h=FileOpen("SignalBus_Seen_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+".txt",
+                  FILE_READ|FILE_WRITE|FILE_TXT|FILE_ANSI|(InpCsvCommonFolder?FILE_COMMON:0));
+   if(h==INVALID_HANDLE) return false;
+   while(!FileIsEnding(h))
+      if(FileReadString(h)==row.signalId) { FileClose(h); return false; }
+   ResetLastError();
+   FileSeek(h,0,SEEK_END);
+   string record=row.signalId+"\r\n";
+   uint written=FileWriteString(h,record);
+   FileFlush(h); int err=GetLastError(); FileClose(h);
+   if(written!=(uint)StringLen(record) || err!=0)
+     { Print("SIGNAL_LEDGER_WRITE_FAILED: entries blocked for ",row.signalId); return false; }
+   return true;
+  }
+
+bool BusGateAllows(const string symbol,const datetime now)
+  {
+   string key="Gate_"+symbol;
+   double first=0,last=0,flag=0;
+   // GlobalVariableTime tracks access, including our own reads; never use it for freshness.
+   if(!GlobalVariableGet(key+"_updated",first) || !GlobalVariableGet(key,flag) ||
+      !GlobalVariableGet(key+"_updated",last)) return false;
+   return flag==1 && first==last && MathIsValidNumber(last) && last>0 && last<=now+5 && now-last<=60;
+  }
+
+bool RegistryNumber(const string value,const bool decimal)
+  {
+   int digits=0,dots=0;
+   for(int i=0;i<StringLen(value);i++)
+     {
+      ushort c=StringGetCharacter(value,i);
+      if(c>='0' && c<='9') digits++;
+      else if(c=='.' && decimal) dots++;
+      else return false;
+     }
+   return digits>0 && dots<=1;
+  }
+bool ValidateProducerRegistry(const int handle)
+  {
+   string header=FileReadString(handle);
+   if(header!="enabled,source_tag,file_pattern,symbols,allowed_strategies,min_score,producer_version,allowed_status,magic_offset,risk_pct_override,max_spread_sl_pct,shadow") return false;
+   string tags[]; long offsets[];
+   while(!FileIsEnding(handle))
+     {
+      string line=FileReadString(handle),v[];
+      if(line=="") continue;
+      if(StringSplit(line,',',v)!=12) return false;
+      if((v[0]!="0" && v[0]!="1") || (v[11]!="0" && v[11]!="1") || v[1]=="" ||
+         v[3]=="" || v[4]=="" || v[7]=="" || !RegistryNumber(v[5],false) ||
+         !RegistryNumber(v[8],false) || !RegistryNumber(v[9],true) || !RegistryNumber(v[10],true)) return false;
+      for(int i=0;i<StringLen(v[1]);i++)
+        {
+         ushort c=StringGetCharacter(v[1],i);
+         if(!((c>='A' && c<='Z') || (c>='a' && c<='z') || (c>='0' && c<='9') || c=='_' || c=='-')) return false;
+        }
+      if(v[2]!="Signals_"+v[1]+"_*.csv") return false;
+      long offset=StringToInteger(v[8]); double risk=StringToDouble(v[9]),spread=StringToDouble(v[10]);
+      if(StringLen(v[5])>3 || StringToInteger(v[5])>100 || StringLen(v[8])>9 || offset>29999 ||
+         (double)InpMagicNumber+(double)offset>9007199254740991.0 ||
+         !MathIsValidNumber(risk) || risk<=0 || risk>100 || !MathIsValidNumber(spread) || spread<=0 || spread>15) return false;
+      int count=ArraySize(tags);
+      for(int i=0;i<count;i++) if(tags[i]==v[1] || offsets[i]==offset) return false;
+      ArrayResize(tags,count+1); ArrayResize(offsets,count+1); tags[count]=v[1]; offsets[count]=offset;
+     }
+   return FileSeek(handle,0,SEEK_SET);
+  }
+
+void PollProducerRegistry()
+  {
+   static ulong last=0;
+   static ulong healthLog=0;
+   datetime now=TimeLocal();
+   ulong monotonic=GetTickCount64();
+   if(last!=0 && monotonic-last<(ulong)MathMax(1,InpCsvPollSec)*1000) return;
+   last=monotonic;
+   bool healthDue=(healthLog==0 || monotonic-healthLog>=60000);
+   int common=(InpCsvCommonFolder?FILE_COMMON:0);
+   string ownerPrefix="SB_OWNER_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+IntegerToString((long)InpMagicNumber)+"_";
+   for(int n=GlobalVariablesTotal()-1;n>=0;n--)
+     {
+      string gv=GlobalVariableName(n);
+      if(StringFind(gv,ownerPrefix)!=0) continue;
+      g_activeMagic=(ulong)GlobalVariableGet(gv);
+      g_managementSource="AUTO_"+(string)g_activeMagic;
+      ManageOpenPositions1R();
+     }
+   int c=FileOpen(InpProducerRegistry,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|common);
+   if(c==INVALID_HANDLE) { Print("REGISTRY_UNAVAILABLE: entries blocked"); return; }
+   // Validate the entire locked file before evaluating its first enabled row.
+   if(!ValidateProducerRegistry(c)) { FileClose(c); Print("REGISTRY_INVALID: all new entries blocked"); return; }
+   string tags[]; ulong magics[];
+   while(!FileIsEnding(c))
+     {
+      string line=FileReadString(c), v[];
+      if(StringSplit(line,',',v)!=12 || v[0]=="enabled") continue;
+      long offset=StringToInteger(v[8]);
+      double risk=StringToDouble(v[9]), spread=StringToDouble(v[10]);
+      if(offset<0 || risk<=0 || risk>100 || spread<=0 || spread>15) continue;
+      g_activeMagic=InpMagicNumber+(ulong)offset; g_activeRisk=risk;
+      g_spreadLimit=spread; g_producerShadow=(v[11]!="0"); g_managementSource=v[1];
+      RememberManagementScope(g_activeMagic,v[1]);
+      bool duplicate=false;
+      for(int k=0;k<ArraySize(tags);k++)
+         if(tags[k]==v[1] || magics[k]==g_activeMagic) duplicate=true;
+      if(duplicate) { Print("REGISTRY_DUPLICATE: ",v[1]); continue; }
+      int k=ArraySize(tags); ArrayResize(tags,k+1); ArrayResize(magics,k+1);
+      tags[k]=v[1]; magics[k]=g_activeMagic;
+      // Disabled rows still retain management of existing positions.
+      GlobalVariableSet(ownerPrefix+IntegerToString((long)g_activeMagic),(double)g_activeMagic);
+      ManageOpenPositions1R();
+      if(v[0]!="1") continue;
+      if(healthDue)
+        {
+         int hb=FileOpen("Heartbeat_"+v[1]+".csv",FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE|common);
+         datetime stamp=0;
+         if(hb!=INVALID_HANDLE) { stamp=(datetime)StringToInteger(FileReadString(hb)); FileClose(hb); }
+         SignalRow health; ZeroMemory(health); health.sourceTag=v[1]; health.serverTime=BusServerNow();
+         string heartbeat=(stamp>now+5)?"HEARTBEAT:CLOCK_SKEW":
+                           (stamp<=0 || now-stamp>InpHeartbeatMaxAgeSec)?"HEARTBEAT:STALLED_OR_MISSING":"HEARTBEAT:ALIVE_NO_SIGNAL";
+         AppendFunnelCsv(health,heartbeat);
+         PrintFormat("BUS_TIME_HEALTH source=%s server=%s local=%s last_tick_age_sec=%d heartbeat_age_sec=%d",
+                     v[1],TimeToString(BusServerNow(),TIME_DATE|TIME_SECONDS),
+                     TimeToString(now,TIME_DATE|TIME_SECONDS),(int)(BusServerNow()-TimeCurrent()),(int)(now-stamp));
+        }
+      string name; long search=FileFindFirst(v[2],name,common);
+      if(search==INVALID_HANDLE) continue;
+      do
+        {
+         int h=FileOpen(name,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE|common);
+         if(h==INVALID_HANDLE) continue;
+         while(!FileIsEnding(h))
+           {
+            SignalRow row;
+            if(!ParseRow(FileReadString(h),row) || row.signalId=="" || row.sourceTag!=v[1]) continue;
+            // Reject outside the replay horizon BEFORE claiming: archived/compacted IDs cannot re-fire.
+            datetime serverNow=BusServerNow();
+            if(row.barTime<serverNow-BUS_REPLAY_DAYS*86400 || row.barTime>serverNow+InpWatermarkFutureTolSec) continue;
+            if(!ClaimBusSignal(row)) continue;
+            string outcome="";
+            if(!ListContains(v[3],row.symbol)) outcome="FILTER:symbol";
+            else if(!ListContains(v[4],row.strategy)) outcome="FILTER:strategy";
+            else if(!ListContains(v[7],row.status) || !ListContains(InpAllowedStatus,row.status)) outcome="FILTER:status";
+            else if(row.score<MathMax(InpMinScore,(int)StringToInteger(v[5]))) outcome="FILTER:score";
+            else if(!BusSignalFresh(row,serverNow)) outcome=serverNow<row.barCloseTime?"NOT_CLOSED":"EXPIRED";
+            else if(InpUseExternalGate && !BusGateAllows(row.symbol,now)) outcome="GATE:VETO";
+            else TryPlaceSignalOrder(row.symbol,row.direction=="BUY"?1:-1,row.sl,row.tp,row.strategy,outcome);
+            AppendFunnelCsv(row,outcome+" id="+row.signalId+" remaining_sec="+IntegerToString((long)(row.validUntil-serverNow))+
+                           " event_age_sec="+IntegerToString((long)(serverNow-row.serverTime)));
+           }
+         FileClose(h);
+        }
+      while(FileFindNext(search,name));
+      FileFindClose(search);
+     }
+   FileClose(c);
+   if(healthDue) healthLog=monotonic;
+   // Rate limit health logging across all rows, using a separate minute latch.
+  }

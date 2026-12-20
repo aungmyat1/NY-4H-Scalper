@@ -1,4 +1,12 @@
-# Scanner v1.25 correction and rollout
+# Unified collector update ? scanner v1.26
+
+Every published setup now sends a complete human-readable journal record (symbol, strategy, direction, score, status, entry, SL, TP, expiry), with optional popup/push paths. Notification errors do not affect CSV publication or lock ownership. No score/status filter inputs or trading code were added. Validity is at most 90 seconds after bar close.
+
+The companion AutoEntry shadow SET now also has InpManagementDryRun=true; manual/auto exits share TM100. See [the unified specification](../../ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md).
+
+The setup notes below still describe this collector. No terminal attachment or live mobile delivery test was performed.
+
+# Scanner v1.26 correction and rollout
 
 The canonical source is ../Scalp_MultiSymbol_Scanner.mq5. The shared reclaim kernel must remain beside it when compiling. Workspace packaged/current-running copies are synchronized from this source and binary. Installed terminal files were inspected but not changed; their old SHA256 starts D35362DD. The saved comparison at ../../review/scanner-installed-vs-bus.diff shows the installed strategy formulas matched the pre-fix workspace source: its differences were the previously introduced bus/writer changes. Replacing the workspace source with that installed file would have removed the v2 contract.
 

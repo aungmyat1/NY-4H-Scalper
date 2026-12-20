@@ -196,3 +196,54 @@ public static int Run() {
 Add-Type -TypeDefinition ('public static class BusGateReader {'+$gate+$gatetests+'}')
 $gateCount=[BusGateReader]::Run()
 Write-Output "PASS: $gateCount explicit gate timestamp cases (actual consumer gate code)."
+
+$corePath=Join-Path $root 'ea/TradeMgmt_Core.mqh'
+if(Test-Path -LiteralPath $corePath){
+ $core=Get-Content -Raw -LiteralPath $corePath
+ $body=[regex]::Match($core,'(?s)// TM_KERNEL_BEGIN.*?\r?\n(.*?)// TM_KERNEL_END').Groups[1].Value
+ if(!$body){throw 'Missing shared production decision kernel'}
+ $body=$body -replace '(double|bool) (TM\w+)\(','public static $1 $2('
+ $body=$body -replace 'MathCeil\(','System.Math.Ceiling('
+ $body=$body -replace 'MathFloor\(','System.Math.Floor('
+ $body=$body -replace 'MathMax\(','System.Math.Max('
+ $body=$body -replace 'MathMin\(','System.Math.Min('
+ $tests=@'
+static void Check(bool ok,string message) { if(!ok) throw new System.Exception(message); }
+public static int Run() {
+ Check(TMOneR(1,100,90)==10,"buy original R");
+ Check(TMOneR(-1,100,110)==10,"sell original R");
+ Check(TMOneR(1,100,101)==0,"never reconstruct R from a profit stop");
+ Check(TMOneR(0,100,90)==0,"invalid side");
+ Check(!TMArmed(1,100,109.99,10),"pre-1R buy");
+ Check(TMArmed(1,100,110,10),"at-1R buy");
+ Check(TMArmed(-1,100,90,10),"at-1R sell");
+ Check(!TMArmed(-1,100,90.01,10),"pre-1R sell");
+ Check(System.Math.Abs(TMCandidate(1,100,110,1,15,0.5,0.1)-101)<0.000001,"BE buffer, not 1R profit lock");
+ Check(System.Math.Abs(TMCandidate(-1,100,90,1,15,0.5,0.1)-99)<0.000001,"sell BE buffer");
+ Check(TMCandidate(1,100,100.5,1,15,0.5,0.1)==0,"do not clip BE below entry for clearance");
+ Check(TMCandidate(-1,100,99.5,1,15,0.5,0.1)==0,"sell clearance symmetry");
+ Check(System.Math.Abs(TMCandidate(1,100,130,1,10,0.5,0.1)-120)<0.000001,"full-volume buy trail price");
+ Check(System.Math.Abs(TMCandidate(-1,100,70,1,10,0.5,0.1)-80)<0.000001,"full-volume sell trail price");
+ Check(TMTightens(1,101,102,0.1),"buy improvement");
+ Check(!TMTightens(1,102,101,0.1),"never loosen buy");
+ Check(TMTightens(-1,99,98,0.1),"sell improvement");
+ Check(!TMTightens(-1,98,99,0.1),"never loosen sell");
+ Check(!TMTightens(1,101,101.05,0.1),"minimum step");
+ Check(TMStopSafe(1,101,110,111,0.5),"broker-safe buy SL");
+ Check(!TMStopSafe(1,109.5,110,111,0.5),"strict broker clearance");
+ Check(!TMStopSafe(-1,111.5,110,111,0.5),"strict sell clearance");
+ Check(System.Math.Abs(TMRound(1,100.12,0.25,true)-100)<0.000001,"trail tick rounding");
+ Check(System.Math.Abs(TMRound(-1,100.12,0.25,true)-100.25)<0.000001,"sell trail tick rounding");
+ return 24;
+}
+'@
+ Add-Type -TypeDefinition ('public static class SharedTradePolicy {'+$body+$tests+'}')
+ $sharedCount=[SharedTradePolicy]::Run()
+ Write-Output "PASS: $sharedCount shared TM100 production policy cases."
+ if($core -match 'PositionClosePartial|\.Buy\(|\.Sell\(|OrderSend'){throw 'Shared manager contains an entry or partial-close API'}
+ foreach($path in @('ea/Scalp_AutoEntry_100USD/Scalp_AutoEntry_100USD_EA.mq5','manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2/ManualSLTP_1R_PlusCost_Trail_v2.mq5')){
+  $wrapper=Get-Content -Raw -LiteralPath (Join-Path $root $path)
+  if($wrapper -match 'PositionModify\(|PositionClosePartial\('){throw "Wrapper duplicates management execution: $path"}
+  if($wrapper -notmatch '\.ProcessScope\('){throw "Wrapper does not delegate to the shared core: $path"}
+ }
+}

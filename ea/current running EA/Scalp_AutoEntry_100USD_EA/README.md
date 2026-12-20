@@ -1,3 +1,13 @@
+# Current workspace AutoEntry ? unified v2.00
+
+This workspace source/binary is now aligned to the canonical bus consumer and [single TM100 core](../../TradeMgmt_Core.mqh). TradeMgmt_Core.mqh beside this EA is only an include forwarder. The prior optional ladder source/header are retained as .mq5.txt/.mqh.txt reference archives and are not compiled. The original manifest.csv records the old collection, not the hashes of this new build.
+
+Every current SET file has InpAllowAutoTrading=false, InpManagementDryRun=true and InpUseProducerRegistry=true. Enabling entries requires both explicit entry arming and management readiness, plus shadow=0 for the producer. [Unified specification](../../Scalp_AutoEntry_100USD/SIGNAL_BUS.md).
+
+This update affects workspace files only; it does not replace any attached terminal EA. The notes below describe the earlier collected snapshot.
+
+## Historical collection reference
+
 # Current backtest EA
 
 Signal Bus v2 rollout uses the [canonical bus EA and instructions](../../Scalp_AutoEntry_100USD/SIGNAL_BUS.md).

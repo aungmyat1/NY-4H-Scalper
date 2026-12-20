@@ -1,104 +1,96 @@
-# Signal bus v2 rollout
+# Unified MT5 signal bus, AutoEntry and manual management
+
+Current workspace revisions: scanner **1.26**, H4 v1.00 signal adapter **1.01**, AutoEntry **2.00**, manual wrapper **3.00**, canonical **TM100** management core. Nothing in this migration has been deployed to a live terminal or attached to live charts.
 
 ```mermaid
 flowchart LR
-  P[Scanner GOLD / BTC H4 signal-only adapter] --> B[Per-producer CSV v2 bus]
-  B --> R[Hot-reloaded producer registry]
-  R --> D[Durable deterministic dedup claim]
-  D --> G[Optional read-only gate]
-  G --> K[Producer risk / magic / spread guards]
-  K --> E[Execution or shadow rejection]
-  E --> F[Scalp_AutoEntry_Funnel.csv]
+ P[Signal-only scanner / adapters] --> A[Human journal / optional popup / push]
+ P --> B[Per-producer Signal Bus v2 CSV]
+ B --> C[Hot registry / durable dedup / gate / risk]
+ C --> E[Explicitly armed AutoEntry orders]
+ E --> T[Canonical TradeMgmt_Core.mqh]
+ M[Manual magic-0 positions] --> W[Manual wrapper: demo USD hedging]
+ W --> T
+ T --> I[Freeze original R / protective SL / separate hard TP]
+ I --> V[Virtual TP1 at +1R]
+ V --> S[BE plus buffer / 100% volume]
+ S --> R[Closed-bar ATR trailing / retain hard TP]
+ T --> F[Scalp_AutoEntry_Funnel.csv actions]
+ C --> F
 ```
 
-Canonical contract (comma delimiter, UTF-8 compatible ASCII fields; no embedded commas, quotes or newlines):
+## The three objectives
+
+**Collector and alerts.** [Scalp_MultiSymbol_Scanner](../../indicators/Scalp_MultiSymbol_Scanner.mq5) and [H4RangeReclaim_v1_00_SignalBus](../families_v1/H4RangeReclaim_v1_00_SignalBus.mq5) have no entry or position-management code. Every published setup logs symbol, strategy, direction, score, status, entry, SL, TP and expiry. Popup and push inputs are optional. Notification failure is logged after publication and cannot undo the CSV, release the writer lock or cause the setup to be retried. Log delivery is available without enabling popup/push; actual mobile delivery still requires MT5 configuration. H4 preview mode logs the same fields without writing a signal row.
+
+**AutoEntry.** [Scalp_AutoEntry_100USD_EA](Scalp_AutoEntry_100USD_EA.mq5) owns signal admission and market-entry execution. Status/score filters exist only in this consumer. It delegates all position management to the shared core. New entries require `InpAllowAutoTrading=true`, registry `shadow=0`, and `InpManagementDryRun=false` with an available manager scope. Default presets keep entries and management in preview. Management preview is a separate switch: entries can stay disarmed while an explicitly enabled manager continues protecting already-owned positions.
+
+**Manual manager.** [ManualSLTP wrapper](../../manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2/ManualSLTP_1R_PlusCost_Trail_v2.mq5) never places entries and manages only magic 0 on the authorized USD demo hedging account. It delegates to exactly the same core class and decision functions as AutoEntry. Default `InpDryRun=true`, `InpEnableManagement=false`, and `InpAdoptExisting=false` keep it in preview. The `ManualSLTP_v202_HardTP` workspace folder is now a compatibility deployment alias of this v3.00 wrapper, not a second execution engine.
+
+## One canonical management implementation
+
+The active implementation is [ea/TradeMgmt_Core.mqh](../TradeMgmt_Core.mqh). Its `CTradeMgmtCore::ProcessScope()` owns initial-plan construction, cash-to-price conversion, durable state, TP1 arming, BE, trailing, broker checks, retries and the single production `PositionModify` call. Neither target EA wrapper has a `PositionModify` or partial-close call. The old header beside the collected AutoEntry EA is only an include forwarder to this core. Prior v2.03 and ladder implementations are retained as `.mq5.txt` / `.mqh.txt` reference archives, not active compiled paths. Original family trading EAs and frozen historical backtests remain unchanged.
+
+For direction `s` (+1 BUY / -1 SELL), freeze `R = s * (actual_entry - original_SL) > 0` before modifying the broker position. A new manual position with no SL gets a tick-aligned stop from its configured cash budget through `OrderCalcProfit`; no risk is widened merely to satisfy broker clearance. AutoEntry normally supplies an SL, so its core configuration requires that supplied stop instead of guessing a replacement. Both branches then run through the same frozen-plan and modification pipeline.
+
+- TP1 is a **virtual** level `actual_entry + s*R`. It is not a hard broker TP and does not close any volume.
+- At +1R on the executable quote (BUY bid / SELL ask), persist the armed latch. Attempt `SL = entry + s*configured_BE_buffer`; broker/freeze clearance may defer the request. Do not claim BE was secured until the broker accepts it.
+- Retain a separate hard TP above +1R. Default target is **2R**. A valid existing TP above +1R is preserved by default; an existing hard TP at/below +1R blocks adoption instead of being silently removed.
+- After arming, the same closed-bar ATR rule ratchets the stop on all volume, never loosens it, and preserves the hard TP. There is no partial-close API in the core. Broker SL/TP can still close the position normally.
+- Defaults shared by both wrappers: M5 ATR(14), multiplier 1.25, BE buffer 5 points, minimum improvement max(one tick, 5 points, 0.25 ATR), configured fallback gap 150 points, fresh-quote limit 10 seconds and retry interval 3 seconds. These are explicit preset values; AutoEntry's entry spread profiles no longer secretly rescale its management rules. Identical shared settings and original position inputs produce identical management decisions.
+
+Frozen state uses account/server/magic/position identifiers and a policy fingerprint. Preview does not freeze an unexecuted initial plan. Storage failure pauses modifications; failed requests remain retryable. Existing broker protection is reread before sending and can only be retained or tightened. Original entry/R/volume must remain recoverable; an increased/averaged position or changed policy pauses that plan. External reductions do not authorize this engine to partial-close anything further. Orphaned state is removed only after two absent-position sweeps; live state is retained.
+
+Legacy `MST2_*` and `SA100_*` plans are **not automatically migrated**. Existing unseeded positions are excluded by default; explicit adoption is a separate decision. The old partial, cost-overlay target and optional ladder modes have been retired from the active wrappers. Their historic preset filenames may remain for references, but the current files contain the unified full-volume profile and are disarmed. Loading an old filename is not evidence that old behavior remains active.
+
+## Bus v2 and producer registry
+
+Canonical ASCII-safe, unquoted comma contract:
 
 `schema_ver,signal_id,event_time,bar_time,symbol,tf,strategy,source_tag,direction,status,score,entry,sl,tp,valid_until`
 
-Version is `2`. Times use broker server time `YYYY.MM.DD HH:MM:SS`. ID is exactly `symbol|strategy|integer_bar_time|BUY_or_SELL`; timeframe and producer are deliberately excluded. Scanner uses closed M5 bar time and a 90-second validity measured from that bar's close. Files are `Signals_<source_tag>_YYYY-MM-DD.csv` using the scanner's NY date convention. Source tags must be stable filename-safe identifiers. Default GOLD replaces blank/chart-derived tags. Do not run multiple different scanners as GOLD; the exclusive lifetime writer lock rejects a second instance. A crash releases the OS file lock. Existing alternate scanner source copies are not migrated automatically.
+Version is 2. Server times use `YYYY.MM.DD HH:MM:SS`. Identity is exactly `symbol|strategy|integer_bar_time|BUY_or_SELL`, excluding producer and timeframe. Files are `Signals_<source_tag>_<NY-date>.csv`, local `MQL5/Files`; default `FILE_COMMON=false`. Each producer holds `Writer_<tag>.lock`; H4 additionally holds `Lock_BTC_H4RCL.lck`. Timer heartbeats are `Heartbeat_<tag>.csv`, containing local epoch seconds. A second updated writer for the same tag is rejected. Old binaries do not participate in these locks and must be detached during manual rollout.
 
-Copy `Signal_Producers.csv` and the new shadow preset to the appropriate terminal folders manually. The bus and registry live in terminal MQL5/Files by default. No live terminal deployment was performed. Scanner writes terminal-local files; FILE_COMMON on the consumer requires an independently configured common-folder producer. Do not use that switch with this scanner.
+The consumer validates the whole registry before acting: bad headers/flags/numbers, duplicate tags/offsets, invalid patterns or missing scopes block new entries. Patterns are `Signals_<source_tag>_*.csv`; lists accept semicolons. Poll and health intervals use monotonic time. Add, disable or remove rows without modifying order-execution code. Disabled/removed producer positions retain their remembered scope and shared frozen state for management.
 
-Registry reloads every poll on an MT5 timer, even when the host symbol has no ticks. Poll and health-log intervals use monotonic time, so a local wall-clock adjustment cannot freeze the interval checks. Columns are shown in the template; producer_version is informational. Lists accept semicolons. The entire registry is validated before any row is evaluated: malformed headers, invalid numeric tokens, duplicate source tags/offsets, empty scopes and invalid enabled/shadow flags block all new entries. File patterns must be exactly `Signals_<source_tag>_*.csv`. Risk override is the actual percentage budget including minimum-lot rejection. Spread ratio must be >0 and <=15. Global status and score settings remain additional EA constraints. Registry mode ignores global symbol/strategy filters, preventing BTC from inheriting GOLD scope. Registry signals never use the legacy timestamp watermark or transient retry queue. Signals are claimed durably before filters/execution, so changes do not resurrect previously consumed signals. A crash after claim can lose a signal; this is deliberately at-most-once delivery, not a transactional exactly-once guarantee. Claims fail closed on a ledger write/flush error. Do not delete the account-specific SignalBus_Seen ledger while replay prevention is required. The consumer rejects bar IDs older than 14 broker days before claiming; maintenance retains at least 21 days of IDs. Ledger lookup still scans persisted IDs.
+The consumer validates completed bar time and caps validity at **bar close +90 seconds**, even if a producer requests longer. A fresh row at +89 seconds can be evaluated; at +90 it is expired. Per-producer status, score, symbol/strategy scope, risk including broker minimum volume, and spread/SL <=15% remain consumer controls. Master status/score inputs are additional restrictions. Default registry: GOLD enabled/shadow, XAUUSD-VIP, TREND_PB/NY4H_RECL, 0.50%; BTC_H4RCL disabled/shadow, BTCUSD/H4_RCL, 0.25%.
 
-GOLD is enabled in shadow. BTC_H4RCL remains disabled and shadow. The new [H4RangeReclaim_v1_00_SignalBus.mq5](../families_v1/H4RangeReclaim_v1_00_SignalBus.mq5) is the signal-only adapter; the original H4RangeReclaim_v1_00 trading EA and frozen backtest evidence remain unchanged. v1_10 and the two HUD indicators are untouched. Status/score filters are never producer inputs. Compile and offline fixture success do not enable the registry row automatically.
+The durable `SignalBus_Seen_<account>.txt` claim is written and flushed before evaluation. It provides at-most-once admission, not transactional exactly-once execution: a crash after claim can lose a setup. Claim failures block evaluation. Rows older than 14 broker days are rejected before claiming; do not delete the ledger casually. Legacy CSV mode remains an explicit compatibility option, but uses the same new management core, not the retired partial/BE implementation.
 
-Global `InpAllowAutoTrading=false` is the master default; row shadow=1 also blocks orders independently. Historical presets are unchanged; use the explicitly disarmed SIGNAL_BUS_SHADOW preset for review. Disabled and removed producers retain position management through account/base-magic-scoped terminal global ownership records. Preserve those records and never reuse offsets for another manager. Existing open positions continue using the EA's existing M5 trailing policy; the bus does not implement a separate H4 exit model. Netting accounts reject entries on any already-positioned symbol to avoid merging with manual/other-EA exposure. Different magic numbers alone cannot separate netted positions. ManualSLTP must itself be configured to exclude these magic numbers; this refactor does not modify that EA.
+## Ownership and logging
 
-Optional gate: `InpUseExternalGate=false` by default. When enabled, terminal GV `Gate_<exact broker symbol>` must equal 1, and a companion GV `Gate_<exact broker symbol>_updated` must hold the producer-written `TimeLocal()` epoch value. The producer writes the flag first and the timestamp last on each refresh. Missing, older than 60 seconds, future-dated by more than five seconds, or other flag values veto. The consumer reads the timestamp twice around the flag and vetoes a changed snapshot. It never writes either value. A legacy flag alone is insufficient. `GlobalVariableTime()` is deliberately not used: [MetaQuotes documents that reads update access time](https://www.mql5.com/en/docs/globals/GlobalVariableTime), so it cannot measure producer refresh age. No HUD is automatically connected.
+Default reserved bus range: **1144985?1174984**. GOLD uses offset 0 / magic 1144985; BTC_H4RCL uses 10000 / 1154985; the alternative MULTI_7 registry uses 20000 / 1164985. Registry offsets are restricted to 0?29999. Manual scopes reject every nonzero magic; auto scopes reject magic 0 and foreign/out-of-range magics. Per-scope exclusive manager locks prevent a second shared-core manager from modifying the same scope. The manual wrapper also retains the existing account-wide MM131 lock to exclude older manual managers.
 
-Heartbeat files contain local wall-clock epoch seconds, updated independently of market ticks. Funnel `HEARTBEAT:ALIVE_NO_SIGNAL` shows a producer timer is running even during market-closed silence. `STALLED_OR_MISSING` means the heartbeat is absent or too old, irrespective of whether trading sessions are closed; future-dated heartbeats produce `CLOCK_SKEW`. A healthy heartbeat does not prove fresh quotes or correct strategy computation, and session closure is not inferred solely from missing signals. Confirm the symbol's broker sessions/quote timestamps separately before classifying no-signal periods as market closed. Health is sampled every 60 seconds: after the 120-second timeout, the transition is visible at the next health sample, not necessarily exactly at second 120.
+On netting accounts AutoEntry blocks an entry on a symbol that already has a position, regardless of magic. This does not prevent a later foreign/manual fill from merging exposure; separate magic numbers do not create independent netting positions. The manual wrapper remains demo/hedging-only.
 
-## Existing artifacts and adapter rules
+Every entry evaluation remains in `Scalp_AutoEntry_Funnel.csv`. Management uses the same CSV header with strategy `MANAGEMENT`, status `TM100`, position ID and explicit PLAN/ARM/BE/TRAIL/request/result outcomes. Every modification attempt/result and milestone is logged; repeated identical waiting states are suppressed. A failed write-ahead action log defers the modification. Price fields in management rows describe that action, not a fresh entry signal.
 
-The project-wide artifact check found the v1.00 trading source and `H4_MANIFEST.json` in `ea/families_v1`, its frozen measured source/report in `backtests/polished-families/20261215T181838233888Z`, and existing bus consumer, scanner, registry and tooling. No signal-only BTC_H4RCL producer existed. The necessary adapter and preset were added alongside the original family source; no second strategy folder or replacement baseline was created. The existing `tools/test_scanner_reclaim.ps1`, `tools/ab_reset_signals.py` and `tools/Check_Fresh_Funnel_Gate.ps1` were extended rather than duplicated.
+## Gate, clocks and retention
 
-The adapter is an EA-shaped timer/tick producer with no trading API, execution include, risk sizing or position management. It requires exact BTCUSD/BTC_H4RCL/H4_RCL identities, emits literal `M5`, uses terminal-local files, and holds both `Lock_BTC_H4RCL.lck` and the scanner-compatible `Writer_BTC_H4RCL.lock` for its lifetime. Heartbeat is exactly `Heartbeat_BTC_H4RCL.csv`, matching the consumer. Files use the NY date of the signal bar, matching scanner v1.25. CSV open/write/flush failures retry a cached setup until expiry without changing its bar ID or reference prices.
+The optional gate is off by default. When enabled, `Gate_<symbol>=1` needs a companion `Gate_<symbol>_updated` containing the producer-written `TimeLocal()` epoch. Missing, >60-second-old, >5-second-future or changed snapshots veto. The reader samples timestamp/flag/timestamp and never writes them. [GlobalVariableTime measures accesses, including reads](https://www.mql5.com/en/docs/globals/GlobalVariableTime), so it is not used for freshness.
 
-Detection preserves v1.00: four complete consecutive NY00–04 H1 bars, weekday entries 04:00–16:00, a wick beyond a boundary and same/later M5 close strictly inside, ambiguous two-sided bars cancelled, opposite excursions replacing the pending side, and no reclaim-bar timeout. H1 close must agree with the direction and EMA50 slope. Stops include the full sweep extreme, confirmation wick, `max(one tick, 0.30*closed_M5_ATR + spread)`. Reference entry is current BUY ask / SELL bid; planned TP uses the original tick-rounded 2R calculation. There is no additional commission model in the original price formula. Score is an explicitly uncalibrated rank: confirmed valid setup = 70, plus up to 30 for tighter spread. All such setups are emitted; consumer score/status/spread filters remain authoritative.
+Heartbeats prove timer liveness, not fresh quotes or valid strategy computation. They distinguish ALIVE_NO_SIGNAL, STALLED_OR_MISSING and CLOCK_SKEW. After a 120-second timeout, a status change appears at the next 60-second health sample. BUS_TIME_HEALTH logs local/server clocks and last-tick age; entry outcomes include remaining_sec/event_age_sec. Local/server timezone differences are expected. H4 preserves its original weekday-only 04:00?16:00 NY session, so weekend heartbeat without H4 setups is expected. No OS clock settings were changed.
 
-The adapter reconstructs the current session chronologically after restart, requires complete history, and reads only completed bars. Unlike the scanner's BTC weekend exemption, the adapter intentionally preserves v1.00's weekday-only rule. Default `InpAutoDstNY=false, InpNYServerShift=-7` preserves the measured winter baseline. When choosing auto NY mode in a test terminal, use the scanner's auto mode too; tester mode still requires the explicit historical broker offset. No old bar gains a fresh 90-second lifetime on restart. [Adapter inputs](../families_v1/H4RangeReclaim_v1_00_SignalBus.set) are separate from consumer inputs.
-
-## Magic ownership check
-
-With default base magic 1144985, reserve offsets 0–29999 for this bus (magic range 1144985–1174984); do not assign that range to another manager or independent entry EA.
-
-| Producer | Offset | Actual magic | Default |
-| --- | ---: | ---: | --- |
-| GOLD | 0 | 1144985 | shadow |
-| BTC_H4RCL | 10000 | 1154985 | disabled / shadow |
-| MULTI_7 alternative scanner registry | 20000 | 1164985 | shadow |
-
-Source inspection of both `ea/current running EA/ManualSLTP_1R_PlusCost_Trail_v2/ManualSLTP_1R_PlusCost_Trail_v2.mq5` and `ea/current running EA/ManualSLTP_v202_HardTP/ManualSLTP_1R_PlusCost_Trail_v2.mq5` confirms `InpMagicFilter=0`, rejection of nonzero filter settings at initialization, and an authorization check requiring `POSITION_MAGIC==0`. Both restrict active management to USD demo hedging contexts. These sources exclude the reserved bus magics without extra exclusions; they were not modified. This is source verification, not proof of the binaries or attachments currently running in MT5. The historical `supplied_v2.00.mq5.txt` permits all-magic management with -1; it must not be confused with the reviewed source. Existing-position checks on a netting account cannot prevent a later manual/foreign fill from merging exposure. Confirm deployed manager identity and account mode before arming.
-
-The collected AutoEntry source in `ea/current running EA/Scalp_AutoEntry_100USD_EA` contains an optional `TradeMgmt_Core.mqh` ladder absent from the canonical bus EA. Preserve that intentional variant; it has not been overwritten with the bus EA. Deploy the canonical bus binary and its matching config together for this rollout, not the collected legacy binary.
-
-## Retention schedule
-
-Use the existing `tools/ab_reset_signals.py maintenance` action. Default execution is plan only and requires an explicit Files directory; the legacy snapshot/restore actions still affect only legacy scanner watermarks and must not be used to reset v2 claims.
+Use the existing `tools/ab_reset_signals.py maintenance` action. Plan-only is default; provide the exact terminal Files directory:
 
 ```powershell
-# Review the plan first. Use the selected terminal's exact Files path.
-python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\terminal\MQL5\Files"
-# Daily at 03:15 local time: archive old daily bus files, retain at least 14 full days plus a date cushion.
-python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\terminal\MQL5\Files" --apply
-# Weekly maintenance window ONLY with every consuming EA stopped. Supply actual broker wall time.
-python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\terminal\MQL5\Files" --compact-ledger-offline --server-now "2026.12.20 12:00:00"
-# Add --apply to the reviewed offline plan to compact; default ledger retention is 21 days.
+python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\demo\MQL5\Files"
+# Daily 03:15 local archive action, after reviewing the target and plan:
+python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\demo\MQL5\Files" --apply
+# Offline, with ALL consumers stopped; supply actual broker wall time:
+python tools/ab_reset_signals.py maintenance --files-dir "C:\path\to\demo\MQL5\Files" --compact-ledger-offline --server-now "2026.12.20 12:00:00"
 ```
 
-Archived files and original ledgers are retained under `SignalBus_Archive/<UTC timestamp>/`; nothing is recursively deleted. Unknown ledger records are preserved. Compaction uses a backup, flushed temporary file and atomic replacement, and refuses a ledger that changed during the operation. The offline flag is an operator assertion that all consumers are stopped; it is not automatic proof. Never compact against an older consumer without the 14-day replay guard. Do not put offline compaction into an unattended task while EAs are running. The daily 03:15 archive action is suitable for Windows Task Scheduler with the workspace as its working directory, but no task was registered and no terminal retention operation was run during this change.
+Retain at least 14 full bus days plus a date cushion and 21 ledger days. Archiving moves old daily files into timestamped SignalBus_Archive folders. Offline compaction backs up original bytes, flushes a replacement and atomically replaces the ledger; malformed entries are retained. The offline flag is an operator assertion, not proof. Do not schedule compaction while consumers run. No daily task has been registered because the target demo terminal Files path is still unspecified.
 
-## H4 exit model and clock validation
+## Validation and rollout boundaries
 
-The [measured native baseline](../../backtests/polished-families/20261215T181838233888Z/H4/H4_Polished.htm) reports 8 trades, PF 2.68, 0.68% equity drawdown and average hold **1:54:57**, on a $10,000, 1:500 development diagnostic. These are historical results of that trading EA and account setup, not adapter/consumer results or a $100 account prediction. Its model reconciles actual-fill TP to at least 2R and closes at NY16; the consumer's existing M5 partial/BE/ATR trailing and daily caps differ. The adapter transports entry/SL/TP only. Consumer shadow mode logs admission decisions; it does not itself simulate H4 holding times. Compare a separate virtual-trade replay or demo execution with the baseline's hold/exit reasons before considering live entry. Do not assume the old PF/DD survives the exit-policy change.
+- `tools/test_scanner_reclaim.ps1`: **76 production-expression cases**, including 24 shared-management policy cases and static checks forbidding entries/partials in the core or duplicate modifications in the wrappers.
+- `tools/ab_reset_signals.py self-test`: four safety/contract tests, including manual-source ownership guards and isolated CSV checker/dedup fixtures.
+- [Current native bus probe](../../backtests/scalp-autotentry/bus-native-probe-20261220T155604204966Z/RESULT.json): **18 checks passed**, including actual emitter/parser compatibility, 89/90-second expiry, forming-bar rejection, preview, lock contender/reopen, magic/risk attribution and durable dedup. No positions or orders were created in this transport probe.
+- [Shared-management native probe](../../backtests/manual-manager-validation/shared-core-20261220T155851383207Z/RESULT.json): **15 checks passed** on simulated fixture positions, including manual initial SL/TP attachment, auto supplied-stop management, BE, ratchets, full volume, foreign-scope exclusion and **2,550 manual/auto SL/TP comparisons**. It uses diagnostic 0.25 ATR / zero ATR delta / 10R hard TP to exercise ratchets; production defaults remain 1.25 ATR / 0.25 delta / 2R hard TP. The [default-ATR attempt](../../backtests/manual-manager-validation/shared-core-20261220T155103075965Z/RESULT.json) verified initial protection/BE/parity but did not observe a ratchet before the fixture stopped at BE; it remains recorded as unsuccessful, not relabeled.
+- The old 23-case / 2,309,551-check v2.02 suite remains historical evidence for its frozen source. It is not inherited validation for v3.00/TM100. See [current manager validation](../../backtests/manual-manager-validation/CURRENT_VALIDATION.md).
 
-Expiry checks now use advancing broker server time (`TimeTradeServer`, falling back to `TimeCurrent`) rather than the last host tick alone. Local time is used only for heartbeat/gate timestamps; a local/server timezone offset is expected and is not by itself drift. `BUS_TIME_HEALTH` logs both clocks, last-tick age and heartbeat age. Each bus funnel outcome includes `remaining_sec` and `event_age_sec`. During demo testing, verify a row at bar-close+89 seconds remains eligible and at +90 seconds is EXPIRED, including when host ticks pause; then test latency across timer polls and confirm OS time synchronization. No clock or system time setting was changed. The 90-second default has not been widened.
+All modified MQ5 variants, including workspace current-running aliases, compile with **0 errors / 0 warnings**. The current-running workspace AutoEntry copy is now aligned to the unified engine; it is no longer the optional legacy ladder variant. Its old collection manifest and the archived ladder source remain historical identity records. Workspace updates do not update attached MT5 charts.
 
-Verification checklist (terminal runtime checks remain to be performed):
-
-- Compile canonical EA, scanner and adapter. Saved compile logs report 0 errors / 0 warnings; offline tests do not replace native runtime validation.
-- Start only one updated GOLD scanner. A second GOLD instance must fail initialization with Duplicate producer writer. Confirm no legacy copies are still writing the old shared CSV.
-- Load the shadow preset and registry in a test terminal. Confirm heartbeat funnel rows continue while host ticks stop; detach scanner and observe STALLED_OR_MISSING after 120 seconds.
-- Emit a fresh GOLD TREND_PB/NY4H_RECL row for XAUUSD-VIP. Confirm it reaches guards/disarmed outcome rather than FILTER:symbol. Test wrong symbol, status, score, and expiry separately.
-- In shadow, temporarily enable a synthetic BTC_H4RCL v2 writer and its registry row. BTCUSD/H4_RCL must use its row scope, offset 10000, 0.25% budget and <=15% spread ratio. Restore disabled status afterward.
-- Copy a row into a second dated file and restart EA. Search funnel outcomes for its `id=`: it must have only one evaluation. Concurrent consumers share the exclusive account ledger; failed ledger opens block consumption. Verify equal-time distinct IDs both evaluate.
-- Toggle enabled and remove a row; confirm no new entries are consumed and existing positions remain managed. Malformed/missing config must not enable trading.
-- Enable the optional gate only in a test terminal; test absent, 0, stale 1, and fresh 1 values.
-- Verify minimum lot cannot exceed the producer risk budget, spread-to-SL rejects >15%, magic attribution is correct, and netting ownership blocks mixed positions using a demo account before any live arm.
-
-Legacy compatibility: set InpUseProducerRegistry=false to read the original 15/16-column scanner CSV. The updated scanner emits v2 only, so an old consumer cannot read its new files. Legacy mode retains its old watermark/retry behavior. Do not mix old and new binaries during rollout. Scanner v1.25 corrections are documented in its README; the H4 adapter retains v1.00 predicates rather than substituting the scanner's reclaim rules. No new order-execution or exit policy was added for H4. Runtime test results must not be inferred from compile success.
-
-Validation commands: `powershell -NoProfile -File tools/test_scanner_reclaim.ps1` exercises 14 scanner, 16 H4 adapter, 12 actual registry-validation and 10 explicit gate timestamp cases through mechanical C# syntax adaptation. `python tools/ab_reset_signals.py self-test` passes four test cases covering retention safety, backup/compaction, source-level manual-manager exclusions and an isolated synthetic v2 contract fixture. The fixture also runs the actual read-only funnel checker and confirms duplicate file copies count as one fresh signal. Native tester transport checks are now also recorded below. Keep BTC_H4RCL enabled=0/shadow=1 until the remaining chart/runtime checklist passes; only then consider 1–2 weeks of enabled shadow observation. No live deployment, registry enabling or automatic trading was performed.
-
-## Adapter review and native transport probe
-
-The range reader now requests each of the four expected H1 opens separately and verifies the returned timestamp. `ClosedH1Bias` checks `BarsCalculated`, both completed H1 timestamps, separately requested EMA values at shift and shift+1, and rechecks alignment after copying. Weekend exclusion is retained because the original v1.00 source calls its weekday gate for BTC too; a weekend heartbeat with no H4 signals is expected.
-
-Two suggested API changes were unnecessary: [iBarShift is a native MQL5 function](https://www.mql5.com/en/docs/series/ibarshift), and [omitting both share flags gives exclusive file access](https://www.mql5.com/en/book/common/files/files_open_close). The existing exclusive flags were retained. Actual CSV output was tested instead of assuming build/locale-dependent quoting.
-
-Run `python tools/ab_reset_signals.py native-probe` only when the local MT5 installation and project cache are available. It reuses the project's portable tester setup and creates a private runtime; it never writes live terminal Files. Its generated tester-only fixture inlines the current adapter and consumer, renames callbacks/globals, permits a test-only preview switch, and hard-codes consumer auto-trading off. A bounded second run handles the existing cold-start/zero-tick behavior; assertion failures are not retried.
-
-The [passing native result](../../backtests/scalp-autotentry/bus-native-probe-20261220T150734727763Z/RESULT.json) contains **15 passed checks**: initialization, both exclusive lock contenders, both post-deinit reopens, preview without a signal-file write, real `EmitRow` output with 15 unquoted fields, actual consumer parsing, magic 1154985/risk 0.25 context, disarmed funnel attribution, durable duplicate rejection, and zero orders/positions. The emitted [signal CSV](../../backtests/scalp-autotentry/bus-native-probe-20261220T150734727763Z/Signals_BTC_H4RCL_2026-11-30.csv) and [funnel CSV](../../backtests/scalp-autotentry/bus-native-probe-20261220T150734727763Z/Scalp_AutoEntry_Funnel.csv) are retained as evidence. The adapter and generated fixture compile with 0 errors / 0 warnings.
-
-This is a mechanical Strategy Tester probe using a synthetic row, not a strategy-detection backtest or a live/demo chart attachment. File contention was tested with a second handle in the same MQL program/sandbox; two independently attached charts, OS-crash release, actual producer restarts and real setup arrival remain to be tested. Earlier malformed-result-logger and zero-tick runs are retained separately without relabeling them as passes. BTC_H4RCL remains disabled/shadow in all shipped registry templates.
+Still pending: independent-chart contention, crash/restart release, real detector arrival in demo, live phone notification delivery, default-profile trailing coverage beyond the BE-only fixture, multi-symbol manual runtime coverage, and a 1?2 week admitted shadow window. H4's old 8-trade PF2.68 / DD0.68% / 1:54:57 hold came from different standalone exit rules on a $10,000/1:500 development test; it is not a result for this shared core. Keep BTC_H4RCL disabled/shadow until the chart checklist and exit-model comparison pass. Never infer strategy profitability from these mechanical tests.

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "cases": 15,
+  "failures": [],
+  "files": [
+    "Heartbeat_BTC_H4RCL.csv",
+    "Probe_Results.csv",
+    "Scalp_AutoEntry_Funnel.csv",
+    "Signals_BTC_H4RCL_2026-11-30.csv"
+  ],
+  "live_terminal_modified": false,
+  "limits": "Native same-program file handle contention/reopen; not two charts or an OS crash. Synthetic entry, not real strategy detection or execution."
+}

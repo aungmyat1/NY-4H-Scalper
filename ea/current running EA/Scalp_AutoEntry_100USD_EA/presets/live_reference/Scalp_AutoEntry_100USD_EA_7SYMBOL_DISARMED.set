@@ -1,5 +1,8 @@
-; Canonical single-chart basket preset; leave disarmed until all seven symbols pass the funnel gate.
-; Load once on one chart. Scanner and EA must share this terminal's MQL5\\Files directory.
+; Unified AutoEntry v2.00 - entries and management disarmed.
+InpUseProducerRegistry=true
+InpProducerRegistry=Signal_Producers.csv
+InpUseExternalGate=false
+InpHeartbeatMaxAgeSec=120
 InpCsvBaseName=Scalp_Scanner_Signals.csv
 InpCsvCommonFolder=false
 InpCsvPollSec=2
@@ -28,16 +31,18 @@ InpMaxOpenPositions=1
 InpMaxPositionsPerSymbol=1
 InpCountPendingOrders=true
 InpAllowAutoTrading=false
-InpEnablePartial1R=true
-InpUsePartialAt1R=false
-InpPartialClosePct=50.0
-InpEnableBreakeven1R=true
+InpManagementDryRun=true
+InpAdoptExisting=false
+InpHardTpR=2.0
+InpPreserveExistingTP=true
 InpBreakevenBufferPts=8
-InpEnableRunnerAtrTrail=true
-InpClearTpOnTrailArm=false
-InpTrailMinDeltaAtr=0.25
-InpTrailMinDeltaTicks=5
-InpTrailAtrPeriod=14
+InpTrailTf=5
+InpAtrPeriod=14
 InpTrailAtrMult=1.25
-InpTrailStepPoints=8
+InpTrailFallbackPts=150
+InpTrailMinDeltaPts=5
+InpTrailMinDeltaAtr=0.25
+InpMaxQuoteAgeSec=10
+InpRetrySeconds=3
+InpPruneIntervalSec=300
 InpAutoSymbolProfile=true

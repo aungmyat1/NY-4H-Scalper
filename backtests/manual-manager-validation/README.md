@@ -1,3 +1,13 @@
+# Current validation ? unified TM100 / manual v3.00
+
+The active result is [CURRENT_VALIDATION.md](CURRENT_VALIDATION.md). It records the new shared core, not inherited results from older managers. Run `python tools/validate_manual_manager.py` for the current isolated native shared-core fixture, or `powershell -NoProfile -File tools/test_scanner_reclaim.ps1` for production decision-function regression cases.
+
+The [latest 15-case native run](shared-core-20261220T155851383207Z/RESULT.json) verifies manual cash-stop attachment, auto supplied-stop management, BE, 100%-volume ratchets, isolation and 2,550 identical manual/auto SL/TP comparisons under the diagnostic fixture settings. The earlier default-ATR incomplete run remains recorded as unsuccessful. Full default-profile, multi-symbol and crash/restart coverage remains pending.
+
+`--legacy-v202` explicitly runs the frozen old source; old `--pilot`, `--scalper` and `--only` flags are for that mode. The prior v2.02 23-case suite is historical, retained verbatim inside the mutable current JSON's legacy_v202_record and in its frozen run folders.
+
+## Historical pre-TM100 documentation (not a current-source validation claim)
+
 # Manual trade manager validation
 
 This folder contains isolated native MT5 Strategy Tester fixture tests of the

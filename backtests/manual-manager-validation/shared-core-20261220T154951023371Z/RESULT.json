@@ -1,0 +1,37 @@
+{
+  "passed": false,
+  "cases": 15,
+  "failures": [
+    {
+      "case": "both_modes_attach_initial_sl_and_hard_tp",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "manual_secures_be_buffer_at_virtual_1r",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "auto_secures_be_buffer_at_virtual_1r",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "manual_trails_beyond_be",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "auto_trails_beyond_be",
+      "passed": "0",
+      "detail": ""
+    }
+  ],
+  "files": [
+    "Probe_Results.csv",
+    "Scalp_AutoEntry_Funnel.csv"
+  ],
+  "live_terminal_modified": false,
+  "limits": "Tester-only fixture entries, USD10 initial price risk, 10R hard TP for observation, otherwise production default M5/14/1.25 ATR, BE5 points. Not strategy profitability or live chart validation."
+}

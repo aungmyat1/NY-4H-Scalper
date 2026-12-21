@@ -16,7 +16,7 @@
 #property version   "1.11"
 #property description "Read-only replica of the Mode-1 signal logic of 'SuperScalp Pro Auto Trader'."
 #property description "Supertrend trigger + EMA trend + higher-timeframe EMA + RSI filters + ATR SL/TP."
-#property description "v1.10 adds measured filters: allowed direction and minimum distance from the HTF EMA."
+#property description "v1.11: independent Supertrend ATR period, completed HTF filter, explicit indexing and data validation."
 #property description "This indicator never trades."
 #property indicator_chart_window
 #property indicator_buffers 7

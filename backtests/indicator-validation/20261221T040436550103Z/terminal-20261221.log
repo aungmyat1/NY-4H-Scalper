@@ -1,0 +1,38 @@
+LQ	0	10:34:49.638	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T040436550103Z\MQL5 folder
+RP	0	10:34:49.638	Terminal	453 files updated
+PN	0	10:34:50.376	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T040436550103Z\probe.ini"
+EE	0	10:34:50.634	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+IM	0	10:34:50.635	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 23 / 234 Gb disk, UAC, GMT+6
+LL	0	10:34:50.635	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T040436550103Z
+HP	0	10:34:50.635	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T040436550103Z\probe.ini
+LN	3	10:34:50.642	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+LJ	3	10:34:50.642	Compiler	Please update your MetaEditor to the latest version
+OL	0	10:34:53.664	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+JF	0	10:34:54.182	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+GI	0	10:34:54.182	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.21 06:01:15
+HD	0	10:34:54.848	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+QE	0	10:34:54.848	Network	'1144985': trading has been enabled, demo account - hedging mode
+GN	0	10:34:54.848	Network	'1144985': balance management has been disabled - demo account
+FN	0	10:34:56.093	Tester	automatic testing started
+RK	0	10:34:56.450	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+FL	0	10:34:56.555	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.421
+GN	0	10:34:56.667	Network	'1144985': scanning network for access points
+QK	0	10:35:13.515	Network	'1144985': scanning network finished
+QR	0	10:35:13.515	Network	'1144985': auto connecting to better point was skipped due tester is working
+LE	0	10:35:32.487	LiveUpdate	'mt5clwide64' downloaded (46410 kb)
+KM	0	10:35:32.868	LiveUpdate	downloaded successfully
+JD	0	10:35:32.870	LiveUpdate	'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\50841014D58DEEC71994CE8FDAF89790\liveupdate\mt5clwide64.6063' saved
+CN	0	10:35:49.471	LiveUpdate	new version build 6410 (IDE: 6410, Tester: 6410) is available
+RG	0	10:35:56.096	LiveUpdate	'mt5clwide64' downloaded and updated (29677 kb)
+DL	0	10:35:56.108	LiveUpdate	downloaded successfully
+ME	1	10:36:42.123	Network	'1144985': connection to VTMarkets-Demo lost
+KM	0	10:36:42.921	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 244.58 ms, build 6063)
+ON	0	10:36:42.922	Network	'1144985': previous successful authorization performed from 103.57.207.11 on 2026.12.21 06:04:53
+LL	0	10:36:43.455	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 0 positions, 0 orders, 1407 symbols, 0 spreads
+ER	0	10:36:43.455	Network	'1144985': trading has been enabled, demo account - hedging mode
+KF	0	10:36:43.455	Network	'1144985': balance management has been disabled - demo account
+KK	0	10:37:45.681	Tester	last test passed with result "successfully finished" in 0:02:23.079 + history synchronization 0:00:18.485
+MI	0	10:37:48.294	Terminal	exit with code 0
+RR	0	10:37:48.304	Network	'1144985': disconnected from VTMarkets-Demo
+FG	0	10:37:49.803	Terminal	stopped with 0
+NF	0	10:37:49.949	Terminal	shutdown with 0

@@ -2,6 +2,7 @@
 //|                                        Scalp_1R_Room_Check.mq5   |
 //|                     Read-only three-indicator scalp strategy gate |
 //|                                                                  |
+//|  v2.15: daily ATR waits/retries; stale quotes block setup signals. |
 //|  v2.14: adds an optional Signal Bus v2 producer (CSV + popup/push) |
 //|  so the same shared eligibility that drives the HUD arrow can be   |
 //|  consumed by Scalp_AutoEntry. Publication is signal-only: no order |
@@ -26,7 +27,8 @@
 //+------------------------------------------------------------------+
 #property copyright   "P1144985"
 #property version     "2.15"
-#property description "Read-only scalp checker v2.14: closed H1 EMA stack, pivot sweep/confluence or live touch, directional RSI, v1.48 daily dead-zone gate, optional divergence, H1-bias-gated trigger bias row, chart arrows and 1R diagnostics, plus an optional Signal Bus v2 CSV/alerts producer. Minimisable HUD keeps the entry arrow visible. No execution."
+#define RRC_DISPLAY_VERSION "2.15"
+#property description "Read-only scalp checker v2.15: closed H1 EMA stack, pivot sweep/confluence or live touch, directional RSI, v1.48 daily dead-zone gate, optional divergence, H1-bias-gated trigger bias row, chart arrows and 1R diagnostics, plus an optional Signal Bus v2 CSV/alerts producer. Minimisable HUD keeps the entry arrow visible. No execution."
 #property indicator_chart_window
 #property indicator_buffers 3
 #property indicator_plots   3
@@ -330,7 +332,9 @@ string   g_busReason      = "INIT";
 //+------------------------------------------------------------------+
 string TfShort(const ENUM_TIMEFRAMES tf)
   {
-   string s = EnumToString(tf);
+   // PERIOD_CURRENT is a sentinel, not a concrete Signal Bus timeframe.
+   ENUM_TIMEFRAMES resolved = tf==PERIOD_CURRENT ? (ENUM_TIMEFRAMES)_Period : tf;
+   string s = EnumToString(resolved);
    StringReplace(s, "PERIOD_", "");
    return(s);
   }
@@ -1814,7 +1818,7 @@ void RenderAll()
    ArrayResize(rowClr, 24);
    int n = 0;
 
-   PushRow(L, rowClr, n, "SCALP 3-INDICATOR CHECKER  v2.13", clrWhite);
+   PushRow(L, rowClr, n, "SCALP 3-INDICATOR CHECKER  v"+RRC_DISPLAY_VERSION, clrWhite);
 
    // 1) DIRECTION
    PushRow(L, rowClr, n,
@@ -1963,7 +1967,7 @@ void RenderAll()
       ArrayResize(L, 24);
       ArrayResize(rowClr, 24);
       n = 0;
-      PushRow(L, rowClr, n, "SCALP v2.13  minimised", clrWhite);
+      PushRow(L, rowClr, n, "SCALP v"+RRC_DISPLAY_VERSION+"  minimised", clrWhite);
       PushRow(L, rowClr, n, verdict, verdictClr);
       PushRow(L, rowClr, n, MiniTicker(), clrSilver);
      }
@@ -2255,7 +2259,7 @@ int OnInit()
       return(INIT_FAILED);
      }
 
-   IndicatorSetString(INDICATOR_SHORTNAME, "Scalp 3-Indicator Checker v2.14");
+   IndicatorSetString(INDICATOR_SHORTNAME, "Scalp 3-Indicator Checker v"+RRC_DISPLAY_VERSION);
    IndicatorSetInteger(INDICATOR_DIGITS, _Digits);
 
    g_lastBarTime  = 0;

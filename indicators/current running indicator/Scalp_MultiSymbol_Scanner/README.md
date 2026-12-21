@@ -1,3 +1,7 @@
+# Terminal file update - 2026-12-21
+
+Scanner v1.26 MQ5/EX5, compile log and reclaim helper are installed in both terminal indicator locations and hash-verified. The complete GOLD and seven-symbol scanner SET files are installed in the current-running scanner presets folder. Room Check v2.15 and SuperScalp v1.11 are also updated. No attached chart was reloaded, no input was changed, and no registry was copied into MQL5/Files. Earlier rollout notes below describe prior workspace-only updates.
+
 # Unified collector update ? scanner v1.26
 
 Every published setup now sends a complete human-readable journal record (symbol, strategy, direction, score, status, entry, SL, TP, expiry), with optional popup/push paths. Notification errors do not affect CSV publication or lock ownership. No score/status filter inputs or trading code were added. Validity is at most 90 seconds after bar close.

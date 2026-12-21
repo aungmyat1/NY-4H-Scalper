@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import csv
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -60,13 +61,15 @@ def main():
 int hpSS=INVALID_HANDLE,hpST7=INVALID_HANDLE,hpRoom=INVALID_HANDLE,hpAtr=INVALID_HANDLE;
 int probeSamples=0,probeBuys=0,probeSells=0,probePrices=0,probeBadPrices=0,probeRoom=0;
 bool probeSTDiff=false,probeFormingEmpty=true,probeHistory=false;
+double probeMaxBandDiff=0,probeBand14=0,probeBand7=0;
 datetime probeBar=0;
 int OnInit()
   {
    if(!MQLInfoInteger(MQL_TESTER)) return INIT_FAILED;
    int init=ScannerInit(); if(init!=INIT_SUCCEEDED) return init;
    hpSS=iCustom(_Symbol,PERIOD_M5,"SignalProbe\\SuperScalp_Pro_Mode1_Signals");
-   hpST7=iCustom(_Symbol,PERIOD_M5,"SignalProbe\\SuperScalp_Pro_Mode1_Signals",7);
+   // MT5 counts input-group headings as slots when passing custom inputs.
+   hpST7=iCustom(_Symbol,PERIOD_M5,"SignalProbe\\SuperScalp_Pro_Mode1_Signals","",7);
    hpRoom=iCustom(_Symbol,PERIOD_M5,"SignalProbe\\Scalp_1R_Room_Check");
    hpAtr=iATR(_Symbol,PERIOD_M5,14);
    return hpSS!=INVALID_HANDLE && hpST7!=INVALID_HANDLE && hpRoom!=INVALID_HANDLE && hpAtr!=INVALID_HANDLE ? INIT_SUCCEEDED : INIT_FAILED;
@@ -75,17 +78,20 @@ void OnTimer() { ScannerTimer(); }
 void OnTick()
   {
    datetime bar=iTime(_Symbol,PERIOD_M5,0); if(bar<=0 || bar==probeBar) return;
-   double buy[],sell[],sl[],tp[],atr[],close[],up14[],up7[],room[];
+   double buy[],sell[],buy7[],sl[],tp[],atr[],close[],up14[],up7[],room[];
    int n=500;
    if(CopyBuffer(hpSS,0,1,n,buy)!=n || CopyBuffer(hpSS,1,1,n,sell)!=n ||
       CopyBuffer(hpSS,2,1,n,sl)!=n || CopyBuffer(hpSS,3,1,n,tp)!=n ||
       CopyBuffer(hpAtr,0,1,n,atr)!=n || CopyClose(_Symbol,PERIOD_M5,1,n,close)!=n ||
+      CopyBuffer(hpST7,0,1,n,buy7)!=n ||
       CopyBuffer(hpSS,4,1,n,up14)!=n || CopyBuffer(hpST7,4,1,n,up7)!=n ||
       CopyBuffer(hpRoom,0,1,1,room)!=1) return;
    probeBar=bar; probeSamples++; probeHistory=true;
    if(room[0]>0 && room[0]!=EMPTY_VALUE && MathIsValidNumber(room[0])) probeRoom++;
    for(int i=0;i<n;i++)
      {
+      probeMaxBandDiff=MathMax(probeMaxBandDiff,MathAbs(up14[i]-up7[i]));
+      probeBand14=up14[i]; probeBand7=up7[i];
       if(up14[i]>0 && up7[i]>0 && MathAbs(up14[i]-up7[i])>_Point) probeSTDiff=true;
       if(buy[i]==EMPTY_VALUE && sell[i]==EMPTY_VALUE) continue;
       if(buy[i]!=EMPTY_VALUE) probeBuys++; else probeSells++;
@@ -108,7 +114,7 @@ void OnDeinit(const int reason)
       ProbeCheck(file,probeSamples>10,"native_history_calculation",(string)probeSamples);
       ProbeCheck(file,probeBuys+probeSells>0,"superscalp_discrete_arrows_observed",StringFormat("buy=%d sell=%d (overlapping history samples)",probeBuys,probeSells));
       ProbeCheck(file,probePrices>0 && probeBadPrices==0,"superscalp_atr_sl_tp_prices",(string)probeBadPrices);
-      ProbeCheck(file,probeSTDiff,"supertrend_period_changes_native_bands");
+      ProbeCheck(file,probeSTDiff,"supertrend_period_changes_native_bands",StringFormat("maxDiff=%.8f up14=%.8f up7=%.8f",probeMaxBandDiff,probeBand14,probeBand7));
       ProbeCheck(file,probeHistory && probeFormingEmpty,"closed_mode_has_no_forming_arrow");
       ProbeCheck(file,probeRoom>0,"room_closed_h1_ema_output",(string)probeRoom);
       ProbeCheck(file,OrdersTotal()==0 && PositionsTotal()==0,"no_orders_or_positions");
@@ -195,7 +201,7 @@ InpNyServerShift=-7
         startup.wShowWindow = 0
         proc = subprocess.Popen([str(runtime / 'terminal64.exe'), '/portable', '/config:' + str(ini)],
                                 creationflags=subprocess.CREATE_NO_WINDOW, startupinfo=startup)
-        deadline = time.monotonic() + 240
+        deadline = time.monotonic() + 360
         while proc.poll() is None and time.monotonic() < deadline:
             time.sleep(1)
         if proc.poll() is None:
@@ -226,10 +232,33 @@ InpNyServerShift=-7
     rows = list(csv.DictReader(resultfile.open(encoding='utf-8-sig'))) if resultfile.exists() else []
     signal_files = list(out.glob('Signals_SCANNER_PROBE_*.csv'))
     signals = [row for file in signal_files for row in csv.DictReader(file.open(encoding='utf-8-sig'))]
-    signal_valid = bool(signals) and all(row.get('schema_ver') == '2' and row.get('direction') in ('BUY', 'SELL') for row in signals)
-    results = {'passed': len(rows) == 8 and all(row['passed'] == '1' for row in rows) and signal_valid,
+    def valid_rows(records):
+        seen = set()
+        for row in records:
+            try:
+                side = 1 if row['direction'] == 'BUY' else -1 if row['direction'] == 'SELL' else 0
+                entry, sl, tp = (float(row[key]) for key in ('entry', 'sl', 'tp'))
+                bar, event, expiry = (datetime.strptime(row[key], '%Y.%m.%d %H:%M:%S') for key in ('bar_time', 'event_time', 'valid_until'))
+                expected_id = '|'.join((row['symbol'], row['strategy'], str(int(bar.replace(tzinfo=timezone.utc).timestamp())), row['direction']))
+                if (row['schema_ver'] != '2' or row['tf'] not in ('M5', 'PERIOD_M5') or side == 0 or
+                        not all(math.isfinite(value) for value in (entry, sl, tp)) or min(entry, sl, tp) <= 0 or
+                        side * (entry - sl) <= 0 or side * (tp - entry) <= 0 or
+                        not 0 <= float(row['score']) <= 100 or row['signal_id'] != expected_id or
+                        row['signal_id'] in seen or not 300 <= (event - bar).total_seconds() < 390 or
+                        (expiry - bar).total_seconds() != 390 or event >= expiry):
+                    return False
+                seen.add(row['signal_id'])
+            except (KeyError, ValueError, OverflowError):
+                return False
+        return bool(records)
+    signal_valid = valid_rows(signals)
+    room_signals = [row for file in out.glob('Signals_ROOM_PROBE_*.csv') for row in csv.DictReader(file.open(encoding='utf-8-sig'))]
+    room_valid = valid_rows(room_signals)
+    results = {'passed': len(rows) == 8 and all(row['passed'] == '1' for row in rows) and signal_valid and room_valid,
                'native_checks': rows, 'scanner_signals': len(signals), 'scanner_v2_rows_valid': signal_valid,
                'scanner_strategies_observed': sorted({row.get('strategy') for row in signals}),
+               'scanner_symbols_observed': sorted({row.get('symbol') for row in signals}),
+               'room_signals': len(room_signals), 'room_v2_rows_valid': room_valid,
                'live_terminal_modified': False, 'limits': protocol['limits']}
     (out / 'RESULT.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
     print(json.dumps(results, indent=2), flush=True)

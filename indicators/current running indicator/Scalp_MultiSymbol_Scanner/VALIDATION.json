@@ -1,5 +1,5 @@
 {
-  "version": "1.25",
+  "version": "1.26",
   "compile_errors": 0,
   "compile_warnings": 0,
   "reclaim_cases_passed": 14,
@@ -8,12 +8,12 @@
   "canonical_source_and_helper_match": true,
   "sha256": {
     "Scalp_MultiSymbol_Scanner.mq5": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec",
-    "Scalp_MultiSymbol_Scanner.ex5": "6cfc3e6f6e8e842826f3f40e191cc111051e2db60576752c66c3697100285f61",
+    "Scalp_MultiSymbol_Scanner.ex5": "ec0a5a8ec5252d3bb54ab41f0c99067b48b970422d6db406c5fc5f0fd9cf769f",
     "Scalp_Scanner_Reclaim.mqh": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
   },
   "ea_auto_trading": false,
   "all_registry_rows_shadow": true,
-  "terminal_deployed": false,
+  "terminal_deployed": true,
   "binary_compiled_from_canonical_source": true,
   "signal_bus_regression_cases": {
     "scanner": 14,
@@ -51,5 +51,130 @@
     "diagnostic_atr_multiplier": 0.25,
     "production_default_atr_multiplier": 1.25
   },
-  "workspace_presets_disarmed": 57
+  "workspace_presets_disarmed": 57,
+  "signal_indicator_gate_cases": 26,
+  "signal_indicator_regression_scope": "Production MQL decision expressions plus daily-gate cache routine adapted to C#; not market-data or native API coverage.",
+  "signal_indicator_native_probe": {
+    "passed": true,
+    "result": "backtests/indicator-validation/20261221T040436550103Z/RESULT.json",
+    "native_assertions": 8,
+    "scanner_csv_rows": 32,
+    "room_csv_rows": 2,
+    "sources_sha256": {
+      "SuperScalp_Pro_Mode1_Signals": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce",
+      "Scalp_1R_Room_Check": "8cf7e27e4759db62407f64539d3418e7a2b0be23e225bc9ba63fa4dffc3486d9",
+      "Scalp_MultiSymbol_Scanner": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
+    },
+    "live_terminal_modified": false,
+    "scope": "Scanner callbacks run inside an order-free EA fixture at a 60-second timer interval; SuperScalp/Room are native iCustom indicators. One BTC M5 tester day, default strategy thresholds. Natural scanner signals observed for TREND_PB and NY4H_RECL on BTCUSD; not full seven-symbol/four-detector coverage. SuperScalp arrow counts overlap history windows and are not new-signal counts. Room bus enabled only in private snapshot; live defaults remain bus-off."
+  },
+  "terminal_indicator_file_update": {
+    "updated_utc": "20261221T041349168038Z",
+    "terminal_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF",
+    "chart_reload_performed": false,
+    "chart_inputs_changed": false,
+    "rollback_zip": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\indicator-update-backup-20261221T041349168038Z.zip",
+    "files_changed": 23,
+    "verified_files": [
+      {
+        "path": "MQL5\\Indicators\\Scalp_MultiSymbol_Scanner.mq5",
+        "sha256": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\Scalp_MultiSymbol_Scanner.mq5",
+        "sha256": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_MultiSymbol_Scanner.ex5",
+        "sha256": "ec0a5a8ec5252d3bb54ab41f0c99067b48b970422d6db406c5fc5f0fd9cf769f"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\Scalp_MultiSymbol_Scanner.ex5",
+        "sha256": "ec0a5a8ec5252d3bb54ab41f0c99067b48b970422d6db406c5fc5f0fd9cf769f"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_MultiSymbol_Scanner.compile.log",
+        "sha256": "2450e33e0b7608903f4898c9ea232c9a32aed5cb15f66e8f9df4d766e9f15faf"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\Scalp_MultiSymbol_Scanner.compile.log",
+        "sha256": "2450e33e0b7608903f4898c9ea232c9a32aed5cb15f66e8f9df4d766e9f15faf"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_Scanner_Reclaim.mqh",
+        "sha256": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\Scalp_Scanner_Reclaim.mqh",
+        "sha256": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\presets\\Scanner_GOLD_BUS.set",
+        "sha256": "b37e3beb08b45044a7e2da9d9811c6dd8eb7c8b29c2eb466b3a93ad7216d06c1"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_MultiSymbol_Scanner\\presets\\Scanner_7SYMBOL_BUS.set",
+        "sha256": "17312851a9eee20e811391286988add838612dfd6818dae5014f026801045088"
+      },
+      {
+        "path": "MQL5\\Indicators\\SuperScalp_Pro_Mode1_Signals.mq5",
+        "sha256": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\SuperScalp_Pro_Mode1_Signals\\SuperScalp_Pro_Mode1_Signals.mq5",
+        "sha256": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce"
+      },
+      {
+        "path": "MQL5\\Indicators\\SuperScalp_Pro_Mode1_Signals.ex5",
+        "sha256": "e919b33e865a8dc6ee78473f9184fa9e7e3670b0536caa93dba7975f0d71b705"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\SuperScalp_Pro_Mode1_Signals\\SuperScalp_Pro_Mode1_Signals.ex5",
+        "sha256": "e919b33e865a8dc6ee78473f9184fa9e7e3670b0536caa93dba7975f0d71b705"
+      },
+      {
+        "path": "MQL5\\Indicators\\SuperScalp_Pro_Mode1_Signals.compile.log",
+        "sha256": "0d1b29169775933f614c1c6aad3664e2d56af788cf6cefb9e06f48b2429d809e"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\SuperScalp_Pro_Mode1_Signals\\SuperScalp_Pro_Mode1_Signals.compile.log",
+        "sha256": "0d1b29169775933f614c1c6aad3664e2d56af788cf6cefb9e06f48b2429d809e"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_1R_Room_Check.mq5",
+        "sha256": "a21fd1bb3ba2b1ad48aef0ef449194fa8805c72925179c37f57dfce18544d640"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_1R_Room_Check\\Scalp_1R_Room_Check.mq5",
+        "sha256": "a21fd1bb3ba2b1ad48aef0ef449194fa8805c72925179c37f57dfce18544d640"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_1R_Room_Check.ex5",
+        "sha256": "afa943411455abb4644fc0f5b95b358d7b8718dbc4c932a934efbdb36f73c315"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_1R_Room_Check\\Scalp_1R_Room_Check.ex5",
+        "sha256": "afa943411455abb4644fc0f5b95b358d7b8718dbc4c932a934efbdb36f73c315"
+      },
+      {
+        "path": "MQL5\\Indicators\\Scalp_1R_Room_Check.compile.log",
+        "sha256": "64818153678599ccabf61f986a35161b36a945f8cc03c1bb2412b8802a57c9db"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_1R_Room_Check\\Scalp_1R_Room_Check.compile.log",
+        "sha256": "64818153678599ccabf61f986a35161b36a945f8cc03c1bb2412b8802a57c9db"
+      },
+      {
+        "path": "MQL5\\Indicators\\current running indicator\\Scalp_1R_Room_Check\\presets\\Scalp_1R_Room_Check.set",
+        "sha256": "03ab41c26e820839aa7955a9e715fa076d3063a136bcc484c500cee4c382d966"
+      }
+    ],
+    "note": "Updates files only. No source tag, registry in MQL5/Files, chart inputs, EA, or live chart attachment was changed.",
+    "room_display_label_fix": {
+      "version": "2.15",
+      "scope": "Expanded HUD, minimized HUD and indicator short name now use one display version constant. No strategy or gate expressions changed. Native fixture record remains tied to its original pre-label-fix source hash.",
+      "installed_compile_refresh_requested": true,
+      "live_dashboard_verified": false
+    }
+  }
 }

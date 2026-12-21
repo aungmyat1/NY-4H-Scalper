@@ -338,3 +338,4 @@ foreach($signalSource in @($ssp,$room,(Get-Content -Raw -LiteralPath (Join-Path 
 }
 if($ssp -notmatch 'iATR\(_Symbol, PERIOD_CURRENT, InpSupertrendPeriod\)' -or $ssp -notmatch 'InpSupertrendMult \* stAtr\[j\]'){throw 'Supertrend period not connected to its own ATR'}
 if($ssp -notmatch 'ArraySetAsSeries\(time,false\)' -or $ssp -notmatch 'ArraySetAsSeries\(close,false\)'){throw 'SuperScalp depends on implicit price-array indexing'}
+if($room -notmatch 'tf==PERIOD_CURRENT \? \(ENUM_TIMEFRAMES\)_Period : tf'){throw 'Room Check CSV may emit an unresolved CURRENT timeframe'}

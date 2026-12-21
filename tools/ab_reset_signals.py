@@ -318,14 +318,16 @@ def record_shared_core_result(root: Path, out: Path, protocol: dict, result: dic
     relative = out.relative_to(root).as_posix()
     rows = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig')))
     parity = next((r['detail'] for r in rows if r['case']=='manual_auto_stop_and_tp_parity'), '')
-    record = {'classification': 'UNIFIED_TM100_MECHANICAL_VALIDATION', 'manual_version': '3.01',
+    wrapper = (root / 'manual_trade_manager/ManualSLTP_1R_PlusCost_Trail_v2/ManualSLTP_1R_PlusCost_Trail_v2.mq5').read_text(encoding='utf-8-sig')
+    version = re.search(r'#property version \"([^\"]+)\"', wrapper).group(1)
+    record = {'classification': 'UNIFIED_TM100_MECHANICAL_VALIDATION', 'manual_version': version,
               'native_cases': result['cases'], 'failed_assertions': 0, 'native_result': relative+'/RESULT.json',
               'shared_core_sha256': protocol['shared_core_sha256'], 'parity': parity,
-              'fixture_limits': protocol['limits'], 'live_deployed': True,
+              'fixture_limits': protocol['limits'], 'live_deployed': False,
               'legacy_v202_record': legacy}
     path.write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
     current = root / 'backtests/manual-manager-validation/CURRENT_VALIDATION.md'
-    current.write_text(f'''# Current shared manager validation — TM100 / v3.01
+    current.write_text(f'''# Current shared manager validation — TM100 / v{version}
 
 **{result['cases']}/{result['cases']} native mechanical checks passed; zero failed assertions.**
 
@@ -337,9 +339,9 @@ Shared core SHA256: `{protocol['shared_core_sha256']}`.
 
 {protocol['limits']}
 
-The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 34 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance, monotonic stops and the cost-aware hard-TP overlay (`TMCostTarget`, `TMSpreadOverlayPrice`).
+The default 1.25 ATR attempt verified initial protection/BE/parity but did not observe a ratchet before returning to BE. Its unsuccessful result remains under `shared-core-20261220T155103075965Z`; no production parameter was tuned to claim profitable strategy results. 58 additional pure shared-policy cases cover BUY/SELL symmetry, tick rounding, +1R, BE clearance, monotonic stops and the cost-aware hard-TP overlay (`TMCostTarget`, `TMSpreadOverlayPrice`).
 
-This is not full inherited coverage of the previous manager. Crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. The v3.01 wrapper and shared core were copied to the live terminal and hash-verified; the terminal chart still runs the v2.03 build until the EA is reloaded.
+This is not full inherited coverage of the previous manager. Crash/restart, current-wrapper stale/error injection and default-profile ratchet coverage remain pending. This fixture does not deploy files or reload charts. v3.02 account policy is tested natively; the netting-history walk additionally has nine mock-history production-function cases. Native broker-netting and non-USD account execution remain unverified.
 
 ## Historical v2.02 evidence
 
@@ -563,6 +565,10 @@ void FinishProbe() {
  CheckProbe(legacyAdoptOK,"legacy_mst2_plan_adopted_with_frozen_prices","id="+(string)legacyAdoptId+" brokerSL="+(string)legacyAdoptSL+" brokerTP="+(string)legacyAdoptTP);
  CheckProbe(legacyRefuseOK,"legacy_mst2_incomplete_plan_refused","id="+(string)legacyRefuseId+" brokerSL="+(string)legacyRefuseBrokerSL+" legacySL="+(string)legacyRefuseLegacySL);
  CheckProbe(legacyPreviewOK,"legacy_adoption_preview_does_not_mutate_state");
+ CheckProbe(TMManualAccountAllowed(0,42,ACCOUNT_TRADE_MODE_REAL,ACCOUNT_MARGIN_MODE_RETAIL_NETTING,true),"portable_real_netting_account_policy");
+ CheckProbe(TMManualAccountAllowed(0,42,ACCOUNT_TRADE_MODE_DEMO,ACCOUNT_MARGIN_MODE_RETAIL_HEDGING,false),"portable_demo_hedging_account_policy");
+ CheckProbe(!TMManualAccountAllowed(43,42,ACCOUNT_TRADE_MODE_REAL,ACCOUNT_MARGIN_MODE_RETAIL_HEDGING,true),"portable_optional_login_restriction");
+ CheckProbe(!TMManualDealAllowed(DEAL_TYPE_BUY,1144985) && TMCashRisk(10,25)==25,"portable_ownership_and_legacy_cash_policy");
  FileClose(probeFile); probeFile=INVALID_HANDLE;
  Print("SHARED_CORE_PROBE_COMPLETE failures=",probeFailures);
 }
@@ -843,7 +849,7 @@ ShutdownTerminal=1
         if file.is_file():
             shutil.copy2(file, out / file.name)
     results = list(csv.DictReader((out / 'Probe_Results.csv').open(encoding='utf-8-sig'))) if (out / 'Probe_Results.csv').exists() else []
-    expected = 19 if management else 18
+    expected = 23 if management else 18
     passed = len(results)==expected and all(row['passed'] == '1' for row in results)
     summary = {'passed': passed, 'cases': len(results), 'failures': [r for r in results if r['passed'] != '1'],
                'files': copied, 'live_terminal_modified': False, 'limits': protocol['limits']}

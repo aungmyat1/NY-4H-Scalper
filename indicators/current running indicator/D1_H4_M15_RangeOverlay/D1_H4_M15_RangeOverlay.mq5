@@ -1,9 +1,9 @@
 #property strict
-#property version   "2.10"
+#property version   "2.20"
 #property indicator_chart_window
 #property indicator_buffers 0
 #property indicator_plots   0
-#property description "Two higher timeframe ranges; NY 00:00-04:00 H4 opening range, previous closed H1, previous D1"
+#property description "NY first H4 range on M15/H4/D1 plus two higher-timeframe context ranges"
 
 input string InpPrefixBase = "RNG_";
 input bool InpShowFirst = true;          // First higher timeframe
@@ -11,6 +11,8 @@ input bool InpShowSecond = true;         // Second higher timeframe
 input bool InpShowBox = true;
 input bool InpShowMidline = true;
 input bool InpShowLabels = true;
+input bool InpShowNYFirstH4Range = true;     // NY 00:00-04:00 range on M15, H4 and D1; closed M5 signals are not generated here
+input bool InpShowContextRanges = true;      // Keep the two chart-dependent higher-timeframe context ranges
 input int InpProjectionBars = 24;
 input color InpFirstColor = clrAqua;
 input color InpSecondColor = clrGold;
@@ -295,6 +297,43 @@ bool SlotRange(const ENUM_TIMEFRAMES tf, const datetime day, const datetime nyNo
    return OpeningRange(tf, day, bar, state);
 }
 
+// Dedicated strategy anchor, drawn on every chart timeframe. Levels become
+// available only after today's first NY H4 candle (00:00-04:00) has closed
+// and stop at the next NY midnight. Signal confirmation remains a separate M5 job.
+string DrawNYFirstH4(const datetime nyNow)
+{
+   const string slot = "NY4H";
+   if(!InpShowNYFirstH4Range) { DeleteSlot(slot); return "NY 00-04 hidden"; }
+   MqlRates bar; string state;
+   if(!NyOpeningRange(nyNow, bar, state))
+   { DeleteSlot(slot); return "NY first H4: " + state; }
+
+   datetime nyDay = StartOfDay(nyNow);
+   datetime dayEnd = FromNy(nyDay + 86400);
+   datetime rangeStart = bar.time;
+   datetime rangeEnd = FromNy(nyDay + 4 * 3600);
+   if(rangeEnd <= rangeStart) { DeleteSlot(slot); return "NY first H4: invalid time conversion"; }
+
+   if(InpShowBox)
+      UpsertRect(slot + "_BOX", rangeStart, bar.high, rangeEnd, bar.low, InpFirstColor);
+   else ObjectDelete(0, ObjName(slot + "_BOX"));
+   UpsertTrend(slot + "_HI", rangeStart, bar.high, dayEnd, bar.high, InpFirstColor, STYLE_SOLID, 2);
+   UpsertTrend(slot + "_LO", rangeStart, bar.low, dayEnd, bar.low, InpFirstColor, STYLE_SOLID, 2);
+   if(InpShowMidline)
+      UpsertTrend(slot + "_EQ", rangeStart, (bar.high + bar.low) * 0.5, dayEnd,
+                  (bar.high + bar.low) * 0.5, InpMidColor, STYLE_DOT, 1);
+   else ObjectDelete(0, ObjName(slot + "_EQ"));
+   if(InpShowLabels)
+   {
+      SetLabel(slot + "_HI_TEXT", dayEnd, bar.high,
+               "NY 00-04 HIGH " + DoubleToString(bar.high, _Digits), InpFirstColor);
+      SetLabel(slot + "_LO_TEXT", dayEnd, bar.low,
+               "NY 00-04 LOW " + DoubleToString(bar.low, _Digits), InpFirstColor);
+   }
+   else { ObjectDelete(0, ObjName(slot + "_HI_TEXT")); ObjectDelete(0, ObjName(slot + "_LO_TEXT")); }
+   return "NY first H4 " + state + " | range ends 04:00 NY; levels through NY day";
+}
+
 string DrawSlot(const string slot, const ENUM_TIMEFRAMES tf,
                 const bool enabled, const color clr,
                 const datetime day, const datetime nyNow, const datetime right)
@@ -353,9 +392,15 @@ void RedrawOverlay()
    datetime right = chart_open + (datetime)((long)InpProjectionBars * PeriodSeconds(_Period));
    string state = "Opening ranges | broker day " + TimeToString(day, TIME_DATE) +
                   " | NY " + TimeToString(nyNow, TIME_DATE | TIME_MINUTES);
-   if(g_has_first) state += " | " + DrawSlot("FIRST", g_first, InpShowFirst, InpFirstColor, day, nyNow, right);
-   if(g_has_second) state += " | " + DrawSlot("SECOND", g_second, InpShowSecond, InpSecondColor, day, nyNow, right);
-   if(!g_has_first) state += " | no higher timeframe available";
+   state += " | " + DrawNYFirstH4(nyNow);
+   if(InpShowContextRanges)
+   {
+      if(g_has_first) state += " | " + DrawSlot("FIRST", g_first, InpShowFirst, InpFirstColor, day, nyNow, right);
+      else DeleteSlot("FIRST");
+      if(g_has_second) state += " | " + DrawSlot("SECOND", g_second, InpShowSecond, InpSecondColor, day, nyNow, right);
+      else DeleteSlot("SECOND");
+   }
+   else { DeleteSlot("FIRST"); DeleteSlot("SECOND"); }
    SetStatus(state);
    ChartRedraw();
 }
@@ -372,7 +417,7 @@ int OnInit()
       g_prefix = InpPrefixBase + IntegerToString((long)ChartID()) + "_" +
                  IntegerToString((long)(GetMicrosecondCount() % 1000000)) + "_";
    SelectHigherTimeframes();
-   IndicatorSetString(INDICATOR_SHORTNAME, "Opening Ranges 2.10");
+   IndicatorSetString(INDICATOR_SHORTNAME, "NY First H4 Range + Context 2.20");
    if(!EventSetTimer(2)) return INIT_FAILED;
    RedrawOverlay();
    return INIT_SUCCEEDED;

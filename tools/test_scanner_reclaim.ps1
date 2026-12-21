@@ -209,9 +209,37 @@ if(Test-Path -LiteralPath $corePath){
  $body=$body -replace 'MathMin\(','System.Math.Min('
  $tests=@'
 static int checks=0;
+const int ACCOUNT_TRADE_MODE_DEMO=0,ACCOUNT_TRADE_MODE_CONTEST=1,ACCOUNT_TRADE_MODE_REAL=2;
+const int ACCOUNT_MARGIN_MODE_RETAIL_NETTING=0,ACCOUNT_MARGIN_MODE_EXCHANGE=1,ACCOUNT_MARGIN_MODE_RETAIL_HEDGING=2;
+const int DEAL_TYPE_BUY=0,DEAL_TYPE_SELL=1;
+static bool MathIsValidNumber(double value) { return !double.IsNaN(value) && !double.IsInfinity(value); }
 static void Check(bool ok,string message) { checks++; if(!ok) throw new System.Exception(message); }
 public static int Run() {
  checks=0;
+ Check(TMCashRisk(10,0)==10,"account currency risk selected");
+ Check(TMCashRisk(10,25)==25,"legacy SET alias preserves custom cash budget");
+ Check(TMCashRisk(0,0)==0,"zero risk rejected");
+ Check(TMCashRisk(-1,0)==0,"negative risk rejected");
+ Check(TMCashRisk(10,-1)==0,"negative legacy risk rejected");
+ Check(TMCashRisk(double.NaN,0)==0,"NaN account risk rejected");
+ Check(TMCashRisk(10,double.PositiveInfinity)==0,"infinite legacy risk rejected");
+ Check(TMManualAccountAllowed(0,42,0,2,false),"portable demo hedging wildcard login");
+ Check(TMManualAccountAllowed(0,42,2,2,true),"portable real hedging wildcard login");
+ Check(TMManualAccountAllowed(0,42,2,0,true),"portable real netting wildcard login");
+ Check(TMManualAccountAllowed(0,42,2,1,true),"portable exchange accounting");
+ Check(TMManualAccountAllowed(42,42,2,2,true),"optional matching login restriction");
+ Check(!TMManualAccountAllowed(43,42,2,2,true),"optional mismatching login restriction");
+ Check(!TMManualAccountAllowed(0,42,2,2,false),"real account opt-out");
+ Check(TMManualAccountAllowed(0,42,1,2,false),"contest account supported");
+ Check(!TMManualAccountAllowed(-1,42,0,2,true),"negative login rejected");
+ Check(!TMManualAccountAllowed(0,0,0,2,true),"unavailable account rejected");
+ Check(!TMManualAccountAllowed(0,42,3,2,true),"unknown trade mode rejected");
+ Check(!TMManualAccountAllowed(0,42,0,3,true),"unknown margin mode rejected");
+ Check(TMManualDealAllowed(0,0),"manual buy deal allowed");
+ Check(TMManualDealAllowed(1,0),"manual sell deal allowed");
+ Check(!TMManualDealAllowed(0,1144985),"EA buy deal blocks netting ownership");
+ Check(!TMManualDealAllowed(1,1144985),"EA sell deal blocks netting ownership");
+ Check(TMManualDealAllowed(2,1144985),"non-trading balance deal does not claim ownership");
  Check(TMOneR(1,100,90)==10,"buy original R");
  Check(TMOneR(-1,100,110)==10,"sell original R");
  Check(TMOneR(1,100,101)==0,"never reconstruct R from a profit stop");
@@ -339,3 +367,40 @@ foreach($signalSource in @($ssp,$room,(Get-Content -Raw -LiteralPath (Join-Path 
 if($ssp -notmatch 'iATR\(_Symbol, PERIOD_CURRENT, InpSupertrendPeriod\)' -or $ssp -notmatch 'InpSupertrendMult \* stAtr\[j\]'){throw 'Supertrend period not connected to its own ATR'}
 if($ssp -notmatch 'ArraySetAsSeries\(time,false\)' -or $ssp -notmatch 'ArraySetAsSeries\(close,false\)'){throw 'SuperScalp depends on implicit price-array indexing'}
 if($room -notmatch 'tf==PERIOD_CURRENT \? \(ENUM_TIMEFRAMES\)_Period : tf'){throw 'Room Check CSV may emit an unresolved CURRENT timeframe'}
+
+# Exercise the production netting-history walk, including history/read failures.
+$ownership=[regex]::Match($core,'(?s)   bool ManualOwnership\(ulong id\).*?(?=   bool Selected\()').Value
+if(!$ownership){throw 'Missing production netting ownership guard'}
+$ownership=$ownership -replace 'bool ManualOwnership','static bool ManualOwnership'
+$ownership=$ownership -replace 'DEAL_TYPE,type\)','DEAL_TYPE,out type)'
+$ownership=$ownership -replace 'DEAL_MAGIC,magic\)','DEAL_MAGIC,out magic)'
+$dealPolicy=[regex]::Match($core,'(?s)bool TMManualDealAllowed\(.*?\n  \{.*?\}').Value
+$dealPolicy=$dealPolicy -replace '^bool ','static bool '
+$ownershipTests=@'
+const int ACCOUNT_MARGIN_MODE=1,ACCOUNT_MARGIN_MODE_RETAIL_HEDGING=2,DEAL_TYPE_BUY=0,DEAL_TYPE_SELL=1,DEAL_TYPE=0,DEAL_MAGIC=1;
+struct Config { public bool manual_only; }
+static Config m_cfg=new Config{manual_only=true};
+static long margin=0;
+static bool historyReady=true,readReady=true;
+static long[] magics=new long[]{0,0};
+static long AccountInfoInteger(int key) { return margin; }
+static bool HistorySelectByPosition(ulong id) { return historyReady; }
+static int HistoryDealsTotal() { return magics.Length; }
+static ulong HistoryDealGetTicket(int index) { return (ulong)(index+1); }
+static bool HistoryDealGetInteger(ulong ticket,int property,out long value) { value=property==DEAL_TYPE?DEAL_TYPE_BUY:magics[(int)ticket-1]; return readReady; }
+static void Check(bool ok,string name) { if(!ok)throw new System.Exception(name); }
+public static int Run() {
+ Check(ManualOwnership(10),"all manual deals permit netting ownership");
+ magics=new long[]{0,1144985}; Check(!ManualOwnership(10),"later EA deal blocks merged position");
+ magics=new long[]{1144985,0}; Check(!ManualOwnership(10),"manual latest deal cannot conceal earlier EA ownership");
+ magics=new long[0]; Check(!ManualOwnership(10),"empty history cannot establish ownership");
+ magics=new long[]{0}; historyReady=false; Check(!ManualOwnership(10),"unavailable history pauses management");
+ historyReady=true; readReady=false; Check(!ManualOwnership(10),"failed deal read pauses management");
+ margin=2; Check(ManualOwnership(10),"hedging preserves per-ticket ownership policy");
+ margin=0; m_cfg.manual_only=false; Check(ManualOwnership(10),"auto scope remains governed by auto ownership");
+ m_cfg.manual_only=true; readReady=true; Check(ManualOwnership(10),"history recovery resumes eligible manual position");
+ return 9;
+}
+'@
+Add-Type -TypeDefinition ('public static class NettingOwnershipPolicy {'+$ownership+$dealPolicy+$ownershipTests+'}')
+Write-Output ('PASS: '+[NettingOwnershipPolicy]::Run()+' production netting-history ownership cases.')

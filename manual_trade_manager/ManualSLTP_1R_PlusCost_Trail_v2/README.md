@@ -1,20 +1,21 @@
-# Current workspace alignment
+﻿# Current workspace alignment
 
-The active wrapper is v3.01, retaining the newer cost-aware TP extension, multi-symbol support and validated legacy-plan cutover. Workspace defaults and all SET files remain disarmed preview; no terminal-file copy or chart reload was performed by this alignment. The common profile is shared with AutoEntry. The newer core has a 19-check native record; the older v2.x notes below are historical. See the master specification for exact migration rules and coverage.
+The active wrapper is **v3.02**, a portable MT5 manual-position manager built on the shared TM100 core. Login 0 means any login. Demo and contest accounts are allowed; real accounts are allowed when `InpAllowLiveAccount=true` (the default). Hedging, netting and exchange margin modes are supported. Monetary risk and cost inputs use the account currency. The source defaults to preview. The main current-running `.set` remains armed and adopts existing manual positions across symbols, preserving its existing purpose.
 
-# ManualSLTP unified manager ? v3.01 / TM100
+# ManualSLTP unified manager — v3.02 / TM100
 
-This is now a thin manual-only wrapper around the canonical [shared TradeMgmt_Core.mqh](../../ea/TradeMgmt_Core.mqh). The AutoEntry EA calls the same implementation. No entries or partial closes are performed by this manager.
+This wrapper never places entries or partial closes. It manages only magic 0. It shares position-management decisions with AutoEntry and supports any MT5 terminal/account that permits the relevant trade operations.
 
-Current rule: automatically attach a cash-budget SL and separate hard TP when enabled; freeze original R; virtual +1R arms breakeven plus the configured buffer; trail 100% of volume using the configured closed-bar ATR; retain the separate hard TP above +1R. Defaults: USD10 initial risk, 2R hard TP, M5 ATR14 x1.25, BE5 points. Existing valid TP above +1R is preserved. Legacy partial modes are retired; the shared cost-aware hard-TP extension is retained and may only extend the R backstop.
+The manager can attach a cash-budget SL and separate hard TP, freeze original R, arm breakeven after virtual +1R, then trail full volume using closed-bar ATR. Standard profile: 10 account-currency units of initial price-loss risk, 2R hard TP, M5 ATR(14) × 1.25, and a 5 point BE buffer. Costs are estimated in account currency and can extend a computed TP backstop. Broker-side stop/freeze levels and trading permissions can defer/reject requests.
 
-Defaults and all active workspace SET files are preview-only: InpDryRun=true, InpEnableManagement=false, InpAdoptExisting=false, InpMagicFilter=0. The wrapper requires the authorized USD demo hedging account and retains the old account-wide MM131 lock. The shared core additionally enforces exact ownership and scope locks. Only magic 0 is managed.
+For netting/exchange positions the manager inspects deal history and proceeds only when history is available and every BUY/SELL deal for that position has magic 0. Mixed, unavailable, empty, or unreadable history pauses management. This guard cannot isolate an EA component inside a position already merged by the broker. Use manual-only positions on netting accounts when managed protection is required. Hedging positions are selected individually by ticket and magic.
 
-The old v2.03 implementation is retained in supplied_v2.03_before_shared_core.mq5.txt. Its frozen MST2 plans are not silently migrated. Existing unseeded positions require explicit adoption; preserve old inputs/engine if an old plan must remain unchanged. Historical preset names now carry the new disarmed full-volume profile; do not infer behavior from their old names.
+`InpAllowedLogin=0` permits any account login; a positive value restricts it. `InpAllowLiveAccount=true` permits demo, contest and real account modes; set it false to restrict to demo/contest. The deprecated `InpRiskUSD` key is retained so older SET files keep their numeric budget; despite its name, values are interpreted in account currency and override `InpRiskCash` when positive. On an EUR account, `InpRiskCash=10` means EUR 10.
 
-See [the unified architecture and rule specification](../../ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md) and [current validation](../../backtests/manual-manager-validation/CURRENT_VALIDATION.md). Frozen v2.02 backtests do not validate this new engine. No live chart or position was changed.
+Source defaults are safe preview (`InpDryRun=true`, `InpEnableManagement=false`, `InpAdoptExisting=false`). The main current-running SET is intentionally armed with adoption enabled and all-symbol scope; inspect the selected preset and account currency before loading it. Run one manager per account. A scope/account lock blocks duplicate managers where the terminal can share its lock storage; separate terminals may not share every lock namespace.
 
-## Historical v2.x notes ? not the active v3.01 contract
+The prior v3.01 USD/demo/hedging restriction is superseded. Older v2.03 source and frozen backtest plans remain historical evidence and are not migrated by overwriting them. See [the unified architecture and rule specification](../../ea/Scalp_AutoEntry_100USD/SIGNAL_BUS.md) and [current validation](../../backtests/manual-manager-validation/CURRENT_VALIDATION.md) for tested behaviors and coverage limits.
+## Historical v2.03 notes — not the active v3.02 contract
 
 # ManualSLTP cash-risk manager - v2.03
 
@@ -213,7 +214,7 @@ basket-comparable: 60 points meant 0.6 pips on a 5-digit FX pair but 0.60 USD on
 a 2-digit gold contract. The cash cap applies equivalent friction to both.
 `InpSymbolSpreadCapMap` accepts optional per-symbol overrides in the form
 `"XAUUSD-VIP:2.50,BTCUSD:3.00"`; unlisted symbols fall back to the global cap.
-**Magnitude change:** if you had tuned the old 60-point value, re-check it — the
+**Magnitude change:** if you had tuned the old 60-point value, re-check it â€” the
 new default is not numerically equivalent on any symbol.
 
 Default partial percentage is 0. In optional virtual-runner mode the full position trails after TP1. This version
@@ -267,3 +268,5 @@ Reference behavior checked against
 [PositionModify](https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradepositionmodify)
 and [PositionClosePartial](https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradepositionclosepartial):
 the CTrade boolean alone does not prove server execution; retcodes are checked.
+
+

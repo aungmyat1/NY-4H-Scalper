@@ -4,7 +4,7 @@
 
 | Indicator | Internal calculations (defaults) | Actual output |
 |---|---|---|
-| Scalp_MultiSymbol_Scanner v1.26 | Closed M5 ATR14 and EMA20, completed M15 ADX14, completed H1 EMA50, tick activity and spread | Four closed-bar detectors: TREND_PB, RNG_FADE, NY4H_RECL, BRK_EXP. Score 0–100 and PRIME/GOOD/WATCH/SKIP dashboard labels. Signal Bus v2 CSV `Signals_<source_tag>_<NYdate>.csv`, journal, optional popup/push. `InpCsvFileName` is retained for compatibility and does not select the v2 filename. |
+| Scalp_MultiSymbol_Scanner v1.26 | Closed M5 ATR14 and EMA20, completed M15 ADX14, completed H1 EMA50, tick activity and spread | Four closed-bar detectors: TREND_PB, RNG_FADE, NY4H_RECL, BRK_EXP. Score 0â€“100 and PRIME/GOOD/WATCH/SKIP dashboard labels. Signal Bus v2 CSV `Signals_<source_tag>_<NYdate>.csv`, journal, optional popup/push. `InpCsvFileName` is retained for compatibility and does not select the v2 filename. |
 | SuperScalp_Pro_Mode1_Signals v1.11 | Separate Supertrend ATR14 x1.0 and SL/TP ATR14 (1.5x/6x), chart EMA50/200, completed D1 EMA200, chart RSI14; default minimum HTF distance 20 ATR | Buy/sell arrow buffers plus carried SL/TP line buffers, signal journal and optional popup. Closed-bar mode is default. No CSV/bus connection or orders. Live mode is explicitly provisional. |
 | Scalp_1R_Room_Check v2.15 | Closed H1 EMA21/55/100, chart ATR14 and RSI14 (M5 on an M5 chart), prior-D1 pivots and D1 ATR14/range gate | HUD, H1 EMA lines, observed setup arrow objects, optional setup popup/sound; optional Signal Bus v2 producer is off by default. Room/friction are informational unless `Room_Role=1`. No orders. |
 
@@ -51,10 +51,9 @@ Navigator. Loading a preset changes that indicator's inputs.
 The new overlay is included in its own subfolder:
 [D1_H4_M15_RangeOverlay](D1_H4_M15_RangeOverlay/README.md).
 
-## D1_H4_M15_RangeOverlay v2.10 rules
+## D1_H4_M15_RangeOverlay v2.20 rules
 
-Visual-only chart-window overlay (0 buffers, 0 plots, no trading calls). It
-selects the next two higher timeframes from M1 > M5 > M15 > H1 > H4 > D1 > W1 > MN1.
+Visual-only chart-window overlay (0 buffers, 0 plots, no trading calls). It always draws the current NY 00:00-04:00 first-H4 range on every chart timeframe, then optionally selects two higher-timeframe context ranges from M1 > M5 > M15 > H1 > H4 > D1 > W1 > MN1.
 
 | Chart | First (aqua) | Second (gold) |
 |---|---|---|
@@ -75,9 +74,7 @@ Range sources:
 | W1 / MN1 | Previous completed period |
 | M5 / M15 | Today's first candle opening exactly at the broker D1 open |
 
-- The H4 range is the NY opening range, not the broker 4H candle. It appears
-  only after the 04:00 NY candle closes. A missing or still-forming H1 candle
-  shows an unavailable/gap status; a later candle is never substituted.
+- The dedicated NY4H box marks 00:00-04:00 NY on every timeframe; its high/low/EQ lines extend to NY midnight. It appears only after the current day range closes and does not substitute a previous day. It is visual only; M5 reclaim alerts are separate.
 - On a NY weekend (Sat/Sun NY clock) the H4 slot keeps the most recent
   completed NY 00:00-04:00 range, so the last Friday range stays visible.
   Outside the weekend, the same last-completed fallback is drawn while today's
@@ -94,3 +91,4 @@ Range sources:
 ## Scanner v1.25 workspace update
 
 [Scalp_MultiSymbol_Scanner](Scalp_MultiSymbol_Scanner/README.md) now includes the v1.25 source, helper, compiled binary, complete GOLD/seven-symbol bus presets, and shadow EA registry settings. Historical collected presets remain unchanged. This workspace update does not confirm deployment to the running terminal.
+

@@ -7,9 +7,10 @@
 struct STM_Config
   {
    bool manual_only;
+   bool allow_live;          // manual_only scope: permit real accounts as well as demo/contest
    ulong base_magic;
    bool adopt_existing;
-   double initial_cash_risk; // 0 requires an existing supplied SL; manual default is USD10.
+   double initial_cash_risk; // Account currency; 0 requires an existing supplied SL.
    double hard_tp_r;
    bool preserve_existing_tp;
    double be_buffer_points;
@@ -32,7 +33,7 @@ struct STM_Config
   };
 void TMDefaultConfig(STM_Config &c)
   {
-   c.manual_only=false; c.base_magic=1144985; c.adopt_existing=false;
+   c.manual_only=false; c.allow_live=false; c.base_magic=1144985; c.adopt_existing=false;
    c.initial_cash_risk=0; c.hard_tp_r=2; c.preserve_existing_tp=true;
    c.be_buffer_points=5; c.atr_tf=PERIOD_M5; c.atr_period=14; c.atr_mult=1.25;
    c.fallback_points=150; c.min_delta_points=5; c.min_delta_atr=0.25;
@@ -42,6 +43,22 @@ void TMDefaultConfig(STM_Config &c)
   }
 
 // TM_KERNEL_BEGIN -- production decision expressions; exercised by offline regression tests.
+double TMCashRisk(double accountCash,double legacyCash)
+  {
+   if(!MathIsValidNumber(accountCash) || accountCash<=0 || !MathIsValidNumber(legacyCash) || legacyCash<0) return 0;
+   return legacyCash>0 ? legacyCash : accountCash;
+  }
+bool TMManualAccountAllowed(long allowedLogin,long login,long tradeMode,long marginMode,bool allowLive)
+  {
+   if(allowedLogin<0 || login<=0 || (allowedLogin!=0 && allowedLogin!=login)) return false;
+   bool mode=tradeMode==ACCOUNT_TRADE_MODE_DEMO || tradeMode==ACCOUNT_TRADE_MODE_CONTEST ||
+             (allowLive && tradeMode==ACCOUNT_TRADE_MODE_REAL);
+   bool margin=marginMode==ACCOUNT_MARGIN_MODE_RETAIL_HEDGING ||
+               marginMode==ACCOUNT_MARGIN_MODE_RETAIL_NETTING || marginMode==ACCOUNT_MARGIN_MODE_EXCHANGE;
+   return mode && margin;
+  }
+bool TMManualDealAllowed(long type,long magic)
+  { return (type!=DEAL_TYPE_BUY && type!=DEAL_TYPE_SELL) || magic==0; }
 double TMOneR(int side,double entry,double initialSL)
   { double r=side*(entry-initialSL); return (side==1 || side==-1) && entry>0 && initialSL>0 && r>0?r:0; }
 double TMRound(int side,double price,double tick,bool awayFromMarket)
@@ -97,7 +114,7 @@ private:
    STM_Config m_cfg;
    bool m_ready,m_storage_failed;
    long m_login;
-   string m_server,m_prefix;
+   string m_server,m_currency,m_prefix;
    uint m_policy;
    ulong m_existing[];
    STM_AtrSlot m_atr[];
@@ -120,16 +137,34 @@ private:
    bool Context()
      {
       if(!m_ready || m_storage_failed || AccountInfoInteger(ACCOUNT_LOGIN)!=m_login || AccountInfoString(ACCOUNT_SERVER)!=m_server) return false;
+      if(AccountInfoString(ACCOUNT_CURRENCY)!=m_currency || m_currency=="") return false;
       if(!m_cfg.manual_only) return true;
-      return AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_DEMO &&
-             AccountInfoInteger(ACCOUNT_MARGIN_MODE)==ACCOUNT_MARGIN_MODE_RETAIL_HEDGING && AccountInfoString(ACCOUNT_CURRENCY)=="USD";
+      return TMManualAccountAllowed(0,m_login,AccountInfoInteger(ACCOUNT_TRADE_MODE),
+                                    AccountInfoInteger(ACCOUNT_MARGIN_MODE),m_cfg.allow_live);
      }
    bool Scope(ulong magic)
      { return m_cfg.manual_only?magic==0:magic>=m_cfg.base_magic && magic-m_cfg.base_magic<=29999; }
+   bool ManualOwnership(ulong id)
+     {
+      if(!m_cfg.manual_only || AccountInfoInteger(ACCOUNT_MARGIN_MODE)==ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) return true;
+      // Netting/exchange positions may merge manual and EA fills. Current magic alone
+      // cannot establish ownership, so recheck their complete deal history before writes.
+      if(!HistorySelectByPosition(id)) return false;
+      int trades=0;
+      for(int i=0;i<HistoryDealsTotal();i++)
+        {
+         ulong deal=HistoryDealGetTicket(i); long type=0,magic=0;
+         if(deal==0 || !HistoryDealGetInteger(deal,DEAL_TYPE,type)) return false;
+         if(type!=DEAL_TYPE_BUY && type!=DEAL_TYPE_SELL) continue;
+         if(!HistoryDealGetInteger(deal,DEAL_MAGIC,magic) || !TMManualDealAllowed(type,magic)) return false;
+         trades++;
+        }
+      return trades>0;
+     }
    bool Selected(ulong ticket,ulong id,ulong magic)
      {
       return Context() && Scope(magic) && PositionSelectByTicket(ticket) &&
-             (ulong)PositionGetInteger(POSITION_IDENTIFIER)==id && (ulong)PositionGetInteger(POSITION_MAGIC)==magic;
+             (ulong)PositionGetInteger(POSITION_IDENTIFIER)==id && (ulong)PositionGetInteger(POSITION_MAGIC)==magic && ManualOwnership(id);
      }
    bool Journal(ulong id,string source,string symbol,string outcome,double entry=0,double sl=0,double tp=0,bool force=false)
      {
@@ -318,8 +353,10 @@ private:
      {
       if(!PositionSelectByTicket(ticket)) return;
       ulong id=(ulong)PositionGetInteger(POSITION_IDENTIFIER);
+      string symbol=PositionGetString(POSITION_SYMBOL);
+      if(!ManualOwnership(id)) { Journal(id,source,symbol,"NETTING_MIXED_OR_UNVERIFIED_OWNERSHIP; management paused"); return; }
       if(!Selected(ticket,id,magic)) return;
-      string symbol=PositionGetString(POSITION_SYMBOL),p=Prefix(magic,id);
+      string p=Prefix(magic,id);
       double entry=PositionGetDouble(POSITION_PRICE_OPEN),volume=PositionGetDouble(POSITION_VOLUME);
       double sl=PositionGetDouble(POSITION_SL),tp=PositionGetDouble(POSITION_TP);
       int side=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1;
@@ -433,7 +470,7 @@ public:
          cfg.commission_per_lot_rt<0 || !MathIsValidNumber(cfg.commission_per_lot_rt) ||
          cfg.max_spread_cash_tp<0 || !MathIsValidNumber(cfg.max_spread_cash_tp) ||
          cfg.quote_age_seconds<1 || cfg.retry_seconds<1 || cfg.prune_seconds<1) return false;
-      m_login=AccountInfoInteger(ACCOUNT_LOGIN); m_server=AccountInfoString(ACCOUNT_SERVER);
+      m_login=AccountInfoInteger(ACCOUNT_LOGIN); m_server=AccountInfoString(ACCOUNT_SERVER); m_currency=AccountInfoString(ACCOUNT_CURRENCY);
       m_prefix="TM100_"+(string)m_login+"_"+(string)Hash(m_server)+"_";
       m_policy=Hash(StringFormat("TM100|%.8f|%.8f|%d|%.8f|%d|%d|%.8f|%d|%.8f|%.8f|%d|%d|%d|%.8f|%d|%.8f|%s",
                     cfg.initial_cash_risk,cfg.hard_tp_r,(int)cfg.preserve_existing_tp,cfg.be_buffer_points,

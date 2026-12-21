@@ -48,8 +48,8 @@ the closer strategy match. Choose one entry authority per symbol/strategy.
 | Scalp_1R_Room_Check v2.13 | Closed H1 EMA21/55/100 direction, daily pivots, closed-chart RSI/pivot confirmation, room/friction diagnostics, observed arrows. | Primary manual setup display. On M5, enable Room_Role=GATE for blocking room/friction. Does not implement the exact requested H1 EMA50 + M5 stack. |
 | Scalp_MultiSymbol_Scanner v1.24 | Multi-symbol score, spread/ATR/tick activity/ADX; four strategy detectors; CSV export. | Watchlist/context dashboard; required signal producer for Scalp_AutoEntry EA. Current forming ATR/ADX and missing fee/quality gates need work. |
 | NY4H_M5_RangeSetupMonitor v1.11 | Specific NY range sweep/reclaim scanner with spread/actual-risk check and optional H1 bias. | Alternative for a dedicated NY-range strategy; not a general five-gate dashboard or interchangeable CSV producer. |
-| NY4H_M5_RangeVisual v1.00 | NY 00:00â€“04:00 reference range and closed M5 reclaim markers. | Optional chart context for the range strategy; object-only, no automatic connection to the chosen EA. |
-| D1_H4_M15_RangeOverlay v2.00 | Two automatic higher-timeframe opening ranges; previous D1; no entry verdict. | Optional replacement context display. Do not count touching a range as a standalone trade signal. Broker day differs from NY-range day. |
+| NY4H_M5_RangeVisual v1.00 | NY 00:00Ã¢â‚¬â€œ04:00 reference range and closed M5 reclaim markers. | Optional chart context for the range strategy; object-only, no automatic connection to the chosen EA. |
+| D1_H4_M15_RangeOverlay v2.20 | NY first-H4 00:00–04:00 range on M15/H4/D1 plus optional higher-timeframe context; no entry verdict. | Visual context only; M5 close-break/reclaim signals are not produced here. |
 | Pivot_Points_Scalp_Pro v2.02 | Pivot levels and level crossing/sweep alerts. | Redundant on a compact Room_Check chart because Room_Check already supplies pivot context. Alerts alone omit the combined gates. |
 | BTC_Scalp_Readiness_Sample v1.10 | Closed H4/H1/M15 EMA20/50 alignment, M5 confirmed swing break, speed/tick activity. | Demonstration/context only; source explicitly disclaims entry/readiness approval. No cost/room gate. |
 | SuperScalp_Pro_Mode1_Signals v1.10 | Supertrend-based alternate strategy, EMA50/200, default D1 EMA200, RSI and ATR stops/targets. | Separate strategy, not another confirmation layer for the pivot strategy. Has buy/sell/SL/TP buffers, but no project EA is connected to them. Source describes an independent approximation, not verified parity with the commercial EA. |
@@ -160,3 +160,4 @@ module or explicit versioned signal buffer/record is required for parity.
 
 Compile details: [compile-results.json](compile-results.json). All 24 compile
 logs are stored alongside this report. These checks did not enable any EA.
+

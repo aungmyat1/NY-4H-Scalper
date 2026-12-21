@@ -1,19 +1,23 @@
-; v3.01 / TM100: current attached multi-symbol manager profile.
+; Portable v3.02: cash inputs are in account currency; login 0 accepts any account.
+; v3.02 / TM100: portable multi-symbol manager profile.
 ; ARMED: manages and adopts eligible manual magic-0 positions across ALL symbols.
 ; Includes EURUSD-VIP, GBPUSD-VIP, USDJPY-VIP, USDCHF-VIP, XAUUSD-VIP, BTCUSD, ETHUSD.
 ; This is all-symbol scope, not a strict seven-symbol whitelist; use ONE manager/account.
-; Other account: set InpAllowedLogin to its login before pressing OK.
-; Requires a USD DEMO HEDGING account; real/netting/non-USD accounts are rejected.
+; InpAllowedLogin=0 accepts any account; optionally restrict it to a positive login.
+; Real/demo/contest and hedging/netting/exchange supported; cash inputs use ACCOUNT currency.
+; Netting history must prove manual-only ownership; mixed or unavailable history is paused.
 ; One chart services every managed symbol on ticks and a 1-second timer; each uses its own M5 ATR.
 ; Inputs > Load this SET; its filename does not automatically load it on attachment.
 ; Frozen per-position plans/state are not included in this preset.
-InpAllowedLogin=1144985
+InpAllowedLogin=0
+InpAllowLiveAccount=true
 InpDryRun=false
 InpEnableManagement=true
 InpOnlyCurrentSymbol=false
 InpMagicFilter=0
 InpAdoptExisting=true
-InpRiskUSD=10.0
+InpRiskCash=10.0
+InpRiskUSD=0.0
 InpHardTpR=2.0
 InpPreserveExistingTP=true
 InpBreakevenBufferPts=5.0

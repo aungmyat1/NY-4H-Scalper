@@ -1,11 +1,14 @@
+; Portable v3.02: cash inputs are in account currency; login 0 accepts any account.
 ; Unified TM100 standard shared profile; workspace preview only.
-InpAllowedLogin=1144985
+InpAllowedLogin=0
+InpAllowLiveAccount=true
 InpDryRun=true
 InpEnableManagement=false
 InpOnlyCurrentSymbol=false
 InpMagicFilter=0
 InpAdoptExisting=false
-InpRiskUSD=10.0
+InpRiskCash=10.0
+InpRiskUSD=0.0
 InpHardTpR=2.0
 InpPreserveExistingTP=true
 InpBreakevenBufferPts=5

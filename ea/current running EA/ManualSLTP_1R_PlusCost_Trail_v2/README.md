@@ -1,9 +1,8 @@
-# Current default SET — attached v3.01 profile
+﻿# Current default SET — attached v3.02 profile
 
-`ManualSLTP_1R_PlusCost_Trail_v2.set` is the exact 26-input export of the attached v3.01 manager, saved after cutover. It is armed: `InpDryRun=false`, `InpEnableManagement=true`, `InpAdoptExisting=true`, `InpOnlyCurrentSymbol=false`, manual magic 0. It uses USD10 initial price risk, a 2R cost-adjusted hard target for new plans, virtual +1R, BE+5 points and full-volume M5 ATR(14) x1.25 trailing. Existing frozen plans retain their adopted prices. The matching SET is also beside the terminal-installed EX5.
+`ManualSLTP_1R_PlusCost_Trail_v2.set` is the portable 28-input current-running profile, updated from the prior armed profile. It remains armed: `InpDryRun=false`, `InpEnableManagement=true`, `InpAdoptExisting=true`, `InpOnlyCurrentSymbol=false`, manual magic 0. `InpAllowedLogin=0` permits any login, `InpAllowLiveAccount=true` permits demo/contest/real modes, and risk/cost fields use account currency. On a EUR account, risk 10 means EUR 10. The policy remains a 2R hard target for new plans, virtual +1R, BE+5 points and full-volume M5 ATR(14) ×1.25 trailing. Existing frozen plans retain their adopted prices.
 
-To use on another account, copy the v3.01 EX5 and this SET, attach one manager to BTCUSD M15, choose **Inputs > Load**, then change `InpAllowedLogin` from `1144985` to the destination account number before pressing OK. Enable Algo Trading. This build requires a **USD demo hedging account**; a SET cannot enable real, netting or non-USD accounts. Existing manual trades on every symbol are adopted. Frozen position state is not transferred. The SET filename does not automatically load it or change compiled input defaults. Broker symbol specifications and costs can produce different prices on another account; the commission is an estimate of USD6/lot round turn.
-
+To install on another MT5 terminal, copy the v3.02 EX5 and this SET into that terminal's `MQL5/Experts` folder, open Navigator > Expert Advisors, refresh, and attach one instance to a chart. Review symbol visibility, account currency, `InpAllowLiveAccount`, and the armed management switches before pressing OK. Frozen position state is local to the terminal and is not transferred. Broker specs, fees and permissions affect requests; the commission setting is an estimate in account currency per lot round turn.
 The current profile manages all eligible manual magic-0 symbols through one chart, including EURUSD-VIP, GBPUSD-VIP, USDJPY-VIP, USDCHF-VIP, XAUUSD-VIP, BTCUSD and ETHUSD. This is not a seven-symbol whitelist. Keep only one manual manager per account. Each position uses its own symbol quotes, tick size, broker stop/freeze clearance and M5 ATR; the one-second timer services symbols independently of host-chart ticks. USD10 is per position, not an account-wide risk cap. The USD6/lot commission input remains a common estimate, not verified per-symbol broker fees.
 
 The canonical manual folder and named preview presets retain their separate preview settings. The alignment notes below predate this exported current-running default.
@@ -219,7 +218,7 @@ basket-comparable: 60 points meant 0.6 pips on a 5-digit FX pair but 0.60 USD on
 a 2-digit gold contract. The cash cap applies equivalent friction to both.
 `InpSymbolSpreadCapMap` accepts optional per-symbol overrides in the form
 `"XAUUSD-VIP:2.50,BTCUSD:3.00"`; unlisted symbols fall back to the global cap.
-**Magnitude change:** if you had tuned the old 60-point value, re-check it — the
+**Magnitude change:** if you had tuned the old 60-point value, re-check it â€” the
 new default is not numerically equivalent on any symbol.
 
 Default partial percentage is 0. In optional virtual-runner mode the full position trails after TP1. This version
@@ -273,3 +272,4 @@ Reference behavior checked against
 [PositionModify](https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradepositionmodify)
 and [PositionClosePartial](https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradepositionclosepartial):
 the CTrade boolean alone does not prove server execution; retcodes are checked.
+

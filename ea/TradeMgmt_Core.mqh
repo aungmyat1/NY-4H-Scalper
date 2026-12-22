@@ -15,6 +15,7 @@ struct STM_Config
    bool preserve_existing_tp;
    double be_buffer_points;
    ENUM_TIMEFRAMES atr_tf;
+   bool trail_closed_bar_only;
    int atr_period;
    double atr_mult;
    int fallback_points;
@@ -35,7 +36,7 @@ void TMDefaultConfig(STM_Config &c)
   {
    c.manual_only=false; c.allow_live=false; c.base_magic=1144985; c.adopt_existing=false;
    c.initial_cash_risk=0; c.hard_tp_r=2; c.preserve_existing_tp=true;
-   c.be_buffer_points=5; c.atr_tf=PERIOD_M5; c.atr_period=14; c.atr_mult=1.25;
+   c.be_buffer_points=5; c.atr_tf=PERIOD_M5; c.trail_closed_bar_only=true; c.atr_period=14; c.atr_mult=1.25;
    c.fallback_points=150; c.min_delta_points=5; c.min_delta_atr=0.25;
    c.quote_age_seconds=10; c.retry_seconds=3; c.prune_seconds=300;
    c.cost_target_enabled=true; c.commission_per_lot_rt=6.0; c.include_spread_in_tp=true;
@@ -115,7 +116,7 @@ private:
    bool m_ready,m_storage_failed;
    long m_login;
    string m_server,m_currency,m_prefix;
-   uint m_policy;
+   uint m_policy,m_previous_policy;
    ulong m_existing[];
    STM_AtrSlot m_atr[];
    STM_Lock m_locks[];
@@ -411,7 +412,15 @@ private:
       for(int i=0;i<ArraySize(required);i++)
          if(!GlobalVariableCheck(p+required[i]) || !MathIsValidNumber(GlobalVariableGet(p+required[i])))
            { Journal(id,source,symbol,"INCOMPLETE_FROZEN_PLAN"); return; }
-      if(GlobalVariableGet(p+"READY")!=100 || GlobalVariableGet(p+"POLICY")!=m_policy ||
+       if(GlobalVariableGet(p+"READY")==100 && GlobalVariableGet(p+"POLICY")==m_previous_policy)
+         {
+          // The cadence option changes request timing, not the frozen price plan.
+          // Migrate only when every other policy input still matches the prior hash.
+          if(!Put(p+"POLICY",m_policy)) return;
+          GlobalVariablesFlush();
+          Journal(id,source,symbol,"CADENCE_POLICY_MIGRATED; frozen prices retained",entry,sl,tp,true);
+         }
+       if(GlobalVariableGet(p+"READY")!=100 || GlobalVariableGet(p+"POLICY")!=m_policy ||
          GlobalVariableGet(p+"ENTRY")!=entry || GlobalVariableGet(p+"SIDE")!=side || volume>GlobalVariableGet(p+"V0")+1e-8)
         { Journal(id,source,symbol,"FROZEN_PLAN_OR_POLICY_MISMATCH"); return; }
       double original=GlobalVariableGet(p+"SL0"),r=GlobalVariableGet(p+"R"),hard=GlobalVariableGet(p+"TP");
@@ -445,7 +454,9 @@ private:
          sl=PositionGetDouble(POSITION_SL);
         }
       datetime bar=iTime(symbol,m_cfg.atr_tf,1);
-      if(bar<=0 || (datetime)GlobalVariableGet(p+"BAR")==bar) { Journal(id,source,symbol,"WAIT_CLOSED_TRAIL_BAR"); return; }
+      if(bar<=0) { Journal(id,source,symbol,"WAIT_TRAIL_BAR_DATA"); return; }
+      if(m_cfg.trail_closed_bar_only && (datetime)GlobalVariableGet(p+"BAR")==bar)
+        { Journal(id,source,symbol,"WAIT_CLOSED_TRAIL_BAR"); return; }
       double values[],atr=0; int handle=Atr(symbol);
       if(handle!=INVALID_HANDLE && CopyBuffer(handle,0,1,1,values)==1 && MathIsValidNumber(values[0]) && values[0]>0) atr=values[0];
       double gap=atr>0?atr*m_cfg.atr_mult:m_cfg.fallback_points*point;
@@ -453,9 +464,9 @@ private:
       double next=NormalizeDouble(TMCandidate(side,entry,quote,m_cfg.be_buffer_points*point,gap,clear,tick),digits);
       double delta=MathMax(tick,MathMax(m_cfg.min_delta_points*point,m_cfg.min_delta_atr*atr));
       if(next<=0 || !TMStopSafe(side,next,q.bid,q.ask,clear) || !TMTightens(side,sl,next,delta))
-        { if(!preview) Put(p+"BAR",(double)bar); Journal(id,source,symbol,"WAIT_TRAIL_IMPROVEMENT"); return; }
+        { if(!preview && m_cfg.trail_closed_bar_only) Put(p+"BAR",(double)bar); Journal(id,source,symbol,"WAIT_TRAIL_IMPROVEMENT"); return; }
       if(preview) { Journal(id,source,symbol,"PREVIEW_FULL_VOLUME_TRAIL",entry,next,hard); return; }
-      if(Modify(ticket,id,magic,source,next,hard,"FULL_VOLUME_TRAIL")) Put(p+"BAR",(double)bar);
+      if(Modify(ticket,id,magic,source,next,hard,"FULL_VOLUME_TRAIL") && m_cfg.trail_closed_bar_only) Put(p+"BAR",(double)bar);
      }
 public:
    CTradeMgmtCore() { m_ready=false; m_storage_failed=false; m_last_prune=0; }
@@ -472,12 +483,14 @@ public:
          cfg.quote_age_seconds<1 || cfg.retry_seconds<1 || cfg.prune_seconds<1) return false;
       m_login=AccountInfoInteger(ACCOUNT_LOGIN); m_server=AccountInfoString(ACCOUNT_SERVER); m_currency=AccountInfoString(ACCOUNT_CURRENCY);
       m_prefix="TM100_"+(string)m_login+"_"+(string)Hash(m_server)+"_";
-      m_policy=Hash(StringFormat("TM100|%.8f|%.8f|%d|%.8f|%d|%d|%.8f|%d|%.8f|%.8f|%d|%d|%d|%.8f|%d|%.8f|%s",
+       string policyBase=StringFormat("TM100|%.8f|%.8f|%d|%.8f|%d|%d|%.8f|%d|%.8f|%.8f|%d|%d|%d|%.8f|%d|%.8f|%s",
                     cfg.initial_cash_risk,cfg.hard_tp_r,(int)cfg.preserve_existing_tp,cfg.be_buffer_points,
                     (int)cfg.atr_tf,cfg.atr_period,cfg.atr_mult,cfg.fallback_points,cfg.min_delta_points,
                     cfg.min_delta_atr,cfg.quote_age_seconds,cfg.retry_seconds,
                     (int)cfg.cost_target_enabled,cfg.commission_per_lot_rt,(int)cfg.include_spread_in_tp,
-                    cfg.max_spread_cash_tp,cfg.symbol_spread_cap_map));
+                     cfg.max_spread_cash_tp,cfg.symbol_spread_cap_map);
+       m_previous_policy=Hash(policyBase);
+       m_policy=Hash(policyBase+"|TRAIL_CLOSED_BAR="+(string)(int)cfg.trail_closed_bar_only);
       ArrayResize(m_existing,0);
       for(int i=0;i<PositionsTotal();i++)
         { if(PositionGetTicket(i)==0) continue; int n=ArraySize(m_existing); ArrayResize(m_existing,n+1); m_existing[n]=(ulong)PositionGetInteger(POSITION_IDENTIFIER); }

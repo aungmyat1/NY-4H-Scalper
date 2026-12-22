@@ -1,0 +1,9 @@
+case,passed,detail
+native_history_calculation,0,0
+superscalp_discrete_arrows_observed,0,buy=0 sell=0 (overlapping history samples)
+superscalp_atr_sl_tp_prices,0,0
+supertrend_period_changes_native_bands,0,maxDiff=0.00000000 up14=0.00000000 up7=0.00000000
+closed_mode_has_no_forming_arrow,0,
+room_closed_h1_ema_output,0,0
+no_orders_or_positions,1,
+scanner_seven_symbol_scope,1,

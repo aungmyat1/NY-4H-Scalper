@@ -1,6 +1,7 @@
 """Run the three signal indicators in an isolated, order-free native MT5 fixture."""
 from pathlib import Path
 from datetime import datetime, timezone
+import argparse
 import csv
 import hashlib
 import json
@@ -18,10 +19,14 @@ from prepare_backtests import compile_ea
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cache', type=Path, default=Path.home() / 'AppData/Local/NY4H-Backtest/20261214T193020Z',
+                        help='Read-only source runtime with broker history and tick cache')
+    args = parser.parse_args()
     if os.name != 'nt':
         raise SystemExit('Requires the existing Windows MT5 installation and broker cache.')
     install = Path('C:/Program Files/VT Markets (Pty) MT5 Terminal')
-    cache = Path.home() / 'AppData/Local/NY4H-Backtest/20261214T193020Z'
+    cache = args.cache.resolve()
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out = ROOT / 'backtests/indicator-validation' / stamp
     runtime = cache.parent / ('INDICATOR_PROBE_' + stamp)
@@ -48,11 +53,13 @@ def main():
             raise SystemExit('Indicator fixture compile failed: ' + str(out))
     scanner = ROOT / 'indicators/Scalp_MultiSymbol_Scanner.mq5'
     digests['Scalp_MultiSymbol_Scanner'] = hashlib.sha256(scanner.read_bytes()).hexdigest()
+    digests['AI_SnapshotWriter'] = hashlib.sha256(scanner.with_name('AI_SnapshotWriter.mqh').read_bytes()).hexdigest()
     body = re.sub(r'^#property.*$', '', scanner.read_text(encoding='utf-8-sig'), flags=re.M)
     for old, new in [('OnInit', 'ScannerInit'), ('OnDeinit', 'ScannerDeinit'), ('OnTimer', 'ScannerTimer'), ('OnCalculate', 'ScannerCalculate')]:
         body = re.sub(r'\b' + old + r'\b', new, body)
     (sources / 'ScannerSource.mqh').write_text(body, encoding='utf-8')
     shutil.copy2(scanner.with_name('Scalp_Scanner_Reclaim.mqh'), sources)
+    shutil.copy2(scanner.with_name('AI_SnapshotWriter.mqh'), sources)
     native = sources / 'IndicatorProbe.mq5'
     native.write_text(r'''#property strict
 #property tester_indicator "SignalProbe\\SuperScalp_Pro_Mode1_Signals.ex5"
@@ -189,6 +196,7 @@ InpNyServerShift=-7
 '''
     (out / 'tester.ini').write_text(config, encoding='utf-8')
     protocol = {'sources_sha256': digests, 'runtime': str(runtime), 'live_terminal_modified': False,
+                'cache_source': str(cache),
                 'classification': 'NATIVE_INDICATOR_FUNCTIONAL_PROBE_NOT_PROFITABILITY',
                 'limits': 'One BTC M5 tester day; seven-symbol scanner; Room bus toggled on only in isolated snapshot. No entry code. Not live arrival, mobile delivery, crash/restart or seven-symbol strategy coverage.'}
     (out / 'PROTOCOL.json').write_text(json.dumps(protocol, indent=2), encoding='utf-8')
@@ -228,6 +236,37 @@ InpNyServerShift=-7
     for file in runtime.glob('Tester/Agent-*/MQL5/Files/*'):
         if file.is_file() and (file.name.startswith(('Indicator_', 'Signals_', 'Heartbeat_', 'Scanner_Diagnostics_'))):
             shutil.copy2(file, out / file.name)
+    snapshot_dir = out / 'AI_Agent/signals'
+    for file in runtime.glob('Tester/Agent-*/MQL5/Files/AI_Agent/signals/*.json'):
+        snapshot_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(file, snapshot_dir / file.name)
+    snapshots = []
+    snapshot_valid = True
+    for file in snapshot_dir.glob('*.json'):
+        try:
+            data = json.loads(file.read_text(encoding='utf-8'))
+            stamp = lambda key: datetime.strptime(data[key], '%Y.%m.%d %H:%M:%S')
+            prices = [data[key] for key in ('m5_open', 'm5_high', 'm5_low', 'm5_close', 'h1_close', 'h1_ema50', 'm5_atr14')]
+            expected_name = 'S_' + data['broker_symbol'].encode('utf-16-be').hex().upper() + '.json'
+            age = (stamp('server_time') - stamp('tick_time_broker')).total_seconds()
+            snapshot_valid &= (
+                data['schema_version'] == 1 and file.name == expected_name and
+                data['execution_timeframe'] == 'M5' and data['bias_timeframe'] == 'H1' and
+                data['ema_period'] == 50 and data['atr_period'] == 14 and
+                data['trade_mutations'] == 'none' and data['verdict_tag'] == 'EVALUATED' and
+                all(math.isfinite(price) and price > 0 for price in prices) and
+                data['m5_high'] >= max(data['m5_open'], data['m5_close']) and
+                data['m5_low'] <= min(data['m5_open'], data['m5_close']) and
+                (stamp('server_time') - stamp('bar_time_broker')).total_seconds() >= 300 and
+                (stamp('bar_time_broker') - stamp('h1_bar_time_broker')).total_seconds() >= 3300 and
+                0 <= age <= 120 and data['spread_points'] >= 0 and
+                data['historical_offset_verified'] is False and
+                data['offset_status'] in ('estimated_current_diff', 'unknown_unavailable') and
+                data['commission'] is None and data['swaps_funding'] is None)
+            snapshots.append(data)
+        except (KeyError, ValueError, TypeError, OverflowError):
+            snapshot_valid = False
+    snapshot_valid = bool(snapshots) and snapshot_valid
     resultfile = out / 'Indicator_Probe_Results.csv'
     rows = list(csv.DictReader(resultfile.open(encoding='utf-8-sig'))) if resultfile.exists() else []
     signal_files = list(out.glob('Signals_SCANNER_PROBE_*.csv'))
@@ -254,11 +293,13 @@ InpNyServerShift=-7
     signal_valid = valid_rows(signals)
     room_signals = [row for file in out.glob('Signals_ROOM_PROBE_*.csv') for row in csv.DictReader(file.open(encoding='utf-8-sig'))]
     room_valid = valid_rows(room_signals)
-    results = {'passed': len(rows) == 8 and all(row['passed'] == '1' for row in rows) and signal_valid and room_valid,
+    results = {'passed': len(rows) == 8 and all(row['passed'] == '1' for row in rows) and signal_valid and room_valid and snapshot_valid,
                'native_checks': rows, 'scanner_signals': len(signals), 'scanner_v2_rows_valid': signal_valid,
                'scanner_strategies_observed': sorted({row.get('strategy') for row in signals}),
                'scanner_symbols_observed': sorted({row.get('symbol') for row in signals}),
                'room_signals': len(room_signals), 'room_v2_rows_valid': room_valid,
+               'ai_snapshots': len(snapshots), 'ai_snapshots_valid': snapshot_valid,
+               'ai_snapshot_symbols': sorted({data.get('broker_symbol') for data in snapshots}),
                'live_terminal_modified': False, 'limits': protocol['limits']}
     (out / 'RESULT.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
     print(json.dumps(results, indent=2), flush=True)

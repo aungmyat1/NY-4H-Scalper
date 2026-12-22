@@ -51,3 +51,5 @@ InpMaxQuoteAgeSec=120
 InpCornerX=14
 InpCornerY=26
 InpFontSize=9
+InpExportAiSnapshots=true
+InpAiSignalDir=AI_Agent\signals

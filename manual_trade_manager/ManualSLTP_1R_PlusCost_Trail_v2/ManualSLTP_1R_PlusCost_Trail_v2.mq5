@@ -1,5 +1,5 @@
 #property strict
-#property version "3.02"
+#property version "3.03"
 #property description "Portable MT5 manual manager: any login, demo/real, hedging/netting, multi-symbol, preview by default."
 #include "../../ea/TradeMgmt_Core.mqh"
 #include "MM131_Policy.mqh"
@@ -16,6 +16,7 @@ input double InpHardTpR=2.0;
 input bool InpPreserveExistingTP=true;
 input double InpBreakevenBufferPts=5;
 input ENUM_TIMEFRAMES InpTrailTf=PERIOD_M5;
+input bool InpTrailClosedBarOnly=false; // false: refresh from fresh quotes; ATR still uses the last closed bar.
 input int InpAtrPeriod=14;
 input double InpTrailAtrMult=1.25;
 input int InpTrailFallbackPts=150;
@@ -53,7 +54,7 @@ int OnInit()
    if(MM131AcquireAccountLock(g_lock,g_owner,holder)!=1) { g_lock=""; Print("TM100 manual account lock held"); return INIT_FAILED; }
    STM_Config cfg; TMDefaultConfig(cfg); cfg.manual_only=true; cfg.allow_live=InpAllowLiveAccount; cfg.initial_cash_risk=TMCashRisk(InpRiskCash,InpRiskUSD);
    cfg.adopt_existing=InpAdoptExisting; cfg.hard_tp_r=InpHardTpR; cfg.preserve_existing_tp=InpPreserveExistingTP;
-   cfg.be_buffer_points=InpBreakevenBufferPts; cfg.atr_tf=InpTrailTf; cfg.atr_period=InpAtrPeriod;
+   cfg.be_buffer_points=InpBreakevenBufferPts; cfg.atr_tf=InpTrailTf; cfg.trail_closed_bar_only=InpTrailClosedBarOnly; cfg.atr_period=InpAtrPeriod;
    cfg.atr_mult=InpTrailAtrMult; cfg.fallback_points=InpTrailFallbackPts; cfg.min_delta_points=InpTrailMinDeltaPts;
    cfg.min_delta_atr=InpTrailMinDeltaAtr; cfg.quote_age_seconds=InpMaxQuoteAgeSec;
    cfg.retry_seconds=InpRetrySeconds; cfg.prune_seconds=InpPruneIntervalSec;

@@ -1,0 +1,240 @@
+RL	0	22:30:36.240	Tester	Cloud servers switched off
+KP	0	22:30:43.980	Tester	Local network farm switched off
+PH	0	22:30:43.981	Tester	"SignalProbe\IndicatorProbe.ex5" X64
+JP	0	22:30:45.050	Tester	BTCUSD: history check started
+EK	0	22:30:45.151	Tester	BTCUSD: preliminary downloading of M1 history started
+HS	0	22:30:45.267	Tester	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.422
+ER	0	22:30:45.941	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+JO	0	22:30:45.941	Tester	BTCUSD: preliminary downloading of history ticks completed
+DF	0	22:30:45.941	Tester	BTCUSD: ticks data begins from 2026.12.01 00:00
+CL	0	22:30:45.941	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+HM	0	22:30:45.941	Tester	BTCUSD: preliminary downloading of history ticks completed
+RK	0	22:30:45.941	Tester	BTCUSD: ticks data begins from 2026.12.01 00:00
+OQ	0	22:30:46.127	Core 01	agent process started on 127.0.0.1:3000
+HF	0	22:30:46.127	Core 01	connecting to 127.0.0.1:3000
+EQ	0	22:30:47.659	Core 01	connected
+NI	0	22:30:47.697	Core 01	authorized (agent build 6410)
+HN	0	22:30:47.704	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\SignalProbe\IndicatorProbe.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+GM	0	22:30:47.724	Core 01	common synchronization completed
+CE	0	22:30:48.132	Core 01	BTCUSD: history for 2025 year synchronized
+FQ	0	22:30:48.132	Core 01	BTCUSD: history synchronization completed [5702 Kb]
+JG	0	22:30:48.133	Core 01	BTCUSD: 5.57 Mb of history processed in 0:00:00.391
+MG	0	22:30:50.289	Core 01	BTCUSD: ticks synchronization started
+IO	0	22:31:16.541	Core 01	BTCUSD: ticks downloading completed
+QE	0	22:31:16.555	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+RO	0	22:31:16.558	Core 01	MetaTester 5 started on 127.0.0.1:3000
+DE	0	22:31:16.558	Core 01	cloud network mode is off
+CS	0	22:31:16.558	Core 01	initialization finished
+RN	0	22:31:16.558	Core 01	login (build 6410)
+HE	0	22:31:16.558	Core 01	38288 bytes of account info loaded
+IQ	0	22:31:16.558	Core 01	1478 bytes of tester parameters loaded
+EE	0	22:31:16.558	Core 01	27844 bytes of input parameters loaded
+DP	0	22:31:16.558	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+GF	0	22:31:16.558	Core 01	expert file added: Experts\SignalProbe\IndicatorProbe.ex5. 89740 bytes loaded
+JG	0	22:31:16.558	Core 01	program file added: Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 110746 bytes loaded
+RF	0	22:31:16.558	Core 01	program file added: Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32870 bytes loaded
+GG	0	22:31:16.558	Core 01	initial deposit 10000.00 USD, leverage 1:500
+NN	0	22:31:16.558	Core 01	successfully initialized
+EF	0	22:31:16.558	Core 01	238 Kb of total initialization data received
+RS	0	22:31:16.558	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+FI	0	22:31:16.558	Core 01	BTCUSD: symbol to be synchronized
+LM	0	22:31:16.558	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+EF	0	22:31:16.558	Core 01	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.530
+NE	0	22:31:16.558	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+MS	0	22:31:16.558	Core 01	BTCUSD: ticks synchronization started
+KJ	0	22:31:17.264	Core 01	EURUSD-VIP: history for 2025 year synchronized
+JO	0	22:31:17.264	Core 01	EURUSD-VIP: history synchronization completed [1814 Kb]
+PI	0	22:31:17.264	Core 01	EURUSD-VIP: 1.77 Mb of history processed in 0:00:00.468
+KJ	0	22:31:19.565	Core 01	EURUSD-VIP: ticks synchronization started
+RR	0	22:31:28.650	Core 01	EURUSD-VIP: ticks downloading completed
+DJ	0	22:31:28.653	Core 01	EURUSD-VIP: ticks synchronization completed [619 Kb]
+LQ	0	22:31:28.654	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:28.328
+EP	0	22:31:28.654	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+DE	0	22:31:28.654	Core 01	BTCUSD,M5: history cache allocated for 173116 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CF	0	22:31:28.654	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+LM	0	22:31:28.654	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+GM	0	22:31:28.654	Core 01	BTCUSD,M5: testing of Experts\SignalProbe\IndicatorProbe.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CQ	0	22:31:28.654	Core 01	  InpSymbols=EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD
+MO	0	22:31:28.654	Core 01	  InpExecTf=5
+RH	0	22:31:28.654	Core 01	  InpAtrPeriod=14
+QF	0	22:31:28.654	Core 01	  InpAtrBaselineBars=20
+RM	0	22:31:28.654	Core 01	  InpSlAtrMult=1.0
+MD	0	22:31:28.654	Core 01	  InpMaxSpreadRatio=0.15
+IS	0	22:31:28.654	Core 01	  InpMaxSpikeAtrMult=3.0
+IS	0	22:31:28.654	Core 01	  InpBiasTf=16385
+JD	0	22:31:28.654	Core 01	  InpEmaPeriod=50
+FR	0	22:31:28.654	Core 01	  InpAdxTf=15
+JN	0	22:31:28.654	Core 01	  InpAdxPeriod=14
+GF	0	22:31:28.654	Core 01	  InpAdxTrendMin=22.0
+JP	0	22:31:28.654	Core 01	  InpAdxRangeMax=18.0
+EK	0	22:31:28.654	Core 01	  InpTickWindowSec=60
+RH	0	22:31:28.654	Core 01	  InpTickBaseMult=5
+GN	0	22:31:28.654	Core 01	  InpPbEmaPeriod=20
+KE	0	22:31:28.654	Core 01	  InpPbPullTolAtr=0.25
+QP	0	22:31:28.654	Core 01	  InpPbAtrStopMult=0.25
+PN	0	22:31:28.654	Core 01	  InpPbTargetR=2.0
+JD	0	22:31:28.654	Core 01	  InpRangeBars=24
+QQ	0	22:31:28.654	Core 01	  InpMinRangeAtrMult=1.5
+IK	0	22:31:28.654	Core 01	  InpNyServerShift=-7
+II	0	22:31:28.654	Core 01	  InpAutoDstNY=false
+DQ	0	22:31:28.654	Core 01	  InpSessionEndHourNY=16
+NG	0	22:31:28.654	Core 01	  InpSkipNyWeekend=true
+IN	0	22:31:28.654	Core 01	  InpMaxReclaimBars=12
+KE	0	22:31:28.654	Core 01	  InpNy4hBuildRangeFromM5=true
+FH	0	22:31:28.654	Core 01	  InpNy4hUseH1Bias=false
+CP	0	22:31:28.654	Core 01	  InpNy4hRangeStartMin=0
+DJ	0	22:31:28.654	Core 01	  InpNy4hRangeEndMin=240
+DP	0	22:31:28.654	Core 01	  InpNy4hArmOnWick=false
+FF	0	22:31:28.654	Core 01	  InpNy4hAtrMult=0.25
+OL	0	22:31:28.654	Core 01	  InpNy4hTargetR=2.0
+DP	0	22:31:28.654	Core 01	  InpSqueezeAtrMult=0.8
+QK	0	22:31:28.654	Core 01	  InpBreakoutBars=12
+NQ	0	22:31:28.654	Core 01	  InpBreakoutRangeMult=1.15
+GI	0	22:31:28.654	Core 01	  InpBrkMinBodyAtrMult=0.0
+FL	0	22:31:28.654	Core 01	  InpBrkAtrStopMult=1.0
+MQ	0	22:31:28.654	Core 01	  InpBrkTargetR=2.0
+FF	0	22:31:28.654	Core 01	  InpTargetR=2.0
+JR	0	22:31:28.654	Core 01	  InpScanIntervalSec=60
+OG	0	22:31:28.654	Core 01	  InpRedrawGuardSec=1
+HG	0	22:31:28.654	Core 01	  InpPopupAlert=false
+FR	0	22:31:28.654	Core 01	  InpPushAlert=false
+ME	0	22:31:28.654	Core 01	  InpLogCsv=true
+RE	0	22:31:28.654	Core 01	  InpCsvFileName=Scalp_Scanner_Signals.csv
+KI	0	22:31:28.654	Core 01	  InpCsvSourceTag=SCANNER_PROBE
+OM	0	22:31:28.654	Core 01	  InpSignalValidSec=90
+JR	0	22:31:28.654	Core 01	  InpMaxQuoteAgeSec=120
+KE	0	22:31:28.654	Core 01	  InpCornerX=14
+ES	0	22:31:28.654	Core 01	  InpCornerY=26
+DS	0	22:31:28.654	Core 01	  InpFontSize=9
+DF	0	22:31:28.654	Core 01	  InpExportAiSnapshots=true
+GR	0	22:31:28.654	Core 01	  InpAiSignalDir=AI_Agent\signals
+MG	0	22:31:28.654	Core 01	EURUSD-VIP: symbol to be synchronized
+LS	0	22:31:28.654	Core 01	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+KK	0	22:31:28.654	Core 01	EURUSD-VIP: load 1.77 Mb of history data to synchronize in 0:00:00.560
+DH	0	22:31:28.654	Core 01	EURUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+FN	0	22:31:28.654	Core 01	EURUSD-VIP: ticks synchronization started
+FH	0	22:31:29.102	Core 01	GBPUSD-VIP: history for 2025 year synchronized
+OK	0	22:31:29.103	Core 01	GBPUSD-VIP: history synchronization completed [1873 Kb]
+JL	0	22:31:29.103	Core 01	GBPUSD-VIP: 1.83 Mb of history processed in 0:00:00.296
+RD	0	22:31:31.169	Core 01	GBPUSD-VIP: ticks synchronization started
+GO	0	22:31:50.358	Core 01	GBPUSD-VIP: ticks downloading completed
+MF	0	22:31:50.361	Core 01	GBPUSD-VIP: ticks synchronization completed [784 Kb]
+II	0	22:31:50.373	Core 01	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:11.313
+CS	0	22:31:50.373	Core 01	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+LM	0	22:31:50.373	Core 01	EURUSD-VIP,M5: history cache allocated for 145558 bars and contains 74586 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+JM	0	22:31:50.373	Core 01	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+HI	0	22:31:50.373	Core 01	EURUSD-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+OK	0	22:31:50.373	Core 01	EURUSD-VIP,M15: history begins from 2025.01.02 00:00
+LD	0	22:31:50.373	Core 01	EURUSD-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+KD	0	22:31:50.373	Core 01	EURUSD-VIP,H1: history begins from 2025.01.02 00:00
+GP	0	22:31:50.373	Core 01	GBPUSD-VIP: symbol to be synchronized
+FD	0	22:31:50.373	Core 01	GBPUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+LD	0	22:31:50.373	Core 01	GBPUSD-VIP: load 1.83 Mb of history data to synchronize in 0:00:00.351
+JO	0	22:31:50.373	Core 01	GBPUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+PQ	0	22:31:50.373	Core 01	GBPUSD-VIP: ticks synchronization started
+NG	0	22:31:52.614	Core 01	USDJPY-VIP: history for 2025 year synchronized
+DP	0	22:31:52.614	Core 01	USDJPY-VIP: history synchronization completed [1998 Kb]
+DJ	0	22:31:52.618	Core 01	USDJPY-VIP: 1.95 Mb of history processed in 0:00:01.062
+RO	0	22:31:54.696	Core 01	USDJPY-VIP: ticks synchronization started
+IG	0	22:32:00.727	Core 01	USDJPY-VIP: ticks downloading completed
+GI	0	22:32:00.730	Core 01	USDJPY-VIP: ticks synchronization completed [788 Kb]
+PR	0	22:32:00.732	Core 01	GBPUSD-VIP: load 783 Kb of tick data to synchronize in 0:00:21.282
+EH	0	22:32:00.732	Core 01	GBPUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+EF	0	22:32:00.732	Core 01	GBPUSD-VIP,M5: history cache allocated for 145541 bars and contains 74569 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+HJ	0	22:32:00.732	Core 01	GBPUSD-VIP,M5: history begins from 2025.01.02 00:00
+NR	0	22:32:00.732	Core 01	GBPUSD-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+EE	0	22:32:00.732	Core 01	GBPUSD-VIP,M15: history begins from 2025.01.02 00:00
+JN	0	22:32:00.732	Core 01	GBPUSD-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+QS	0	22:32:00.732	Core 01	GBPUSD-VIP,H1: history begins from 2025.01.02 00:00
+JK	0	22:32:00.732	Core 01	USDJPY-VIP: symbol to be synchronized
+GO	0	22:32:00.732	Core 01	USDJPY-VIP: symbol synchronized, 3720 bytes of symbol info received
+OO	0	22:32:00.732	Core 01	USDJPY-VIP: load 1.95 Mb of history data to synchronize in 0:00:01.106
+GD	0	22:32:00.732	Core 01	USDJPY-VIP: history synchronized from 2025.01.02 to 2025.12.31
+QJ	0	22:32:00.732	Core 01	USDJPY-VIP: ticks synchronization started
+CM	0	22:32:01.360	Core 01	USDCHF-VIP: history for 2025 year synchronized
+EF	0	22:32:01.360	Core 01	USDCHF-VIP: history synchronization completed [1796 Kb]
+MP	0	22:32:01.361	Core 01	USDCHF-VIP: 1.75 Mb of history processed in 0:00:00.406
+CQ	0	22:32:03.429	Core 01	USDCHF-VIP: ticks synchronization started
+CI	0	22:32:08.473	Core 01	USDCHF-VIP: ticks downloading completed
+FS	0	22:32:08.475	Core 01	USDCHF-VIP: ticks synchronization completed [615 Kb]
+GE	0	22:32:08.508	Core 01	USDJPY-VIP: load 787 Kb of tick data to synchronize in 0:00:08.094
+LP	0	22:32:08.508	Core 01	USDJPY-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+KN	0	22:32:08.508	Core 01	USDJPY-VIP,M5: history cache allocated for 145555 bars and contains 74583 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+QQ	0	22:32:08.508	Core 01	USDJPY-VIP,M5: history begins from 2025.01.02 00:00
+MM	0	22:32:08.508	Core 01	USDJPY-VIP,M15: history cache allocated for 48520 bars and contains 24863 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+HN	0	22:32:08.508	Core 01	USDJPY-VIP,M15: history begins from 2025.01.02 00:00
+CI	0	22:32:08.508	Core 01	USDJPY-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+LH	0	22:32:08.508	Core 01	USDJPY-VIP,H1: history begins from 2025.01.02 00:00
+GD	0	22:32:08.508	Core 01	USDCHF-VIP: symbol to be synchronized
+NQ	0	22:32:08.508	Core 01	USDCHF-VIP: symbol synchronized, 3720 bytes of symbol info received
+IH	0	22:32:08.508	Core 01	USDCHF-VIP: load 1.75 Mb of history data to synchronize in 0:00:00.414
+RJ	0	22:32:08.508	Core 01	USDCHF-VIP: history synchronized from 2025.01.02 to 2025.12.31
+PL	0	22:32:08.508	Core 01	USDCHF-VIP: ticks synchronization started
+PK	0	22:32:11.864	Core 01	XAUUSD-VIP: history for 2025 year synchronized
+NL	0	22:32:11.864	Core 01	XAUUSD-VIP: history synchronization completed [2528 Kb]
+DN	0	22:32:11.867	Core 01	XAUUSD-VIP: 2.47 Mb of history processed in 0:00:02.750
+FK	0	22:32:19.747	Core 01	XAUUSD-VIP: ticks synchronization started
+FS	0	22:32:25.784	Core 01	XAUUSD-VIP: ticks downloading completed
+HF	0	22:32:25.797	Core 01	XAUUSD-VIP: ticks synchronization completed [3316 Kb]
+IO	0	22:32:25.801	Core 01	USDCHF-VIP: load 614 Kb of tick data to synchronize in 0:00:07.187
+ON	0	22:32:25.801	Core 01	USDCHF-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CH	0	22:32:25.801	Core 01	USDCHF-VIP,M5: history cache allocated for 145560 bars and contains 74588 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+NO	0	22:32:25.801	Core 01	USDCHF-VIP,M5: history begins from 2025.01.02 00:00
+LG	0	22:32:25.801	Core 01	USDCHF-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+CH	0	22:32:25.801	Core 01	USDCHF-VIP,M15: history begins from 2025.01.02 00:00
+HS	0	22:32:25.801	Core 01	USDCHF-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+OF	0	22:32:25.801	Core 01	USDCHF-VIP,H1: history begins from 2025.01.02 00:00
+QN	0	22:32:25.801	Core 01	XAUUSD-VIP: symbol to be synchronized
+DK	0	22:32:25.801	Core 01	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+MR	0	22:32:25.801	Core 01	XAUUSD-VIP: load 2.47 Mb of history data to synchronize in 0:00:02.869
+HP	0	22:32:25.801	Core 01	XAUUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+JF	0	22:32:25.801	Core 01	XAUUSD-VIP: ticks synchronization started
+LP	0	22:32:27.088	Core 01	ETHUSD: history synchronization started
+NH	0	22:32:27.196	Core 01	ETHUSD: history downloading completed
+NN	0	22:32:27.677	Core 01	ETHUSD: history for 2025 year synchronized
+LM	0	22:32:27.678	Core 01	ETHUSD: history synchronization completed [4208 Kb]
+PK	0	22:32:27.680	Core 01	ETHUSD: 4.11 Mb of history processed in 0:00:01.063
+QS	0	22:32:30.731	Core 01	ETHUSD: ticks synchronization started
+OK	0	22:32:44.837	Core 01	ETHUSD: ticks downloading completed
+CR	0	22:32:44.840	Core 01	ETHUSD: ticks synchronization completed [645 Kb]
+MF	0	22:32:44.843	Core 01	XAUUSD-VIP: load 3.23 Mb of tick data to synchronize in 0:00:13.859
+GF	0	22:32:44.843	Core 01	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+IP	0	22:32:44.843	Core 01	XAUUSD-VIP,M5: history cache allocated for 141828 bars and contains 70856 bars from 2025.01.02 01:00 to 2025.12.31 23:55
+EP	0	22:32:44.843	Core 01	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+QL	0	22:32:44.843	Core 01	XAUUSD-VIP,M15: history cache allocated for 47279 bars and contains 23622 bars from 2025.01.02 01:00 to 2025.12.31 23:45
+LP	0	22:32:44.843	Core 01	XAUUSD-VIP,M15: history begins from 2025.01.02 01:00
+PK	0	22:32:44.843	Core 01	XAUUSD-VIP,H1: history cache allocated for 11825 bars and contains 5910 bars from 2025.01.02 01:00 to 2025.12.31 23:00
+HO	0	22:32:44.843	Core 01	XAUUSD-VIP,H1: history begins from 2025.01.02 01:00
+LH	0	22:32:44.843	Core 01	BTCUSD,M15: history cache allocated for 57709 bars and contains 34052 bars from 2025.01.01 00:00 to 2025.12.31 23:45
+EG	0	22:32:44.843	Core 01	BTCUSD,M15: history begins from 2025.01.01 00:00
+JO	0	22:32:44.843	Core 01	BTCUSD,H1: history cache allocated for 14430 bars and contains 8515 bars from 2025.01.01 00:00 to 2025.12.31 23:00
+QO	0	22:32:44.843	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+IR	0	22:32:44.843	Core 01	ETHUSD: symbol to be synchronized
+KG	0	22:32:44.843	Core 01	ETHUSD: symbol synchronized, 3880 bytes of symbol info received
+GO	0	22:32:44.843	Core 01	ETHUSD: load 4.11 Mb of history data to synchronize in 0:00:01.124
+QK	0	22:32:44.843	Core 01	ETHUSD: history synchronized from 2025.01.01 to 2025.12.31
+RE	0	22:32:44.843	Core 01	ETHUSD: ticks synchronization started
+IL	0	22:32:46.783	Core 01	ETHUSD: load 644 Kb of tick data to synchronize in 0:00:17.141
+ME	0	22:32:46.783	Core 01	ETHUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+PH	0	22:32:46.783	Core 01	ETHUSD,M5: history cache allocated for 173115 bars and contains 102143 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CK	0	22:32:46.783	Core 01	ETHUSD,M5: history begins from 2025.01.01 00:00
+QN	0	22:32:46.783	Core 01	ETHUSD,M15: history cache allocated for 57708 bars and contains 34051 bars from 2025.01.01 00:00 to 2025.12.31 23:45
+JM	0	22:32:46.783	Core 01	ETHUSD,M15: history begins from 2025.01.01 00:00
+NR	0	22:32:46.783	Core 01	ETHUSD,H1: history cache allocated for 14429 bars and contains 8514 bars from 2025.01.01 00:00 to 2025.12.31 23:00
+NR	0	22:32:46.783	Core 01	ETHUSD,H1: history begins from 2025.01.01 00:00
+DJ	0	22:32:46.783	Core 01	program file added: \Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32870 bytes loaded
+IH	0	22:32:46.783	Core 01	BTCUSD,Daily: history cache allocated for 607 bars and contains 360 bars from 2025.01.01 00:00 to 2025.12.31 00:00
+LF	0	22:32:46.783	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+FP	0	22:32:46.783	Core 01	program file added: \Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 110746 bytes loaded
+KQ	0	22:32:46.783	Core 01	2026.12.11 00:00:00   Scalp_1R_Room_Check: Signal Bus v2 producer active tag=ROOM_PROBE strategy=R1R_ROOM validity=90s
+MR	0	22:32:46.783	Core 01	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 102144 bars, 823 buy / 483 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 6459 flips blocked by distance filter)
+FN	0	22:32:46.783	Core 01	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 102144 bars, 831 buy / 494 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 6459 flips blocked by distance filter)
+FF	0	22:32:46.783	Core 01	BTCUSD,M1: history cache allocated for 865406 bars and contains 510549 bars from 2025.01.01 00:00 to 2025.12.31 23:59
+QQ	0	22:32:46.783	Core 01	BTCUSD,M1: history begins from 2025.01.01 00:00
+DD	0	22:32:46.783	Core 01	final balance 10000.00 USD
+FP	0	22:32:46.783	Core 01	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:28.885. Test passed in 0:01:30.203.
+OR	0	22:32:46.783	Core 01	BTCUSD,M5: total time from login to stop testing 0:01:59.088 (including 0:01:54.200 for history data synchronization)
+FO	0	22:32:46.783	Core 01	462 Mb memory used including 141 Mb of history data, 0 Mb of tick data
+QR	0	22:32:46.783	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+JL	0	22:32:47.015	Tester	automatic testing finished
+MG	0	22:32:47.018	Core 01	connection closed

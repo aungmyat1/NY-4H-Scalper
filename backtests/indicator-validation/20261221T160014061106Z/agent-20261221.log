@@ -1,0 +1,184 @@
+CS	0	22:30:47.166	Startup	MetaTester 5 build 6410, 12 Dec 2026
+CS	0	22:30:47.169	Startup	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 17 / 234 Gb disk, UAC, GMT+6
+CS	0	22:30:47.174	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	22:30:47.177	Startup	cloud network mode is off
+CS	0	22:30:47.177	Startup	initialization finished
+CS	0	22:30:47.691	127.0.0.1	login (build 6410)
+CS	0	22:30:47.708	Network	38288 bytes of account info loaded
+CS	0	22:30:47.708	Network	1478 bytes of tester parameters loaded
+CS	0	22:30:47.708	Network	27844 bytes of input parameters loaded
+CS	0	22:30:47.713	Network	7091 bytes of symbols list loaded (1407 symbols)
+CS	0	22:30:47.714	Tester	expert file added: Experts\SignalProbe\IndicatorProbe.ex5. 89740 bytes loaded
+CS	0	22:30:47.714	Tester	program file added: Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 110746 bytes loaded
+CS	0	22:30:47.714	Tester	program file added: Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32870 bytes loaded
+CS	0	22:30:47.722	Tester	initial deposit 10000.00 USD, leverage 1:500
+CS	0	22:30:47.722	Tester	successfully initialized
+CS	0	22:30:47.722	Network	238 Kb of total initialization data received
+CS	0	22:30:47.723	Tester	12th Gen Intel Core i5-12450H, 7884 MB
+CS	0	22:30:47.738	Symbols	BTCUSD: symbol to be synchronized
+CS	0	22:30:47.740	Symbols	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	22:30:48.275	History	BTCUSD: load 5.57 Mb of history data to synchronize in 0:00:00.530
+CS	0	22:30:48.275	History	BTCUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	22:30:48.276	Ticks	BTCUSD: ticks synchronization started
+CS	0	22:31:16.600	Ticks	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:28.328
+CS	0	22:31:16.600	Ticks	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:31:16.678	History	BTCUSD,M5: history cache allocated for 173116 bars and contains 102144 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CS	0	22:31:16.678	History	BTCUSD,M5: history begins from 2025.01.01 00:00
+CS	0	22:31:16.778	Tester	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+CS	0	22:31:16.778	Tester	BTCUSD,M5: testing of Experts\SignalProbe\IndicatorProbe.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+CS	0	22:31:16.778	Tester	  InpSymbols=EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD
+CS	0	22:31:16.778	Tester	  InpExecTf=5
+CS	0	22:31:16.778	Tester	  InpAtrPeriod=14
+CS	0	22:31:16.778	Tester	  InpAtrBaselineBars=20
+CS	0	22:31:16.778	Tester	  InpSlAtrMult=1.0
+CS	0	22:31:16.778	Tester	  InpMaxSpreadRatio=0.15
+CS	0	22:31:16.778	Tester	  InpMaxSpikeAtrMult=3.0
+CS	0	22:31:16.778	Tester	  InpBiasTf=16385
+CS	0	22:31:16.778	Tester	  InpEmaPeriod=50
+CS	0	22:31:16.778	Tester	  InpAdxTf=15
+CS	0	22:31:16.778	Tester	  InpAdxPeriod=14
+CS	0	22:31:16.778	Tester	  InpAdxTrendMin=22.0
+CS	0	22:31:16.778	Tester	  InpAdxRangeMax=18.0
+CS	0	22:31:16.778	Tester	  InpTickWindowSec=60
+CS	0	22:31:16.778	Tester	  InpTickBaseMult=5
+CS	0	22:31:16.778	Tester	  InpPbEmaPeriod=20
+CS	0	22:31:16.778	Tester	  InpPbPullTolAtr=0.25
+CS	0	22:31:16.778	Tester	  InpPbAtrStopMult=0.25
+CS	0	22:31:16.778	Tester	  InpPbTargetR=2.0
+CS	0	22:31:16.778	Tester	  InpRangeBars=24
+CS	0	22:31:16.778	Tester	  InpMinRangeAtrMult=1.5
+CS	0	22:31:16.778	Tester	  InpNyServerShift=-7
+CS	0	22:31:16.778	Tester	  InpAutoDstNY=false
+CS	0	22:31:16.778	Tester	  InpSessionEndHourNY=16
+CS	0	22:31:16.778	Tester	  InpSkipNyWeekend=true
+CS	0	22:31:16.778	Tester	  InpMaxReclaimBars=12
+CS	0	22:31:16.778	Tester	  InpNy4hBuildRangeFromM5=true
+CS	0	22:31:16.778	Tester	  InpNy4hUseH1Bias=false
+CS	0	22:31:16.778	Tester	  InpNy4hRangeStartMin=0
+CS	0	22:31:16.778	Tester	  InpNy4hRangeEndMin=240
+CS	0	22:31:16.778	Tester	  InpNy4hArmOnWick=false
+CS	0	22:31:16.778	Tester	  InpNy4hAtrMult=0.25
+CS	0	22:31:16.778	Tester	  InpNy4hTargetR=2.0
+CS	0	22:31:16.778	Tester	  InpSqueezeAtrMult=0.8
+CS	0	22:31:16.778	Tester	  InpBreakoutBars=12
+CS	0	22:31:16.778	Tester	  InpBreakoutRangeMult=1.15
+CS	0	22:31:16.778	Tester	  InpBrkMinBodyAtrMult=0.0
+CS	0	22:31:16.778	Tester	  InpBrkAtrStopMult=1.0
+CS	0	22:31:16.778	Tester	  InpBrkTargetR=2.0
+CS	0	22:31:16.778	Tester	  InpTargetR=2.0
+CS	0	22:31:16.778	Tester	  InpScanIntervalSec=60
+CS	0	22:31:16.778	Tester	  InpRedrawGuardSec=1
+CS	0	22:31:16.778	Tester	  InpPopupAlert=false
+CS	0	22:31:16.778	Tester	  InpPushAlert=false
+CS	0	22:31:16.778	Tester	  InpLogCsv=true
+CS	0	22:31:16.778	Tester	  InpCsvFileName=Scalp_Scanner_Signals.csv
+CS	0	22:31:16.778	Tester	  InpCsvSourceTag=SCANNER_PROBE
+CS	0	22:31:16.778	Tester	  InpSignalValidSec=90
+CS	0	22:31:16.778	Tester	  InpMaxQuoteAgeSec=120
+CS	0	22:31:16.778	Tester	  InpCornerX=14
+CS	0	22:31:16.778	Tester	  InpCornerY=26
+CS	0	22:31:16.778	Tester	  InpFontSize=9
+CS	0	22:31:16.778	Tester	  InpExportAiSnapshots=true
+CS	0	22:31:16.778	Tester	  InpAiSignalDir=AI_Agent\signals
+CS	0	22:31:16.802	Symbols	EURUSD-VIP: symbol to be synchronized
+CS	0	22:31:16.802	Symbols	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	22:31:17.366	History	EURUSD-VIP: load 1.77 Mb of history data to synchronize in 0:00:00.560
+CS	0	22:31:17.366	History	EURUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	22:31:17.366	Ticks	EURUSD-VIP: ticks synchronization started
+CS	0	22:31:28.678	Ticks	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:11.313
+CS	0	22:31:28.678	Ticks	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:31:28.734	History	EURUSD-VIP,M5: history cache allocated for 145558 bars and contains 74586 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+CS	0	22:31:28.734	History	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+CS	0	22:31:28.765	History	EURUSD-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+CS	0	22:31:28.765	History	EURUSD-VIP,M15: history begins from 2025.01.02 00:00
+CS	0	22:31:28.792	History	EURUSD-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+CS	0	22:31:28.792	History	EURUSD-VIP,H1: history begins from 2025.01.02 00:00
+CS	0	22:31:28.792	Symbols	GBPUSD-VIP: symbol to be synchronized
+CS	0	22:31:28.793	Symbols	GBPUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	22:31:29.145	History	GBPUSD-VIP: load 1.83 Mb of history data to synchronize in 0:00:00.351
+CS	0	22:31:29.145	History	GBPUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	22:31:29.145	Ticks	GBPUSD-VIP: ticks synchronization started
+CS	0	22:31:50.433	Ticks	GBPUSD-VIP: load 783 Kb of tick data to synchronize in 0:00:21.282
+CS	0	22:31:50.433	Ticks	GBPUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:31:50.972	History	GBPUSD-VIP,M5: history cache allocated for 145541 bars and contains 74569 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+CS	0	22:31:50.972	History	GBPUSD-VIP,M5: history begins from 2025.01.02 00:00
+CS	0	22:31:51.378	History	GBPUSD-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+CS	0	22:31:51.378	History	GBPUSD-VIP,M15: history begins from 2025.01.02 00:00
+CS	0	22:31:51.537	History	GBPUSD-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+CS	0	22:31:51.537	History	GBPUSD-VIP,H1: history begins from 2025.01.02 00:00
+CS	0	22:31:51.538	Symbols	USDJPY-VIP: symbol to be synchronized
+CS	0	22:31:51.541	Symbols	USDJPY-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	22:31:52.658	History	USDJPY-VIP: load 1.95 Mb of history data to synchronize in 0:00:01.106
+CS	0	22:31:52.658	History	USDJPY-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	22:31:52.658	Ticks	USDJPY-VIP: ticks synchronization started
+CS	0	22:32:00.751	Ticks	USDJPY-VIP: load 787 Kb of tick data to synchronize in 0:00:08.094
+CS	0	22:32:00.751	Ticks	USDJPY-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:32:00.856	History	USDJPY-VIP,M5: history cache allocated for 145555 bars and contains 74583 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+CS	0	22:32:00.856	History	USDJPY-VIP,M5: history begins from 2025.01.02 00:00
+CS	0	22:32:00.909	History	USDJPY-VIP,M15: history cache allocated for 48520 bars and contains 24863 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+CS	0	22:32:00.909	History	USDJPY-VIP,M15: history begins from 2025.01.02 00:00
+CS	0	22:32:00.962	History	USDJPY-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+CS	0	22:32:00.963	History	USDJPY-VIP,H1: history begins from 2025.01.02 00:00
+CS	0	22:32:00.963	Symbols	USDCHF-VIP: symbol to be synchronized
+CS	0	22:32:00.964	Symbols	USDCHF-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	22:32:01.380	History	USDCHF-VIP: load 1.75 Mb of history data to synchronize in 0:00:00.414
+CS	0	22:32:01.380	History	USDCHF-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	22:32:01.381	Ticks	USDCHF-VIP: ticks synchronization started
+CS	0	22:32:08.573	Ticks	USDCHF-VIP: load 614 Kb of tick data to synchronize in 0:00:07.187
+CS	0	22:32:08.573	Ticks	USDCHF-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:32:08.804	History	USDCHF-VIP,M5: history cache allocated for 145560 bars and contains 74588 bars from 2025.01.02 00:00 to 2025.12.31 23:55
+CS	0	22:32:08.804	History	USDCHF-VIP,M5: history begins from 2025.01.02 00:00
+CS	0	22:32:08.905	History	USDCHF-VIP,M15: history cache allocated for 48521 bars and contains 24864 bars from 2025.01.02 00:00 to 2025.12.31 23:45
+CS	0	22:32:08.905	History	USDCHF-VIP,M15: history begins from 2025.01.02 00:00
+CS	0	22:32:09.108	History	USDCHF-VIP,H1: history cache allocated for 12131 bars and contains 6216 bars from 2025.01.02 00:00 to 2025.12.31 23:00
+CS	0	22:32:09.108	History	USDCHF-VIP,H1: history begins from 2025.01.02 00:00
+CS	0	22:32:09.109	Symbols	XAUUSD-VIP: symbol to be synchronized
+CS	0	22:32:09.112	Symbols	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+CS	0	22:32:11.985	History	XAUUSD-VIP: load 2.47 Mb of history data to synchronize in 0:00:02.869
+CS	0	22:32:11.985	History	XAUUSD-VIP: history synchronized from 2025.01.02 to 2025.12.31
+CS	0	22:32:11.986	Ticks	XAUUSD-VIP: ticks synchronization started
+CS	0	22:32:25.853	Ticks	XAUUSD-VIP: load 3.23 Mb of tick data to synchronize in 0:00:13.859
+CS	0	22:32:25.853	Ticks	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:32:26.131	History	XAUUSD-VIP,M5: history cache allocated for 141828 bars and contains 70856 bars from 2025.01.02 01:00 to 2025.12.31 23:55
+CS	0	22:32:26.131	History	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+CS	0	22:32:26.222	History	XAUUSD-VIP,M15: history cache allocated for 47279 bars and contains 23622 bars from 2025.01.02 01:00 to 2025.12.31 23:45
+CS	0	22:32:26.222	History	XAUUSD-VIP,M15: history begins from 2025.01.02 01:00
+CS	0	22:32:26.321	History	XAUUSD-VIP,H1: history cache allocated for 11825 bars and contains 5910 bars from 2025.01.02 01:00 to 2025.12.31 23:00
+CS	0	22:32:26.321	History	XAUUSD-VIP,H1: history begins from 2025.01.02 01:00
+CS	0	22:32:26.511	History	BTCUSD,M15: history cache allocated for 57709 bars and contains 34052 bars from 2025.01.01 00:00 to 2025.12.31 23:45
+CS	0	22:32:26.511	History	BTCUSD,M15: history begins from 2025.01.01 00:00
+CS	0	22:32:26.613	History	BTCUSD,H1: history cache allocated for 14430 bars and contains 8515 bars from 2025.01.01 00:00 to 2025.12.31 23:00
+CS	0	22:32:26.613	History	BTCUSD,H1: history begins from 2025.01.01 00:00
+CS	0	22:32:26.613	Symbols	ETHUSD: symbol to be synchronized
+CS	0	22:32:26.615	Symbols	ETHUSD: symbol synchronized, 3880 bytes of symbol info received
+CS	0	22:32:27.745	History	ETHUSD: load 4.11 Mb of history data to synchronize in 0:00:01.124
+CS	0	22:32:27.745	History	ETHUSD: history synchronized from 2025.01.01 to 2025.12.31
+CS	0	22:32:27.746	Ticks	ETHUSD: ticks synchronization started
+CS	0	22:32:44.886	Ticks	ETHUSD: load 644 Kb of tick data to synchronize in 0:00:17.141
+CS	0	22:32:44.886	Ticks	ETHUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+CS	0	22:32:45.034	History	ETHUSD,M5: history cache allocated for 173115 bars and contains 102143 bars from 2025.01.01 00:00 to 2025.12.31 23:55
+CS	0	22:32:45.034	History	ETHUSD,M5: history begins from 2025.01.01 00:00
+CS	0	22:32:45.114	History	ETHUSD,M15: history cache allocated for 57708 bars and contains 34051 bars from 2025.01.01 00:00 to 2025.12.31 23:45
+CS	0	22:32:45.114	History	ETHUSD,M15: history begins from 2025.01.01 00:00
+CS	0	22:32:45.185	History	ETHUSD,H1: history cache allocated for 14429 bars and contains 8514 bars from 2025.01.01 00:00 to 2025.12.31 23:00
+CS	0	22:32:45.185	History	ETHUSD,H1: history begins from 2025.01.01 00:00
+CS	0	22:32:45.214	Tester	program file added: \Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32870 bytes loaded
+CS	0	22:32:45.406	History	BTCUSD,Daily: history cache allocated for 607 bars and contains 360 bars from 2025.01.01 00:00 to 2025.12.31 00:00
+CS	0	22:32:45.406	History	BTCUSD,Daily: history begins from 2025.01.01 00:00
+CS	0	22:32:45.414	Tester	program file added: \Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 110746 bytes loaded
+CS	0	22:32:45.498	Scalp_1R_Room_Check (BTCUSD,M5)	2026.12.11 00:00:00   Scalp_1R_Room_Check: Signal Bus v2 producer active tag=ROOM_PROBE strategy=R1R_ROOM validity=90s
+CS	0	22:32:45.614	SuperScalp_Pro_Mode1_Signals (BTCUSD,M5)	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 102144 bars, 823 buy / 483 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 6459 flips blocked by distance filter)
+CS	0	22:32:45.669	SuperScalp_Pro_Mode1_Signals (BTCUSD,M5)	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 102144 bars, 831 buy / 494 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 6459 flips blocked by distance filter)
+CS	0	22:32:45.975	History	BTCUSD,M1: history cache allocated for 865406 bars and contains 510549 bars from 2025.01.01 00:00 to 2025.12.31 23:59
+CS	0	22:32:45.975	History	BTCUSD,M1: history begins from 2025.01.01 00:00
+CS	0	22:32:46.760	Tester	final balance 10000.00 USD
+CS	0	22:32:46.780	Tester	BTCUSD,M5: 0 ticks, 0 bars generated. Environment synchronized in 0:00:28.885. Test passed in 0:01:30.203.
+CS	0	22:32:46.781	Tester	BTCUSD,M5: total time from login to stop testing 0:01:59.088 (including 0:01:54.200 for history data synchronization)
+CS	0	22:32:46.781	Tester	462 Mb memory used including 141 Mb of history data, 0 Mb of tick data
+CS	0	22:32:46.781	Tester	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\Tester\Agent-127.0.0.1-3000\logs\20261221.log" written
+CS	0	22:32:46.783	Tester	test Experts\SignalProbe\IndicatorProbe.ex5 on BTCUSD,M5 thread finished
+CS	0	22:32:47.015	127.0.0.1	tester forced to close
+CS	0	22:32:47.017	127.0.0.1	prepare for shutdown
+CS	0	22:32:47.017	127.0.0.1	stop immediately
+CS	0	22:32:47.017	127.0.0.1	shutdown finished
+CS	0	22:32:47.297	Server	MetaTester 5 stopped

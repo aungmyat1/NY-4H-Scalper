@@ -1,0 +1,56 @@
+{
+  "passed": false,
+  "native_checks": [
+    {
+      "case": "native_history_calculation",
+      "passed": "0",
+      "detail": "0"
+    },
+    {
+      "case": "superscalp_discrete_arrows_observed",
+      "passed": "0",
+      "detail": "buy=0 sell=0 (overlapping history samples)"
+    },
+    {
+      "case": "superscalp_atr_sl_tp_prices",
+      "passed": "0",
+      "detail": "0"
+    },
+    {
+      "case": "supertrend_period_changes_native_bands",
+      "passed": "0",
+      "detail": "maxDiff=0.00000000 up14=0.00000000 up7=0.00000000"
+    },
+    {
+      "case": "closed_mode_has_no_forming_arrow",
+      "passed": "0",
+      "detail": ""
+    },
+    {
+      "case": "room_closed_h1_ema_output",
+      "passed": "0",
+      "detail": "0"
+    },
+    {
+      "case": "no_orders_or_positions",
+      "passed": "1",
+      "detail": ""
+    },
+    {
+      "case": "scanner_seven_symbol_scope",
+      "passed": "1",
+      "detail": ""
+    }
+  ],
+  "scanner_signals": 0,
+  "scanner_v2_rows_valid": false,
+  "scanner_strategies_observed": [],
+  "scanner_symbols_observed": [],
+  "room_signals": 0,
+  "room_v2_rows_valid": false,
+  "ai_snapshots": 0,
+  "ai_snapshots_valid": false,
+  "ai_snapshot_symbols": [],
+  "live_terminal_modified": false,
+  "limits": "One BTC M5 tester day; seven-symbol scanner; Room bus toggled on only in isolated snapshot. No entry code. Not live arrival, mobile delivery, crash/restart or seven-symbol strategy coverage."
+}

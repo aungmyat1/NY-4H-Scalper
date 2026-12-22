@@ -1,0 +1,13 @@
+{
+  "sources_sha256": {
+    "SuperScalp_Pro_Mode1_Signals": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce",
+    "Scalp_1R_Room_Check": "a21fd1bb3ba2b1ad48aef0ef449194fa8805c72925179c37f57dfce18544d640",
+    "Scalp_MultiSymbol_Scanner": "057f7f4d7ca7c6f563819783a97184697c795c16e4850c7061eff74045a738e8",
+    "AI_SnapshotWriter": "107ecb5867ed7511158beb59bf25c26a967d1dffeaa875d2eb9fb2d1c8723006"
+  },
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\INDICATOR_PROBE_20261221T160438803130Z",
+  "live_terminal_modified": false,
+  "cache_source": "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\INDICATOR_PROBE_20261221T040436550103Z",
+  "classification": "NATIVE_INDICATOR_FUNCTIONAL_PROBE_NOT_PROFITABILITY",
+  "limits": "One BTC M5 tester day; seven-symbol scanner; Room bus toggled on only in isolated snapshot. No entry code. Not live arrival, mobile delivery, crash/restart or seven-symbol strategy coverage."
+}

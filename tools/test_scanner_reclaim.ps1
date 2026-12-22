@@ -404,3 +404,93 @@ public static int Run() {
 '@
 Add-Type -TypeDefinition ('public static class NettingOwnershipPolicy {'+$ownership+$dealPolicy+$ownershipTests+'}')
 Write-Output ('PASS: '+[NettingOwnershipPolicy]::Run()+' production netting-history ownership cases.')
+
+# Actual snapshot header; mechanical C# adaptation with fault-injected file APIs.
+# These tests do not simulate MT5 history arrival or OS crash durability.
+$snapshot=Get-Content -Raw -LiteralPath (Join-Path $root 'indicators/AI_SnapshotWriter.mqh')
+$snapshot=$snapshot -replace '(?m)^#.*$',''
+$snapshot=[regex]::Replace($snapshot,'(?s)struct AISnapshotData\s*\{(.*?)\};',{
+ param($match)
+ 'public struct AISnapshotData {'+([regex]::Replace($match.Groups[1].Value,'(?m)^(\s+)(string|datetime|int|long|double) ','$1public $2 '))+'}'
+})
+$snapshot=$snapshot -replace '(?m)^(string|bool) (AI_\w+)\(','public static $1 $2('
+$snapshot=$snapshot -replace '\bconst (string|double|AISnapshotData) ','$1 '
+$snapshot=$snapshot -replace 'AISnapshotData &d','AISnapshotData d'
+$snapshot=$snapshot -replace '\bdatetime\b','long'
+$snapshotTests=@'
+const double EMPTY_VALUE=double.MaxValue;
+const int TIME_DATE=1,TIME_SECONDS=2,FILE_READ=1,FILE_WRITE=2,FILE_BIN=4,FILE_TXT=8,FILE_ANSI=16,CP_UTF8=65001,FILE_REWRITE=32;
+static System.Collections.Generic.Dictionary<string,string> files=new System.Collections.Generic.Dictionary<string,string>();
+class Handle { public string path; public bool write; }
+static System.Collections.Generic.Dictionary<int,Handle> handles=new System.Collections.Generic.Dictionary<int,Handle>();
+static int next=1,error=0; const int INVALID_HANDLE=-1; static string fault="";
+static int StringLen(string s) { return s.Length; }
+static ushort StringGetCharacter(string s,int i) { return s[i]; }
+static string ShortToString(ushort c) { return ((char)c).ToString(); }
+static string StringFormat(string format,int n) { return (format.StartsWith("\\u") ? "\\u" : "")+n.ToString("X4"); }
+static string IntegerToString(long n) { return n.ToString(System.Globalization.CultureInfo.InvariantCulture); }
+static string DoubleToString(double n,int digits) { return n.ToString("F"+digits,System.Globalization.CultureInfo.InvariantCulture); }
+static string TimeToString(long n,int flags) { return new System.DateTime(1970,1,1).AddSeconds(n).ToString("yyyy.MM.dd HH:mm:ss"); }
+static bool MathIsValidNumber(double n) { return !double.IsNaN(n) && !double.IsInfinity(n); }
+static double MathMax(double a,double b) { return System.Math.Max(a,b); }
+static double MathMin(double a,double b) { return System.Math.Min(a,b); }
+static void ResetLastError() { error=0; }
+static int GetLastError() { return error; }
+static int FileOpen(string path,int flags,int delimiter=0,int cp=0) {
+ bool writing=(flags&FILE_WRITE)!=0, temporary=path.EndsWith(".tmp");
+ if((fault=="locked" && path.EndsWith(".lock")) || (fault=="open" && writing && temporary) || (fault=="read" && !writing && temporary)) { error=5; return -1; }
+ if(writing && temporary) files[path]="";
+ int id=next++; handles[id]=new Handle{path=path,write=writing}; return id;
+}
+static uint FileWriteString(int id,string text) {
+ string value=fault=="short" ? text.Substring(0,text.Length/2) : text;
+ files[handles[id].path]=value; return (uint)value.Length;
+}
+static void FileFlush(int id) { if(fault=="flush")error=5; }
+static ulong FileSize(int id) { return (ulong)files[handles[id].path].Length; }
+static void FileClose(int id) { if(fault=="close" && handles[id].write && handles[id].path.EndsWith(".tmp"))error=5; handles.Remove(id); }
+static string FileReadString(int id) { return fault=="corrupt" ? "broken" : files[handles[id].path]; }
+static bool FileMove(string source,int location,string target,int flags) { if(fault=="move") { error=5; return false; } files[target]=files[source]; files.Remove(source); return true; }
+static void Check(bool ok,string message) { if(!ok)throw new System.Exception(message); }
+static AISnapshotData Sample() {
+ return new AISnapshotData{broker_symbol="EURUSD-VIP",scanner_name="scanner",bar_time_broker=9600,h1_bar_time_broker=3600,
+ tick_time=9999,server_time=10000,gmt_time=2800,digits=5,max_tick_age_sec=120,spread_points=12,
+ h1_close=1.2,h1_ema50=1.1,h1_bias="BULLISH",m5_open=1.1,m5_high=1.3,m5_low=1.0,m5_close=1.2,m5_atr14=0.02,
+ verdict_tag="EVALUATED",notes="No executable trade"};
+}
+public static string JsonExample(bool known) {
+ AISnapshotData d=Sample(); d.gmt_time=known?2800:0; d.scanner_name="A\"\\\n\t\u263a"; return AI_SnapshotJson(d);
+}
+public static int Run() {
+ int count=0; AISnapshotData d=Sample();
+ Check(AI_ValidSnapshot(d),"valid coherent snapshot"); count++;
+ d.tick_time=10001; Check(!AI_ValidSnapshot(d),"future quote rejected"); count++;
+ d=Sample(); d.tick_time=9800; Check(!AI_ValidSnapshot(d),"stale quote rejected"); count++;
+ d=Sample(); d.m5_high=1.0; Check(!AI_ValidSnapshot(d),"invalid OHLC rejected"); count++;
+ d=Sample(); d.h1_ema50=EMPTY_VALUE; Check(!AI_ValidSnapshot(d),"finite EMPTY_VALUE rejected"); count++;
+ d=Sample(); d.m5_atr14=double.NaN; Check(!AI_ValidSnapshot(d),"NaN rejected"); count++;
+ d=Sample(); d.h1_bar_time_broker=7200; Check(!AI_ValidSnapshot(d),"forming H1 rejected"); count++;
+ d=Sample(); d.server_time=9800; Check(!AI_ValidSnapshot(d),"forming M5 rejected"); count++;
+ string[] symbols={"EUR/USD","EUR_USD","EURUSD","eurusd","A\u0101","A\u0001","CON","a:b?*<>|\""};
+ var paths=new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+ foreach(string sym in symbols) { string path=AI_BuildSnapshotPath("AI_Agent\\signals",sym); Check(path!="" && paths.Add(path),"symbol identity preserved "+sym); count++; }
+ Check(AI_BuildSnapshotPath("..\\signals","EURUSD")=="" && AI_BuildSnapshotPath("C:\\signals","EURUSD")=="" && AI_BuildSnapshotPath("AI_Agent\\\\signals","EURUSD")=="","unsafe directories rejected"); count++;
+ Check(AI_BuildSnapshotPath("AI_Agent\\signals",new string('a',41))=="","overlong names rejected without truncation"); count++;
+ foreach(string failure in new[]{"locked","open","short","flush","close","read","corrupt","move"}) {
+  d=Sample(); fault=failure; string path=AI_BuildSnapshotPath("AI_Agent\\signals",d.broker_symbol); files[path]="last-good";
+  Check(!AI_WriteSymbolSnapshot("AI_Agent\\signals",d),"failure must return false: "+failure);
+  Check(files[path]=="last-good" && handles.Count==0,"failure preserves last-good and releases handles: "+failure);
+  fault=""; Check(AI_WriteSymbolSnapshot("AI_Agent\\signals",d),"retry succeeds: "+failure);
+  Check(files[path]==AI_SnapshotJson(d) && handles.Count==0,"complete retry payload: "+failure); count++;
+ }
+ return count;
+}
+'@
+Add-Type -TypeDefinition ('public static class AISnapshotKernel {'+$snapshot+$snapshotTests+'}')
+$snapshotCount=[AISnapshotKernel]::Run()
+$knownSnapshot=[AISnapshotKernel]::JsonExample($true) | ConvertFrom-Json
+$unknownSnapshot=[AISnapshotKernel]::JsonExample($false) | ConvertFrom-Json
+if($knownSnapshot.offset_status -ne 'estimated_current_diff' -or $knownSnapshot.offset_sec_est -ne 7200 -or $knownSnapshot.historical_offset_verified -ne $false) { throw 'Incorrect estimated UTC provenance' }
+if($unknownSnapshot.offset_status -ne 'unknown_unavailable' -or $null -ne $unknownSnapshot.offset_sec_est -or $null -ne $unknownSnapshot.bar_time_utc -or $null -ne $unknownSnapshot.bar_time_mmt) { throw 'Unknown UTC fabricated as a value' }
+if($knownSnapshot.scanner_name -ne "A`"\`n`t$([char]0x263a)") { throw 'JSON escaping round trip failed' }
+Write-Output "PASS: $snapshotCount snapshot validation/publication fault cases + JSON round trips (actual header; simulated file APIs)."

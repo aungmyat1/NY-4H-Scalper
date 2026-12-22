@@ -1,19 +1,20 @@
 {
-  "version": "1.26",
+  "version": "1.27",
   "compile_errors": 0,
   "compile_warnings": 0,
   "reclaim_cases_passed": 14,
   "complete_scanner_presets": 2,
-  "inputs_per_preset": 52,
+  "inputs_per_preset": 54,
   "canonical_source_and_helper_match": true,
   "sha256": {
-    "Scalp_MultiSymbol_Scanner.mq5": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec",
-    "Scalp_MultiSymbol_Scanner.ex5": "ec0a5a8ec5252d3bb54ab41f0c99067b48b970422d6db406c5fc5f0fd9cf769f",
-    "Scalp_Scanner_Reclaim.mqh": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e"
+    "Scalp_MultiSymbol_Scanner.mq5": "057f7f4d7ca7c6f563819783a97184697c795c16e4850c7061eff74045a738e8",
+    "Scalp_MultiSymbol_Scanner.ex5": "a6b7ba6a33e8471b900f47480bc7513708f2b0409c3e509aadba1073fbe87f59",
+    "Scalp_Scanner_Reclaim.mqh": "5aa4a4d9324de0888316c1d6384c3d5e0443d4306d5c80a2a1314b400506644e",
+    "AI_SnapshotWriter.mqh": "107ecb5867ed7511158beb59bf25c26a967d1dffeaa875d2eb9fb2d1c8723006"
   },
   "ea_auto_trading": false,
   "all_registry_rows_shadow": true,
-  "terminal_deployed": true,
+  "terminal_deployed": false,
   "binary_compiled_from_canonical_source": true,
   "signal_bus_regression_cases": {
     "scanner": 14,
@@ -39,7 +40,7 @@
     "two_chart_or_os_crash_tested": false,
     "real_strategy_detection_tested": false
   },
-  "scanner_version": "1.26",
+  "scanner_version": "1.27",
   "auto_entry_version": "2.00",
   "manual_wrapper_version": "3.01",
   "shared_core_sha256": "5b4983f04dfbc9072246a80d528ddc2028f28025b63a44132db7d391499e833a",
@@ -54,20 +55,6 @@
   "workspace_presets_disarmed": 57,
   "signal_indicator_gate_cases": 26,
   "signal_indicator_regression_scope": "Production MQL decision expressions plus daily-gate cache routine adapted to C#; not market-data or native API coverage.",
-  "signal_indicator_native_probe": {
-    "passed": true,
-    "result": "backtests/indicator-validation/20261221T040436550103Z/RESULT.json",
-    "native_assertions": 8,
-    "scanner_csv_rows": 32,
-    "room_csv_rows": 2,
-    "sources_sha256": {
-      "SuperScalp_Pro_Mode1_Signals": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce",
-      "Scalp_1R_Room_Check": "8cf7e27e4759db62407f64539d3418e7a2b0be23e225bc9ba63fa4dffc3486d9",
-      "Scalp_MultiSymbol_Scanner": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
-    },
-    "live_terminal_modified": false,
-    "scope": "Scanner callbacks run inside an order-free EA fixture at a 60-second timer interval; SuperScalp/Room are native iCustom indicators. One BTC M5 tester day, default strategy thresholds. Natural scanner signals observed for TREND_PB and NY4H_RECL on BTCUSD; not full seven-symbol/four-detector coverage. SuperScalp arrow counts overlap history windows and are not new-signal counts. Room bus enabled only in private snapshot; live defaults remain bus-off."
-  },
   "terminal_indicator_file_update": {
     "updated_utc": "20261221T041349168038Z",
     "terminal_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF",
@@ -176,5 +163,56 @@
       "installed_compile_refresh_requested": true,
       "live_dashboard_verified": false
     }
+  },
+  "ai_snapshot_export": {
+    "version": "1.27",
+    "enabled_by_default": true,
+    "input": "InpExportAiSnapshots",
+    "directory_input": "InpAiSignalDir",
+    "output": "MQL5/Files/AI_Agent/signals/S_<full UTF-16 hex broker symbol>.json",
+    "schema_version": 1,
+    "header_location": "beside each scanner source (quoted local include)",
+    "timeframes": "M5 ATR14 and H1 EMA50 only; nonmatching configurations skip telemetry",
+    "source_copies_match": true,
+    "header_copies_match": true,
+    "binary_copies_match": true,
+    "compile_errors": 0,
+    "compile_warnings": 0,
+    "offline_snapshot_fault_cases": 26,
+    "json_round_trip_checks_passed": true,
+    "offline_regression_cases_total": 171,
+    "original_detector_scoring_csv_alert_bodies_unchanged_except_telemetry_hooks": true,
+    "publication": "Exclusive per-symbol writer lock; complete temporary write/flush/close/readback checks; FileMove publication; OS-crash durability not proven",
+    "retry": "Independent telemetry state; latest valid evaluated bar replaces older pending snapshot; does not block signal bus",
+    "utc": "Current server/GMT difference is estimated; historical offset unverified; unknown values null",
+    "native_probe_result": "backtests/indicator-validation/20261221T160014061106Z/RESULT.json",
+    "native_probe_passed": false,
+    "native_probe_blocker": "Zero ticks and zero bars after the isolated warmup retry; no snapshot or signal runtime assertion was exercised",
+    "native_file_api_faults_tested": false,
+    "live_snapshot_delivery_verified": false,
+    "terminal_deployed": false,
+    "chart_reloaded": false,
+    "trade_actions": false,
+    "limits": "Offline tests mechanically adapt the actual header to C# with simulated file APIs. They do not prove MT5 filesystem failure behavior, crash durability, concurrent chart behavior, clock/DST mapping or live delivery."
+  },
+  "signal_indicator_native_probe_v126": {
+    "passed": true,
+    "result": "backtests/indicator-validation/20261221T040436550103Z/RESULT.json",
+    "native_assertions": 8,
+    "scanner_csv_rows": 32,
+    "room_csv_rows": 2,
+    "sources_sha256": {
+      "SuperScalp_Pro_Mode1_Signals": "1ff87a46e49ea041103f839339277035efadb2617bb7f4b5280fc056d44054ce",
+      "Scalp_1R_Room_Check": "8cf7e27e4759db62407f64539d3418e7a2b0be23e225bc9ba63fa4dffc3486d9",
+      "Scalp_MultiSymbol_Scanner": "b4931d73bd1cddb6c569e519f0d860ce2d85cf3ebc5be715690d38c4303ef5ec"
+    },
+    "live_terminal_modified": false,
+    "scope": "Scanner callbacks run inside an order-free EA fixture at a 60-second timer interval; SuperScalp/Room are native iCustom indicators. One BTC M5 tester day, default strategy thresholds. Natural scanner signals observed for TREND_PB and NY4H_RECL on BTCUSD; not full seven-symbol/four-detector coverage. SuperScalp arrow counts overlap history windows and are not new-signal counts. Room bus enabled only in private snapshot; live defaults remain bus-off."
+  },
+  "signal_indicator_native_probe": {
+    "result": "backtests/indicator-validation/20261221T160014061106Z/RESULT.json",
+    "passed": false,
+    "version": "1.27",
+    "reason": "Zero ticks and zero bars after the isolated warmup retry; no snapshot or signal runtime assertion was exercised"
   }
 }

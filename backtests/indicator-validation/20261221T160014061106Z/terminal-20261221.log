@@ -1,0 +1,40 @@
+EQ	0	22:30:32.280	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\MQL5 folder
+DP	0	22:30:32.280	Terminal	453 files updated
+IN	0	22:30:32.638	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\probe.ini"
+FE	0	22:30:33.000	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+CM	0	22:30:33.001	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 17 / 234 Gb disk, UAC, GMT+6
+PL	0	22:30:33.001	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z
+DP	0	22:30:33.001	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\probe.ini
+ON	3	22:30:33.005	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+OJ	3	22:30:33.005	Compiler	Please update your MetaEditor to the latest version
+PL	0	22:30:42.303	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+RF	0	22:30:43.000	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 245.78 ms, build 6063)
+MI	0	22:30:43.000	Network	'1144985': previous successful authorization performed from 136.109.166.148 on 2026.12.21 17:13:04
+PD	0	22:30:43.794	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+RE	0	22:30:43.794	Network	'1144985': trading has been enabled, demo account - hedging mode
+HI	0	22:30:43.794	Network	'1144985': balance management has been disabled - demo account
+HN	0	22:30:44.824	Tester	automatic testing started
+KK	0	22:30:45.151	AutoTesting	BTCUSD: preliminary downloading of M1 history started
+HL	0	22:30:45.267	AutoTesting	BTCUSD: preliminary downloading of M1 history completed in 0:00:00.422
+IO	0	22:30:45.284	Network	'1144985': scanning network for access points
+EK	0	22:31:09.272	Network	'1144985': scanning network finished
+ER	0	22:31:09.272	Network	'1144985': auto connecting to better point was skipped due tester is working
+DJ	0	22:31:16.121	Trades	'1144985': deal #752803792 buy 0.1 BTCUSD at 45181.71 done (based on order #1088183982)
+OH	0	22:31:16.129	Trades	'1144985': deal #752803886 buy 0.1 BTCUSD at 45183.72 done (based on order #1088184116)
+IJ	0	22:32:27.088	AutoTesting	ETHUSD: history synchronization started
+GM	0	22:32:27.196	AutoTesting	ETHUSD: history downloading completed
+HD	0	22:32:48.502	Tester	last test passed with result "successfully finished" in 0:00:04.888 + history synchronization 0:01:25.315
+MG	0	22:32:50.170	LiveUpdate	'mt5clwide64' downloaded (46410 kb)
+LL	0	22:32:50.436	LiveUpdate	downloaded successfully
+RF	0	22:32:50.586	LiveUpdate	'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\869676F3AFE8C4A8D9C78656562824E8\liveupdate\mt5clwide64.6063' saved
+FE	0	22:32:54.403	Terminal	exit with code 0
+ML	2	22:32:54.457	Virtual Hosting	failed to get list of virtual hosts [1001] (36.255.79.249  via 192.168.1.6)
+LQ	0	22:32:54.460	Network	'1144985': disconnected from VTMarkets-Demo
+OD	2	22:32:59.183	MQL5.community	authorization failed
+QL	0	22:32:59.610	Terminal	stopped with 0
+MH	0	22:32:59.682	Terminal	shutdown with 0
+DF	0	22:33:04.324	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\probe_retry.ini"
+DP	0	22:33:04.612	LiveUpdate	start "C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\869676F3AFE8C4A8D9C78656562824E8\liveupdate\terminal64.exe" /update /path:"C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z" /portable /config:"C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160014061106Z\probe_retry.ini"
+FR	0	22:33:05.279	Terminal	exit with code 0
+FP	0	22:33:05.295	Terminal	stopped with 0
+OK	0	22:33:05.420	Terminal	shutdown with 0

@@ -1,0 +1,31 @@
+EQ	0	22:35:10.590	Terminal	updating C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160438803130Z\MQL5 folder
+FP	0	22:35:10.591	Terminal	453 files updated
+NN	0	22:35:11.304	Startup	successfully initialized from start config "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160438803130Z\probe.ini"
+CE	0	22:35:11.710	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
+DM	0	22:35:11.712	Terminal	Windows 11 build 26300, 12 x 12th Gen Intel Core i5-12450H, AVX2, 0 / 7 Gb memory, 16 / 234 Gb disk, UAC, GMT+6
+QL	0	22:35:11.712	Terminal	C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160438803130Z
+EP	0	22:35:11.712	Terminal	launched with C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160438803130Z\probe.ini
+PN	3	22:35:11.717	MCP	bind error on 127.0.0.1:22346 [Only one usage of each socket address (protocol/network address/port) is normally permitted. (10048)]
+PJ	3	22:35:11.717	Compiler	Please update your MetaEditor to the latest version
+RL	0	22:35:19.081	LiveUpdate	new version build 6063 (IDE: 6063, Tester: 6063) is available
+DF	0	22:35:19.632	Network	'1144985': authorized on VTMarkets-Demo through AS02 (ping: 244.58 ms, build 6063)
+QI	0	22:35:19.632	Network	'1144985': previous successful authorization performed from 136.109.166.148 on 2026.12.21 18:03:30
+KD	0	22:35:20.438	Network	'1144985': terminal synchronized with VT Markets (Pty) Ltd: 1 positions, 0 orders, 1407 symbols, 0 spreads
+ME	0	22:35:20.438	Network	'1144985': trading has been enabled, demo account - hedging mode
+CI	0	22:35:20.438	Network	'1144985': balance management has been disabled - demo account
+QN	0	22:35:21.355	Tester	automatic testing started
+IG	0	22:35:22.253	Network	'1144985': scanning network for access points
+JS	0	22:35:43.561	Network	'1144985': scanning network finished
+JJ	0	22:35:43.561	Network	'1144985': auto connecting to better point was skipped due tester is working
+RM	0	22:37:14.870	Trades	'1144985': deal #752813293 sell 0.1 BTCUSD at 45225.48 done (based on order #1088196404)
+RS	0	22:37:17.329	Trades	'1144985': deal #752813339 buy 0.1 BTCUSD at 45234.03 done (based on order #1088196495)
+JN	0	22:37:32.765	Trades	'1144985': deal #752813605 sell 0.1 BTCUSD at 45185.28 done (based on order #1088196858)
+NP	0	22:37:46.610	LiveUpdate	'mt5clwide64' downloaded (46410 kb)
+II	0	22:37:46.824	LiveUpdate	downloaded successfully
+FL	0	22:37:46.826	LiveUpdate	'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\970A193CF2001BCFD1D0A9063636918F\liveupdate\mt5clwide64.6063' saved
+HR	0	22:37:58.954	Trades	'1144985': deal #752814037 buy 0.05 BTCUSD at 45200.25 done (based on order #1088197478)
+NR	0	22:40:03.967	Tester	last test passed with result "successfully finished" in 0:04:20.827 + history synchronization 0:00:17.179
+MQ	0	22:40:06.941	Terminal	exit with code 0
+JK	0	22:40:06.950	Network	'1144985': disconnected from VTMarkets-Demo
+HL	0	22:40:11.559	Terminal	stopped with 0
+CO	0	22:40:11.568	Terminal	shutdown with 0

@@ -6,8 +6,9 @@
 //+------------------------------------------------------------------+
 #property copyright "Scalp Scanner"
 #property link      ""
-#property version   "1.26"
+#property version   "1.27"
 #include "Scalp_Scanner_Reclaim.mqh"
+#include "AI_SnapshotWriter.mqh"
 #property indicator_chart_window
 #property indicator_plots 0
 
@@ -79,6 +80,9 @@ input int             InpCornerY        = 26;                             // Das
 input int             InpFontSize       = 9;                              // Dashboard font size
 
 //--- Per-symbol runtime state
+input bool   InpExportAiSnapshots = true; // Optional non-trading closed M5/H1 JSON telemetry
+input string InpAiSignalDir = "AI_Agent\\signals"; // Relative to MQL5/Files
+
 struct SymbolScanItem
   {
    string   symbol;
@@ -99,6 +103,9 @@ struct SymbolScanItem
    datetime lastSignalTime;// Timestamp of the last triggered signal
    datetime lastProcessedBar;
    bool publishFailed;
+   AISnapshotData aiPending;
+   bool aiPendingWrite;
+   datetime aiFailedBar;
    string diagnostic;
    datetime lastAlertBar[4];
    color    rowColor;
@@ -507,6 +514,71 @@ void MaybeEmitSignal(SymbolScanItem &it, const ENUM_STRAT_ID stratId, const stri
 //+------------------------------------------------------------------+
 //| Evaluate the four detectors on the last closed M5 bar            |
 //+------------------------------------------------------------------+
+// Snapshot retries use their own state and never gate CSV signals or bar state.
+void RetryAiSnapshot(SymbolScanItem &it)
+  {
+   if(!InpExportAiSnapshots || !it.aiPendingWrite) return;
+   if(AI_WriteSymbolSnapshot(InpAiSignalDir,it.aiPending))
+     { it.aiPendingWrite=false; it.aiFailedBar=0; }
+   else if(it.aiFailedBar!=it.aiPending.bar_time_broker)
+     {
+      PrintFormat("AI_SNAPSHOT_RETRY %s bar=%s; signal bus unaffected",it.symbol,
+                  TimeToString(it.aiPending.bar_time_broker,TIME_DATE|TIME_SECONDS));
+      it.aiFailedBar=it.aiPending.bar_time_broker;
+     }
+  }
+
+void ExportSymbolSnapshotForAI(SymbolScanItem &it,const MqlRates &m5Closed)
+  {
+   if(!InpExportAiSnapshots) return;
+   // Never label non-default timeframes/periods as H1 EMA50 / M5 ATR14.
+   if(InpExecTf!=PERIOD_M5 || InpBiasTf!=PERIOD_H1 || InpEmaPeriod!=50 || InpAtrPeriod!=14) return;
+   datetime cutoff=m5Closed.time+300;
+   int shift=iBarShift(it.symbol,PERIOD_H1,cutoff,false);
+   if(shift<0) return;
+   datetime h1Time=iTime(it.symbol,PERIOD_H1,shift);
+   if(h1Time+3600>cutoff) h1Time=iTime(it.symbol,PERIOD_H1,++shift);
+   if(h1Time<=0 || h1Time+3600>cutoff) return;
+   MqlRates h1[],confirmH1[],confirmM5[];
+   double ema[],atr[];
+   // Pin every read to its broker bar-open time, not a moving shift index.
+   if(CopyRates(it.symbol,PERIOD_H1,h1Time,h1Time,h1)!=1 ||
+      CopyBuffer(it.h1EmaHandle,0,h1Time,h1Time,ema)!=1 ||
+      CopyBuffer(it.atrHandle,0,m5Closed.time,m5Closed.time,atr)!=1 ||
+      CopyRates(it.symbol,PERIOD_H1,h1Time,h1Time,confirmH1)!=1 ||
+      CopyRates(it.symbol,PERIOD_M5,m5Closed.time,m5Closed.time,confirmM5)!=1) return;
+   if(h1[0].time!=h1Time || confirmH1[0].time!=h1Time ||
+      confirmM5[0].time!=m5Closed.time || confirmM5[0].open!=m5Closed.open ||
+      confirmM5[0].high!=m5Closed.high || confirmM5[0].low!=m5Closed.low ||
+      confirmM5[0].close!=m5Closed.close || confirmH1[0].open!=h1[0].open ||
+      confirmH1[0].high!=h1[0].high || confirmH1[0].low!=h1[0].low ||
+      confirmH1[0].close!=h1[0].close) return;
+   if(!AI_IsFinitePositive(h1[0].open) || !AI_IsFinitePositive(h1[0].high) ||
+      !AI_IsFinitePositive(h1[0].low) || h1[0].high<MathMax(h1[0].open,h1[0].close) ||
+      h1[0].low>MathMin(h1[0].open,h1[0].close)) return;
+   MqlTick quote;
+   long spread,digits;
+   if(!SymbolInfoTick(it.symbol,quote) || !AI_IsFinitePositive(quote.bid) ||
+      !AI_IsFinitePositive(quote.ask) || quote.ask<quote.bid ||
+      !SymbolInfoInteger(it.symbol,SYMBOL_SPREAD,spread) ||
+      !SymbolInfoInteger(it.symbol,SYMBOL_DIGITS,digits)) return;
+   AISnapshotData snap; ZeroMemory(snap);
+   snap.broker_symbol=it.symbol;
+   snap.scanner_name=MQLInfoString(MQL_PROGRAM_NAME);
+   snap.bar_time_broker=m5Closed.time; snap.h1_bar_time_broker=h1Time;
+   snap.tick_time=quote.time; snap.server_time=TimeTradeServer(); snap.gmt_time=TimeGMT();
+   snap.digits=(int)digits; snap.max_tick_age_sec=InpMaxQuoteAgeSec;
+   snap.spread_points=spread; snap.h1_close=h1[0].close; snap.h1_ema50=ema[0];
+   snap.h1_bias=h1[0].close>ema[0] ? "BULLISH" : h1[0].close<ema[0] ? "BEARISH" : "NEUTRAL";
+   snap.m5_open=m5Closed.open; snap.m5_high=m5Closed.high;
+   snap.m5_low=m5Closed.low; snap.m5_close=m5Closed.close; snap.m5_atr14=atr[0];
+   snap.verdict_tag="EVALUATED";
+   snap.notes="Existing scanner context; not an order or approved entry. Current offset is estimated, historical UTC unverified. Commission and funding unavailable.";
+   if(!AI_ValidSnapshot(snap)) return;
+   it.aiPending=snap; it.aiPendingWrite=true; // Latest completed evaluation supersedes an older failed export.
+   RetryAiSnapshot(it);
+  }
+
 void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
                                 const double atrCur, const double atrBase, const double spreadPrice)
   {
@@ -689,7 +761,11 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
            }
         }
      }
-   if(!it.publishFailed) { it.lastProcessedBar=closedBarTime; it.diagnostic="EVALUATED"; }
+   if(!it.publishFailed)
+     {
+      ExportSymbolSnapshotForAI(it,m5[1]);
+      it.lastProcessedBar=closedBarTime; it.diagnostic="EVALUATED";
+     }
    else it.diagnostic="CSV_WRITE_RETRY";
   }
 
@@ -698,6 +774,7 @@ void EvaluateClosedM5Strategies(SymbolScanItem &it, const datetime nowServer,
 //+------------------------------------------------------------------+
 void ScoreAndScanSymbol(SymbolScanItem &it, const datetime nowServer)
   {
+   RetryAiSnapshot(it);
    it.diagnostic  = "DATA_NOT_READY";
    it.valid       = false;
    it.score       = 0;
@@ -994,6 +1071,7 @@ void InitItem(SymbolScanItem &it, const string sym)
    it.lastSignalTime   = 0;
    it.lastProcessedBar = 0;
    it.publishFailed = false;
+   it.aiPendingWrite=false; it.aiFailedBar=0;
    it.diagnostic = "INITIALIZING";
    it.rowColor         = clrSilver;
    for(int k = 0; k < 4; k++)
@@ -1006,6 +1084,9 @@ void InitItem(SymbolScanItem &it, const string sym)
 int g_busWriter=INVALID_HANDLE;
 int OnInit()
   {
+   if(InpExportAiSnapshots && !AI_ValidSignalDir(InpAiSignalDir)) return INIT_PARAMETERS_INCORRECT;
+   if(InpExportAiSnapshots && (InpExecTf!=PERIOD_M5 || InpBiasTf!=PERIOD_H1 || InpEmaPeriod!=50 || InpAtrPeriod!=14))
+      Print("AI snapshots disabled for non-M5/H1 EMA50/ATR14 configuration; scanner unchanged.");
    if(PeriodSeconds(InpExecTf)<=0 || InpAtrPeriod<1 || InpAtrBaselineBars<2 ||
       InpEmaPeriod<1 || InpAdxPeriod<1 || InpPbEmaPeriod<1 || InpRangeBars<5 ||
       InpBreakoutBars<5 || InpMaxReclaimBars<1 || InpSignalValidSec<1 || InpSignalValidSec>90 ||

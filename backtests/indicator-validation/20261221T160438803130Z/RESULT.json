@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "native_checks": [
+    {
+      "case": "native_history_calculation",
+      "passed": "1",
+      "detail": "288"
+    },
+    {
+      "case": "superscalp_discrete_arrows_observed",
+      "passed": "1",
+      "detail": "buy=0 sell=6091 (overlapping history samples)"
+    },
+    {
+      "case": "superscalp_atr_sl_tp_prices",
+      "passed": "1",
+      "detail": "0"
+    },
+    {
+      "case": "supertrend_period_changes_native_bands",
+      "passed": "1",
+      "detail": "maxDiff=551.11071429 up14=46771.35285714 up7=46752.06714286"
+    },
+    {
+      "case": "closed_mode_has_no_forming_arrow",
+      "passed": "1",
+      "detail": ""
+    },
+    {
+      "case": "room_closed_h1_ema_output",
+      "passed": "1",
+      "detail": "288"
+    },
+    {
+      "case": "no_orders_or_positions",
+      "passed": "1",
+      "detail": ""
+    },
+    {
+      "case": "scanner_seven_symbol_scope",
+      "passed": "1",
+      "detail": ""
+    }
+  ],
+  "scanner_signals": 64,
+  "scanner_v2_rows_valid": true,
+  "scanner_strategies_observed": [
+    "NY4H_RECL",
+    "TREND_PB"
+  ],
+  "scanner_symbols_observed": [
+    "BTCUSD",
+    "USDCHF-VIP",
+    "XAUUSD-VIP"
+  ],
+  "room_signals": 2,
+  "room_v2_rows_valid": true,
+  "ai_snapshots": 3,
+  "ai_snapshots_valid": true,
+  "ai_snapshot_symbols": [
+    "BTCUSD",
+    "USDCHF-VIP",
+    "XAUUSD-VIP"
+  ],
+  "live_terminal_modified": false,
+  "limits": "One BTC M5 tester day; seven-symbol scanner; Room bus toggled on only in isolated snapshot. No entry code. Not live arrival, mobile delivery, crash/restart or seven-symbol strategy coverage."
+}

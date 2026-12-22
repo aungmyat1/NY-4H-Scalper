@@ -1,0 +1,373 @@
+OL	0	22:35:14.918	Tester	Cloud servers switched off
+RP	0	22:35:20.574	Tester	Local network farm switched off
+NH	0	22:35:20.574	Tester	"SignalProbe\IndicatorProbe.ex5" X64
+LP	0	22:35:21.590	Tester	BTCUSD: history check started
+JI	0	22:35:21.696	Tester	BTCUSD: history data begins from 2024.02.20 00:00
+CO	0	22:35:21.708	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+PR	0	22:35:21.708	Tester	BTCUSD: preliminary downloading of history ticks completed
+RJ	0	22:35:21.708	Tester	BTCUSD: ticks data begins from 2026.12.01 00:00
+CI	0	22:35:21.760	Tester	BTCUSD: preliminary downloading of history ticks started, it may take quite a long time
+HP	0	22:35:21.760	Tester	BTCUSD: preliminary downloading of history ticks completed
+FL	0	22:35:21.760	Tester	BTCUSD: ticks data begins from 2026.12.01 00:00
+GD	0	22:35:21.878	Core 01	agent process started on 127.0.0.1:3001
+LR	0	22:35:21.878	Core 01	connecting to 127.0.0.1:3001
+LE	0	22:35:22.915	Core 01	connected
+JD	0	22:35:22.941	Core 01	authorized (agent build 6410)
+EQ	0	22:35:22.945	Tester	BTCUSD,M5 (VTMarkets-Demo): testing of Experts\SignalProbe\IndicatorProbe.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00
+JI	0	22:35:22.961	Core 01	common synchronization completed
+RF	0	22:35:23.386	Core 01	BTCUSD: history for 2025 year synchronized
+LI	0	22:35:23.523	Core 01	BTCUSD: history for 2026 year synchronized
+KO	0	22:35:23.523	Core 01	BTCUSD: history synchronization completed [10998 Kb]
+QI	0	22:35:23.523	Core 01	BTCUSD: 10.74 Mb of history processed in 0:00:00.547
+GP	0	22:35:24.606	Core 01	BTCUSD: ticks synchronization completed [3991 Kb]
+EH	0	22:35:25.230	Core 01	EURUSD-VIP: history for 2025 year synchronized
+JQ	0	22:35:25.298	Core 01	EURUSD-VIP: history for 2026 year synchronized
+PS	0	22:35:25.298	Core 01	EURUSD-VIP: history synchronization completed [3494 Kb]
+QE	0	22:35:25.299	Core 01	EURUSD-VIP: 3.41 Mb of history processed in 0:00:00.438
+HL	0	22:35:26.400	Core 01	EURUSD-VIP: ticks synchronization completed [619 Kb]
+CH	0	22:35:26.939	Core 01	GBPUSD-VIP: history for 2025 year synchronized
+KF	0	22:35:26.985	Core 01	GBPUSD-VIP: history for 2026 year synchronized
+QQ	0	22:35:26.985	Core 01	GBPUSD-VIP: history synchronization completed [3638 Kb]
+EK	0	22:35:26.986	Core 01	GBPUSD-VIP: 3.55 Mb of history processed in 0:00:00.344
+JO	0	22:35:29.070	Core 01	GBPUSD-VIP: ticks synchronization completed [784 Kb]
+CO	0	22:35:29.600	Core 01	USDJPY-VIP: history for 2025 year synchronized
+PD	0	22:35:29.639	Core 01	USDJPY-VIP: history for 2026 year synchronized
+IQ	0	22:35:29.639	Core 01	USDJPY-VIP: history synchronization completed [3945 Kb]
+KH	0	22:35:29.640	Core 01	USDJPY-VIP: 3.85 Mb of history processed in 0:00:00.343
+KI	0	22:35:30.691	Core 01	USDJPY-VIP: ticks synchronization completed [788 Kb]
+DL	0	22:35:32.106	Core 01	USDCHF-VIP: history for 2025 year synchronized
+HE	0	22:35:32.149	Core 01	USDCHF-VIP: history for 2026 year synchronized
+QN	0	22:35:32.149	Core 01	USDCHF-VIP: history synchronization completed [3451 Kb]
+EI	0	22:35:32.150	Core 01	USDCHF-VIP: 3.37 Mb of history processed in 0:00:00.375
+HH	0	22:35:34.220	Core 01	USDCHF-VIP: ticks synchronization completed [615 Kb]
+LM	0	22:35:34.730	Core 01	XAUUSD-VIP: history for 2025 year synchronized
+GJ	0	22:35:34.781	Core 01	XAUUSD-VIP: history for 2026 year synchronized
+JL	0	22:35:34.781	Core 01	XAUUSD-VIP: history synchronization completed [5125 Kb]
+FN	0	22:35:34.782	Core 01	XAUUSD-VIP: 5.01 Mb of history processed in 0:00:00.375
+NJ	0	22:35:36.855	Core 01	XAUUSD-VIP: ticks synchronization started
+CS	0	22:35:37.871	Core 01	XAUUSD-VIP: ticks downloading completed
+QI	0	22:35:37.877	Core 01	XAUUSD-VIP: ticks synchronization completed [3316 Kb]
+GO	0	22:35:40.667	Core 01	ETHUSD: history for 2025 year synchronized
+KG	0	22:35:40.756	Core 01	ETHUSD: history for 2026 year synchronized
+MR	0	22:35:40.756	Core 01	ETHUSD: history synchronization completed [7904 Kb]
+NP	0	22:35:40.758	Core 01	ETHUSD: 7.72 Mb of history processed in 0:00:00.516
+JD	0	22:35:42.921	Core 01	ETHUSD: ticks synchronization started
+KL	0	22:35:45.947	Core 01	ETHUSD: ticks downloading completed
+PF	0	22:35:45.951	Core 01	ETHUSD: ticks synchronization completed [1796 Kb]
+LQ	0	22:35:52.818	Core 01	MetaTester 5 started on 127.0.0.1:3001
+IJ	0	22:35:52.818	Core 01	cloud network mode is off
+FQ	0	22:35:52.818	Core 01	initialization finished
+KK	0	22:35:52.818	Core 01	login (build 6410)
+EG	0	22:35:52.818	Core 01	38288 bytes of account info loaded
+DS	0	22:35:52.818	Core 01	1478 bytes of tester parameters loaded
+HG	0	22:35:52.818	Core 01	27844 bytes of input parameters loaded
+IE	0	22:35:52.818	Core 01	7091 bytes of symbols list loaded (1407 symbols)
+MP	0	22:35:52.818	Core 01	expert file added: Experts\SignalProbe\IndicatorProbe.ex5. 90332 bytes loaded
+JE	0	22:35:52.818	Core 01	program file added: Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 111052 bytes loaded
+JI	0	22:35:52.818	Core 01	program file added: Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32176 bytes loaded
+RJ	0	22:35:52.818	Core 01	initial deposit 10000.00 USD, leverage 1:500
+CQ	0	22:35:52.818	Core 01	successfully initialized
+KK	0	22:35:52.818	Core 01	239 Kb of total initialization data received
+GL	0	22:35:52.818	Core 01	12th Gen Intel Core i5-12450H, 7884 MB
+CF	0	22:35:52.818	Core 01	BTCUSD: symbol to be synchronized
+QS	0	22:35:52.818	Core 01	BTCUSD: symbol synchronized, 3880 bytes of symbol info received
+GP	0	22:35:52.818	Core 01	BTCUSD: load 10.74 Mb of history data to synchronize in 0:00:00.611
+CH	0	22:35:52.818	Core 01	BTCUSD: history synchronized from 2025.01.01 to 2026.12.12
+NQ	0	22:35:52.818	Core 01	BTCUSD: ticks synchronization started
+GK	0	22:35:52.818	Core 01	BTCUSD: load 3.89 Mb of tick data to synchronize in 0:00:01.062
+DJ	0	22:35:52.818	Core 01	BTCUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+JL	0	22:35:52.818	Core 01	BTCUSD,M5: history cache allocated for 199656 bars and contains 199450 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+NH	0	22:35:52.818	Core 01	BTCUSD,M5: history begins from 2025.01.01 00:00
+MS	0	22:35:52.818	Core 01	BTCUSD,M5 (VTMarkets-Demo): generating based on real ticks
+RK	0	22:35:52.818	Core 01	BTCUSD,M5: testing of Experts\SignalProbe\IndicatorProbe.ex5 from 2026.12.11 00:00 to 2026.12.12 00:00 started with inputs:
+NK	0	22:35:52.818	Core 01	  InpSymbols=EURUSD-VIP,GBPUSD-VIP,USDJPY-VIP,USDCHF-VIP,XAUUSD-VIP,BTCUSD,ETHUSD
+DI	0	22:35:52.818	Core 01	  InpExecTf=5
+OQ	0	22:35:52.818	Core 01	  InpAtrPeriod=14
+PL	0	22:35:52.818	Core 01	  InpAtrBaselineBars=20
+OD	0	22:35:52.818	Core 01	  InpSlAtrMult=1.0
+DN	0	22:35:52.818	Core 01	  InpMaxSpreadRatio=0.15
+PI	0	22:35:52.818	Core 01	  InpMaxSpikeAtrMult=3.0
+PM	0	22:35:52.818	Core 01	  InpBiasTf=16385
+ON	0	22:35:52.818	Core 01	  InpEmaPeriod=50
+CK	0	22:35:52.818	Core 01	  InpAdxTf=15
+GQ	0	22:35:52.818	Core 01	  InpAdxPeriod=14
+RL	0	22:35:52.818	Core 01	  InpAdxTrendMin=22.0
+OF	0	22:35:52.818	Core 01	  InpAdxRangeMax=18.0
+DP	0	22:35:52.818	Core 01	  InpTickWindowSec=60
+OG	0	22:35:52.818	Core 01	  InpTickBaseMult=5
+JE	0	22:35:52.818	Core 01	  InpPbEmaPeriod=20
+FS	0	22:35:52.818	Core 01	  InpPbPullTolAtr=0.25
+PK	0	22:35:52.818	Core 01	  InpPbAtrStopMult=0.25
+QP	0	22:35:52.818	Core 01	  InpPbTargetR=2.0
+ON	0	22:35:52.818	Core 01	  InpRangeBars=24
+HG	0	22:35:52.818	Core 01	  InpMinRangeAtrMult=1.5
+PQ	0	22:35:52.818	Core 01	  InpNyServerShift=-7
+HG	0	22:35:52.818	Core 01	  InpAutoDstNY=false
+EK	0	22:35:52.818	Core 01	  InpSessionEndHourNY=16
+KN	0	22:35:52.818	Core 01	  InpSkipNyWeekend=true
+PH	0	22:35:52.818	Core 01	  InpMaxReclaimBars=12
+NO	0	22:35:52.818	Core 01	  InpNy4hBuildRangeFromM5=true
+KF	0	22:35:52.818	Core 01	  InpNy4hUseH1Bias=false
+NN	0	22:35:52.818	Core 01	  InpNy4hRangeStartMin=0
+MP	0	22:35:52.818	Core 01	  InpNy4hRangeEndMin=240
+MF	0	22:35:52.818	Core 01	  InpNy4hArmOnWick=false
+KL	0	22:35:52.818	Core 01	  InpNy4hAtrMult=0.25
+RE	0	22:35:52.818	Core 01	  InpNy4hTargetR=2.0
+EI	0	22:35:52.818	Core 01	  InpSqueezeAtrMult=0.8
+HQ	0	22:35:52.818	Core 01	  InpBreakoutBars=12
+CG	0	22:35:52.818	Core 01	  InpBreakoutRangeMult=1.15
+RS	0	22:35:52.818	Core 01	  InpBrkMinBodyAtrMult=0.0
+CE	0	22:35:52.818	Core 01	  InpBrkAtrStopMult=1.0
+DO	0	22:35:52.818	Core 01	  InpBrkTargetR=2.0
+KL	0	22:35:52.818	Core 01	  InpTargetR=2.0
+OH	0	22:35:52.818	Core 01	  InpScanIntervalSec=60
+RN	0	22:35:52.818	Core 01	  InpRedrawGuardSec=1
+QI	0	22:35:52.818	Core 01	  InpPopupAlert=false
+KH	0	22:35:52.818	Core 01	  InpPushAlert=false
+DS	0	22:35:52.818	Core 01	  InpLogCsv=true
+GK	0	22:35:52.818	Core 01	  InpCsvFileName=Scalp_Scanner_Signals.csv
+NS	0	22:35:52.818	Core 01	  InpCsvSourceTag=SCANNER_PROBE
+RD	0	22:35:52.818	Core 01	  InpSignalValidSec=90
+OL	0	22:35:52.818	Core 01	  InpMaxQuoteAgeSec=120
+NO	0	22:35:52.818	Core 01	  InpCornerX=14
+DJ	0	22:35:52.818	Core 01	  InpCornerY=26
+MM	0	22:35:52.818	Core 01	  InpFontSize=9
+ML	0	22:35:52.818	Core 01	  InpExportAiSnapshots=true
+JD	0	22:35:52.818	Core 01	  InpAiSignalDir=AI_Agent\signals
+DQ	0	22:35:52.818	Core 01	EURUSD-VIP: symbol to be synchronized
+EE	0	22:35:52.818	Core 01	EURUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+DE	0	22:35:52.818	Core 01	EURUSD-VIP: load 3.41 Mb of history data to synchronize in 0:00:00.521
+FN	0	22:35:52.818	Core 01	EURUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+KP	0	22:35:52.818	Core 01	EURUSD-VIP: ticks synchronization started
+DH	0	22:35:52.818	Core 01	EURUSD-VIP: load 618 Kb of tick data to synchronize in 0:00:01.047
+OS	0	22:35:52.818	Core 01	EURUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+DN	0	22:35:52.818	Core 01	EURUSD-VIP,M5: history cache allocated for 145347 bars and contains 145141 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+HL	0	22:35:52.818	Core 01	EURUSD-VIP,M5: history begins from 2025.01.02 00:00
+CH	0	22:35:52.818	Core 01	EURUSD-VIP,M15: history cache allocated for 48453 bars and contains 48384 bars from 2025.01.02 00:00 to 2026.12.10 23:45
+EK	0	22:35:52.818	Core 01	EURUSD-VIP,M15: history begins from 2025.01.02 00:00
+KG	0	22:35:52.818	Core 01	EURUSD-VIP,H1: history cache allocated for 12113 bars and contains 12096 bars from 2025.01.02 00:00 to 2026.12.10 23:00
+KK	0	22:35:52.818	Core 01	EURUSD-VIP,H1: history begins from 2025.01.02 00:00
+GS	0	22:35:52.818	Core 01	GBPUSD-VIP: symbol to be synchronized
+FG	0	22:35:52.818	Core 01	GBPUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+PG	0	22:35:52.818	Core 01	GBPUSD-VIP: load 3.55 Mb of history data to synchronize in 0:00:00.390
+IL	0	22:35:52.818	Core 01	GBPUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+PP	0	22:35:52.818	Core 01	GBPUSD-VIP: ticks synchronization started
+CJ	0	22:35:52.818	Core 01	GBPUSD-VIP: load 783 Kb of tick data to synchronize in 0:00:02.047
+HP	0	22:35:52.818	Core 01	GBPUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+LM	0	22:35:52.818	Core 01	GBPUSD-VIP,M5: history cache allocated for 145322 bars and contains 145116 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+CR	0	22:35:52.818	Core 01	GBPUSD-VIP,M5: history begins from 2025.01.02 00:00
+RJ	0	22:35:52.818	Core 01	GBPUSD-VIP,M15: history cache allocated for 48450 bars and contains 48381 bars from 2025.01.02 00:00 to 2026.12.10 23:45
+NL	0	22:35:52.818	Core 01	GBPUSD-VIP,M15: history begins from 2025.01.02 00:00
+DD	0	22:35:52.818	Core 01	GBPUSD-VIP,H1: history cache allocated for 12113 bars and contains 12096 bars from 2025.01.02 00:00 to 2026.12.10 23:00
+PK	0	22:35:52.818	Core 01	GBPUSD-VIP,H1: history begins from 2025.01.02 00:00
+GS	0	22:35:52.818	Core 01	USDJPY-VIP: symbol to be synchronized
+JG	0	22:35:52.818	Core 01	USDJPY-VIP: symbol synchronized, 3720 bytes of symbol info received
+GG	0	22:35:52.818	Core 01	USDJPY-VIP: load 3.85 Mb of history data to synchronize in 0:00:00.358
+QL	0	22:35:52.818	Core 01	USDJPY-VIP: history synchronized from 2025.01.02 to 2026.12.11
+PR	0	22:35:52.818	Core 01	USDJPY-VIP: ticks synchronization started
+IJ	0	22:35:52.818	Core 01	USDJPY-VIP: load 787 Kb of tick data to synchronize in 0:00:01.125
+DP	0	22:35:52.818	Core 01	USDJPY-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+LM	0	22:35:52.818	Core 01	USDJPY-VIP,M5: history cache allocated for 145342 bars and contains 145136 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+CR	0	22:35:52.818	Core 01	USDJPY-VIP,M5: history begins from 2025.01.02 00:00
+LJ	0	22:35:52.818	Core 01	USDJPY-VIP,M15: history cache allocated for 48451 bars and contains 48382 bars from 2025.01.02 00:00 to 2026.12.10 23:45
+RN	0	22:35:52.818	Core 01	USDJPY-VIP,M15: history begins from 2025.01.02 00:00
+HJ	0	22:35:52.818	Core 01	USDJPY-VIP,H1: history cache allocated for 12113 bars and contains 12096 bars from 2025.01.02 00:00 to 2026.12.10 23:00
+HI	0	22:35:52.818	Core 01	USDJPY-VIP,H1: history begins from 2025.01.02 00:00
+KD	0	22:35:52.818	Core 01	USDCHF-VIP: symbol to be synchronized
+JP	0	22:35:52.818	Core 01	USDCHF-VIP: symbol synchronized, 3720 bytes of symbol info received
+LH	0	22:35:52.818	Core 01	USDCHF-VIP: load 3.37 Mb of history data to synchronize in 0:00:00.413
+EK	0	22:35:52.818	Core 01	USDCHF-VIP: history synchronized from 2025.01.02 to 2026.12.11
+DS	0	22:35:52.818	Core 01	USDCHF-VIP: ticks synchronization started
+NE	0	22:35:52.818	Core 01	USDCHF-VIP: load 614 Kb of tick data to synchronize in 0:00:02.047
+LG	0	22:35:52.818	Core 01	USDCHF-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+JR	0	22:35:52.818	Core 01	USDCHF-VIP,M5: history cache allocated for 145350 bars and contains 145144 bars from 2025.01.02 00:00 to 2026.12.10 23:55
+OQ	0	22:35:52.818	Core 01	USDCHF-VIP,M5: history begins from 2025.01.02 00:00
+HM	0	22:35:52.818	Core 01	USDCHF-VIP,M15: history cache allocated for 48453 bars and contains 48384 bars from 2025.01.02 00:00 to 2026.12.10 23:45
+JO	0	22:35:52.818	Core 01	USDCHF-VIP,M15: history begins from 2025.01.02 00:00
+PK	0	22:35:52.818	Core 01	USDCHF-VIP,H1: history cache allocated for 12113 bars and contains 12096 bars from 2025.01.02 00:00 to 2026.12.10 23:00
+LH	0	22:35:52.818	Core 01	USDCHF-VIP,H1: history begins from 2025.01.02 00:00
+JE	0	22:35:52.818	Core 01	XAUUSD-VIP: symbol to be synchronized
+GQ	0	22:35:52.818	Core 01	XAUUSD-VIP: symbol synchronized, 3720 bytes of symbol info received
+DI	0	22:35:52.818	Core 01	XAUUSD-VIP: load 5.01 Mb of history data to synchronize in 0:00:00.398
+HJ	0	22:35:52.818	Core 01	XAUUSD-VIP: history synchronized from 2025.01.02 to 2026.12.11
+QM	0	22:35:52.818	Core 01	XAUUSD-VIP: ticks synchronization started
+QF	0	22:35:52.818	Core 01	XAUUSD-VIP: load 3.23 Mb of tick data to synchronize in 0:00:03.094
+GF	0	22:35:52.818	Core 01	XAUUSD-VIP: history ticks synchronized from 2026.12.11 to 2026.12.11
+OS	0	22:35:52.818	Core 01	XAUUSD-VIP,M5: history cache allocated for 138122 bars and contains 137916 bars from 2025.01.02 01:00 to 2026.12.10 23:55
+CG	0	22:35:52.818	Core 01	XAUUSD-VIP,M5: history begins from 2025.01.02 01:00
+QO	0	22:35:52.818	Core 01	XAUUSD-VIP,M15: history cache allocated for 46045 bars and contains 45976 bars from 2025.01.02 01:00 to 2026.12.10 23:45
+NP	0	22:35:52.818	Core 01	XAUUSD-VIP,M15: history begins from 2025.01.02 01:00
+JH	0	22:35:52.818	Core 01	XAUUSD-VIP,H1: history cache allocated for 11519 bars and contains 11502 bars from 2025.01.02 01:00 to 2026.12.10 23:00
+PO	0	22:35:52.818	Core 01	XAUUSD-VIP,H1: history begins from 2025.01.02 01:00
+CH	0	22:35:52.818	Core 01	BTCUSD,M15: history cache allocated for 66567 bars and contains 66498 bars from 2025.01.01 00:00 to 2026.12.10 23:45
+IG	0	22:35:52.818	Core 01	BTCUSD,M15: history begins from 2025.01.01 00:00
+FO	0	22:35:52.818	Core 01	BTCUSD,H1: history cache allocated for 16645 bars and contains 16628 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+KH	0	22:35:52.818	Core 01	BTCUSD,H1: history begins from 2025.01.01 00:00
+CR	0	22:35:52.818	Core 01	ETHUSD: symbol to be synchronized
+QF	0	22:35:52.818	Core 01	ETHUSD: symbol synchronized, 3880 bytes of symbol info received
+RO	0	22:35:52.818	Core 01	ETHUSD: load 7.72 Mb of history data to synchronize in 0:00:00.638
+ML	0	22:35:52.818	Core 01	ETHUSD: history synchronized from 2025.01.01 to 2026.12.12
+LD	0	22:35:52.818	Core 01	ETHUSD: ticks synchronization started
+DO	0	22:35:52.818	Core 01	ETHUSD: load 1.75 Mb of tick data to synchronize in 0:00:05.093
+FF	0	22:35:52.818	Core 01	ETHUSD: history ticks synchronized from 2026.12.11 to 2026.12.11
+LK	0	22:35:52.818	Core 01	ETHUSD,M5: history cache allocated for 199658 bars and contains 199452 bars from 2025.01.01 00:00 to 2026.12.10 23:55
+HD	0	22:35:52.818	Core 01	ETHUSD,M5: history begins from 2025.01.01 00:00
+IO	0	22:35:52.818	Core 01	ETHUSD,M15: history cache allocated for 66566 bars and contains 66497 bars from 2025.01.01 00:00 to 2026.12.10 23:45
+QL	0	22:35:52.818	Core 01	ETHUSD,M15: history begins from 2025.01.01 00:00
+HP	0	22:35:52.818	Core 01	ETHUSD,H1: history cache allocated for 16644 bars and contains 16627 bars from 2025.01.01 00:00 to 2026.12.10 23:00
+KR	0	22:35:52.818	Core 01	ETHUSD,H1: history begins from 2025.01.01 00:00
+PE	0	22:35:52.818	Core 01	program file added: \Indicators\SignalProbe\SuperScalp_Pro_Mode1_Signals.ex5. 32176 bytes loaded
+EH	0	22:35:52.818	Core 01	BTCUSD,Daily: history cache allocated for 702 bars and contains 701 bars from 2025.01.01 00:00 to 2026.12.10 00:00
+EG	0	22:35:52.818	Core 01	BTCUSD,Daily: history begins from 2025.01.01 00:00
+FQ	0	22:35:52.818	Core 01	program file added: \Indicators\SignalProbe\Scalp_1R_Room_Check.ex5. 111052 bytes loaded
+NQ	0	22:35:52.818	Core 01	2026.12.11 00:00:00   Scalp_1R_Room_Check: Signal Bus v2 producer active tag=ROOM_PROBE strategy=R1R_ROOM validity=90s
+KF	0	22:35:52.818	Core 01	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 199450 bars, 1430 buy / 2637 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 11984 flips blocked by distance filter)
+NR	0	22:35:52.818	Core 01	2026.12.11 00:00:00   SuperScalp Pro Mode1 (read-only) ready on BTCUSD PERIOD_M5: 199450 bars, 1444 buy / 2668 sell signals (dir=SSP_DIR_BOTH, minDist=20.00 ATR, 11984 flips blocked by distance filter)
+GP	0	22:35:52.818	Core 01	BTCUSD,M1: history cache allocated for 997842 bars and contains 996813 bars from 2025.01.01 00:00 to 2026.12.10 23:59
+LS	0	22:35:52.818	Core 01	BTCUSD,M1: history begins from 2025.01.01 00:00
+GD	0	22:35:52.818	Core 01	BTCUSD : real ticks begin from 2026.12.11 00:00:00
+ON	0	22:35:52.818	Core 01	ETHUSD : real ticks begin from 2026.12.11 00:00:00
+LO	0	22:35:52.818	Core 01	EURUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+ED	0	22:35:52.818	Core 01	GBPUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+QS	0	22:35:52.818	Core 01	USDCHF-VIP : real ticks begin from 2026.12.11 00:00:00
+OH	0	22:35:52.818	Core 01	USDJPY-VIP : real ticks begin from 2026.12.11 00:00:00
+JF	0	22:35:52.818	Core 01	XAUUSD-VIP : real ticks begin from 2026.12.11 00:00:00
+GO	0	22:36:05.023	Core 01	2026.12.11 01:01:00   [USDCHF-VIP] TREND_PB BUY | score=88 status=PRIME | entry=0.86484 SL=0.86389 TP=0.86675 | expires=2026.12.11 01:01:30
+OH	0	22:36:05.023	Core 01	2026.12.11 01:06:00   [USDCHF-VIP] TREND_PB BUY | score=73 status=GOOD | entry=0.86539 SL=0.86427 TP=0.86763 | expires=2026.12.11 01:06:30
+HD	0	22:36:05.023	Core 01	2026.12.11 01:11:00   [XAUUSD-VIP] TREND_PB SELL | score=86 status=PRIME | entry=3688.03 SL=3691.28 TP=3681.54 | expires=2026.12.11 01:11:30
+QS	0	22:36:05.023	Core 01	2026.12.11 01:16:00   [XAUUSD-VIP] TREND_PB SELL | score=89 status=PRIME | entry=3684.31 SL=3691.12 TP=3670.69 | expires=2026.12.11 01:16:30
+CR	0	22:36:05.023	Core 01	2026.12.11 01:21:00   [BTCUSD] TREND_PB SELL | score=83 status=PRIME | entry=47142.09 SL=47314.46 TP=46797.35 | expires=2026.12.11 01:21:30
+DI	0	22:36:11.127	Core 01	2026.12.11 01:31:00   [BTCUSD] TREND_PB SELL | score=86 status=PRIME | entry=47150.33 SL=47295.95 TP=46859.10 | expires=2026.12.11 01:31:30
+NO	0	22:36:11.127	Core 01	2026.12.11 01:45:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 47012.04  SL 47267.40  TP 45990.60
+OM	0	22:36:11.127	Core 01	2026.12.11 01:45:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=47012.04 SL=47267.40 TP=45990.60
+FQ	0	22:36:11.127	Core 01	2026.12.11 01:45:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 47012.04  SL 47267.40  TP 45990.60
+GP	0	22:36:11.127	Core 01	2026.12.11 01:45:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=47012.04 SL=47267.40 TP=45990.60
+DF	0	22:36:11.127	Core 01	2026.12.11 01:46:00   [BTCUSD] TREND_PB SELL | score=86 status=PRIME | entry=47012.04 SL=47228.66 TP=46578.80 | expires=2026.12.11 01:46:30
+DM	0	22:36:17.231	Core 01	2026.12.11 02:21:00   [BTCUSD] TREND_PB SELL | score=81 status=PRIME | entry=46961.78 SL=47110.75 TP=46663.83 | expires=2026.12.11 02:21:30
+HL	0	22:36:23.335	Core 01	2026.12.11 03:11:00   [XAUUSD-VIP] TREND_PB SELL | score=91 status=PRIME | entry=3665.51 SL=3681.58 TP=3633.37 | expires=2026.12.11 03:11:30
+FK	0	22:36:23.335	Core 01	2026.12.11 03:16:00   [XAUUSD-VIP] TREND_PB SELL | score=92 status=PRIME | entry=3663.79 SL=3671.76 TP=3647.85 | expires=2026.12.11 03:16:30
+DF	0	22:36:23.335	Core 01	2026.12.11 03:21:00   [XAUUSD-VIP] TREND_PB SELL | score=92 status=PRIME | entry=3657.97 SL=3670.08 TP=3633.74 | expires=2026.12.11 03:21:30
+HS	0	22:36:29.438	Core 01	2026.12.11 03:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 47211.25  SL 47442.69  TP 46285.48
+MR	0	22:36:29.438	Core 01	2026.12.11 03:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=47211.25 SL=47442.69 TP=46285.48
+PE	0	22:36:29.438	Core 01	2026.12.11 03:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 47211.25  SL 47442.69  TP 46285.48
+ED	0	22:36:29.438	Core 01	2026.12.11 03:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=47211.25 SL=47442.69 TP=46285.48
+PF	0	22:36:29.438	Core 01	2026.12.11 03:31:00   [XAUUSD-VIP] TREND_PB SELL | score=95 status=PRIME | entry=3659.30 SL=3668.92 TP=3640.05 | expires=2026.12.11 03:31:30
+EQ	0	22:36:29.438	Core 01	2026.12.11 03:31:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=47130.39 SL=47285.35 TP=46820.47 | expires=2026.12.11 03:31:30
+GH	0	22:36:29.438	Core 01	2026.12.11 03:41:00   [XAUUSD-VIP] TREND_PB SELL | score=94 status=PRIME | entry=3665.62 SL=3672.75 TP=3651.36 | expires=2026.12.11 03:41:30
+CG	0	22:36:29.438	Core 01	2026.12.11 03:51:00   [XAUUSD-VIP] TREND_PB SELL | score=93 status=PRIME | entry=3659.04 SL=3670.90 TP=3635.31 | expires=2026.12.11 03:51:30
+CN	0	22:36:29.438	Core 01	2026.12.11 03:51:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=47121.98 SL=47268.24 TP=46829.46 | expires=2026.12.11 03:51:30
+DI	0	22:36:29.438	Core 01	2026.12.11 04:06:00   [XAUUSD-VIP] TREND_PB SELL | score=92 status=PRIME | entry=3657.05 SL=3669.32 TP=3632.51 | expires=2026.12.11 04:06:30
+EH	0	22:36:29.438	Core 01	2026.12.11 04:06:00   [BTCUSD] TREND_PB SELL | score=81 status=PRIME | entry=47125.08 SL=47315.53 TP=46744.18 | expires=2026.12.11 04:06:30
+HM	0	22:36:29.438	Core 01	2026.12.11 04:10:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46857.93  SL 47093.73  TP 45914.73
+QL	0	22:36:29.438	Core 01	2026.12.11 04:10:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46857.93 SL=47093.73 TP=45914.73
+LR	0	22:36:29.438	Core 01	2026.12.11 04:11:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=46857.93 SL=47201.80 TP=46170.18 | expires=2026.12.11 04:11:30
+LI	0	22:36:35.542	Core 01	2026.12.11 04:26:00   [BTCUSD] TREND_PB SELL | score=85 status=PRIME | entry=47038.02 SL=47180.27 TP=46753.52 | expires=2026.12.11 04:26:30
+JN	0	22:36:35.542	Core 01	2026.12.11 04:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46921.73  SL 47176.14  TP 45904.08
+OM	0	22:36:35.542	Core 01	2026.12.11 04:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46921.73 SL=47176.14 TP=45904.08
+RP	0	22:36:35.542	Core 01	2026.12.11 04:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46921.73  SL 47176.14  TP 45904.08
+GG	0	22:36:35.542	Core 01	2026.12.11 04:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46921.73 SL=47176.14 TP=45904.08
+II	0	22:36:35.542	Core 01	2026.12.11 04:36:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=46921.73 SL=47246.80 TP=46271.59 | expires=2026.12.11 04:36:30
+PL	0	22:36:41.645	Core 01	2026.12.11 04:46:00   [BTCUSD] TREND_PB SELL | score=85 status=PRIME | entry=46921.66 SL=47143.72 TP=46477.55 | expires=2026.12.11 04:46:30
+PS	0	22:36:47.749	Core 01	2026.12.11 05:36:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=46740.85 SL=46912.95 TP=46396.66 | expires=2026.12.11 05:36:30
+IJ	0	22:36:53.852	Core 01	2026.12.11 05:46:00   [XAUUSD-VIP] TREND_PB SELL | score=89 status=PRIME | entry=3646.63 SL=3655.76 TP=3628.37 | expires=2026.12.11 05:46:30
+MM	0	22:36:53.852	Core 01	2026.12.11 05:46:00   [BTCUSD] TREND_PB SELL | score=85 status=PRIME | entry=46645.33 SL=46876.00 TP=46183.99 | expires=2026.12.11 05:46:30
+FR	0	22:36:53.852	Core 01	2026.12.11 05:50:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46586.21  SL 46840.40  TP 45569.43
+KQ	0	22:36:53.852	Core 01	2026.12.11 05:50:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46586.21 SL=46840.40 TP=45569.43
+EK	0	22:36:59.956	Core 01	2026.12.11 06:26:00   [XAUUSD-VIP] TREND_PB SELL | score=90 status=PRIME | entry=3645.67 SL=3649.55 TP=3637.91 | expires=2026.12.11 06:26:30
+RH	0	22:36:59.956	Core 01	2026.12.11 06:45:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46795.31  SL 46965.34  TP 46115.21
+GO	0	22:36:59.956	Core 01	2026.12.11 06:45:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46795.31 SL=46965.34 TP=46115.21
+JR	0	22:36:59.956	Core 01	2026.12.11 06:45:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46795.31  SL 46965.34  TP 46115.21
+OQ	0	22:36:59.956	Core 01	2026.12.11 06:45:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46795.31 SL=46965.34 TP=46115.21
+FG	0	22:36:59.956	Core 01	2026.12.11 06:51:00   [BTCUSD] TREND_PB SELL | score=79 status=PRIME | entry=46706.14 SL=46879.71 TP=46359.00 | expires=2026.12.11 06:51:30
+QF	0	22:37:12.164	Core 01	2026.12.11 07:41:00   [XAUUSD-VIP] TREND_PB SELL | score=89 status=PRIME | entry=3650.79 SL=3658.89 TP=3634.59 | expires=2026.12.11 07:41:30
+NM	0	22:37:12.164	Core 01	2026.12.11 07:46:00   [XAUUSD-VIP] TREND_PB SELL | score=88 status=PRIME | entry=3648.88 SL=3653.30 TP=3640.05 | expires=2026.12.11 07:46:30
+DF	0	22:37:24.371	Core 01	2026.12.11 09:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46652.23  SL 46813.56  TP 46006.89
+IE	0	22:37:24.371	Core 01	2026.12.11 09:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46652.23 SL=46813.56 TP=46006.89
+LI	0	22:37:24.371	Core 01	2026.12.11 09:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46652.23  SL 46813.56  TP 46006.89
+QO	0	22:37:24.371	Core 01	2026.12.11 09:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46652.23 SL=46813.56 TP=46006.89
+DS	0	22:37:36.579	Core 01	2026.12.11 10:55:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46551.93  SL 46775.93  TP 45655.95
+IR	0	22:37:36.579	Core 01	2026.12.11 10:55:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46551.93 SL=46775.93 TP=45655.95
+LF	0	22:37:36.579	Core 01	2026.12.11 10:55:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46551.93  SL 46775.93  TP 45655.95
+QD	0	22:37:36.579	Core 01	2026.12.11 10:55:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46551.93 SL=46775.93 TP=45655.95
+OJ	0	22:37:36.579	Core 01	2026.12.11 10:56:00   [BTCUSD] TREND_PB SELL | score=84 status=PRIME | entry=46551.93 SL=46715.19 TP=46225.40 | expires=2026.12.11 10:56:30
+LQ	0	22:37:36.579	Core 01	2026.12.11 11:01:00   [BTCUSD] TREND_PB SELL | score=83 status=PRIME | entry=46506.12 SL=46620.33 TP=46277.70 | expires=2026.12.11 11:01:30
+NH	0	22:37:36.579	Core 01	2026.12.11 11:06:00   [BTCUSD] TREND_PB SELL | score=77 status=GOOD | entry=46431.23 SL=46606.94 TP=46079.82 | expires=2026.12.11 11:06:30
+EH	0	22:37:42.682	Core 01	2026.12.11 11:36:00   [BTCUSD] TREND_PB SELL | score=83 status=PRIME | entry=46558.29 SL=46662.70 TP=46349.48 | expires=2026.12.11 11:36:30
+FS	0	22:37:48.786	Core 01	2026.12.11 12:21:00   [XAUUSD-VIP] TREND_PB SELL | score=91 status=PRIME | entry=3720.70 SL=3728.14 TP=3705.81 | expires=2026.12.11 12:21:30
+JP	0	22:37:48.786	Core 01	2026.12.11 12:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46820.83  SL 46993.38  TP 46130.62
+OG	0	22:37:48.786	Core 01	2026.12.11 12:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46820.83 SL=46993.38 TP=46130.62
+RJ	0	22:37:48.786	Core 01	2026.12.11 12:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46820.83  SL 46993.38  TP 46130.62
+GI	0	22:37:48.786	Core 01	2026.12.11 12:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46820.83 SL=46993.38 TP=46130.62
+PS	0	22:37:48.786	Core 01	2026.12.11 12:26:00   [XAUUSD-VIP] TREND_PB SELL | score=89 status=PRIME | entry=3720.21 SL=3723.26 TP=3714.11 | expires=2026.12.11 12:26:30
+NR	0	22:37:48.786	Core 01	2026.12.11 12:41:00   [BTCUSD] TREND_PB SELL | score=80 status=PRIME | entry=46715.65 SL=46856.02 TP=46434.90 | expires=2026.12.11 12:41:30
+QK	0	22:37:54.889	Core 01	2026.12.11 13:26:00   [BTCUSD] NY4H_RECL SELL | score=78 status=PRIME | entry=46901.69 SL=47168.85 TP=46367.37 | expires=2026.12.11 13:26:30
+DN	0	22:38:00.992	Core 01	2026.12.11 13:50:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46865.75  SL 47039.64  TP 46170.20
+QM	0	22:38:00.992	Core 01	2026.12.11 13:50:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46865.75 SL=47039.64 TP=46170.20
+NP	0	22:38:00.992	Core 01	2026.12.11 13:55:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46850.60  SL 47023.83  TP 46157.66
+GG	0	22:38:00.992	Core 01	2026.12.11 13:55:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46850.60 SL=47023.83 TP=46157.66
+RI	0	22:38:00.992	Core 01	2026.12.11 13:56:00   [BTCUSD] TREND_PB SELL | score=83 status=PRIME | entry=46850.60 SL=46935.60 TP=46680.60 | expires=2026.12.11 13:56:30
+HM	0	22:38:00.992	Core 01	2026.12.11 14:11:00   [XAUUSD-VIP] TREND_PB BUY | score=87 status=PRIME | entry=3733.27 SL=3730.19 TP=3739.43 | expires=2026.12.11 14:11:30
+DS	0	22:38:00.992	Core 01	2026.12.11 14:16:00   [BTCUSD] TREND_PB SELL | score=80 status=PRIME | entry=46844.98 SL=47001.37 TP=46532.20 | expires=2026.12.11 14:16:30
+GD	0	22:38:00.992	Core 01	2026.12.11 14:16:00   [BTCUSD] NY4H_RECL SELL | score=80 status=PRIME | entry=46844.98 SL=47003.80 TP=46527.34 | expires=2026.12.11 14:16:30
+KM	0	22:38:07.096	Core 01	2026.12.11 14:26:00   [BTCUSD] TREND_PB SELL | score=78 status=PRIME | entry=46793.67 SL=46944.86 TP=46491.28 | expires=2026.12.11 14:26:30
+LN	0	22:38:13.199	Core 01	2026.12.11 15:11:00   [XAUUSD-VIP] NY4H_RECL SELL | score=89 status=PRIME | entry=3717.85 SL=3722.31 TP=3708.92 | expires=2026.12.11 15:11:30
+QE	0	22:38:13.199	Core 01	2026.12.11 15:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46670.08  SL 46832.27  TP 46021.34
+HD	0	22:38:13.199	Core 01	2026.12.11 15:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46670.08 SL=46832.27 TP=46021.34
+IH	0	22:38:13.199	Core 01	2026.12.11 15:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46670.08  SL 46832.27  TP 46021.34
+PO	0	22:38:13.199	Core 01	2026.12.11 15:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46670.08 SL=46832.27 TP=46021.34
+KL	0	22:38:19.303	Core 01	2026.12.11 15:46:00   [XAUUSD-VIP] TREND_PB SELL | score=91 status=PRIME | entry=3723.17 SL=3728.66 TP=3712.18 | expires=2026.12.11 15:46:30
+OK	0	22:38:19.303	Core 01	2026.12.11 15:51:00   [XAUUSD-VIP] TREND_PB SELL | score=90 status=PRIME | entry=3722.81 SL=3727.84 TP=3712.76 | expires=2026.12.11 15:51:30
+PF	0	22:38:19.303	Core 01	2026.12.11 16:01:00   [XAUUSD-VIP] TREND_PB SELL | score=91 status=PRIME | entry=3719.83 SL=3726.29 TP=3706.91 | expires=2026.12.11 16:01:30
+MM	0	22:38:19.303	Core 01	2026.12.11 16:06:00   [XAUUSD-VIP] TREND_PB SELL | score=91 status=PRIME | entry=3718.27 SL=3725.71 TP=3703.38 | expires=2026.12.11 16:06:30
+PJ	0	22:38:19.303	Core 01	2026.12.11 16:11:00   [XAUUSD-VIP] NY4H_RECL SELL | score=91 status=PRIME | entry=3715.83 SL=3735.47 TP=3676.55 | expires=2026.12.11 16:11:30
+PK	0	22:38:25.406	Core 01	2026.12.11 16:31:00   [BTCUSD] TREND_PB SELL | score=85 status=PRIME | entry=46524.68 SL=46699.62 TP=46174.80 | expires=2026.12.11 16:31:30
+KL	0	22:38:25.406	Core 01	2026.12.11 16:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46357.96  SL 46575.57  TP 45487.54
+FS	0	22:38:25.406	Core 01	2026.12.11 16:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46357.96 SL=46575.57 TP=45487.54
+CG	0	22:38:25.406	Core 01	2026.12.11 16:35:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46357.96  SL 46575.57  TP 45487.54
+NF	0	22:38:25.406	Core 01	2026.12.11 16:35:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46357.96 SL=46575.57 TP=45487.54
+HG	0	22:38:25.406	Core 01	2026.12.11 16:36:00   [XAUUSD-VIP] TREND_PB SELL | score=90 status=PRIME | entry=3720.21 SL=3731.68 TP=3697.26 | expires=2026.12.11 16:36:30
+JN	0	22:38:25.406	Core 01	2026.12.11 16:36:00   [BTCUSD] TREND_PB SELL | score=83 status=PRIME | entry=46357.96 SL=46706.95 TP=45659.98 | expires=2026.12.11 16:36:30
+PK	0	22:38:31.510	Core 01	2026.12.11 16:46:00   [XAUUSD-VIP] NY4H_RECL SELL | score=80 status=PRIME | entry=3714.84 SL=3734.77 TP=3674.97 | expires=2026.12.11 16:46:30
+OJ	0	22:38:31.510	Core 01	2026.12.11 17:15:00   R1RRC_SIGNAL_ALERT [BTCUSD] R1R_ROOM SELL | score=85 status=PRIME | entry=45881.34 SL=46131.11 TP=45631.57 | expires=2026.12.11 17:16:30
+GM	0	22:38:31.510	Core 01	2026.12.11 17:15:00   R1RRC_SIGNAL_PUBLISHED id=BTCUSD|R1R_ROOM|1797009000|SELL score=85 trigger=CONFLUENCE entry=45881.34000000 sl=46131.11000000 tp=45631.57000000
+CF	0	22:38:37.613	Core 01	2026.12.11 17:26:00   [BTCUSD] NY4H_RECL BUY | score=88 status=PRIME | entry=46230.22 SL=45563.68 TP=47563.30 | expires=2026.12.11 17:26:30
+ON	0	22:38:37.613	Core 01	2026.12.11 17:30:00   R1RRC_SIGNAL_ALERT [BTCUSD] R1R_ROOM SELL | score=85 status=PRIME | entry=46196.67 SL=46469.97 TP=45923.37 | expires=2026.12.11 17:31:30
+GI	0	22:38:37.613	Core 01	2026.12.11 17:30:00   R1RRC_SIGNAL_PUBLISHED id=BTCUSD|R1R_ROOM|1797009900|SELL score=85 trigger=CONFLUENCE entry=46196.67000000 sl=46469.97357143 tp=45923.36642857
+LR	0	22:38:37.613	Core 01	2026.12.11 17:36:00   [BTCUSD] NY4H_RECL BUY | score=93 status=PRIME | entry=46416.57 SL=46039.89 TP=47169.93 | expires=2026.12.11 17:36:30
+EL	0	22:38:37.613	Core 01	2026.12.11 17:41:00   [XAUUSD-VIP] TREND_PB SELL | score=92 status=PRIME | entry=3698.90 SL=3708.36 TP=3679.98 | expires=2026.12.11 17:41:30
+EK	0	22:38:43.716	Core 01	2026.12.11 18:01:00   [XAUUSD-VIP] TREND_PB SELL | score=94 status=PRIME | entry=3693.56 SL=3704.04 TP=3672.61 | expires=2026.12.11 18:01:30
+CH	0	22:38:49.833	Core 01	2026.12.11 18:50:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46494.42  SL 46820.21  TP 45191.25
+NO	0	22:38:49.833	Core 01	2026.12.11 18:50:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46494.42 SL=46820.21 TP=45191.25
+KR	0	22:38:49.833	Core 01	2026.12.11 18:50:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46494.42  SL 46820.21  TP 45191.25
+FQ	0	22:38:49.833	Core 01	2026.12.11 18:50:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46494.42 SL=46820.21 TP=45191.25
+MG	0	22:38:49.833	Core 01	2026.12.11 18:51:00   [BTCUSD] TREND_PB SELL | score=88 status=PRIME | entry=46494.42 SL=46686.56 TP=46110.14 | expires=2026.12.11 18:51:30
+RD	0	22:39:02.059	Core 01	2026.12.11 19:16:00   [XAUUSD-VIP] NY4H_RECL SELL | score=93 status=PRIME | entry=3716.09 SL=3724.26 TP=3699.75 | expires=2026.12.11 19:16:30
+EO	0	22:39:02.059	Core 01	2026.12.11 19:16:00   [BTCUSD] NY4H_RECL SELL | score=75 status=GOOD | entry=46836.15 SL=47122.55 TP=46263.34 | expires=2026.12.11 19:16:30
+CF	0	22:39:02.059	Core 01	2026.12.11 19:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46694.97  SL 46954.69  TP 45656.08
+JE	0	22:39:02.059	Core 01	2026.12.11 19:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46694.97 SL=46954.69 TP=45656.08
+KI	0	22:39:02.059	Core 01	2026.12.11 19:25:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46694.97  SL 46954.69  TP 45656.08
+RO	0	22:39:02.059	Core 01	2026.12.11 19:25:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46694.97 SL=46954.69 TP=45656.08
+KS	0	22:39:08.175	Core 01	2026.12.11 20:06:00   [BTCUSD] NY4H_RECL SELL | score=82 status=PRIME | entry=46947.37 SL=47102.36 TP=46637.38 | expires=2026.12.11 20:06:30
+OF	0	22:39:14.282	Core 01	2026.12.11 20:20:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46817.94  SL 46992.80  TP 46118.49
+NE	0	22:39:14.282	Core 01	2026.12.11 20:20:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46817.94 SL=46992.80 TP=46118.49
+GI	0	22:39:14.282	Core 01	2026.12.11 20:20:00   Alert: SuperScalp Pro Mode1: BTCUSD PERIOD_M5 SELL @ 46817.94  SL 46992.80  TP 46118.49
+FO	0	22:39:14.282	Core 01	2026.12.11 20:20:00   SuperScalp Pro Mode1 (read-only): BTCUSD PERIOD_M5 closed-bar SELL signal, close=46817.94 SL=46992.80 TP=46118.49
+IQ	0	22:39:14.282	Core 01	2026.12.11 20:21:00   [BTCUSD] TREND_PB SELL | score=78 status=PRIME | entry=46817.94 SL=46962.40 TP=46529.01 | expires=2026.12.11 20:21:30
+IE	0	22:39:26.511	Core 01	2026.12.11 21:31:00   [XAUUSD-VIP] TREND_PB BUY | score=88 status=PRIME | entry=3721.96 SL=3715.10 TP=3735.68 | expires=2026.12.11 21:31:30
+PE	0	22:39:32.632	Core 01	2026.12.11 21:41:00   [XAUUSD-VIP] NY4H_RECL SELL | score=89 status=PRIME | entry=3716.95 SL=3723.63 TP=3703.60 | expires=2026.12.11 21:41:30
+IP	0	22:39:38.736	Core 01	2026.12.11 22:16:00   [XAUUSD-VIP] NY4H_RECL SELL | score=87 status=PRIME | entry=3717.91 SL=3724.45 TP=3704.83 | expires=2026.12.11 22:16:30
+PG	0	22:40:02.645	Core 01	final balance 10000.00 USD
+HK	0	22:40:02.645	Core 01	BTCUSD,M5: 651328 ticks, 288 bars generated. Environment synchronized in 0:00:01.695. Test passed in 0:04:38.006 (including ticks preprocessing 0:00:00.562).
+RN	0	22:40:02.645	Core 01	BTCUSD,M5: total time from login to stop testing 0:04:39.701 (including 0:00:18.874 for history data synchronization)
+IG	0	22:40:02.645	Core 01	2645763 total ticks for all symbols
+RR	0	22:40:02.645	Core 01	BTCUSD: generate 651336 ticks in 0:00:00.203, passed to tester 651328 ticks
+DG	0	22:40:02.645	Core 01	ETHUSD: generate 409029 ticks in 0:00:00.046, passed to tester 409021 ticks
+FG	0	22:40:02.645	Core 01	EURUSD-VIP: generate 174028 ticks in 0:00:00.031, passed to tester 174029 ticks
+IS	0	22:40:02.645	Core 01	GBPUSD-VIP: generate 220265 ticks in 0:00:00.062, passed to tester 220266 ticks
+PQ	0	22:40:02.645	Core 01	USDCHF-VIP: generate 161427 ticks in 0:00:00.032, passed to tester 161428 ticks
+DO	0	22:40:02.645	Core 01	USDJPY-VIP: generate 227965 ticks in 0:00:00.032, passed to tester 227966 ticks
+OJ	0	22:40:02.645	Core 01	XAUUSD-VIP: generate 801729 ticks in 0:00:00.156, passed to tester 801730 ticks
+OG	0	22:40:02.645	Core 01	1011 Mb memory used including 152 Mb of history data, 64 Mb of tick data
+IJ	0	22:40:02.645	Core 01	log file "C:\Users\aungp\AppData\Local\NY4H-Backtest\INDICATOR_PROBE_20261221T160438803130Z\Tester\Agent-127.0.0.1-3001\logs\20261221.log" written
+CE	0	22:40:02.856	Tester	automatic testing finished
+IO	0	22:40:02.858	Core 01	connection closed

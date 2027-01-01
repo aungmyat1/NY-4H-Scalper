@@ -1,4 +1,4 @@
-#property strict
+﻿#property strict
 #property version "3.03"
 #property description "Portable MT5 manual manager: any login, demo/real, hedging/netting, multi-symbol, preview by default."
 #include "../../ea/TradeMgmt_Core.mqh"

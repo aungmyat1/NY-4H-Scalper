@@ -9,6 +9,8 @@ strategy_db/strategies.db-*
 backtests/prepared/
 backtests/LATEST.txt
 backtests/last-preparation.json
+# High-volume MT5 gate traces are retained locally, not committed to Git.
+backtests/orderflow-confluence/*/*trace*.jsonl
 
 # Credentials and workstation configuration
 .env

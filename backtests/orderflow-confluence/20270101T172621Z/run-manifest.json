@@ -1,0 +1,43 @@
+﻿{
+    "run_status":  "completed",
+    "classification":  "one-session diagnostic",
+    "symbol":  "BTCUSD",
+    "period":  "M5",
+    "from_date":  "2026.12.11",
+    "to_date_exclusive":  "2026.12.12",
+    "model":  4,
+    "history_quality":  "100% real ticks",
+    "ticks":  651328,
+    "bars":  288,
+    "trades":  0,
+    "net_profit_usd":  0,
+    "reason_counts":  {
+                          "SPREAD_CAP":  651328
+                      },
+    "allowed_trace_records":  0,
+    "terminal_exit_code":  0,
+    "tester_runtime_seconds":  49.224,
+    "terminal_runtime_seconds":  51.951,
+    "compile":  "0 errors, 0 warnings",
+    "cache_audit":  {
+                        "cached_monthly_tick_file_bytes":  103745323,
+                        "symbol":  "BTCUSD",
+                        "monthly_tick_file":  "202612.tkc",
+                        "tester_tick_slice_loaded_mb":  3.89,
+                        "broker":  "VTMarkets-Demo",
+                        "tester_history_range":  "2025.01.01 to 2026.12.12",
+                        "cache_source":  "C:\\Users\\aungp\\AppData\\Local\\NY4H-Backtest\\20261214T193020Z",
+                        "tester_history_slice_loaded_mb":  10.74,
+                        "tick_coverage":  "2026.12.11"
+                    },
+    "download_note":  "Initial malformed /config attempt did not start tester and triggered 46,410 KB MT5 platform update download. Corrected run used cached local BTCUSD history/tick slices; no remote/cloud agents enabled.",
+    "session_cap_note":  "Single calendar-day run; source has no InpMaxTradesPerSession cap (it only prevents overlapping open positions). This run placed zero trades.",
+    "parity":  "Not run: no Python reference JSONL exists in project.",
+    "sha256":  {
+                   "mql5_trace.jsonl":  "DE064788F6F6B52DAC1E275B219C89D0CD638A93782DF482FA2F3DF3066BF790",
+                   "OrderFlowConfluence_EA.ex5":  "ACAE53BD76711E0704410180DA3CCA9E61DB4134BAC07462F2C931EE58FC85FF",
+                   "OrderFlowConfluence_BTCUSD_M5_20261211.htm":  "BA7EC9830150345EC815FE0404A822875AADCE3CCA211AF22CEFF5F8B87A4875",
+                   "tester.ini":  "4D2CE1AB06ACFA01DA8C9D680C1F47595F579585C3DFDB35C6577AFABC9FDFF7",
+                   "OrderFlowConfluence_EA.set":  "570A929903A5186E3C3544C394F527EEEFD0C0DB92CC2B359AD54133A8BF767A"
+               }
+}

@@ -1,7 +1,7 @@
 #property strict
 #property version "3.02"
 #property description "Portable MT5 manual manager: any login, demo/real, hedging/netting, multi-symbol, preview by default."
-#include "../../TradeMgmt_Core.mqh"
+#include "TradeMgmt_Core.mqh"
 #include "MM131_Policy.mqh"
 input long InpAllowedLogin=0; // 0 = any account; positive value optionally restricts the login
 input bool InpAllowLiveAccount=true; // true = demo/contest/real; false = demo/contest only
